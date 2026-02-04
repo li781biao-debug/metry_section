@@ -1,0 +1,330 @@
+{{ 'mt-see-convenience.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign padding_top_desktop = section.settings.padding_top_desktop
+  assign padding_bottom_desktop = section.settings.padding_bottom_desktop
+  assign padding_left_desktop = section.settings.padding_left_desktop
+  assign padding_right_desktop = section.settings.padding_right_desktop
+  assign padding_top_mobile = section.settings.padding_top_mobile
+  assign padding_bottom_mobile = section.settings.padding_bottom_mobile
+  assign padding_left_mobile = section.settings.padding_left_mobile
+  assign padding_right_mobile = section.settings.padding_right_mobile
+%}
+
+<div class="mt-see-convenience-section" data-section-id="{{ section.id }}" 
+      style="background-color: {{ section.settings.background_color }};
+            --padding-top-desktop: {{ padding_top_desktop }}px; 
+            --padding-bottom-desktop: {{ padding_bottom_desktop }}px;
+            --padding-left-desktop: {{ padding_left_desktop }}px;
+            --padding-right-desktop: {{ padding_right_desktop }}px;
+            --padding-top-mobile: {{ padding_top_mobile }}px;
+            --padding-bottom-mobile: {{ padding_bottom_mobile }}px;
+            --padding-left-mobile: {{ padding_left_mobile }}px;
+            --padding-right-mobile: {{ padding_right_mobile }}px;"     
+>
+  <div class="mt-see-convenience-container">
+    {% if section.settings.heading != blank %}
+      <div class="mt-see-convenience-heading">
+        <h2 class="mt-see-convenience-title">{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="mt-see-convenience-content">
+      <!-- PC端视频列表 -->
+      <div class="mt-see-convenience-desktop">
+        <div class="mt-video-list">
+          {% for block in section.blocks %}
+            <div class="mt-video-item {% if forloop.first %}active{% endif %}" 
+                 data-block-id="{{ block.id }}"
+                 data-index="{{ forloop.index0 }}">
+              <div class="mt-video-wrapper">
+                {% if block.settings.video_pc != blank %}
+                  <video 
+                    class="mt-video-player"
+                    {% if block.settings.video_pc.sources %}
+                      {% for source in block.settings.video_pc.sources %}
+                        src="{{ source.url }}"
+                      {% endfor %}
+                    {% else %}
+                      src="{{ block.settings.video_pc }}"
+                    {% endif %}
+                    {% if block.settings.poster_pc != blank %}
+                      poster="{{ block.settings.poster_pc | image_url: width: 800 }}"
+                    {% endif %}
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    webkit-playsinline
+                  ></video>
+                {% elsif block.settings.poster_pc != blank %}
+                  <img src="{{ block.settings.poster_pc | image_url: width: 800 }}" alt="{{ block.settings.title }}">
+                {% endif %}
+                
+                <div class="mt-video-play-overlay">▶</div>
+                
+                <div class="mt-video-overlay">
+                  {% if block.settings.title != blank %}
+                    <h3 class="mt-video-title">{{ block.settings.title }}</h3>
+                  {% endif %}
+                  {% if block.settings.description != blank %}
+                    <p class="mt-video-description">{{ block.settings.description }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- 移动端滑动视频 -->
+      <div class="mt-see-convenience-mobile">
+        <div class="swiper mt-video-swiper">
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              <div class="swiper-slide" data-index="{{ forloop.index0 }}">
+                <div class="mt-video-wrapper-mobile">
+                  {% if block.settings.video_mobile != blank %}
+                    <video 
+                      class="mt-video-player-mobile"
+                      {% if block.settings.video_mobile.sources %}
+                        {% for source in block.settings.video_mobile.sources %}
+                          src="{{ source.url }}"
+                        {% endfor %}
+                      {% else %}
+                        src="{{ block.settings.video_mobile }}"
+                      {% endif %}
+                      {% if block.settings.poster_mobile != blank %}
+                        poster="{{ block.settings.poster_mobile | image_url: width: 600 }}"
+                      {% endif %}
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      webkit-playsinline
+                    ></video>
+                  {% elsif block.settings.video_pc != blank %}
+                    <video 
+                      class="mt-video-player-mobile"
+                      {% if block.settings.video_pc.sources %}
+                        {% for source in block.settings.video_pc.sources %}
+                          src="{{ source.url }}"
+                        {% endfor %}
+                      {% else %}
+                        src="{{ block.settings.video_pc }}"
+                      {% endif %}
+                      {% if block.settings.poster_pc != blank %}
+                        poster="{{ block.settings.poster_pc | image_url: width: 600 }}"
+                      {% endif %}
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      webkit-playsinline
+                    ></video>
+                  {% endif %}
+                  
+                  <div class="mt-video-play-overlay-mobile">▶</div>
+                  
+                  <div class="mt-video-overlay-mobile">
+                    {% if block.settings.title != blank %}
+                      <h3 class="mt-video-title-mobile">{{ block.settings.title }}</h3>
+                    {% endif %}
+                    {% if block.settings.description != blank %}
+                      <p class="mt-video-description-mobile">{{ block.settings.description }}</p>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js" defer></script>
+
+<script src="{{ 'mt-see-convenience.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "mt-see-convenience",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "区块标题",
+      "default": "See Convenience in Action",
+      "info": "显示在区块顶部的主标题"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色",
+      "default": "#FFFFFF",
+      "info": "设置整个区块的背景颜色"
+    },
+    {
+      "type": "header",
+      "content": "PC端间距设置"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "PC端上边距",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "PC端下边距",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "PC端左边距",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "PC端右边距",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "移动端间距设置"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "移动端上边距",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "移动端下边距",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "移动端左边距",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "移动端右边距",
+      "default": 15
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_item",
+      "name": "视频项目",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "视频标题",
+          "default": "Easy Cleaning",
+          "info": "显示在视频上的标题文字"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "视频描述",
+          "info": "显示在视频上的描述文字，可选填"
+        },
+        {
+          "type": "video",
+          "id": "video_pc",
+          "label": "桌面端视频",
+          "info": "在桌面设备上显示的视频文件"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster_pc",
+          "label": "桌面端视频封面",
+          "info": "桌面端视频的预览封面图片，建议尺寸：800x600px"
+        },
+        {
+          "type": "video",
+          "id": "video_mobile",
+          "label": "移动端视频",
+          "info": "在移动设备上显示的视频文件，如不设置则使用桌面端视频"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster_mobile",
+          "label": "移动端视频封面",
+          "info": "移动端视频的预览封面图片，建议尺寸：600x400px"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-see-convenience",
+      "blocks": [
+        {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Cleaning"
+          }
+        },
+        {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Watering"
+          }
+        },
+        { 
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Organization"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

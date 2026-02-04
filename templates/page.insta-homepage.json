@@ -1,0 +1,624 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_banner_switch_BnchC4": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_6BqYkX": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/CN.jpg",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_WL7te7": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/SC.jpg",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_iLHpGC": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/SC_1.jpg",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_6BqYkX",
+        "slide_WL7te7",
+        "slide_iLHpGC"
+      ],
+      "custom_css": [
+        "@media (min-width: 1279px) {.mt-banner-image-desktop {height: 640px; object-fit: cover; }}"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "center",
+        "font_color": "#ffffff",
+        "btn-bg": "#ff6900",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 6,
+        "autoplay_speed": 5000,
+        "dot_style_desktop": "bar",
+        "dot_style_mobile": "dot",
+        "dot_active_color": "#64cc44",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "dot-sides",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": ""
+      }
+    },
+    "mt_image_list1_T6yMaa": {
+      "type": "mt-image-list1",
+      "blocks": {
+        "card_4FQeKw": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Antigravity_A1.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_NaDKrG": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/7da6a196f8ff7a00a9583dc5e11a2d67.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_WbqtRY": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/TC4.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_YbeAmz": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/update_0712_Ace.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_RbEekh": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/update_0712.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_PkDppa": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Link2_2C.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_GTmDCU": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/update_0712_GO_3S.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_G9UEjb": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Insta360_flow_2_Series.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_FpJXMi": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.png",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_QfmUnY": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/X5.jpg",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_rgqzeY": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Connect.jpg",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Antigravity A1",
+            "description": "",
+            "link": "",
+            "button_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_4FQeKw",
+        "card_NaDKrG",
+        "card_WbqtRY",
+        "card_YbeAmz",
+        "card_RbEekh",
+        "card_PkDppa",
+        "card_GTmDCU",
+        "card_G9UEjb",
+        "card_FpJXMi",
+        "card_QfmUnY",
+        "card_rgqzeY"
+      ],
+      "custom_css": [
+        ".mt-image-list1__card-title {width: 80%; margin: 0 auto; text-align: center; font-weight: 400; font-size: 12px; line-height: 16px; color: #262629;}"
+      ],
+      "name": "mt-image-list1",
+      "settings": {
+        "title": "",
+        "title_align": "left",
+        "title_padding_left": 0,
+        "title_padding_left_mobile": 0,
+        "card_width": 130,
+        "card_border_radius": 0,
+        "overlay_align": "flex-out",
+        "show_overlay": true,
+        "zzz": 0,
+        "card_width_mobile": 350,
+        "grid_spacing": 30,
+        "padding_top_desktop": 60,
+        "padding_bottom_desktop": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "custom_css": ""
+      }
+    },
+    "mt_pic_6ihJRF": {
+      "type": "mt-pic",
+      "blocks": {
+        "block_83yz4j": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_gAmnLc": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_FWQqad": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_GRQiKP": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_fcnGcP": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_4kWEp4": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_KJwACM": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        }
+      },
+      "block_order": [
+        "block_83yz4j",
+        "block_gAmnLc",
+        "block_FWQqad",
+        "block_GRQiKP",
+        "block_fcnGcP",
+        "block_4kWEp4",
+        "block_KJwACM"
+      ],
+      "name": "mt-pic",
+      "settings": {
+        "title": "",
+        "position": "left",
+        "select_position": "zdy",
+        "btn_x": 0,
+        "btn_y": 0,
+        "text_x": 0,
+        "text_y": 0,
+        "btn_x2": "right",
+        "btn_y2": "top",
+        "text_x2": "center",
+        "text_y2": "center",
+        "mobile_layout": "stack",
+        "color": "#000000",
+        "columns": 8,
+        "bg_color": "#ffffff",
+        "zz_color": "#ffffff",
+        "zz_color_a": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_image_list1_UTme9c": {
+      "type": "mt-image-list1",
+      "blocks": {
+        "card_tpxB6M": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "shopify://collections",
+            "button_text": "立即购买"
+          }
+        },
+        "card_RUUWih": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "shopify://collections",
+            "button_text": "立即购买"
+          }
+        },
+        "card_3iATTU": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "shopify://collections",
+            "button_text": "立即购买"
+          }
+        },
+        "card_qQqMAU": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "shopify://collections",
+            "button_text": "立即购买"
+          }
+        },
+        "card_mYkx7A": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "shopify://collections",
+            "button_text": "立即购买"
+          }
+        },
+        "card_8mz6R3": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "shopify://collections",
+            "button_text": "立即购买"
+          }
+        },
+        "card_brg3WF": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "shopify://collections",
+            "button_text": "立即购买"
+          }
+        },
+        "card_GaYG6z": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/PSP.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "shopify://collections",
+            "button_text": "立即购买"
+          }
+        }
+      },
+      "block_order": [
+        "card_tpxB6M",
+        "card_RUUWih",
+        "card_3iATTU",
+        "card_qQqMAU",
+        "card_mYkx7A",
+        "card_8mz6R3",
+        "card_brg3WF",
+        "card_GaYG6z"
+      ],
+      "custom_css": [
+        ".mt-image-list1__card-title,.mt-image-list1__card-description {color: #262629;}",
+        ".mt-image-list1__card-btn {background: #262629; border-radius: 99px;}"
+      ],
+      "name": "mt-image-list1",
+      "settings": {
+        "title": "为什么要在 影石Insta360 官方商城购买？",
+        "title_align": "left",
+        "title_padding_left": 85,
+        "title_padding_left_mobile": 0,
+        "card_width": 380,
+        "card_border_radius": 16,
+        "overlay_align": "flex-end",
+        "show_overlay": true,
+        "zzz": 0,
+        "card_width_mobile": 350,
+        "grid_spacing": 30,
+        "padding_top_desktop": 60,
+        "padding_bottom_desktop": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "custom_css": ""
+      }
+    },
+    "mt_animation_slideshow_FXngwg": {
+      "type": "mt-animation-slideshow",
+      "blocks": {
+        "slide_Gzpip8": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/75ab8c2cb265abfb9e2f3bea106ae72e.webp",
+            "subheading": "",
+            "heading": "哪一款相机最适合你？",
+            "body": "",
+            "text_color": "#121212",
+            "content_display": "overlay",
+            "text_align": "inherit",
+            "content_width": 540,
+            "content_horizontal_position": 24,
+            "content_vertical_position": 50,
+            "button_label": "产品对比   >",
+            "button_link": "shopify://collections",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        }
+      },
+      "block_order": [
+        "slide_Gzpip8"
+      ],
+      "custom_css": [
+        ".mt-animation-slideshow--layout-overlay .mt-animation-slideshow__media:after {background: none;}",
+        ".mt-animation-slideshow__heading {font-size: 28px;}"
+      ],
+      "name": "mt-animation-slideshow",
+      "settings": {
+        "content_display": "overlay",
+        "content_effect": "fade-left",
+        "dot_position": "bottom",
+        "dot_style": "dot",
+        "show_arrows": false,
+        "show_dots": false,
+        "content_width": 220,
+        "content_horizontal_position": 50,
+        "content_vertical_position": 50,
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_banner_switch_BnchC4",
+    "mt_image_list1_T6yMaa",
+    "mt_pic_6ihJRF",
+    "mt_image_list1_UTme9c",
+    "mt_animation_slideshow_FXngwg"
+  ]
+}

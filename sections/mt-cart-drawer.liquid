@@ -1,0 +1,469 @@
+{{ 'mt-cart-drawer.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign enable_recommendations = section.settings.enable_recommendations
+  assign recommendation_limit = section.settings.recommendation_limit | default: 4
+  assign has_recommendations = false
+-%}
+
+{%- if enable_recommendations -%}
+  {%- capture recommendation_cards -%}
+    {%- case section.settings.recommendation_source -%}
+      {%- when 'metafield' -%}
+        {%- assign namespace = section.settings.recommendation_metafield_namespace | strip -%}
+        {%- assign metafield_key = section.settings.recommendation_metafield_key | strip -%}
+        {%- assign recommendation_count = 0 -%}
+        {%- assign seen_recommendation_ids = ',' -%}
+
+        {%- if namespace != blank and metafield_key != blank -%}
+          {%- comment %}1. Collect per-product metafield recommendations{% endcomment -%}
+          {%- for line_item in cart.items -%}
+            {%- if recommendation_count >= recommendation_limit -%}{%- break -%}{%- endif -%}
+            {%- assign product_obj = line_item.product -%}
+            {%- if product_obj and product_obj.metafields[namespace] and product_obj.metafields[namespace][metafield_key] -%}
+              {%- assign product_metafield = product_obj.metafields[namespace][metafield_key] -%}
+              {%- assign values = product_metafield.value -%}
+              {%- if values == blank and product_metafield.references != blank -%}
+                {%- assign values = product_metafield.references -%}
+              {%- endif -%}
+              {%- assign accepts_multiple = false -%}
+              {%- if product_metafield.type contains 'list' -%}
+                {%- assign accepts_multiple = true -%}
+              {%- elsif product_metafield.definition and product_metafield.definition.accepts_multiple_values -%}
+                {%- assign accepts_multiple = true -%}
+              {%- endif -%}
+
+              {%- if accepts_multiple and values != blank -%}
+                {%- for product_reference in values -%}
+                  {%- if recommendation_count >= recommendation_limit -%}{%- break -%}{%- endif -%}
+                  {%- assign candidate_product = product_reference -%}
+                  {%- capture product_id_token -%},{{ candidate_product.id }},{%- endcapture -%}
+                  {%- unless seen_recommendation_ids contains product_id_token or candidate_product.id == product_obj.id -%}
+                    {%- assign seen_recommendation_ids = seen_recommendation_ids | append: candidate_product.id | append: ',' -%}
+                    {%- assign has_recommendations = true -%}
+                    {%- assign recommendation_count = recommendation_count | plus: 1 -%}
+                    {%- render 'mt-cart-recommendation-card',
+                      product: candidate_product,
+                      button_label: section.settings.recommendation_button_label,
+                      section_id: section.id -%}
+                  {%- endunless -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign single_reference = values | default: product_metafield.reference -%}
+                {%- if single_reference -%}
+                  {%- assign candidate_product = single_reference -%}
+                  {%- capture product_id_token -%},{{ candidate_product.id }},{%- endcapture -%}
+                  {%- unless seen_recommendation_ids contains product_id_token or candidate_product.id == product_obj.id -%}
+                    {%- assign seen_recommendation_ids = seen_recommendation_ids | append: candidate_product.id | append: ',' -%}
+                    {%- assign has_recommendations = true -%}
+                    {%- assign recommendation_count = recommendation_count | plus: 1 -%}
+                    {%- render 'mt-cart-recommendation-card',
+                      product: candidate_product,
+                      button_label: section.settings.recommendation_button_label,
+                      section_id: section.id -%}
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- comment %}2. Fallback to shop metafield if still under limit{% endcomment -%}
+          {%- if recommendation_count < recommendation_limit
+            and shop.metafields[namespace]
+            and shop.metafields[namespace][metafield_key] -%}
+            {%- assign recommendation_metafield = shop.metafields[namespace][metafield_key] -%}
+            {%- if recommendation_metafield -%}
+              {%- assign values = recommendation_metafield.value -%}
+              {%- if values == blank and recommendation_metafield.references != blank -%}
+                {%- assign values = recommendation_metafield.references -%}
+              {%- endif -%}
+              {%- assign accepts_multiple = false -%}
+              {%- if recommendation_metafield.type contains 'list' -%}
+                {%- assign accepts_multiple = true -%}
+              {%- elsif recommendation_metafield.definition and recommendation_metafield.definition.accepts_multiple_values -%}
+                {%- assign accepts_multiple = true -%}
+              {%- endif -%}
+
+              {%- if accepts_multiple and values != blank -%}
+                {%- for product_reference in values -%}
+                  {%- if recommendation_count >= recommendation_limit -%}{%- break -%}{%- endif -%}
+                  {%- assign candidate_product = product_reference -%}
+                  {%- capture product_id_token -%},{{ candidate_product.id }},{%- endcapture -%}
+                  {%- unless seen_recommendation_ids contains product_id_token -%}
+                    {%- assign seen_recommendation_ids = seen_recommendation_ids | append: candidate_product.id | append: ',' -%}
+                    {%- assign has_recommendations = true -%}
+                    {%- assign recommendation_count = recommendation_count | plus: 1 -%}
+                    {%- render 'mt-cart-recommendation-card',
+                      product: candidate_product,
+                      button_label: section.settings.recommendation_button_label,
+                      section_id: section.id -%}
+                  {%- endunless -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign single_reference = values | default: recommendation_metafield.reference -%}
+                {%- if single_reference -%}
+                  {%- assign candidate_product = single_reference -%}
+                  {%- capture product_id_token -%},{{ candidate_product.id }},{%- endcapture -%}
+                  {%- unless seen_recommendation_ids contains product_id_token -%}
+                    {%- assign seen_recommendation_ids = seen_recommendation_ids | append: candidate_product.id | append: ',' -%}
+                    {%- assign has_recommendations = true -%}
+                    {%- assign recommendation_count = recommendation_count | plus: 1 -%}
+                    {%- render 'mt-cart-recommendation-card',
+                      product: candidate_product,
+                      button_label: section.settings.recommendation_button_label,
+                      section_id: section.id -%}
+                  {%- endunless -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- when 'collection' -%}
+        {%- if section.settings.recommendation_collection != blank -%}
+          {%- for product in section.settings.recommendation_collection.products limit: recommendation_limit -%}
+            {%- assign has_recommendations = true -%}
+            {%- render 'mt-cart-recommendation-card',
+              product: product,
+              button_label: section.settings.recommendation_button_label,
+              section_id: section.id -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- when 'manual' -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product' and block.settings.product != blank -%}
+            {%- assign has_recommendations = true -%}
+            {%- render 'mt-cart-recommendation-card',
+              product: block.settings.product,
+              button_label: section.settings.recommendation_button_label,
+              section_id: section.id -%}
+          {%- endif -%}
+          {%- if forloop.index >= recommendation_limit -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+    {%- endcase -%}
+  {%- endcapture -%}
+{%- else -%}
+  {%- assign recommendation_cards = '' -%}
+{%- endif -%}
+
+{%- assign recommendations_visible = false -%}
+{%- if has_recommendations and cart.item_count > 0 -%}
+  {%- assign recommendations_visible = true -%}
+{%- endif -%}
+
+<div id="MtCartDrawer-{{ section.id }}" class="mt-cart-drawer" data-cart-drawer-id="{{ section.id }}" aria-hidden="true">
+  <!-- Overlay -->
+  <div class="mt-cart-drawer__overlay" data-cart-drawer-overlay></div>
+
+  <!-- Drawer Content -->
+  <div class="mt-cart-drawer__inner" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title-{{ section.id }}" data-cart-drawer-inner>
+    <!-- Header -->
+    <div class="mt-cart-drawer__header">
+      <h2 id="cart-drawer-title-{{ section.id }}" class="mt-cart-drawer__title">{{ section.settings.title | default: 'Your Cart' }}</h2>
+      <button type="button" class="mt-cart-drawer__close" data-cart-drawer-close aria-label="Close cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mt-cart-drawer__body" data-cart-drawer-body>
+      {%- if enable_recommendations -%}
+        <aside
+          class="mt-cart-drawer__recommendations{% if recommendations_visible %} is-visible{% endif %}{% unless has_recommendations %} is-hidden{% endunless %}"
+          data-cart-drawer-recommendations
+          data-has-recommendations="{{ has_recommendations | json }}"
+          data-recommendations-visible="{{ recommendations_visible | json }}"
+          {% unless recommendations_visible %}hidden{% endunless %}
+        >
+          <div class="mt-cart-drawer__recommendations-header">
+            <p class="mt-cart-drawer__recommendations-eyebrow">{{ section.settings.recommendation_heading | default: 'You may also like' }}</p>
+            {%- if section.settings.recommendation_subheading != blank -%}
+              <p class="mt-cart-drawer__recommendations-copy">{{ section.settings.recommendation_subheading }}</p>
+            {%- endif -%}
+          </div>
+          <div class="mt-cart-drawer__recommendations-list">
+            {{ recommendation_cards }}
+          </div>
+        </aside>
+      {%- endif -%}
+
+      <!-- Cart Content -->
+      <div class="mt-cart-drawer__content" data-cart-drawer-content>
+        <!-- Cart Items -->
+        <div class="mt-cart-drawer__items" data-cart-drawer-items>
+          <!-- Items will be loaded here via JavaScript -->
+        </div>
+
+        <!-- Empty Cart -->
+        <div class="mt-cart-drawer__empty" data-cart-drawer-empty style="display: none;">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 20h4l1.5 6M28 42h16l2-10M16 42l-2-10M12 20h4M20 20v22a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="mt-cart-drawer__empty-text">{{ section.settings.empty_text | default: 'Your cart is empty' }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="mt-cart-drawer__empty-link">{{ section.settings.continue_shopping_text | default: 'Continue Shopping' }}</a>
+        </div>
+
+        <!-- Loading State -->
+        <div class="mt-cart-drawer__loading" data-cart-drawer-loading style="display: none;">
+          <div class="mt-cart-drawer__spinner"></div>
+          <p>{{ section.settings.loading_text | default: 'Loading cart...' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-cart-drawer__footer" data-cart-drawer-footer style="display: none;">
+      <!-- Cart Note -->
+      {%- if section.settings.show_cart_note -%}
+        <div class="mt-cart-drawer__note">
+          <label for="cart-note-{{ section.id }}" class="mt-cart-drawer__note-label">{{ section.settings.cart_note_label | default: 'Order special instructions' }}</label>
+          <textarea id="cart-note-{{ section.id }}" name="note" class="mt-cart-drawer__note-input" rows="3" placeholder="{{ section.settings.cart_note_placeholder | default: 'Add a note to your order...' }}"></textarea>
+        </div>
+      {%- endif -%}
+
+      <!-- Discount Code -->
+      {%- if section.settings.show_discount_code -%}
+        <div class="mt-cart-drawer__discount" data-cart-drawer-discount>
+          <div class="mt-cart-drawer__discount-form">
+            <label for="discount-code-{{ section.id }}" class="mt-cart-drawer__discount-label">{{ section.settings.discount_code_label | default: 'Discount code' }}</label>
+            <div class="mt-cart-drawer__discount-input-wrapper">
+              <input
+                type="text"
+                id="discount-code-{{ section.id }}"
+                class="mt-cart-drawer__discount-input"
+                placeholder="{{ section.settings.discount_code_placeholder | default: 'Enter discount code' }}"
+                data-discount-input
+                aria-label="Discount code"
+              >
+              <button
+                type="button"
+                class="mt-cart-drawer__discount-btn"
+                data-discount-apply
+                aria-label="Apply discount code"
+              >
+                {{ section.settings.discount_code_button_text | default: 'Apply' }}
+              </button>
+            </div>
+            <div class="mt-cart-drawer__discount-message" data-discount-message style="display: none;"></div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Subtotal -->
+      <div class="mt-cart-drawer__subtotal">
+        <span class="mt-cart-drawer__subtotal-label">{{ section.settings.subtotal_label | default: 'Subtotal' }}</span>
+        <span class="mt-cart-drawer__subtotal-price" data-cart-drawer-total>{{ cart.total_price | money }}</span>
+      </div>
+
+      <!-- Tax & Shipping Notice -->
+      <p class="mt-cart-drawer__notice">{{ section.settings.tax_shipping_notice | default: 'Taxes and shipping calculated at checkout' }}</p>
+
+      <!-- Checkout Button -->
+      <a href="/checkout" class="mt-cart-drawer__checkout-btn">{{ section.settings.checkout_button_text | default: 'Check Out' }}</a>
+
+      <!-- Continue Shopping -->
+      <a href="{{ routes.all_products_collection_url }}" class="mt-cart-drawer__continue-btn">{{ section.settings.continue_shopping_text | default: 'Continue Shopping' }}</a>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-cart-drawer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "tag": "section",
+  "class": "mt-cart-drawer-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "您的购物车"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "空购物车文本",
+      "default": "Your cart is empty"
+    },
+    {
+      "type": "text",
+      "id": "continue_shopping_text",
+      "label": "继续购物文本",
+      "default": "Continue Shopping"
+    },
+    {
+      "type": "text",
+      "id": "loading_text",
+      "label": "加载文本",
+      "default": "Loading cart..."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_note",
+      "label": "显示购物车备注",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cart_note_label",
+      "label": "购物车备注标签",
+      "default": "Order special instructions"
+    },
+    {
+      "type": "text",
+      "id": "cart_note_placeholder",
+      "label": "购物车备注占位符",
+      "default": "Add a note to your order..."
+    },
+    {
+      "type": "header",
+      "content": "优惠码"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount_code",
+      "label": "显示优惠码",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "discount_code_label",
+      "label": "优惠码标签",
+      "default": "Discount code"
+    },
+    {
+      "type": "text",
+      "id": "discount_code_placeholder",
+      "label": "优惠码占位符",
+      "default": "Enter discount code"
+    },
+    {
+      "type": "text",
+      "id": "discount_code_button_text",
+      "label": "优惠码按钮文本",
+      "default": "Apply"
+    },
+    {
+      "type": "text",
+      "id": "subtotal_label",
+      "label": "小计标签",
+      "default": "Subtotal"
+    },
+    {
+      "type": "text",
+      "id": "tax_shipping_notice",
+      "label": "税费和运费通知",
+      "default": "Taxes and shipping calculated at checkout"
+    },
+    {
+      "type": "text",
+      "id": "checkout_button_text",
+      "label": "结账按钮文本",
+      "default": "Check Out"
+    },
+    {
+      "type": "header",
+      "content": "推荐"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_recommendations",
+      "label": "显示推荐产品",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "recommendation_heading",
+      "label": "推荐标题",
+      "default": "You may also like"
+    },
+    {
+      "type": "text",
+      "id": "recommendation_subheading",
+      "label": "推荐副标题",
+      "default": "Complete the look with these picks"
+    },
+    {
+      "type": "text",
+      "id": "recommendation_button_label",
+      "label": "推荐添加按钮标签",
+      "default": "Add to cart"
+    },
+    {
+      "type": "range",
+      "id": "recommendation_limit",
+      "label": "最大产品数量",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "recommendation_source",
+      "label": "推荐来源",
+      "default": "metafield",
+      "options": [
+        {
+          "value": "metafield",
+          "label": "商店元字段 (产品列表)"
+        },
+        {
+          "value": "collection",
+          "label": "集合"
+        },
+        {
+          "value": "manual",
+          "label": "手动选择 (块)"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "recommendation_metafield_namespace",
+      "label": "元字段命名空间",
+      "default": "recommendations"
+    },
+    {
+      "type": "text",
+      "id": "recommendation_metafield_key",
+      "label": "元字段键",
+      "default": "cart_drawer_products",
+      "info": "元字段必须返回一个列表/产品引用。"
+    },
+    {
+      "type": "collection",
+      "id": "recommendation_collection",
+      "label": "备用集合",
+      "info": "当推荐来源为手动选择时，显示的集合"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "手动产品",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",  
+          "label": "产品"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cart Drawer"
+    }
+  ]
+}
+{% endschema %}
+

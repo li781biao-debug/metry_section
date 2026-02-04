@@ -1,0 +1,111 @@
+{{ 'mt-transparent-scroll-box.css' | asset_url | stylesheet_tag }}
+<section id="fixed-bg-{{ section.id }}" class="fixed-bg-section">
+  
+  <!-- 固定背景 -->
+  <div
+    class="fixed-bg-section__bg"
+    style="background-image: url({{ section.settings.bg_image | image_url }});"
+  ></div>
+
+  <!-- 前景内容 -->
+  <div class="fixed-bg-section__content">
+    <div class="fixed-bg-section__box" style="--box-bg-color: {{ section.settings.box_bg_color | default: '#000000' }}; --box-bg-opacity: {{ section.settings.box_bg_opacity | divided_by: 100 | default: 0.45 }};">
+
+      {% if section.settings.icon != blank %}
+        <img
+          class="fixed-bg-section__icon"
+          src="{{ section.settings.icon | image_url }}"
+          alt="{{ section.settings.title | escape }}"
+          width="64"
+          height="64"
+          loading="lazy"
+        />
+      {% endif %}
+
+      {% if section.settings.title != blank %}
+        <h2 class="fixed-bg-section__title">
+          {{ section.settings.title }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.text != blank %}
+        <div class="fixed-bg-section__text">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.button_text != blank %}
+        <a
+          class="fixed-bg-section__btn"
+          href="{{ section.settings.button_link }}"
+        >
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+
+    </div>
+  </div>
+
+</section>
+
+
+{% schema %}
+{
+  "name": "mt-transparent-scroll-box",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "背景图"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "图标"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "Luxury Jewelry"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "文字内容",
+      "default": "<p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    },
+    {
+      "type": "color",
+      "id": "box_bg_color",
+      "label": "透明框 背景颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "box_bg_opacity",
+      "label": "透明度 (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 45
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "按钮文字",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "按钮链接"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-transparent-scroll-box"
+    }
+  ]
+}
+{% endschema %}

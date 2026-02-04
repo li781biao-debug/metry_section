@@ -1,0 +1,274 @@
+{{ 'mt-gw-show.css' | asset_url | stylesheet_tag }}
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+{{ 'mt-gw-show.js' | asset_url | script_tag }}
+<style>
+
+
+  
+  @media screen and (min-width: 750px) {
+    .mt-show-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | default: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | default: 0 }}px;
+    }
+  }
+  
+  @media screen and (max-width: 749px) {
+    .mt-show-section-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top | default: 0 }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom | default: 0 }}px;
+    }
+  }
+</style>
+
+<section 
+  class="mt-show-section mt-show-section-{{ section.id }}" 
+  id="mt-show-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-animation-duration="{{ section.settings.animation_duration | default: 0.5 }}"
+  data-stage-height="{{ section.settings.stage_height | default: 1 }}"
+>
+  {%- comment -%}
+    输出阶段数据（给 mt-show.js 使用）
+  {%- endcomment -%}
+  {%- assign mt_show_stages = section.blocks | where: 'type', 'stage_block' -%}
+  <script type="application/json" class="mt-show-data">
+    {
+      "globalSubtitle": {{ section.settings.global_subtitle | default: "" | strip | json }},
+      "stages": [
+        {%- for block in mt_show_stages -%}
+          {
+            "subtitle": {{ block.settings.subtitle | default: "" | strip | json }},
+            "image": {{ block.settings.image | image_url: width: 1600 | json }}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+
+  <div class="mt-show-container">
+    <!-- 阶段1: 主标题固定区域 -->
+    <div class="mt-show-stage-1">
+      <h1 class="mt-show-main-title">{{ section.settings.main_title | default: 'TO GROWTH' }}</h1>
+    </div>
+    
+    <!-- 红框内容：单一展示容器 -->
+    <div class="mt-show-stages-wrapper">
+      <div class="mt-show-stage-content">
+        <!-- 绿色框：全局subtitle（从settings读取） -->
+        <div class="mt-show-global-subtitle-wrapper">
+          <p class="mt-show-global-subtitle">{{ section.settings.global_subtitle }}</p>
+          <div class="mt-show-global-subtitle2">
+            <span>{{ section.settings.right_subtitle }}</span>
+            <div class="mt-show-global-subtitle2-active"></div>
+          </div>
+        </div>
+
+        <div class="mt-show-subtitle-wrapper-box">
+            <!-- 红色框：每个block的subtitle（累加显示，排成一行） -->
+        <div class="mt-show-subtitle-wrapper">
+          {%- for block in mt_show_stages -%}
+            {%- assign block_subtitle = block.settings.subtitle | default: "" | strip -%}
+            {%- if block_subtitle != blank -%}
+                {% assign z_index_value = 4 | minus: forloop.index0 %}
+              <span class="mt-show-subtitle-item" style="z-index: {{ z_index_value }}"  data-block-index="{{ forloop.index0 }}">{{ block_subtitle }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <!-- 图片 -->
+        <div class="mt-show-image-wrapper">
+            <div class="mt-show-image-wrapper-box">
+                <div class="mt-arrow-left"></div>
+
+<svg style="transform: translateX(-100%);" width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.209104 0.198767C0.48798 -0.0663227 0.94015 -0.0661884 1.21911 0.198767L5.76501 4.51994C6.04396 4.7851 6.04396 5.2149 5.76501 5.48006L1.21911 9.80123C0.94015 10.0662 0.48798 10.0663 0.209104 9.80123C-0.0697719 9.53614 -0.0696307 9.10629 0.209104 8.84112L3.97412 5L0.209104 1.15888C-0.0696307 0.893708 -0.0697719 0.463856 0.209104 0.198767Z" fill="#201D1D"/>
+</svg>
+
+            <p>{{ section.settings.content_title }}</p>
+            </div>
+          <img
+            src=""
+            alt=""
+            class="mt-show-image"
+            loading="lazy"
+          >
+        </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 移动端底部标题 -->
+    {%- if section.settings.m_bottom_img != blank -%}
+      <div class="mt-show-m-bottom-title" data-section-id="{{ section.id }}">
+        <img src="{{ section.settings.m_bottom_img | image_url:width:'400x' }}">
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "mt-show",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "主标题设置"
+    },
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "主标题文字",
+      "default": "TO GROWTH"
+    },
+    {
+      "type": "text",
+      "id": "global_subtitle",
+      "label": "全局副标题",
+      "default": "Empowering china brands to grow globally",
+    },
+    {
+        "type": "text",
+        "id": "right_subtitle",
+        "label": "全局右边标题",
+        "default":"Scroll to explore"
+    },
+    {
+        "type": "text",
+        "id": "content_title",
+        "label": "箭头后的单词",
+        "default":"GROWTH"
+    },
+    {
+      "type": "image_picker",
+      "id": "m_bottom_img",
+      "label": "m端底部文字图片",
+    },
+    {
+      "type": "header",
+      "content": "样式设置"
+    },
+    {
+      "type": "header",
+      "content": "间距设置"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "PC端上边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "PC端下边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mobile_padding_top",
+      "label": "移动端上边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mobile_padding_bottom",
+      "label": "移动端下边距",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "动画设置"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "动画时长（秒）",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 0.5,
+      "unit": "s"
+    },
+    {
+      "type": "range",
+      "id": "stage_height",
+      "label": "每个阶段占用的视口高度倍数",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.1,
+      "default": 1,
+      "unit": "vh"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stage_block",
+      "name": "阶段内容",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "header",
+          "content": "文字内容"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "副标题（红色框）",
+          "info": "每个阶段的副标题，会替换上一个阶段的"
+        },
+        {
+          "type": "header",
+          "content": "图片设置"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "图片替代文字"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-show",
+      "category": "Mandy",
+      "blocks": [
+        {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "阶段1的副标题"
+          }
+        },
+        {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "阶段2的副标题"
+          }
+        },
+        {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "阶段3的副标题"
+          }
+        },
+        {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "阶段4的副标题"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

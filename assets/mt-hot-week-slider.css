@@ -1,0 +1,477 @@
+.mt-community-hotweek__mainrow {
+  position: relative;
+}
+.mt-community-hotweek__arrows {
+  position: relative;
+  z-index: 2;
+  display:none;
+} /* 保证可点到 */
+
+.mt-community-hotweek {
+  padding-top: var(--pad-top);
+  padding-bottom: var(--pad-bottom);
+}
+.mt-community-hotweek__inner {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 20px;
+  overflow: hidden;  
+  background:#fff;
+}
+@media (max-width: 767px) {
+  .mt-community-hotweek {
+    padding-top: var(--pad-top-m);
+    padding-bottom: var(--pad-bottom-m);
+  }
+  .mt-community-hotweek__inner {
+  padding: 0 10px !important;
+}
+
+  /* 堆叠布局模式 */
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__viewport {
+    overflow: visible;
+  }
+  
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__track {
+    flex-direction: column;
+    transform: none !important;
+    transition: none;
+  }
+  
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-bottom: var(--card-gap-m);
+  }
+  
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card:last-child {
+    margin-bottom: 0;
+  }
+  
+  /* 隐藏滑动模式下的箭头按钮（在堆叠模式下） */
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__arrows {
+    display: none;
+  }
+}
+.mt-community-hotweek__viewport {
+    overflow: hidden;
+}
+.mt-community-hotweek__headers {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.mt-community-hotweek__title-small {
+  color: #121212;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+.mt-community-hotweek__title-small.mt-one {
+  font-size: var(--title1-size);
+}
+.mt-community-hotweek__title-small.mt-two {
+  font-size: var(--title2-size);
+}
+.mt-community-hotweek__mainrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-right: 32px;
+}
+.mt-community-hotweek__title-main {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-size: var(--maintitle-size);
+  line-height: 1.1;
+}
+.mt-community-hotweek__arrows {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+  display:none;
+}
+.mt-community-hotweek__arrow {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.mt-community-hotweek__arrow:hover {
+  transform: translateY(-1px);
+}
+.mt-community-hotweek__track {
+  display: flex;
+  gap: var(--card-gap);
+  will-change: transform;
+  transition: transform 0.45s ease;
+}
+@media (max-width: 767px) {
+  .mt-community-hotweek__track {
+    gap: var(--card-gap-m);
+  }
+}
+
+/* 卡片宽度通过 --visible-* 控制：卡片宽 = 100% / 可见数。
+       设置 1.5 时可见“一张半” */
+@media (min-width: 768px) {
+  .mt-community-hotweek__card {
+    /* 考虑 gap 的总宽度，避免 n 张卡 + gap 超出 100% 导致被裁剪 */
+    flex: 0 0 calc((100% - (var(--card-gap) * (var(--visible-desktop) - 1))) / var(--visible-desktop));
+  }
+}
+@media (max-width: 767px) {
+  .mt-community-hotweek__title-main {
+    font-size: var(--maintitle-size-m);
+  }
+  .mt-community-hotweek__title-small.mt-one {
+    font-size: var(--title1-size-m);
+  }
+  .mt-community-hotweek__title-small.mt-two {
+    font-size: var(--title2-size-m);
+  }
+  .mt-community-hotweek__card {
+    /* 移动端同理，使用移动端间距变量 */
+    flex: 0 0 calc((100% - (var(--card-gap-m) * (var(--visible-mobile) - 1))) / var(--visible-mobile));
+  }
+}
+.mt-community-hotweek__card {
+  background: #f6f6f6;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.mt-community-hotweek__card-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* 卡片文字（PC 默认） */
+.mt-community-hotweek__kicker {
+  font-size: var(--kicker-size);
+  color: var(--kicker-color);
+  margin-bottom: 6px;
+  opacity: 0.9; /* 可留可改 */
+  letter-spacing:0;
+}
+.mt-community-hotweek__card-title {
+  font-size: var(--card-title-size);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  color: var(--card-title-color);
+}
+.mt-community-hotweek__card-text {
+  font-size: var(--card-text-size);
+  line-height: 1.6;
+  margin: 0 0 30px;
+  color: var(--card-text-color);
+  font-weight:400;
+}
+
+/* 移动端覆盖 */
+@media (max-width: 767px) {
+  .mt-community-hotweek__kicker {
+    font-size: var(--kicker-size-m);
+  }
+  .mt-community-hotweek__card-title {
+    font-size: var(--card-title-size-m);
+  }
+  .mt-community-hotweek__card-text {
+    font-size: var(--card-text-size-m);
+  }
+}
+
+.mt-community-hotweek__btn {
+  display: inline-block;
+  padding: 14px 35px;
+  border-radius: 999px;
+  background: #e9e9e9;
+  color: #222;
+  text-decoration: none;
+  font-family:Poppins;
+  transition:background-color 0.1s ease,opacity 0.3s ease;
+}
+
+/* 基础按钮样式保持不变 */
+.mt-community-hotweek__arrow {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  color: #111; /* 箭头颜色跟随 currentColor */
+}
+
+/* 伪元素做“上+下边框的小方块”，再整体旋转形成箭头 */
+.mt-community-hotweek__arrow::after {
+  content: "";
+  width: 12px; /* 箭头粗细/尺寸可调 */
+  height: 12px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  border-left: 0;
+  border-bottom: 0;
+  display: block;
+  transform: rotate(45deg); /* 右箭头：90° */
+  /* 让线端更圆润可选： */
+  box-sizing: border-box;
+}
+
+/* 左箭头把整体再转 180°（或 -90°），得到反向 */
+.mt-community-hotweek__arrow.mt-prev::after {
+  transform: rotate(-135deg);
+}
+
+/* 交互状态 */
+.mt-community-hotweek__arrow:hover {
+  transform: translateY(-1px);
+}
+.mt-community-hotweek__arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 尺寸变体（如果想更大一点的箭头） */
+@media (min-width: 768px) {
+  .mt-community-hotweek__arrow::after {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+
+/* 文字层 */
+.mt-community-hotweek__card-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 75px 25px;
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+}
+
+/* PC */
+@media (min-width: 768px) {
+  .mt-community-hotweek__card-body {
+    align-items: var(--align-flex-d);
+    text-align: var(--align-text-d);
+  }
+}
+
+@media (min-width: 767px) and (max-width: 920px) {
+.mt-community-hotweek__card-body {
+  padding: 20px 20px;
+}
+}
+
+
+/* Mobile */
+@media (max-width: 767px) {
+  .mt-community-hotweek__card-body {
+    align-items: var(--align-flex-m);
+    text-align: var(--align-text-m);
+    padding:10px 20px !important;
+    font-size:11px;
+  }
+}
+
+/* 文字尺寸可以沿用你现有的 */
+.mt-community-hotweek__kicker {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 6px;
+  color: #000000;
+}
+.mt-community-hotweek__card-title {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 0 20px;
+  color: #323232;
+  letter-spacing:0;
+}
+.mt-community-hotweek__card-text {
+  font-size: 18px;
+  line-height: 24px;
+  margin: 0 0 25px;
+  color: #323232;
+}
+.mt-community-hotweek__btn {
+  display: inline-block;
+  padding: 14px 35px;
+  border-radius: 999px;
+  background: #c6c6c6e6;
+  color: #222;
+  text-decoration: none;
+  backdrop-filter: saturate(1.2) blur(2px);
+}
+
+/* 让卡片支持分层：图片层(::after) 在最底，渐变层(::before) 在中间，文字在最上 */
+.mt-community-hotweek__card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 图片层：继承卡片上的 background-image，用 transform 做放大，性能更稳 */
+@media (hover: hover) and (pointer: fine) {
+  .mt-community-hotweek__card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1);
+    transition: transform 1s ease, opacity 0.1s ease;
+    will-change: transform, opacity;
+    z-index: 0;
+    opacity: var(
+      --img-opacity,
+      var(--img-opacity-global)
+    ); /* 每卡片>全局 的优先级 */
+  }
+  /* 悬停微微放大（数值可调：1.03~1.08） */
+  .mt-community-hotweek__card:hover::after {
+    transform: scale(1.05);
+    opacity:0.7;
+  }
+}
+/* 卡片本体不再绘制背景图 */
+.mt-community-hotweek__card {
+  position: relative;
+  overflow: hidden;
+  background: none; /* 关键：不要再有 background-image */
+  border-radius: 24px;
+  display: flex;
+}
+@media (max-width: 767px) {
+  .mt-community-hotweek__card {
+    min-height: 170px;
+
+  }
+}
+
+/* 图片层：使用变量 --bg-img，控制缩放与不透明度 */
+.mt-community-hotweek__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1);
+  opacity: var(--img-opacity, var(--img-opacity-global));
+  transition: transform 0.3s ease, opacity 0.2s ease;
+  will-change: transform, opacity;
+  z-index: 0;
+}
+
+
+}
+
+/* 让按钮能承载扫光层 */
+.mt-community-hotweek__btn {
+  position: relative;
+  overflow: hidden; /* 避免扫光超出按钮 */
+  font-family:Poppins;
+}
+
+.mt-community-hotweek__btn:hover {
+  opacity:0.7;
+  background:#56cfe1 !important;
+}
+
+/* 减少动画偏好时关闭扫光 */
+@media (prefers-reduced-motion: reduce) {
+  .mt-community-hotweek__btn::after {
+    display: none;
+  }
+}
+
+/* 扫光关键帧：从左外侧快速滑到右外侧 */
+@keyframes hotweek-btn-shine {
+  to {
+    transform: skewX(-20deg) translateX(220%);
+  }
+}
+
+@media (max-width: 767px) {
+.mt-community-hotweek__arrow  {
+      background: transparent;
+    border: 1px solid #ff6900;
+}
+.mt-community-hotweek__arrow:after {
+    border-top: 2px solid  #ff6900;
+    border-right: 2px solid  #ff6900;
+}
+.mt-community-hotweek__card-title {
+  font-size:14px;
+  margin-bottom:10px;
+}
+.mt-community-hotweek__card-text {
+  font-size:10px !important;
+  margin-bottom:20px;
+  line-height:18px;
+  font-weight: 300;
+}
+.mt-community-hotweek__card {
+  margin-bottom:0 !important;
+}
+}
+
+/* ========== 进场动画 ========== */
+/* 初始状态：卡片不可见，微微偏移 */
+.mt-community-hotweek__card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 当组件进入视口时，添加 .is-visible 类触发动画 */
+.mt-community-hotweek__card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 为每张卡片设置递增的延迟时间，实现依次进入效果 */
+/* 滑动模式：只对前几张卡片应用延迟 */
+.mt-community-hotweek:not([data-mobile-layout="stack"]) .mt-community-hotweek__card.is-visible:nth-child(1) { transition-delay: 0.1s; }
+.mt-community-hotweek:not([data-mobile-layout="stack"]) .mt-community-hotweek__card.is-visible:nth-child(2) { transition-delay: 0.2s; }
+.mt-community-hotweek:not([data-mobile-layout="stack"]) .mt-community-hotweek__card.is-visible:nth-child(3) { transition-delay: 0.3s; }
+.mt-community-hotweek:not([data-mobile-layout="stack"]) .mt-community-hotweek__card.is-visible:nth-child(4) { transition-delay: 0.4s; }
+
+/* 堆叠模式：所有卡片都应用延迟效果 */
+@media (max-width: 767px) {
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card.is-visible:nth-child(1) { transition-delay: 0.1s; }
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card.is-visible:nth-child(2) { transition-delay: 0.2s; }
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card.is-visible:nth-child(3) { transition-delay: 0.3s; }
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card.is-visible:nth-child(4) { transition-delay: 0.4s; }
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card.is-visible:nth-child(5) { transition-delay: 0.5s; }
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card.is-visible:nth-child(6) { transition-delay: 0.6s; }
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card.is-visible:nth-child(7) { transition-delay: 0.7s; }
+  .mt-community-hotweek[data-mobile-layout="stack"] .mt-community-hotweek__card.is-visible:nth-child(8) { transition-delay: 0.8s; }
+}
+
+/* 尊重用户的减少动画偏好设置 */
+@media (prefers-reduced-motion: reduce) {
+  .mt-community-hotweek__card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,344 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_bigtal_banner_Taq4EL": {
+      "type": "mt-bigtal-banner",
+      "blocks": {
+        "slide_4DAVfk": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slideshow1-home9_1920x_2aa689a3-3742-443f-a571-d781aab29ebb.webp",
+            "transition_type": "slide",
+            "subtitle": "",
+            "title": "",
+            "description": "",
+            "button_text": "",
+            "button_link": "",
+            "text_position_top": 50,
+            "text_position_left": 60,
+            "text_color": "#333333",
+            "button_bg_color": "#333333",
+            "button_text_color": "#ffffff"
+          }
+        },
+        "slide_WUNTH6": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slideshow2-home9_1920x_c631ff0e-4b98-4bd8-9836-f023b33a029e.webp",
+            "transition_type": "tile",
+            "subtitle": "",
+            "title": "",
+            "description": "",
+            "button_text": "",
+            "button_link": "",
+            "text_position_top": 50,
+            "text_position_left": 60,
+            "text_color": "#333333",
+            "button_bg_color": "#333333",
+            "button_text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "slide_4DAVfk",
+        "slide_WUNTH6"
+      ],
+      "name": "mt-digital-banner",
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "section_height_desktop": 600,
+        "section_height_mobile": 400
+      }
+    },
+    "mt_overlay_img_QpHVTx": {
+      "type": "mt-overlay-img",
+      "blocks": {
+        "image_block_LXNBtG": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/banner-top-home9_01_2000x_crop_center_98c75028-a7b5-4cfd-8399-ae6269b98744.webp",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "image_block_c6EqXg": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/banner-bottom-home9_02_2000x_crop_center_f00ac217-b2a5-4faf-bef5-3314841aa9ed.webp",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "image_block_UDaL9r": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/banner-bottom-home9_01_2000x_crop_center_9b5097e2-5c46-4da8-900c-cc2e6546aa76.webp",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "image_block_bbHYrk": {
+          "type": "image_block",
+          "settings": {
+            "image": "shopify://shop_images/banner-top-home9_02_2000x_crop_center_8bf9e041-34ca-4bd7-8c8a-ed2029b4057c.webp",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_block_LXNBtG",
+        "image_block_c6EqXg",
+        "image_block_UDaL9r",
+        "image_block_bbHYrk"
+      ],
+      "name": "MT Overlay Image",
+      "settings": {
+        "overlay_1_opacity": 10,
+        "overlay_2_opacity": 10,
+        "custom_css": ""
+      }
+    },
+    "mt_universal_product_grid_EtbjaB": {
+      "type": "mt-universal-product-grid",
+      "custom_css": [],
+      "name": "mt-universal-product-grid",
+      "settings": {
+        "title": "Trending Products",
+        "subtitle": "",
+        "collection": "furnitures",
+        "grid_width": "default",
+        "custom_padding": 20,
+        "mobile_custom_padding": 20,
+        "limit": 12,
+        "icon_set": "default",
+        "title_price_alignment": "left",
+        "custom_button_text": "View all products",
+        "custom_button_link": "",
+        "show_load_more": true,
+        "load_more_text": "LOAD MORE",
+        "load_more_rows": "1",
+        "display_mode": "grid",
+        "slider_step": "1",
+        "show_swatches": true,
+        "enable_tooltips": false,
+        "show_addtext_form": true,
+        "actions_animation": "rotate",
+        "spacing_pt_desktop": 40,
+        "spacing_pb_desktop": 40,
+        "spacing_pt_mobile": 20,
+        "spacing_pb_mobile": 20,
+        "custom_css": ".mt-upg__grid{\ngrid-template-columns: repeat(6, 1fr);\n}\n.mt-upg-card {\n    border: 1px solid #ebebeb;\n    padding: 15px;\n}\n.mt-upg-load-more{\nbackground:#3ac054;\ncolor:#fff;\nborder:none;\n}\n.mt-upg-load-more:hover{\nbackground:#333;\n}"
+      }
+    },
+    "mt_video_text_96C79A": {
+      "type": "mt-video-text",
+      "name": "Video + Text",
+      "settings": {
+        "layout": "overlay",
+        "overlay_position": "bottom",
+        "overlay_align": "left",
+        "video_external": "https://www.youtube.com/watch?v=uF-WXHwzURs&t=6s",
+        "mobile_video_external": "",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "button_label": "了解更多",
+        "button_link": "",
+        "split_title": "",
+        "split_description": "",
+        "subtitle_color": "#ffffff",
+        "title_color": "#ffffff",
+        "description_color": "#f5f5f5",
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#111111",
+        "split_title_color": "#111111",
+        "split_description_color": "#555555",
+        "section_padding_top": 40,
+        "section_padding_bottom": 40
+      }
+    },
+    "mt_blog_list_6iHcEB": {
+      "type": "mt-blog-list",
+      "custom_css": [
+        ".mt-blog-list__image,.mt-blog-list__item,.mt-blog-list__image-wrapper {border-radius: 0px;}",
+        ".mt-blog-list__item {background: transparent;}",
+        ".mt-blog-list__excerpt,.mt-blog-list__title {text-align: center;}",
+        ".mt-blog-list__meta {justify-content: center;}"
+      ],
+      "name": "mt-blog-list",
+      "settings": {
+        "title": "Blog posts",
+        "description": "",
+        "grid_width": "default",
+        "custom_padding": 20,
+        "mobile_custom_padding": 20,
+        "layout_mode": "middle",
+        "show_author": false,
+        "author_prefix": "",
+        "show_date": false,
+        "show_description": true,
+        "button_text": "Read More",
+        "blog": "test1",
+        "items_per_row": "3",
+        "mobile_items_per_row": "1",
+        "article_limit": 10,
+        "background_color": "#ffffff",
+        "button_bg_color": "#b3b3b3",
+        "button_hover_color": "#121212",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 60,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "custom_css": ""
+      }
+    },
+    "mt_animation_slideshow_rECRPU": {
+      "type": "mt-animation-slideshow",
+      "blocks": {
+        "slide_xJYi9W": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/bkg_overlay_2000x_26a08551-5ae9-44fa-b41c-18aa622eebf6.webp",
+            "subheading": "",
+            "heading": "Vivamus volutpat tincidunt orci",
+            "body": "<p>Vestibulum posuere, nisl nec eleifend sagittis, elit metus placerat,</p><p>sed vehicula mi orci at nulla.</p>",
+            "text_color": "",
+            "content_display": "overlay",
+            "text_align": "center",
+            "content_width": 800,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_color": "#201f1f",
+            "button_border_radius": 99
+          }
+        }
+      },
+      "block_order": [
+        "slide_xJYi9W"
+      ],
+      "custom_css": [
+        ".mt-animation-slideshow__content {width: 100% !important; padding: 0;}",
+        ".mt-animation-slideshow__content-inner {padding: 0; gap: 0;}",
+        ".mt-animation-slideshow__heading {text-transform: uppercase; font-size: 42px; margin-bottom: 20px;}",
+        ".mt-animation-slideshow__body {max-width: 100vw;}",
+        ".mt-animation-slideshow__body p {line-height: 24px; margin-bottom: 10px; font-size: 16.8px; font-weight: 400;}"
+      ],
+      "name": "mt-animation-slideshow",
+      "settings": {
+        "custom_class": "",
+        "content_display": "overlay",
+        "content_effect": "none",
+        "dot_position": "bottom",
+        "dot_style": "dot",
+        "show_arrows": false,
+        "show_dots": false,
+        "show_global_button": false,
+        "global_button_label": "立即购买",
+        "global_button_link": "",
+        "global_button_text_color": "#ffffff",
+        "global_button_bg_color": "#111111",
+        "global_button_border_radius": 4,
+        "content_width": 800,
+        "content_horizontal_position": 50,
+        "content_vertical_position": 50,
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
+    "mt_digital9_footer_RJhGk7": {
+      "type": "mt-digital9-footer",
+      "blocks": {
+        "social_link_cA6Vje": {
+          "type": "social_link",
+          "settings": {
+            "label": "Instagram",
+            "url": "",
+            "open_new_tab": true
+          }
+        },
+        "social_link_x3gzgi": {
+          "type": "social_link",
+          "settings": {
+            "label": "Instagram",
+            "url": "",
+            "open_new_tab": true
+          }
+        },
+        "social_link_tz86MK": {
+          "type": "social_link",
+          "settings": {
+            "label": "Instagram",
+            "url": "",
+            "open_new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "social_link_cA6Vje",
+        "social_link_x3gzgi",
+        "social_link_tz86MK"
+      ],
+      "name": "MT Digital9 Footer",
+      "settings": {
+        "background_color": "#191919",
+        "text_color": "#ffffff",
+        "middle_background_color": "#131313",
+        "about_title": "About Us",
+        "about_richtext": "<p> <strong>Address</strong>: 474 Ontario St Toronto, ON M4X 1M7 Canada</p><p> <strong>Phone: </strong>(+1234)56789xxx</p><p> <strong>Mail: </strong>tadathemes@gmail.com</p>",
+        "menu_1": "about",
+        "menu_1_title": "INFORMATION",
+        "menu_2": "categories",
+        "menu_2_title": "Who we are",
+        "menu_3": "collections",
+        "menu_3_title": "MY ACCOUNT",
+        "newsletter_title": "Sign up to Newsletter",
+        "newsletter_placeholder": "Email address",
+        "newsletter_button_text": "Submit",
+        "copyright_richtext": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_bigtal_banner_Taq4EL",
+    "mt_overlay_img_QpHVTx",
+    "mt_universal_product_grid_EtbjaB",
+    "mt_video_text_96C79A",
+    "mt_blog_list_6iHcEB",
+    "mt_animation_slideshow_rECRPU",
+    "mt_digital9_footer_RJhGk7"
+  ]
+}

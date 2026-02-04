@@ -1,0 +1,70 @@
+.mt-logo-list {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-left:40px;
+    padding-right:40px;
+    margin: 0 auto;
+    max-width: 1280px;
+}
+
+.mt-logo-list__title {
+    text-align: center;
+    font-weight: 600;
+    font-size: 36px;
+    color:#333333;
+    font-family: Montserrat;
+}
+
+.mt-logo-list__viewport {
+    overflow: hidden;
+    width: 100%;
+    cursor: grab;
+    user-select: none;
+    margin-top:24px ;
+}
+
+.mt-logo-list__viewport:active {
+    cursor: grabbing;
+}
+
+.mt-logo-list__track {
+    display: flex;
+    align-items: center;
+    will-change: transform;
+}
+
+.mt-logo-list__group {
+    display: contents;
+}
+
+.mt-logo-list__item {
+    flex: 0 0 20%;
+}
+
+.mt-logo-list__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .mt-logo-list__image {
+        height: auto;
+    }
+    .mt-logo-list__title{
+        /* padding-left:16px;
+        padding-right:16px; */
+    max-width: 1280px;
+    margin: 0 auto;
+    font-family: Montserrat;
+    }
+}
+
+/* 移动端样式 */
+@media screen and (max-width: 749px) {
+    .mt-logo-list__item {
+        flex: 0 0 40%;
+    }
+}

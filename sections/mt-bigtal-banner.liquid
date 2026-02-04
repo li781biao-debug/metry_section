@@ -1,0 +1,316 @@
+{{ 'mt-bigtal-banner.css' | asset_url | stylesheet_tag }}
+
+<div class="mt-bigtal-banner" data-section-id="{{ section.id }}">
+  <div class="banner-container">
+    <!-- Banner Slides -->
+    <div class="banner-slides">
+      {% for block in section.blocks %}
+        <div 
+          class="banner-slide {% if forloop.first %}active{% endif %}"
+          data-block-id="{{ block.id }}"
+          data-transition="{{ block.settings.transition_type }}"
+          data-text-top="{{ block.settings.text_position_top }}"
+          data-text-left="{{ block.settings.text_position_left }}"
+        >
+          <!-- Desktop Image -->
+          <div class="banner-image desktop-image">
+            {% if block.settings.image_desktop %}
+              <img src="{{ block.settings.image_desktop | image_url: width: 2000 }}" 
+                   alt="{{ block.settings.title }}"
+                   width="2000"
+                   height="auto"
+                   loading="lazy">
+            {% else %}
+              <div class="placeholder-image">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+            {% endif %}
+          </div>
+
+          <!-- Mobile Image -->
+          <div class="banner-image mobile-image">
+            {% if block.settings.image_mobile %}
+              <img src="{{ block.settings.image_mobile | image_url: width: 800 }}" 
+                   alt="{{ block.settings.title }}"
+                   width="800"
+                   height="auto"
+                   loading="lazy">
+            {% else %}
+              {% if block.settings.image_desktop %}
+                <img src="{{ block.settings.image_desktop | image_url: width: 800 }}" 
+                     alt="{{ block.settings.title }}"
+                     width="800"
+                     height="auto"
+                     loading="lazy">
+              {% else %}
+                <div class="placeholder-image">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+              {% endif %}
+            {% endif %}
+          </div>
+
+          <!-- Grid Overlay for Tile Transition -->
+          <div class="tile-grid" data-tiles="24">
+            {% for i in (1..24) %}
+              <div class="tile"></div>
+            {% endfor %}
+          </div>
+
+          <!-- Text Content -->
+          <div 
+            class="banner-content"
+            style="top: {{ block.settings.text_position_top }}%; left: {{ block.settings.text_position_left }}%;"
+          >
+            <div class="content-wrapper">
+              {% if block.settings.subtitle != blank %}
+                <p class="banner-subtitle">{{ block.settings.subtitle }}</p>
+              {% endif %}
+              
+              {% if block.settings.title != blank %}
+                <h2 class="banner-title">{{ block.settings.title }}</h2>
+              {% endif %}
+              
+              {% if block.settings.description != blank %}
+                <p class="banner-description">{{ block.settings.description }}</p>
+              {% endif %}
+              
+              {% if block.settings.button_text != blank %}
+                <a href="{{ block.settings.button_link }}" class="banner-button">
+                  {{ block.settings.button_text }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Navigation Arrows -->
+    {% if section.blocks.size > 1 %}
+      <button class="banner-nav prev" aria-label="Previous slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="banner-nav next" aria-label="Next slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    {% endif %}
+
+    <!-- Dots Navigation -->
+    {% if section.blocks.size > 1 %}
+      <div class="banner-dots">
+        {% for block in section.blocks %}
+          <button 
+            class="dot {% if forloop.first %}active{% endif %}"
+            data-index="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+          ></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script src="{{ 'mt-bigtal-banner.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Digital Banner",
+  "tag": "section",
+  "class": "section-mt-bigtal-banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-play slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Auto-play speed",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "section_height_desktop",
+      "min": 300,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "label": "Section height (Desktop)",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "section_height_mobile",
+      "min": 200,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "label": "Section height (Mobile)",
+      "default": 400
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Images"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile Image"
+        },
+        {
+          "type": "header",
+          "content": "Transition Effect"
+        },
+        {
+          "type": "select",
+          "id": "transition_type",
+          "label": "Transition Type",
+          "options": [
+            {
+              "value": "slide",
+              "label": "Slide (Left to Right)"
+            },
+            {
+              "value": "tile",
+              "label": "Tile Grid (Diagonal Reveal)"
+            }
+          ],
+          "default": "slide"
+        },
+        {
+          "type": "header",
+          "content": "Text Content"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "wireless"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Beats Solo2"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Delivers clear and dynamic sound with deep bass."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "READ MORE"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "header",
+          "content": "Text Position"
+        },
+        {
+          "type": "range",
+          "id": "text_position_top",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Vertical Position (Top)",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "text_position_left",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Horizontal Position (Left)",
+          "default": 60
+        },
+        {
+          "type": "header",
+          "content": "Text Styling"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text Color",
+          "default": "#333333"
+        },
+        {
+          "type": "color",
+          "id": "button_bg_color",
+          "label": "Button Background Color",
+          "default": "#333333"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-digital-banner",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+{% style %}
+  .mt-bigtal-banner {
+    min-height: {{ section.settings.section_height_desktop }}px;
+  }
+
+  @media (max-width: 768px) {
+    .mt-bigtal-banner {
+      min-height: {{ section.settings.section_height_mobile }}px;
+    }
+  }
+
+  {% for block in section.blocks %}
+    .banner-slide[data-block-id="{{ block.id }}"] .banner-content {
+      color: {{ block.settings.text_color }};
+    }
+    .banner-slide[data-block-id="{{ block.id }}"] .banner-button {
+      background-color: {{ block.settings.button_bg_color }};
+      color: {{ block.settings.button_text_color }};
+    }
+  {% endfor %}
+{% endstyle %}

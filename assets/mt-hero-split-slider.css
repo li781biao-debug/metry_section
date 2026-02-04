@@ -1,0 +1,293 @@
+/* Hero Split Slider Component Styles */
+
+/* Tokens */
+.mt-hero-split-slider {
+  --mt-right-bg: #ea5b2a;
+  --mt-black: #111;
+  --mt-white: #fff;
+  --mt-container-max: 1420px;
+  --mt-desktop-margin-top: 0px;
+  --mt-desktop-margin-bottom: 0px;
+  --mt-mobile-margin-top: 0px;
+  --mt-mobile-margin-bottom: 0px;
+}
+
+.mt-hero-split-slider {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin-top: var(--mt-desktop-margin-top);
+  margin-bottom: var(--mt-desktop-margin-bottom);
+}
+
+.mt-hero-split-slider__inner {
+  max-width: var(--mt-container-max);
+  margin: 0 auto;
+  display: flex;
+  height: 720px;
+  flex-direction: var(--mt-desktop-direction);
+}
+
+.mt-hero-split-slider__col {
+  position: relative;
+  overflow: hidden;
+}
+
+.mt-hero-split-slider__col--left {
+  width: var(--mt-left-w);
+  min-width: 480px;
+}
+
+.mt-hero-split-slider__col--right {
+  width: calc(100% - var(--mt-left-w));
+  background: var(--mt-right-bg);
+  color: var(--mt-right-text);
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  transition: background-color 400ms ease;
+}
+
+/* LEFT track - slower transition + crossfade */
+.mt-hero-split-slider__left-track {
+  transition: transform 1200ms cubic-bezier(.2,.8,.2,1);
+  height: 100%;
+}
+
+.mt-hero-split-slider__slide-left {
+  height: 100%;
+  position: relative;
+  display: block;
+}
+
+.mt-hero-split-slider__img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 1200ms ease;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.mt-hero-split-slider__img.is-active {
+  opacity: 1;
+}
+
+.mt-hero-split-slider__img--placeholder {
+  background: #ccc;
+  opacity: 1;
+}
+
+.mt-hero-split-slider__bigheading {
+  position: absolute;
+  left: 60px;
+  bottom: 50%;
+  color: var(--mt-white);
+  font-weight: 600;
+  transform: translateY(50%);
+  line-height: 60px;
+  font-size: 54px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+  max-width: 80%;
+  word-break: break-word;
+}
+
+/* RIGHT slides - pure fade (no translate) */
+.mt-hero-split-slider__right-stack {
+  position: relative;
+  min-height: 1px;
+  height: 100%;
+}
+
+.mt-hero-split-slider__slide-right {
+  position: absolute;
+  display: flex;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  padding-right: 20px;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.mt-hero-split-slider__slide-right.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Meta fades like images (slower) */
+.mt-hero-split-slider__meta {
+  font-size: 16px;
+  color: currentColor;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+
+.mt-hero-split-slider__meta.is-active {
+  opacity: 1;
+}
+
+/* Fade entrance for right-side text when slides change */
+.mt-hero-split-slider__slide-right .mt-hero-split-slider__title,
+.mt-hero-split-slider__slide-right .mt-hero-split-slider__content,
+.mt-hero-split-slider__slide-right .mt-hero-split-slider__cta {
+  transition: opacity 600ms ease;
+  opacity: 0;
+}
+
+/* When active, elements fade in */
+.mt-hero-split-slider__slide-right.is-active .mt-hero-split-slider__title,
+.mt-hero-split-slider__slide-right.is-active .mt-hero-split-slider__content,
+.mt-hero-split-slider__slide-right.is-active .mt-hero-split-slider__cta {
+  opacity: 1;
+}
+
+.mt-hero-split-slider__title {
+  font-size: 28px;
+  margin: 6px 0 18px;
+  line-height: 32px;
+}
+
+.mt-hero-split-slider__content {
+  font-size: 18px;
+  line-height: 26px;
+  margin-bottom: 26px;
+}
+
+.mt-hero-split-slider__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px;
+  border-radius: 40px;
+  border: 2px solid rgba(0,0,0,0.2);
+  background: transparent;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--mt-black);
+  width: fit-content;
+}
+
+
+.mt-hero-split-slider__cta .arrow {
+  font-size: 14px;
+  transform: rotate(-45deg);
+  transition: all 0.4s ease; 
+}
+.mt-hero-split-slider__cta:hover .arrow {
+    transform: rotate(0deg);
+}
+
+/* Controls: progress with bright block which will be sized/moved by JS */
+.mt-hero-split-slider__controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.mt-hero-split-slider__progress-outer {
+  flex: 1;
+  height: 6px;
+  background: rgb(124 120 120 / 71%);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.mt-hero-split-slider__progress-inner {
+  height: 100%;
+  /* follow right column text color */
+  background: currentColor;
+  border-radius: 4px;
+  transition: transform 700ms cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  will-change: transform;
+  transform: translateX(0%);
+}
+
+.mt-hero-split-slider__nav {
+  display: flex;
+  gap: 14px;
+}
+
+.mt-hero-split-slider__arrow {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,0,0,0.25);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Make arrow buttons follow the right column text color when inside the right column */
+.mt-hero-split-slider__col--right .mt-hero-split-slider__arrow {
+  border-color: currentColor; /* inherits from right column color */
+  color: currentColor;
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+  .mt-hero-split-slider {
+    margin-top: var(--mt-mobile-margin-top);
+    margin-bottom: var(--mt-mobile-margin-bottom);
+  }
+  
+  .mt-hero-split-slider__inner {
+    flex-direction: var(--mt-mobile-direction);
+    height: auto;
+  }
+  
+  .mt-hero-split-slider__col--left,
+  .mt-hero-split-slider__col--right {
+    width: 100%;
+    min-width: 0;
+  }
+  
+  .mt-hero-split-slider__col--left {
+    height: 360px;
+  }
+  
+  .mt-hero-split-slider__bigheading {
+    left: 20px;
+    top: 28px;
+    font-size: 32px;
+    line-height: 36px;
+    max-width: 90%;
+  }
+  
+  .mt-hero-split-slider__col--right {
+    padding: 28px 20px;
+    height: auto;
+  }
+  
+  .mt-hero-split-slider__right-stack {
+    position: relative;
+    height: auto;
+    min-height: auto;
+  }
+  
+  .mt-hero-split-slider__slide-right {
+    position: relative;
+    opacity: 1;
+    transition: none;
+    padding-bottom: 20px;
+    display: none;
+  }
+  
+  .mt-hero-split-slider__slide-right.is-active {
+    display: block;
+  }
+}
+
+.mt-hero-split-slider .rte p {
+  margin: 0 0 12px 0;
+}

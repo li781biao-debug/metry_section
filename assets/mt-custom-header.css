@@ -1,0 +1,1045 @@
+/* ==========================================================================
+   Custom Header Component Styles
+   文件：mt-custom-header.css
+   说明：仅作用于 sections/mt-custom-header.liquid，便于样式单独维护
+   ========================================================================== */
+
+/* 确保头部完全悬浮，不占据文档流空间 */
+.mt-mega-header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+}
+  .mt-mega-header__cart-count {
+    position: absolute;
+    font-family:JosefinSans;
+    top: 0;
+    right: 0;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 2px;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 9px;
+    transform: translate(-92%, 0%);
+     background:#b97a4f !important;
+}
+@media screen and (max-width:749px) 
+{
+  .mt-mega-header{
+    background-color: #fff !important;
+  }
+  .mt-mega-header__cart-count{
+    transform: translate(-18%, 0%);
+  }
+  
+}
+@media screen and (min-width:750px) and (max-width:1024px) 
+{
+  .mt-mega-header{
+    background-color: #fff !important;
+  }
+  
+}
+
+/* 向上滚动时隐藏导航栏 */
+.mt-mega-header.header-hidden {
+  transform: translateY(-100%);
+}
+ .mt-mega-header__logo {
+  
+}
+.mt-mega-header__nav {
+  font-family:JosefinSans;
+}
+ .mt-mega-header__menu-link {
+font-size: 18px;
+line-height: 24px;
+font-weight: 400;
+}
+ .mt-mega-header__dropdown {
+  max-width:1430px;
+  margin:0 auto;
+}
+
+/* ==========================================
+   下拉框闪烁修复和动画优化
+   ========================================== */
+
+/* 优化下拉框动画 - 减少 margin，让下拉框更贴近菜单项 */
+.mt-mega-header__menu-item.has-dropdown .mt-mega-header__dropdown {
+  margin-top: 0 !important;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              visibility 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 优化 mega dropdown 动画 */
+.mt-mega-header__menu-item.has-dropdown .mt-mega {
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              visibility 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 确保下拉框只在对应的菜单项被 hover 时才显示，防止多个下拉框同时展开 */
+.mt-mega-header__menu-item.has-dropdown:not(:hover) .mt-mega {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 消除导航项和下拉框之间的间隙，防止闪烁 */
+.mt-mega-header__menu-item.has-dropdown .mt-mega {
+  margin-top: 0 !important;
+  top: 100% !important;
+  /* 调整下拉框位置，让它更靠近导航项（向上移动4-8px） */
+  margin-top: 10px !important;
+}
+
+/* 在下拉框顶部创建不可见的桥接区域，防止鼠标移动时闪烁 */
+.mt-mega-header__menu-item.has-dropdown .mt-mega::before {
+  content: '';
+  position: absolute;
+  top: -10px; /* 向上延伸10px，覆盖导航项底部到下拉框顶部的间隙 */
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: transparent;
+  z-index: 1;
+  pointer-events: auto; /* 确保可以接收鼠标事件，保持hover状态 */
+}
+
+/* 当鼠标在下拉框内时，保持导航项高亮 */
+/* 方法1：使用:has()选择器（现代浏览器） */
+.mt-mega-header__menu-item.has-dropdown:has(.mt-mega:hover) > .mt-mega-header__menu-link,
+.mt-mega-header__menu-item.has-dropdown:has(.mt-mega) > .mt-mega-header__menu-link {
+  /* 这个规则会在下拉框可见时保持高亮，但需要配合JavaScript */
+}
+
+/* 方法2：当下拉框可见时，通过opacity判断来保持高亮 */
+.mt-mega-header__menu-item.has-dropdown .mt-mega[style*="opacity: 1"],
+.mt-mega-header__menu-item.has-dropdown .mt-mega[style*="visibility: visible"] {
+  /* 下拉框可见时的处理 */
+}
+
+/* 更可靠的方法：使用类名来控制 */
+.mt-mega-header__menu-item.has-dropdown.is-mega-open > .mt-mega-header__menu-link {
+  background-color: var(--hover-bg-color, #f5f5f5) !important;
+}
+
+/* 后台菜单的二级菜单下拉框：min-width 220px，绝对定位 */
+.mt-mega-header__menu-item.has-simple-dropdown {
+  position: relative !important;
+}
+
+.mt-mega-header__menu-item.has-simple-dropdown .mt-mega-header__dropdown {
+  position: absolute !important;
+  left: 0 !important;
+  right: auto !important;
+  width: auto !important;
+  min-width: 220px !important;
+  margin-left: -20px;
+}
+.mt-mega-header__dropdown-link:hover{
+  color: #b97a4f !important;
+  background-color: transparent !important;
+}
+.mt-mega-header__dropdown-link{
+  padding: 5px 0px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #666666 !important;
+}
+.mt-mega-multi-menu__link{
+  color: #666666 !important;
+}
+.mt-mega-header__nav .mt-mega-header__menu-item:first-child .mt-mega-header__menu-link {
+  color: #b97a4f !important;
+  /* font-weight: bold; */
+  /* border-bottom: 2px solid #b97a4f;  */
+}
+@media screen and (max-width:749px) 
+{
+  .mt-mega-header__mobile-menu-item .mt-mega-header__mobile-menu-item-header:first-child .mt-mega-header__mobile-menu-link {
+    font-family: 700;
+  }
+}
+
+/* 单个菜单的下拉框：显示在当前导航项正下方，不是全宽 */
+.mt-mega-header__menu-item.has-single-menu-dropdown {
+  position: relative !important; /* 改为 relative，让下拉框相对于菜单项定位 */
+}
+
+/* 覆盖 mt-mega-header.css 中的 position: static */
+.mt-mega-header__menu-item.has-single-menu-dropdown.has-dropdown {
+  position: relative !important;
+}
+
+.mt-mega-header__menu-item.has-single-menu-dropdown .mt-mega-header__dropdown {
+  position: absolute !important;
+  left: 0 !important;
+  right: auto !important;
+  width: auto !important;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+/* 确保单个菜单的下拉框不使用全宽 mega menu 样式 */
+.mt-mega-header__menu-item.has-single-menu-dropdown .mt-mega {
+  left: 0 !important;
+  right: auto !important;
+  width: auto !important;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+/* 移除下拉图标旋转效果 */
+.mt-mega-header__menu-item:hover .mt-mega-header__dropdown-icon {
+  transform: none !important;
+  stroke:#b97a4f;
+}
+
+/* 导航栏 hover 效果 */
+.mt-mega-header__menu-link,.mt-mega-multi-menu__link {
+  transition: color 0.3s ease, transform 0.3s ease !important;
+}
+
+
+.mt-mega-header__menu-link:hover,.mt-mega-multi-menu__link:hover{
+  color: #b97a4f !important;
+  /* transform: translateY(-2px); */
+}
+
+/* 右侧功能按钮（搜索 / 登录 / 购物车） */
+#MtCustomHeader-{{ section.id }} .mt-mega-header__actions {
+}
+
+#MtCustomHeader-{{ section.id }} .mt-mega-header__action-btn {
+}
+
+/* Login 按钮下拉框 */
+.mt-mega-header__action-btn-wrapper--login {
+  position: relative;
+}
+
+.mt-mega-header__login-dropdown {
+  font-family: JosefinSans;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 140px;
+  background: #fff;
+  padding: 10px 0 12px;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+  z-index: 1000;
+  list-style: none;
+}
+
+/* 鼠标移入按钮或下拉框时显示 */
+.mt-mega-header__action-btn-wrapper--login:hover .mt-mega-header__login-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mt-mega-header__login-dropdown-link {
+  display: block;
+  padding: 5px 20px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  color: #201f1f;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mt-mega-header__login-dropdown-link:hover {
+  color: #b97a4f;
+  background-color: transparent;
+}
+
+/* Search 按钮下拉框 */
+.mt-mega-header__action-btn-wrapper--search {
+  position: relative;
+}
+
+.mt-mega-header__search-dropdown {
+  font-family: JosefinSans;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 320px;
+  background: #fff;
+  margin: 16px 0 0 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+/* 通过点击触发，使用 is-open 类显示下拉框 */
+.mt-mega-header__action-btn-wrapper--search.is-open .mt-mega-header__search-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mt-mega-header__search-form {
+  margin: 0;
+}
+
+.mt-mega-header__search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e5e5e5;
+  padding: 10px 16px;
+  transition: border-color 0.2s ease;
+}
+
+/* .mt-mega-header__search-input-wrapper:focus-within {
+  border-color: #b97a4f;
+} */
+
+.mt-mega-header__search-input {
+  flex: 1;
+  font-family: JosefinSans;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333;
+  background: transparent;
+  padding: 0;
+}
+
+.mt-mega-header__search-input::placeholder {
+  color: #999;
+}
+
+.mt-mega-header__search-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mt-mega-header__search-submit:hover {
+  color: #b97a4f;
+}
+
+/* 移动端搜索下拉框样式 - 全宽显示 */
+@media screen and (max-width: 749px) {
+  .mt-mega-header__search-dropdown {
+    width: 100vw;
+    left: -60px;
+    right: auto;
+  }
+  .mt-mega-header__action-btn-wrapper--search.is-open .mt-mega-header__search-dropdown {
+    transform: translateY(0);
+    border: none;
+  }
+  .mt-mega-header__search-input-wrapper {
+    border: none;
+  }
+}
+
+/* 750px-1023px：左对齐 */
+@media screen and (min-width: 750px) and (max-width: 1023px) {
+  .mt-mega-header__search-dropdown {
+    left: -40px;
+    right: auto;
+  }
+  .mt-mega-header__action-btn-wrapper--search.is-open .mt-mega-header__search-dropdown {
+    transform: translateY(0);
+  }
+}
+
+/* 1024px以上：右对齐 */
+@media screen and (min-width: 1024px) {
+  .mt-mega-header__search-dropdown {
+    right: -90px;
+    left: auto;
+  }
+}
+/* 移动端汉堡菜单 */
+#MtCustomHeader-{{ section.id }} .mt-mega-header__mobile-toggle {
+}
+
+#MtCustomHeader-{{ section.id }} .mt-mega-header__mobile-menu {
+}
+
+
+  @media(max-width:749px){
+        #MtCustomHeader-{{ section.id }} .mt-mega-header__logo img{
+            max-width:150px !important;
+        }
+    }
+
+/* ==========================================
+   Collection Showcase (5 items per row)
+   ========================================== */
+.mt-mega-collection-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mt-mega-collection-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.mt-mega-collection-showcase__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.mt-mega-collection-showcase__link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.mt-mega-collection-showcase__link:hover {
+  opacity: 0.9;
+}
+
+.mt-mega-collection-showcase__image {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+}
+
+.mt-mega-collection-showcase__image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.mt-mega-collection-showcase__link:hover .mt-mega-collection-showcase__image img {
+  transform: scale(1.05);
+}
+
+
+.mt-mega-collection-showcase__title {
+  font-size: 22px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  margin: 0;
+  line-height: 1.4;
+}
+.mt-mega-collection-showcase__title:hover{
+  color:#b97a4f;
+  transition: all 0.3s ease;
+}
+
+/* Mobile Collection Showcase */
+.mt-mega-header__mobile-collection-showcase {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mt-mega-header__mobile-collection-showcase::-webkit-scrollbar {
+  display: none;
+}
+
+.mt-mega-header__mobile-collection-showcase__item {
+  flex: 0 0 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.mt-mega-header__mobile-collection-showcase__image {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+}
+
+.mt-mega-header__mobile-collection-showcase__image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.mt-mega-header__mobile-collection-showcase__title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  margin: 0;
+  line-height: 1.3;
+}
+
+
+.mt-mega-header__mobile-toggle[aria-expanded=true] .mt-mega-header__mobile-toggle-icon span:nth-child(1) {
+  transform: rotate(45deg) translate(4px, 4px);
+}
+
+/* ==========================================
+   移动端菜单重构：左侧抽屉式 + 翻页效果
+   ========================================== */
+
+/* 移动端toggle按钮移到左侧 */
+@media screen and (max-width: 1023px) {
+  .mt-mega-header__wrapper {
+    position: relative;
+  }
+  
+  .mt-mega-header__mobile-toggle {
+    display: flex !important;
+    order: -1;
+    margin-right: 12px;
+  }
+  
+  /* 移动端搜索按钮移到左边，和汉堡菜单一起 */
+  /* 注意：搜索按钮的定位基准是 .mt-mega-header__wrapper（因为wrapper有position: relative） */
+  /* 移除actions的position: relative，让搜索按钮相对于wrapper定位 */
+  .mt-mega-header__actions {
+    order: 1;
+    gap: 0px !important;
+    /* 不设置position: relative，这样搜索按钮的绝对定位会相对于wrapper */
+  }
+  
+  /* 搜索按钮wrapper绝对定位到左边，不占据actions容器的空间 */
+  .mt-mega-header__action-btn-wrapper--search {
+    position: absolute !important;
+    left: 44px !important; /* toggle宽度32px + margin-right 12px */
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 10;
+    /* 确保搜索按钮wrapper在actions容器中不占据空间 */
+    margin: 0 !important;
+  }
+  
+  /* 搜索按钮本身保持相对定位，相对于wrapper */
+  .mt-mega-header__action-btn-wrapper--search .mt-mega-header__action-btn--search {
+    position: relative;
+    padding: 8px !important;
+  }
+  
+  /* 为搜索按钮腾出空间，避免遮挡logo */
+  .mt-mega-header__logo {
+    order: 0;
+    margin-left: 48px; /* 为搜索按钮腾出空间（搜索按钮宽度约40px + gap 8px） */
+  }
+}
+
+/* 移动端菜单抽屉 */
+.mt-mega-header__mobile-menu-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh; 
+  z-index: 9999;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 移动端菜单抽屉在导航头下方 */
+@media screen and (max-width: 1023px) {
+  .mt-mega-header__mobile-menu-drawer {
+    /* 从导航头下方开始，不覆盖导航头 */
+    top: var(--header-height, 60px);
+    height: calc(100vh - var(--header-height, 60px));
+    height: calc(100dvh - var(--header-height, 60px));
+  }
+}
+
+.mt-mega-header__mobile-menu-drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mt-mega-header__mobile-menu-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mt-mega-header__mobile-menu-drawer.is-open .mt-mega-header__mobile-menu-overlay {
+  opacity: 1;
+}
+
+.mt-mega-header__mobile-menu-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 85%;
+  max-width: 400px;
+  height: 100%; /* 占满抽屉的高度 */
+  background: #ffffff;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: JosefinSans;
+}
+
+.mt-mega-header__mobile-menu-drawer.is-open .mt-mega-header__mobile-menu-content {
+  transform: translateX(0);
+}
+
+.mt-mega-header__mobile-menu-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  z-index: 10;
+  display: none;
+}
+
+.mt-mega-header__mobile-nav {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0; /* 确保flex子元素可以收缩 */
+}
+
+/* 导航面板（翻页效果） */
+.mt-mega-header__mobile-nav-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  background: #ffffff;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.mt-mega-header__mobile-nav-panel.active {
+  transform: translateX(0);
+}
+
+.mt-mega-header__mobile-nav-panel.sliding-out {
+  transform: translateX(-30%);
+}
+
+/* 导航面板头部（返回按钮） */
+.mt-mega-header__mobile-nav-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 5px;
+  border-bottom: 1px solid #e5e5e5;
+  position: sticky;
+  top: 0;
+  background: #6c7566;
+  z-index: 10;
+  background-color: #6c7566;
+  color: #fff !important;
+}
+
+.mt-mega-header__mobile-nav-level-1 .mt-mega-header__mobile-nav-header {
+  display: none;
+}
+
+.mt-mega-header__mobile-nav-back {
+  background: none;
+  border: none;
+  padding: 0px;
+  cursor: pointer;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  margin-right: 12px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  min-width: 16px;
+  min-height: 16px;
+}
+
+.mt-mega-header__mobile-nav-back svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.mt-mega-header__mobile-nav-back:active {
+  transform: scale(0.95);
+}
+
+.mt-mega-header__mobile-nav-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: #ffffff;
+  flex: 1;
+  font-family: JosefinSans;
+  text-transform: uppercase;
+}
+
+/* 导航面板内容 */
+.mt-mega-header__mobile-nav-content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0;
+}
+
+.mt-mega-header__mobile-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mt-mega-header__mobile-menu-item {
+  border-bottom: none;
+}
+
+.mt-mega-header__mobile-menu-item:last-child {
+  border-bottom: none;
+}
+
+/* 优化 menu_multi_menu block 的样式 */
+.mt-mega-header__mobile-block--showcase{
+  border: none;
+}
+.mt-mega-header__mobile-block--menus{
+  border: none;
+  padding: 0px;
+}
+.mt-mega-header__mobile-block--menus .mt-mega-header__mobile-menu-item {
+  border:none;
+}
+
+
+.mt-mega-header__mobile-block--menus .mt-mega-header__mobile-menu-link {
+  padding: 10px 0px;
+  font-family:JosefinSans;
+}
+
+.mt-mega-header__mobile-menu-item-header {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+}
+
+.mt-mega-header__mobile-menu-link {
+  flex: 1;
+  display: block;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mt-mega-header__mobile-menu-link:hover {
+  color: #b97a4f;
+}
+
+.mt-mega-header__mobile-menu-link--toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  font-family:JosefinSans;
+}
+
+.mt-mega-header__mobile-menu-link--toggle svg {
+  margin-left: 8px;
+  transition: transform 0.2s ease;
+  width: 16px;
+}
+
+.mt-mega-header__mobile-menu-link--toggle[aria-expanded="true"] svg {
+  /* transform: rotate(180deg); */
+}
+
+/* 二级菜单列表 */
+.mt-mega-header__mobile-submenu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mt-mega-header__mobile-submenu-item {
+  /* border-bottom: 1px solid #e5e5e5; */
+}
+
+.mt-mega-header__mobile-submenu-item:last-child {
+  border-bottom: none;
+}
+
+.mt-mega-header__mobile-submenu-link {
+  display: block;
+  padding: 10px;
+  font-size: 15px;
+  line-height: 17px;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mt-mega-header__mobile-submenu-link:hover {
+  color: #b97a4f;
+  background-color: #f9f9f9;
+}
+
+.mt-mega-header__mobile-submenu-link--toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px;
+}
+
+.mt-mega-header__mobile-submenu-link--toggle svg {
+  margin-left: 8px;
+  transition: transform 0.2s ease;
+}
+
+.mt-mega-header__mobile-submenu-link--toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* 移动端blocks样式 */
+.mt-mega-header__mobile-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+}
+
+.mt-mega-header__mobile-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mt-mega-header__mobile-block--products {
+  gap: 8px;
+}
+
+.mt-mega-header__mobile-block-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+}
+
+.mt-mega-header__mobile-block-title-text {
+  flex: 1;
+}
+
+.mt-mega-header__mobile-products-wrapper {
+  padding: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mt-mega-header__mobile-products-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.mt-mega-header__mobile-products {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 4px;
+  width: max-content;
+}
+
+.mt-mega-header__mobile-product-card {
+  flex: 0 0 160px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #333;
+}
+
+.mt-mega-header__mobile-product-media {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  background: #f5f5f5;
+}
+
+.mt-mega-header__mobile-product-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mt-mega-header__mobile-product-title {
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: inherit;
+}
+
+.mt-mega-header__mobile-menus {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mt-mega-header__mobile-menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mt-mega-header__mobile-menu-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+  margin: 0 0 8px 0;
+}
+
+.mt-mega-header__mobile-menu-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mt-mega-header__mobile-menu-links li {
+  margin: 0;
+}
+
+.mt-mega-header__mobile-menu-links a {
+  display: block;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #666;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mt-mega-header__mobile-menu-links a:hover {
+  color: #b97a4f;
+}
+
+/* 系列图block在主菜单中的样式 */
+.mt-mega-header__mobile-menu-item .mt-mega-header__mobile-block--showcase {
+  padding: 16px;
+  margin-top: 0;
+}
+@media screen and (max-width:749px) 
+{
+  .mt-mega-header__mobile-menu-item .mt-mega-header__mobile-block--showcase {
+    display: none;
+  }
+  .mt-mega-header__mobile-menu-item-header{
+    line-height: 16px;
+  }
+}
+@media screen and (min-width:750px) and (max-width:1024px) 
+{
+  .mt-mega-header__mobile-menu-item .mt-mega-header__mobile-block--showcase {
+    display: none;
+  }
+}
+
+.mt-mega-header__mobile-menu-item .mt-mega-header__mobile-collection-showcase {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mt-mega-header__mobile-menu-item .mt-mega-header__mobile-collection-showcase::-webkit-scrollbar {
+  display: none;
+}
+
+/* 隐藏旧的移动端菜单 */
+.mt-mega-header__mobile-menu {
+  display: none !important;
+}

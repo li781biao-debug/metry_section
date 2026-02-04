@@ -1,0 +1,638 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mt_product_info_fhYXWC": {
+      "type": "mt-product-info",
+      "blocks": {
+        "product_title_86GrQT": {
+          "type": "product_title",
+          "settings": {}
+        },
+        "product_price_yJFrzN": {
+          "type": "product_price",
+          "settings": {
+            "show_compare_price": true
+          }
+        },
+        "product_reviews_bAWWQ6": {
+          "type": "product_reviews",
+          "settings": {
+            "star_rating": 5,
+            "review_count": 201
+          }
+        },
+        "product_highlights_9wmhdH": {
+          "type": "product_highlights",
+          "settings": {
+            "title": "Highlights",
+            "content": ""
+          }
+        },
+        "add_to_cart_UTnxh6": {
+          "type": "add_to_cart",
+          "settings": {
+            "button_text": "ADD TO CART",
+            "show_discount_info": true,
+            "discount_text": "4 interest-free installments, or from $36.10/mo with shop pay",
+            "show_buy_now": true,
+            "buy_now_text": "BUY IT NOW"
+          }
+        },
+        "care_product_b8XL3k": {
+          "type": "care_product",
+          "settings": {
+            "title": "Would you like to add GT Care?",
+            "care_product": "",
+            "show_addon_compare_price": true
+          }
+        },
+        "addon_products_jb3WHX": {
+          "type": "addon_products",
+          "settings": {
+            "title": "Essential Add-ons You May Need",
+            "addon_products": [],
+            "show_addon_compare_price": true
+          }
+        },
+        "accordion_product_detail_jiBLHT": {
+          "type": "accordion_product_detail",
+          "settings": {
+            "title": "Product Detail",
+            "content": ""
+          }
+        },
+        "accordion_whats_in_box_gTEPbr": {
+          "type": "accordion_whats_in_box",
+          "settings": {
+            "title": "What's in the Box?",
+            "box_products": [],
+            "fallback_content": ""
+          }
+        },
+        "accordion_specifications_6WfQEn": {
+          "type": "accordion_specifications",
+          "settings": {
+            "title": "Specifications"
+          }
+        },
+        "accordion_detail_video_fmJxzJ": {
+          "type": "accordion_detail_video",
+          "settings": {
+            "title": "Detail Video",
+            "custom_video_url": "",
+            "fallback_content": ""
+          }
+        },
+        "icon_text_group_CQhQTf": {
+          "type": "icon_text_group",
+          "settings": {
+            "layout": "row",
+            "columns_desktop": 3,
+            "columns_mobile": "1",
+            "gap": 8,
+            "icon_text_gap": 4,
+            "icon_size": 40,
+            "text_size": 13,
+            "text_color": "#333333",
+            "background_color": "#f5f5f5",
+            "border_radius": 9,
+            "padding_top": 16,
+            "padding_bottom": 16,
+            "padding_horizontal": 20,
+            "margin_top": 10,
+            "margin_bottom": 10,
+            "icon_1": "shopify://shop_images/c34b8c02bc790c4d89bc0a2978df4050.svg",
+            "text_1": "Free Shipping & Fast Express",
+            "icon_2": "shopify://shop_images/WIFI.svg",
+            "text_2": "2-Year Satisfaction Warranty",
+            "icon_3": "shopify://shop_images/AC_89e0dc9f-fd45-455b-b2e8-e6e3bd2f57aa.svg",
+            "text_3": "30-Day Returns Guarantee",
+            "text_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_title_86GrQT",
+        "product_price_yJFrzN",
+        "product_reviews_bAWWQ6",
+        "product_highlights_9wmhdH",
+        "add_to_cart_UTnxh6",
+        "care_product_b8XL3k",
+        "addon_products_jb3WHX",
+        "accordion_product_detail_jiBLHT",
+        "accordion_whats_in_box_gTEPbr",
+        "accordion_specifications_6WfQEn",
+        "accordion_detail_video_fmJxzJ",
+        "icon_text_group_CQhQTf"
+      ],
+      "name": "mt-product-info",
+      "settings": {
+        "product": "",
+        "override_product": false,
+        "accent_color": "#ff6900",
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_left_desktop": 16,
+        "padding_right_desktop": 16,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "padding_left_mobile": 12,
+        "padding_right_mobile": 12,
+        "gallery_width": 1.1,
+        "gallery_alignment": "center",
+        "show_thumbnails": true,
+        "show_thumbnail_dots": true,
+        "show_videos_button": true,
+        "sticky_first_block": false,
+        "fallback_video_url": ""
+      }
+    },
+    "mt_blog_multi_layout3_RpcARH": {
+      "type": "mt-blog-multi-layout3",
+      "blocks": {
+        "custom_article_kJCVzr": {
+          "type": "custom_article",
+          "settings": {
+            "image": "shopify://shop_images/Frame_851798367-3_1180x_8c013d56-5ddb-49b4-a6e2-29d62588dae9.webp",
+            "title": "Save Space, Stay Organized",
+            "description": "Wall-mounted to save floor space, with built-in storage that keeps hoseand accessories organized, mess-free, and ready to use.",
+            "link": "",
+            "author": "",
+            "date": ""
+          }
+        },
+        "custom_article_RK9gMr": {
+          "type": "custom_article",
+          "settings": {
+            "image": "shopify://shop_images/Frame_851798367-4_1180x_308fc4b3-4785-4890-8d85-95f3530d3695.webp",
+            "title": "No More Manual Winding",
+            "description": "The smart auto-rewind system retracts the hose with a simple tug-notangles, no hassle.",
+            "link": "",
+            "author": "",
+            "date": ""
+          }
+        },
+        "custom_article_EKPDX6": {
+          "type": "custom_article",
+          "settings": {
+            "image": "shopify://shop_images/Frame_851798367-3_1180x_8c013d56-5ddb-49b4-a6e2-29d62588dae9.webp",
+            "title": "Save Space, Stay Organized",
+            "description": "Wall-mounted to save floor space, with built-in storage that keeps hoseand accessories organized, mess-free, and ready to use.",
+            "link": "",
+            "author": "",
+            "date": ""
+          }
+        },
+        "custom_article_8zPknA": {
+          "type": "custom_article",
+          "settings": {
+            "image": "shopify://shop_images/Frame_851798367-4_1180x_308fc4b3-4785-4890-8d85-95f3530d3695.webp",
+            "title": "No More Manual Winding",
+            "description": "The smart auto-rewind system retracts the hose with a simple tug-notangles, no hassle.",
+            "link": "",
+            "author": "",
+            "date": ""
+          }
+        }
+      },
+      "block_order": [
+        "custom_article_kJCVzr",
+        "custom_article_RK9gMr",
+        "custom_article_EKPDX6",
+        "custom_article_8zPknA"
+      ],
+      "custom_css": [
+        ".mt-blog-multi-layout3__slide-content {background: #f0f0f0;}",
+        ".mt-blog-multi-layout3__excerpt {text-align: center;}"
+      ],
+      "name": "mt-blog-multi-layout3",
+      "settings": {
+        "title": "How it Surpasses Traditions",
+        "blog": "",
+        "max_items": 10,
+        "show_author_date": true,
+        "show_author": true,
+        "show_date": true,
+        "show_description": true,
+        "container_width_mode": "fullscreen",
+        "pc_right_gap_mode": "equal_left_gap",
+        "desktop_card_width": 500,
+        "mobile_card_width": 80,
+        "padding_top": 80,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0,
+        "button_border_radius": 20
+      }
+    },
+    "mt_pic_tjEEQJ": {
+      "type": "mt-pic",
+      "blocks": {
+        "block_XDDQ3j": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/7_4c54db63-d253-4003-a254-476805b3b799.webp",
+            "img_m": "shopify://shop_images/7_4c54db63-d253-4003-a254-476805b3b799.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_NzPpMw": {
+          "type": "block",
+          "settings": {
+            "zb": 4,
+            "img": "shopify://shop_images/6_671d2d33-c1bb-477c-a09b-d76e514d4aee.webp",
+            "img_m": "shopify://shop_images/6_671d2d33-c1bb-477c-a09b-d76e514d4aee.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_bQpz4J": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/0c59e57fe7926c95556e06637377d381.webp",
+            "img_m": "shopify://shop_images/0c59e57fe7926c95556e06637377d381.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_zHBtdi": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/3_eab155d4-d44b-434c-8f5e-2b664531447e.webp",
+            "img_m": "shopify://shop_images/3_eab155d4-d44b-434c-8f5e-2b664531447e.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_P348H8": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/0c59e57fe7926c95556e06637377d381.webp",
+            "img_m": "shopify://shop_images/0c59e57fe7926c95556e06637377d381.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_MfxBcq": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/7_4c54db63-d253-4003-a254-476805b3b799.webp",
+            "img_m": "shopify://shop_images/7_4c54db63-d253-4003-a254-476805b3b799.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_48VeRx": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/4_6a958638-f665-48a1-812e-5f53d4a3fca9.webp",
+            "img_m": "shopify://shop_images/4_6a958638-f665-48a1-812e-5f53d4a3fca9.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        }
+      },
+      "block_order": [
+        "block_XDDQ3j",
+        "block_NzPpMw",
+        "block_bQpz4J",
+        "block_zHBtdi",
+        "block_P348H8",
+        "block_MfxBcq",
+        "block_48VeRx"
+      ],
+      "custom_css": [
+        ".mt-pic-title h3 {padding: 0; font-size: 36px; font-family: Montserrat;}"
+      ],
+      "name": "mt-pic",
+      "settings": {
+        "title": "<h3>Key Features</h3>",
+        "position": "left",
+        "radius": 8,
+        "mobile_layout": "carousel",
+        "color": "#ff6900",
+        "columns": 8,
+        "bg_color": "#ffffff",
+        "zz_color": "#ffffff",
+        "zz_color_a": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_blog_list_4N7rdm": {
+      "type": "mt-blog-list",
+      "custom_css": [
+        ".mt-blog-list__item {border-radius: 8px;}",
+        ".mt-blog-list__title {text-align: center;}",
+        ".mt-blog-list__heading {text-align: left; font-size: 36px; font-family: Montserrat;}"
+      ],
+      "name": "mt-blog-list",
+      "settings": {
+        "title": "Upgrade Highlights",
+        "layout_mode": "bottom",
+        "show_author_date": false,
+        "show_description": true,
+        "blog": "news",
+        "items_per_row": "2",
+        "mobile_items_per_row": "1",
+        "article_limit": 10,
+        "background_color": "#ffffff",
+        "button_bg_color": "#b3b3b3",
+        "button_hover_color": "#00bce5",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 60,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "customer_css": ""
+      }
+    },
+    "mt_image_list1_EwAybN": {
+      "type": "mt-image-list1",
+      "blocks": {
+        "card_Jnf4fR": {
+          "type": "card",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/230729-PW_PRO-2Andy_De_La_Vega_720x_53236955-afd8-468b-9724-4c78f8fe2409.webp",
+            "video_file": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_poster": "shopify://shop_images/230729-PW_PRO-2Andy_De_La_Vega_720x_53236955-afd8-468b-9724-4c78f8fe2409.webp",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "card_jUP6GW": {
+          "type": "card",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/250211_pwPRO_destincantrell_ins_1_1126x_b8a0bbf1-4e5e-4e5b-9ba1-a6372ebdf73c.webp",
+            "video_file": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_poster": "shopify://shop_images/250211_pwPRO_destincantrell_ins_1_1126x_b8a0bbf1-4e5e-4e5b-9ba1-a6372ebdf73c.webp",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "card_hHmjpj": {
+          "type": "card",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/Snipaste_2025-06-20_13-14-07_1226x_6deec462-dcee-4a81-a329-5e0e9aa25b41.webp",
+            "video_file": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_poster": "shopify://shop_images/Snipaste_2025-06-20_13-14-07_1226x_6deec462-dcee-4a81-a329-5e0e9aa25b41.webp",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "card_3n68Jy": {
+          "type": "card",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/PRO_800x_7cf99cac-f7c3-4b4b-9a08-6ed1facceb00.webp",
+            "video_file": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_poster": "shopify://shop_images/PRO_800x_7cf99cac-f7c3-4b4b-9a08-6ed1facceb00.webp",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "card_kQDgWP": {
+          "type": "card",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/250211_pwPRO_destincantrell_ins_1_1126x_b8a0bbf1-4e5e-4e5b-9ba1-a6372ebdf73c.webp",
+            "video_file": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_poster": "shopify://shop_images/250211_pwPRO_destincantrell_ins_1_1126x_b8a0bbf1-4e5e-4e5b-9ba1-a6372ebdf73c.webp",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        },
+        "card_BRXwJw": {
+          "type": "card",
+          "settings": {
+            "media_type": "video",
+            "image": "shopify://shop_images/230729-PW_PRO-2Andy_De_La_Vega_720x_53236955-afd8-468b-9724-4c78f8fe2409.webp",
+            "video_file": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_poster": "shopify://shop_images/230729-PW_PRO-2Andy_De_La_Vega_720x_53236955-afd8-468b-9724-4c78f8fe2409.webp",
+            "title": "",
+            "description": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_Jnf4fR",
+        "card_jUP6GW",
+        "card_hHmjpj",
+        "card_3n68Jy",
+        "card_kQDgWP",
+        "card_BRXwJw"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 1200px) {.mt-image-list1 {max-width: 1280px; margin: 0 auto; font-family: Montserrat; padding: 0; }}",
+        ".mt-image-list1__grid {left: -20px; position: relative;}",
+        ".mt-image-list1 {padding: 0 40px;}",
+        "@media screen and (max-width: 768px) {.mt-image-list1 {padding-left: 15px; padding-right: 15px; }}"
+      ],
+      "name": "mt-image-list1",
+      "settings": {
+        "title": "Trusted by Cleaning Enthusiasts",
+        "title_align": "left",
+        "title_padding_left": 0,
+        "title_padding_left_mobile": 0,
+        "card_width": 300,
+        "card_border_radius": 8,
+        "overlay_align": "flex-start",
+        "show_overlay": false,
+        "zzz": 4,
+        "card_width_mobile": 350,
+        "grid_spacing": 0,
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 30,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0
+      }
+    },
+    "mt_testimonials_RU3hYK": {
+      "type": "mt-testimonials",
+      "blocks": {
+        "testimonial_crXzqT": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Super Effective !",
+            "content": "I've been using this machine inconsistently since I got it. There are many excuses to not work out, so it's nice to eliminate the convenience factor by having it in your house.",
+            "rating": 5,
+            "avatar": "shopify://shop_images/Frame_851799288.webp",
+            "author_name": "HANK A.",
+            "author_role": ""
+          }
+        },
+        "testimonial_FzrJkh": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Super Effective !",
+            "content": "I've been using this machine inconsistently since I got it. There are many excuses to not work out, so it's nice to eliminate the convenience factor by having it in your house.",
+            "rating": 5,
+            "avatar": "shopify://shop_images/20251125111743_72_1.jpg",
+            "author_name": "HANK A.",
+            "author_role": ""
+          }
+        },
+        "testimonial_PCiDtT": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Super Effective !",
+            "content": "I've been using this machine inconsistently since I got it. There are many excuses to not work out, so it's nice to eliminate the convenience factor by having it in your house.",
+            "rating": 5,
+            "avatar": "shopify://shop_images/ForestBlueStripeTee-3.webp",
+            "author_name": "HANK A.",
+            "author_role": ""
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_crXzqT",
+        "testimonial_FzrJkh",
+        "testimonial_PCiDtT"
+      ],
+      "name": "mt-testimonials",
+      "settings": {
+        "eyebrow": "Evaluate",
+        "heading": "Comments From All Members",
+        "view_more_text": "View More",
+        "view_more_link": "shopify://pages/giraffetools-homepage",
+        "padding_top_pc": 52,
+        "padding_bottom_pc": 0,
+        "padding_top_mb": 24,
+        "padding_bottom_mb": 24
+      }
+    },
+    "mt_faq_service_Ur8P7x": {
+      "type": "mt-faq-service",
+      "blocks": {
+        "faq_item_MBmqcL": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is virtual staging?",
+            "answer": "<p>The cost of services offered by the best digital staging companies ranges from $20 to $100 per photo. When it comes to luxury virtual staging, the cost of every image can be $150–$200.</p>"
+          }
+        },
+        "faq_item_64WBzy": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is virtual staging?",
+            "answer": "<p>The cost of services offered by the best digital staging companies ranges from $20 to $100 per photo. When it comes to luxury virtual staging, the cost of every image can be $150–$200.</p>"
+          }
+        },
+        "faq_item_Hyikz3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is virtual staging?",
+            "answer": "<p>The cost of services offered by the best digital staging companies ranges from $20 to $100 per photo.</p>"
+          }
+        },
+        "faq_item_GNgLa3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How much does virtual staging cost?",
+            "answer": "<p>Typical pricing ranges and short answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_MBmqcL",
+        "faq_item_64WBzy",
+        "faq_item_Hyikz3",
+        "faq_item_GNgLa3"
+      ],
+      "name": "mt-FAQ-service",
+      "settings": {
+        "eyebrow": "Need a Help?",
+        "heading": "FAQ and Service Information Wha",
+        "subtext": "",
+        "button_url": "",
+        "button_label": "View More",
+        "button_target_blank": false,
+        "first_open": true,
+        "bg_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "mt_product_info_fhYXWC",
+    "mt_blog_multi_layout3_RpcARH",
+    "mt_pic_tjEEQJ",
+    "mt_blog_list_4N7rdm",
+    "mt_image_list1_EwAybN",
+    "mt_testimonials_RU3hYK",
+    "mt_faq_service_Ur8P7x"
+  ]
+}

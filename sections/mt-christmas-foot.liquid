@@ -1,0 +1,273 @@
+{{ 'mt-christmas-foot.css' | asset_url | stylesheet_tag }}
+
+<div class="mt-christmas-footer">
+  <div class="mt-christmas-footer__container">
+    <div class="mt-christmas-footer__content">
+      <!-- Categories Column -->
+      {% if section.settings.menu_categories != blank %}
+      <div class="mt-christmas-footer__column">
+        <h3 class="mt-christmas-footer__title">
+          {{ section.settings.menu_categories_title | default: 'Categories' }}
+          <span class="mt-christmas-footer__toggle"></span>
+        </h3>
+        <ul class="mt-christmas-footer__list">
+          {% for link in linklists[section.settings.menu_categories].links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- Information Column -->
+      {% if section.settings.menu_information != blank %}
+      <div class="mt-christmas-footer__column">
+        <h3 class="mt-christmas-footer__title">
+          {{ section.settings.menu_information_title | default: 'Information' }}
+          <span class="mt-christmas-footer__toggle"></span>
+        </h3>
+        <ul class="mt-christmas-footer__list">
+          {% for link in linklists[section.settings.menu_information].links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- Services Column -->
+      {% if section.settings.menu_services != blank %}
+      <div class="mt-christmas-footer__column">
+        <h3 class="mt-christmas-footer__title">
+          {{ section.settings.menu_services_title | default: 'Services' }}
+          <span class="mt-christmas-footer__toggle"></span>
+        </h3>
+        <ul class="mt-christmas-footer__list">
+          {% for link in linklists[section.settings.menu_services].links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- About Column -->
+      {% if section.settings.menu_about != blank %}
+      <div class="mt-christmas-footer__column">
+        <h3 class="mt-christmas-footer__title">
+          {{ section.settings.menu_about_title | default: 'About' }}
+          <span class="mt-christmas-footer__toggle"></span>
+        </h3>
+        <ul class="mt-christmas-footer__list">
+          {% for link in linklists[section.settings.menu_about].links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <!-- Newsletter Column -->
+      <div class="mt-christmas-footer__newsletter">
+        <h3 class="mt-christmas-footer__title">
+          {{ section.settings.newsletter_title | default: 'Newsletter Signup' }}
+          <span class="mt-christmas-footer__toggle"></span>
+        </h3>
+        <div class="mt-christmas-footer__newsletter-content">
+          <p class="mt-christmas-footer__newsletter-text">{{ section.settings.newsletter_text | default: 'Get 10% OFF + exclusive Halloween deals.' }}</p>
+          <form class="mt-christmas-footer__newsletter-form" action="/contact#newsletter" method="post">
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="mt-christmas-footer__input-wrapper">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17 21.25H7C3.35 21.25 1.25 19.15 1.25 15.5V8.5C1.25 4.85 3.35 2.75 7 2.75H17C20.65 2.75 22.75 4.85 22.75 8.5V15.5C22.75 19.15 20.65 21.25 17 21.25ZM7 4.25C4.14 4.25 2.75 5.64 2.75 8.5V15.5C2.75 18.36 4.14 19.75 7 19.75H17C19.86 19.75 21.25 18.36 21.25 15.5V8.5C21.25 5.64 19.86 4.25 17 4.25H7Z" fill="currentColor"></path>
+                  <path d="M11.9998 12.87C11.1598 12.87 10.3098 12.61 9.65978 12.08L6.52978 9.57997C6.20978 9.31997 6.14978 8.84997 6.40978 8.52997C6.66978 8.20997 7.13978 8.14997 7.45978 8.40997L10.5898 10.91C11.3498 11.52 12.6398 11.52 13.3998 10.91L16.5298 8.40997C16.8498 8.14997 17.3298 8.19997 17.5798 8.52997C17.8398 8.84997 17.7898 9.32997 17.4598 9.57997L14.3298 12.08C13.6898 12.61 12.8398 12.87 11.9998 12.87Z" fill="currentColor"></path>
+                  </svg>
+              <input 
+                type="email" 
+                name="contact[email]" 
+                placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter email address' }}" 
+                required
+                class="mt-christmas-footer__email-input"
+              >
+              <button type="submit" class="mt-christmas-footer__submit-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M4.16666 10H15.8333M15.8333 10L10 4.16663M15.8333 10L10 15.8333" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+          {% if section.settings.show_payment_icons %}
+          <div class="mt-christmas-footer__payment-icons">
+            {% if section.settings.payment_icon_1 != blank %}
+              <img src="{{ section.settings.payment_icon_1 | image_url: width: 500 }}" alt="Payment method" width="50" height="21" loading="lazy">
+            {% endif %}
+            {% if section.settings.payment_icon_2 != blank %}
+              <img src="{{ section.settings.payment_icon_2 | image_url: width: 100 }}" alt="Payment method" width="50" height="24" loading="lazy">
+            {% endif %}
+            {% if section.settings.payment_icon_3 != blank %}
+              <img src="{{ section.settings.payment_icon_3 | image_url: width: 100 }}" alt="Payment method" width="50" height="24" loading="lazy">
+            {% endif %}
+            {% if section.settings.payment_icon_4 != blank %}
+              <img src="{{ section.settings.payment_icon_4 | image_url: width: 100 }}" alt="Payment method" width="50" height="24" loading="lazy">
+            {% endif %}
+            {% if section.settings.payment_icon_5 != blank %}
+              <img src="{{ section.settings.payment_icon_5 | image_url: width: 100 }}" alt="Payment method" width="80" height="24" loading="lazy">
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bats decoration -->
+  <div class="mt-christmas-footer__bats" aria-hidden="true"></div>
+</div>
+
+<script src="{{ 'mt-christmas-foot.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "MT Christmas Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_start",
+      "label": "Background Color Start",
+      "default": "#5B2C91"
+    },
+    {
+      "type": "color",
+      "id": "bg_color_end",
+      "label": "Background Color End",
+      "default": "#2D1B47"
+    },
+    {
+      "type": "header",
+      "content": "Menu Column 1 - Categories"
+    },
+    {
+      "type": "text",
+      "id": "menu_categories_title",
+      "label": "Column Title",
+      "default": "Categories"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_categories",
+      "label": "Menu",
+      "default": "footer"
+    },
+    {
+      "type": "header",
+      "content": "Menu Column 2 - Information"
+    },
+    {
+      "type": "text",
+      "id": "menu_information_title",
+      "label": "Column Title",
+      "default": "Information"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_information",
+      "label": "Menu",
+      "default": "footer"
+    },
+    {
+      "type": "header",
+      "content": "Menu Column 3 - Services"
+    },
+    {
+      "type": "text",
+      "id": "menu_services_title",
+      "label": "Column Title",
+      "default": "Services"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_services",
+      "label": "Menu",
+      "default": "footer"
+    },
+    {
+      "type": "header",
+      "content": "Menu Column 4 - About"
+    },
+    {
+      "type": "text",
+      "id": "menu_about_title",
+      "label": "Column Title",
+      "default": "About"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_about",
+      "label": "Menu",
+      "default": "footer"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter Settings"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Title",
+      "default": "Newsletter Signup"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter Description",
+      "default": "Get 10% OFF + exclusive Halloween deals."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email Placeholder",
+      "default": "Enter email address"
+    },
+    {
+      "type": "header",
+      "content": "Payment Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show Payment Icons",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_1",
+      "label": "Payment Icon 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_2",
+      "label": "Payment Icon 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_3",
+      "label": "Payment Icon 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_4",
+      "label": "Payment Icon 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_5",
+      "label": "Payment Icon 5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "MT Christmas Footer"
+    }
+  ]
+}
+{% endschema %}

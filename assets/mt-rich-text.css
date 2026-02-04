@@ -1,0 +1,205 @@
+/* Hero Section - YOS (Yard Operating System) */
+/* 滚动驱动的文字淡出与字母聚拢动画 */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  /* 增加高度以容纳滚动动画 */
+  min-height: 300vh;
+  background: var(--hero-bg-color, #0a4d3c);
+  color: var(--hero-text-color, #ffffff);
+  transition: background 0.3s ease-out, color 0.3s ease-out;
+}
+
+/* 动画进行中但聚拢未完成时保持原始颜色 */
+.hero-section.is-active:not(.is-completed) {
+  background: var(--hero-bg-color, #0a4d3c);
+  color: var(--hero-text-color, #ffffff);
+}
+
+/* 文字聚拢完成后立即切换到配置的聚拢后颜色 */
+.hero-section.is-completed {
+  background: var(--hero-completed-bg-color, #ffffff) !important;
+  color: var(--hero-completed-text-color, #000000) !important;
+}
+
+/* 背景网格动画 - 使用 sticky 保持始终可见 */
+.hero-background {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* 动画进行中时，固定在屏幕上 */
+.hero-section.is-active .hero-background {
+  position: fixed;
+  top: 0;
+}
+
+.grid-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 主内容区域 - 使用 sticky 保持始终可见 */
+.hero-content {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  pointer-events: none;
+  margin-top: -100vh; /* 抵消 sticky 占用的空间，让背景和内容重叠 */
+}
+
+/* 动画进行中时，固定在屏幕上 */
+.hero-section.is-active .hero-content {
+  position: fixed;
+  top: 0;
+  margin-top: 0;
+}
+
+/* 第一行文字 "That's the" */
+.hero-text-line1 {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  opacity: 0.4;
+  z-index: 1;
+  margin: 0px 0 30px 0;
+}
+
+/* 完整文本 "Yard Operating System" - 字母逐渐淡化 */
+.hero-full-text {
+  display: flex;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  font-size: clamp(2rem, 10vw, 10rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.full-text-word {
+  display: inline-flex;
+  position: relative;
+}
+
+.full-text-word .letter {
+  display: inline-block;
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  will-change: opacity, transform;
+}
+
+/* 独立的 YOS 字母层 - 叠加在原文字上，用于聚拢动画 */
+.hero-yos-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.yos-letter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: clamp(2rem, 10vw, 10rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* 滚动提示 - 只在动画激活时固定 */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 1;
+  transition: opacity 0.3s ease-out;
+  z-index: 10;
+}
+
+.hero-section.is-active .hero-scroll-hint {
+  position: fixed;
+  bottom: 3rem;
+}
+
+.hero-scroll-hint.hidden {
+  opacity: 0;
+}
+
+.scroll-text {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scroll-arrow {
+  animation: float 2s ease-in-out infinite;
+}
+
+.scroll-arrow svg {
+  display: block;
+}
+
+/* 关键帧动画 */
+
+/* 持续浮动动画 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .hero-scroll-hint {
+    bottom: 2rem;
+  }
+
+  .hero-full-text {
+    font-size: clamp(1.5rem, 8vw, 3rem);
+    gap: clamp(0.3rem, 1.5vw, 1rem);
+  }
+
+  .hero-letter {
+    font-size: clamp(3rem, 20vw, 8rem);
+  }
+}
+
+/* 减少动画效果（针对用户偏好） */
+@media (prefers-reduced-motion: reduce) {
+  .hero-letter,
+  .full-text-word {
+    transition: none !important;
+  }
+
+  .scroll-arrow {
+    animation: none !important;
+  }
+}

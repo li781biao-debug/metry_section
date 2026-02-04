@@ -1,0 +1,629 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_christmas_header_pbnFch": {
+      "type": "mt-christmas-header",
+      "blocks": {
+        "mega_menu_cHCMFq": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_handle": "Home",
+            "image_1": "shopify://shop_images/Frame_37_2.png",
+            "title_1": "Home Hiking",
+            "url_1": "",
+            "badge_1": "",
+            "image_2": "shopify://shop_images/Frame_37_1.png",
+            "title_2": "Home Digital",
+            "url_2": "",
+            "badge_2": "",
+            "image_3": "shopify://shop_images/Frame_37_3.png",
+            "title_3": "Home Hiking",
+            "url_3": "",
+            "badge_3": "",
+            "image_4": "shopify://shop_images/Frame_37.png",
+            "title_4": "Home Hiking",
+            "url_4": "",
+            "badge_4": "",
+            "image_5": "shopify://shop_images/Frame_37_3.png",
+            "title_5": "Home Hiking",
+            "url_5": "",
+            "badge_5": "",
+            "image_6": "shopify://shop_images/Frame_37_1.png",
+            "title_6": "Home Hiking",
+            "url_6": "",
+            "badge_6": "",
+            "image_7": "shopify://shop_images/Frame_37_2.png",
+            "title_7": "Home Hiking",
+            "url_7": "",
+            "badge_7": "",
+            "image_8": "shopify://shop_images/Frame_37.png",
+            "title_8": "Home Hiking",
+            "url_8": "",
+            "badge_8": "",
+            "image_9": "shopify://shop_images/Frame_37_1.png",
+            "title_9": "Home Hiking",
+            "url_9": "",
+            "badge_9": "",
+            "image_10": "shopify://shop_images/Frame_37_2.png",
+            "title_10": "Home Hiking",
+            "url_10": "",
+            "badge_10": "",
+            "view_all_text": "View all demos (47+)",
+            "view_all_url": "shopify://pages/banner"
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_cHCMFq"
+      ],
+      "name": "MT Christmas Header",
+      "settings": {
+        "logo": "shopify://shop_images/kalles.svg",
+        "menu": "christmas-menus"
+      }
+    },
+    "page_background_j3tXHy": {
+      "type": "page-background",
+      "name": "Page background",
+      "settings": {
+        "bg_image": "shopify://shop_images/Halloween_store_1.webp"
+      }
+    },
+    "mt_banner_switch_XDANJm": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_RhMEhB": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/Hero_section_87573b5f-b620-471c-91eb-b9991f571d4d.webp",
+            "image_mobile": "shopify://shop_images/Hero_section.webp",
+            "title": "<p>Your One-Stop</p><p>Halloween Shop</p>",
+            "subtitle": "Costumes, spooky décor & candy galore",
+            "button_text": "Get Spooky Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_RhMEhB"
+      ],
+      "custom_css": [
+        ".mt-banner-slide-title {font-family: Londrina Solid; font-size: 70px;}",
+        "@media (max-width: 768px) {.mt-banner-slide-title {font-size: 40px; }}",
+        ".mt-banner-slide-content .mt-banner-slide-button:hover {background: rgb(255 169 52); border: none; color: #fff;}",
+        ".mt-banner-slide-button {transition: all 0.3s ease; padding: 10px 52px; font-size: 20px; letter-spacing: 0; font-family: Poppins;}"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "center",
+        "font_color": "#ffffff",
+        "btn-bg": "#ff9a10",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 6,
+        "autoplay_speed": 5000,
+        "dot_style_desktop": "bar",
+        "dot_style_mobile": "dot",
+        "dot_active_color": "#64cc44",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "dot-sides",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": ""
+      }
+    },
+    "halloween_category_slider_i3jtq3": {
+      "type": "halloween-category-slider",
+      "blocks": {
+        "item_Rnh9YL": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Cate_5_1.webp",
+            "title": "Costumes",
+            "link": ""
+          }
+        },
+        "item_3nzypw": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Cate_6.webp",
+            "title": "Costumes",
+            "link": ""
+          }
+        },
+        "item_gQJFeY": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Cate_7.webp",
+            "title": "Costumes",
+            "link": ""
+          }
+        },
+        "item_Ac4Ehz": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Cate_8.webp",
+            "title": "Costumes",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_Rnh9YL",
+        "item_3nzypw",
+        "item_gQJFeY",
+        "item_Ac4Ehz"
+      ],
+      "name": "Halloween 分类滑动区",
+      "settings": {
+        "title": "Find Your Fright",
+        "subtitle": "Find exactly what you need for the ultimate Halloween look."
+      }
+    },
+    "mt_hot_week_slider_nxEMiR": {
+      "type": "mt-hot-week-slider",
+      "blocks": {
+        "card_48YETL": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Banner_2.webp",
+            "image_opacity": 100,
+            "kicker": "MAKE HALLOWEEN EXTRA FUN!",
+            "kicker_size": 16,
+            "kicker_size_m": 14,
+            "title": "Halloween candy  combos from $3.99",
+            "card_title_size": 40,
+            "card_title_size_m": 24,
+            "text": "",
+            "card_text_size": 40,
+            "card_text_size_m": 16,
+            "btn_label": "<p>Shop kids' costumes</p>",
+            "btn_link": "",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        },
+        "card_Ew8dwT": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Group_4_03b003c0-5694-450b-9e8b-a1b58f72b700.webp",
+            "image_opacity": 100,
+            "kicker": "MAKE HALLOWEEN EXTRA FUN!",
+            "kicker_size": 16,
+            "kicker_size_m": 14,
+            "title": "Up to 30% OFF Kids’ Costumes",
+            "card_title_size": 40,
+            "card_title_size_m": 20,
+            "text": "",
+            "card_text_size": 40,
+            "card_text_size_m": 20,
+            "btn_label": "<p>Shop kids' costumes</p>",
+            "btn_link": "",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        }
+      },
+      "block_order": [
+        "card_48YETL",
+        "card_Ew8dwT"
+      ],
+      "custom_css": [
+        "@media (min-width: 768px) {.mt-community-hotweek__arrows {display: none; }}",
+        ".mt-community-hotweek__mainrow {padding: 0;}",
+        ".mt-community-hotweek__mainrow {display: flex; justify-content: flex-end;}",
+        ".mt-community-hotweek__card-text,.mt-community-hotweek__card-title {font-weight: 600; font-family: Londrina Solid; color: #fff;}",
+        ".mt-community-hotweek__btn {padding: 6px 27px; border-radius: 5px; font-size: 16px; font-weight: 800; color: #ffffff; background: #ff9a10;}",
+        ".mt-community-hotweek__inner {background: transparent;}"
+      ],
+      "name": "mt-hot-week-slider",
+      "settings": {
+        "title_small_1": "",
+        "title1_size": 16,
+        "title1_size_m": 14,
+        "title_main": "",
+        "maintitle_size": 48,
+        "maintitle_size_m": 28,
+        "title_small_2": "",
+        "title2_size": 16,
+        "title2_size_m": 14,
+        "visible_desktop": "2",
+        "visible_mobile": "1.2",
+        "mobile_layout": "stack",
+        "card_gap_desktop": 30,
+        "card_gap_mobile": 12,
+        "pad_top": 0,
+        "pad_bottom": 80,
+        "pad_top_m": 0,
+        "pad_bottom_m": 70,
+        "custom_css": ".mt-community-hotweek__inner {max-width:1440px;padding:0 15px !important;}\n.mt-community-hotweek__card {border-radius:8px}\n.mt-community-hotweek__kicker {font-family:Poppins;color:#fff;font-weight:500;}\n.mt-community-hotweek__card-title {width:50%;}\n.mt-community-hotweek__card-body {    padding: 51px 30px;  font-size: 40px;}\n@media (min-width: 767px) and (max-width: 1149px) {\n.mt-community-hotweek__card-title{font-size:30px;}\n.mt-community-hotweek__card-title {width:76%; }\n.mt-community-hotweek__card-body{padding:22px 30px;}\n}\n@media (max-width: 767px) {\n.mt-community-hotweek__kicker{font-size:11px;}\n.mt-community-hotweek__card-title{font-size:21px;}\n.mt-community-hotweek__card{border-radius:0;}\n.mt-community-hotweek__btn {font-size:12px !important;}\n}"
+      }
+    },
+    "spook_product_slider_R6C4Yt": {
+      "type": "spook-product-slider",
+      "blocks": {
+        "product_MPQ789": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        },
+        "product_yBdhjz": {
+          "type": "product",
+          "settings": {
+            "product": "hat-outfit-cosplay-halloweencostume"
+          }
+        },
+        "product_nqFDVe": {
+          "type": "product",
+          "settings": {
+            "product": "leather-handbag-with-handle"
+          }
+        },
+        "product_CGAfXU": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        },
+        "product_KX9nJ8": {
+          "type": "product",
+          "settings": {
+            "product": "hat-outfit-cosplay-halloweencostume"
+          }
+        },
+        "product_VGPFyj": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        },
+        "product_Ec3YPb": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        },
+        "product_FkdipM": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        }
+      },
+      "block_order": [
+        "product_MPQ789",
+        "product_yBdhjz",
+        "product_nqFDVe",
+        "product_CGAfXU",
+        "product_KX9nJ8",
+        "product_VGPFyj",
+        "product_Ec3YPb",
+        "product_FkdipM"
+      ],
+      "name": "Spook Product Slider（自动商品）",
+      "settings": {
+        "title": "Spook-tacular Picks You Can’t Miss",
+        "subtitle": "Don’t wait—these are flying off the shelves (and into the night).",
+        "button_text": "View all products",
+        "button_link": "shopify://collections/furnitures"
+      }
+    },
+    "mt_image_list1_GGyfM7": {
+      "type": "mt-image-list1",
+      "blocks": {
+        "card_WUP9qL": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Box_2.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "subtitle": "SALE OFF 20%",
+            "title": "Creepy & Cute Costumes",
+            "description": "From classic witches to trending monsters – find your perfect match.",
+            "link": "shopify://products/aquaglide-chinook-120-inflatable-kayak",
+            "button_text": "Shop the Looks"
+          }
+        },
+        "card_XhFfiB": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Box_3.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "subtitle": "SALE OFF 20%",
+            "title": "Creepy & Cute Costumes",
+            "description": "From classic witches to trending monsters – find your perfect match.",
+            "link": "shopify://products/dji-mic-3",
+            "button_text": "Shop the Looks"
+          }
+        },
+        "card_XEyYw6": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Box_4.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "subtitle": "SALE OFF 20%",
+            "title": "Accessories for the Perfect Look",
+            "description": "Make every detail count – masks, makeup & more.",
+            "link": "shopify://products/360-跟拍手机稳定器",
+            "button_text": "Shop the Looks"
+          }
+        }
+      },
+      "block_order": [
+        "card_WUP9qL",
+        "card_XhFfiB",
+        "card_XEyYw6"
+      ],
+      "custom_css": [
+        ".mt-image-list1__title {color: #ffffff;}",
+        ".mt-image-list1__card-title {font-size: 40px; font-family: Londrina Solid;}",
+        "@media screen and (max-width: 768px) {.mt-image-list1__scroll {margin: 0 0px; padding: 0 16px; scroll-snap-type: x mandatory; }}",
+        "@media (min-width: 1149px) {.mt-image-list1__grid {gap: 30px; } .mt-image-list1__card {flex: 0 0 31.9%; }}",
+        "@media (min-width: 767px) and (max-width: 1149px) {.mt-image-list1__card {flex: 0 0 34.9%; min-height: 372px; } .mt-image-list1__grid {gap: 15px; } .mt-image-list1__card-title {font-size: 34px; }}"
+      ],
+      "name": "mt-image-list1",
+      "settings": {
+        "title": "",
+        "title_align": "left",
+        "title_padding_left": 40,
+        "title_padding_left_mobile": 0,
+        "card_width": 380,
+        "card_border_radius": 10,
+        "overlay_align": "flex-start",
+        "show_overlay": true,
+        "zzz": 0,
+        "card_width_mobile": 290,
+        "grid_spacing": 0,
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "custom_css": ".mt-image-list1__card-subtitle {\n  font-family:Poppins;color: #ff9f1a;\n  font-size: 16px;\n  font-weight: 700;\n  margin: 0;\n}\n.mt-image-list1__image{\n  transition: all .8s ease;}\n.mt-image-list1__grid {\n  max-width: 1440px;\n  padding: 0 15px;\n  transform: translateX(-30px);\n  margin: 0 auto;\n}\n.mt-image-list1__card {\n  border-radius: 10px;\n  overflow: hidden;\n}\n.mt-image-list1__card:hover .mt-image-list1__image {\n  transform: rotateZ(10deg) scale(1.4);\n}\n@media (max-width: 767px) {\n.mt-image-list1__grid {\n    flex-direction: column;\n}\n.mt-image-list1__card {        flex: 0 0 90%;height: auto;width: none;}\n.mt-image-list1__card-title {\n    font-size: 34px !important;}\n  .mt-image-list1__overlay {\n    padding: 30px;\n  }\n.mt-image-list1__card{max-height:400px;}\n}"
+      }
+    },
+    "spook_product_slider_fx9xDj": {
+      "type": "spook-product-slider",
+      "blocks": {
+        "product_c8thWw": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        },
+        "product_7wTnYB": {
+          "type": "product",
+          "settings": {
+            "product": "hat-outfit-cosplay-halloweencostume"
+          }
+        },
+        "product_ed6CaF": {
+          "type": "product",
+          "settings": {
+            "product": "leather-handbag-with-handle"
+          }
+        },
+        "product_mTbGzx": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        },
+        "product_GeKLHb": {
+          "type": "product",
+          "settings": {
+            "product": "hat-outfit-cosplay-halloweencostume"
+          }
+        },
+        "product_PAXnpm": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        },
+        "product_qyzxVp": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        },
+        "product_xabq4j": {
+          "type": "product",
+          "settings": {
+            "product": "halloween-cake-cupcake-topper"
+          }
+        }
+      },
+      "block_order": [
+        "product_c8thWw",
+        "product_7wTnYB",
+        "product_ed6CaF",
+        "product_mTbGzx",
+        "product_GeKLHb",
+        "product_PAXnpm",
+        "product_qyzxVp",
+        "product_xabq4j"
+      ],
+      "name": "Spook Product Slider（自动商品）",
+      "settings": {
+        "title": "Spook-tacular Picks You Can’t Miss",
+        "subtitle": "Don’t wait—these are flying off the shelves (and into the night).",
+        "button_text": "View all products",
+        "button_link": "shopify://collections/furnitures"
+      }
+    },
+    "halloween_gallery_xaMtkN": {
+      "type": "halloween-gallery",
+      "name": "Halloween Gallery",
+      "settings": {
+        "image_0": "shopify://shop_images/Frame_911_273e7b2f-0a77-4cd4-975a-076da09dcaec.webp",
+        "image_1": "shopify://shop_images/7_a4e016f0-a958-45a6-8c58-b7f4558a61fd.webp",
+        "image_2": "shopify://shop_images/6_5cd66997-41de-4202-ad80-14c6f1cfe71e.webp",
+        "image_3": "shopify://shop_images/4_0a0c71a2-8bd6-45e0-9866-1e2f11d5ecca.webp",
+        "image_4": "shopify://shop_images/5_946fa9f3-4caa-4f8e-98b2-af34ea96419a.webp"
+      }
+    },
+    "mt_icontext_BEem6K": {
+      "type": "mt-icontext",
+      "blocks": {
+        "feature_qbnNEp": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/truck.svg",
+            "title": "Fast Delivery",
+            "description": "Free shipping on all US orders"
+          }
+        },
+        "feature_Hd7pCQ": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/bank-card.svg",
+            "title": "Safe Payment",
+            "description": "We ensure secure payment with PEV"
+          }
+        },
+        "feature_4UKMxQ": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/online-services.svg",
+            "title": "24/7 Online Support",
+            "description": "24 hours a day, 7 days a week"
+          }
+        },
+        "feature_CNQV6q": {
+          "type": "feature",
+          "settings": {
+            "icon": "shopify://shop_images/free-returns.svg",
+            "title": "Free Returns",
+            "description": "Simply return it within 30 days"
+          }
+        }
+      },
+      "block_order": [
+        "feature_qbnNEp",
+        "feature_Hd7pCQ",
+        "feature_4UKMxQ",
+        "feature_CNQV6q"
+      ],
+      "name": "Icon Text Features",
+      "settings": {
+        "background_color": "rgba(0,0,0,0)",
+        "border_image": "shopify://shop_images/box.svg",
+        "border_slice": 40,
+        "border_width": 50,
+        "border_repeat": "stretch",
+        "padding_top": 0,
+        "padding_bottom": 50
+      }
+    },
+    "mt_christmas_foot_JdXMNC": {
+      "type": "mt-christmas-foot",
+      "name": "MT Christmas Footer",
+      "settings": {
+        "bg_color_start": "#5b2c91",
+        "bg_color_end": "#2d1b47",
+        "menu_categories_title": "Categories",
+        "menu_categories": "categories",
+        "menu_information_title": "Information",
+        "menu_information": "information-1",
+        "menu_services_title": "Services",
+        "menu_services": "services",
+        "menu_about_title": "About",
+        "menu_about": "about",
+        "newsletter_title": "Newsletter Signup",
+        "newsletter_text": "Get 10% OFF + exclusive Halloween deals.",
+        "newsletter_placeholder": "Enter email address",
+        "show_payment_icons": true,
+        "payment_icon_1": "shopify://shop_images/payment_2022-03-16.png"
+      }
+    },
+    "footer_copyright_6nU6jJ": {
+      "type": "footer-copyright",
+      "name": "Footer Copyright",
+      "settings": {
+        "prefix_text": "All Rights Reserved",
+        "year": "2025",
+        "brand_name": "Kalles",
+        "brand_link": "",
+        "developed_text": "Developed by",
+        "developer_name": "The4",
+        "developer_link": ""
+      }
+    },
+    "mobile_bottom_bar_NkzTQk": {
+      "type": "mobile-bottom-bar",
+      "name": "Mobile Bottom Bar",
+      "settings": {
+        "recommended_title": "Customers also bought",
+        "product_1": "halloween-cake-cupcake-topper",
+        "product_2": "hat-outfit-cosplay-halloweencostume",
+        "product_3": "leather-handbag-with-handle",
+        "product_4": "halloween-cake-cupcake-topper",
+        "product_5": "hat-outfit-cosplay-halloweencostume",
+        "payment_icon_1": "shopify://shop_images/visa_1.svg",
+        "payment_icon_2": "shopify://shop_images/paypal.svg",
+        "payment_icon_3": "shopify://shop_images/master.svg",
+        "payment_icon_4": "shopify://shop_images/american_express.svg",
+        "payment_icon_5": "shopify://shop_images/amazon.svg"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_christmas_header_pbnFch",
+    "page_background_j3tXHy",
+    "mt_banner_switch_XDANJm",
+    "halloween_category_slider_i3jtq3",
+    "mt_hot_week_slider_nxEMiR",
+    "spook_product_slider_R6C4Yt",
+    "mt_image_list1_GGyfM7",
+    "spook_product_slider_fx9xDj",
+    "halloween_gallery_xaMtkN",
+    "mt_icontext_BEem6K",
+    "mt_christmas_foot_JdXMNC",
+    "footer_copyright_6nU6jJ",
+    "mobile_bottom_bar_NkzTQk"
+  ]
+}

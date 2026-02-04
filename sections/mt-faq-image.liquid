@@ -1,0 +1,311 @@
+{{ 'mt-faq-image.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-faq-image.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #mt-faq-image-{{ section.id }} {
+    padding-top: {{ section.settings.desktop_padding_top | default: 0 }}px;
+    padding-bottom: {{ section.settings.desktop_padding_bottom | default: 0 }}px;
+    background-color: {{ section.settings.background_color | default: 'transparent' }};
+  }
+
+  #mt-faq-image-{{ section.id }} .mt-faq-image__faq {
+    background-color: {{ section.settings.faq_background_color | default: '#ffffff' }};
+  }
+
+  #mt-faq-image-{{ section.id }} .mt-faq-image__title {
+    margin-bottom: {{ section.settings.title_gap | default: 200 }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #mt-faq-image-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top | default: 0 }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom | default: 0 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="mt-faq-image-{{ section.id }}"
+  class="mt-faq-image{% if section.settings.customer_css != blank %} {{ section.settings.customer_css }}{% endif %}"
+  data-mt-faq-image
+>
+  <div class="mt-faq-image__container">
+    {%- liquid
+      assign layout = section.settings.layout | default: 'faq-left'
+      assign faq_position = 'left'
+      assign image_position = 'right'
+      if layout == 'image-left'
+        assign faq_position = 'right'
+        assign image_position = 'left'
+      endif
+    -%}
+
+    <div class="mt-faq-image__wrapper mt-faq-image__wrapper--{{ layout }}">
+      {%- comment -%} FAQ 部分 {%- endcomment -%}
+      <div class="mt-faq-image__faq mt-faq-image__faq--{{ faq_position }}">
+        {%- if section.settings.faq_title != blank -%}
+          <h2 class="mt-faq-image__title">{{ section.settings.faq_title }}</h2>
+        {%- endif -%}
+
+        {%- liquid
+          assign items_per_page = section.settings.items_per_page | default: 5
+          assign faq_items = section.blocks | where: 'type', 'faq_item'
+          assign total_items = faq_items.size
+          assign total_pages = total_items | divided_by: items_per_page
+          assign remainder = total_items | modulo: items_per_page
+          if remainder > 0
+            assign total_pages = total_pages | plus: 1
+          endif
+        -%}
+        
+        <div class="mt-faq-image__items" data-items-per-page="{{ items_per_page }}">
+          {%- assign item_index = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'faq_item' -%}
+              {%- assign item_index = item_index | plus: 1 -%}
+              {%- assign page_number = item_index | minus: 1 | divided_by: items_per_page | plus: 1 -%}
+              <div 
+                class="mt-faq-image__item{% if page_number != 1 %} mt-faq-image__item--hidden{% endif %}" 
+                data-page="{{ page_number }}"
+                {{ block.shopify_attributes }}
+              >
+                <button
+                  type="button"
+                  class="mt-faq-image__item-header"
+                  aria-expanded="false"
+                  aria-controls="mt-faq-image-content-{{ section.id }}-{{ block.id }}"
+                >
+                  <span class="mt-faq-image__item-title">{{ block.settings.question | default: 'Question' }}</span>
+                  <span class="mt-faq-image__item-icon">
+                    <span class="mt-faq-image__icon-plus">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="mt-faq-image__icon-minus">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+                <div
+                  id="mt-faq-image-content-{{ section.id }}-{{ block.id }}"
+                  class="mt-faq-image__item-content"
+                  aria-hidden="true"
+                >
+                  <div class="mt-faq-image__item-inner">
+                    {{ block.settings.answer }}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        
+        {%- if total_pages > 1 -%}
+          <div class="mt-faq-image__pagination" data-total-pages="{{ total_pages }}">
+            {%- for i in (1..total_pages) -%}
+              <button
+                type="button"
+                class="mt-faq-image__dot{% if i == 1 %} mt-faq-image__dot--active{% endif %}"
+                data-page="{{ i }}"
+                aria-label="第 {{ i }} 页"
+                aria-current="{% if i == 1 %}true{% else %}false{% endif %}"
+              ></button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} 图片部分 {%- endcomment -%}
+      <div class="mt-faq-image__image mt-faq-image__image--{{ image_position }}">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              widths: '375, 550, 750, 1100, 1200',
+              class: 'mt-faq-image__image-element',
+              alt: section.settings.image.alt | default: section.settings.faq_title | escape
+          }}
+        {%- else -%}
+          <div class="mt-faq-image__placeholder">
+            <span>请上传图片</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "mt-faq-image",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "布局选择",
+      "default": "faq-left",
+      "options": [
+        { "label": "FAQ在左，图片在右", "value": "faq-left" },
+        { "label": "图片在左，FAQ在右", "value": "image-left" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "FAQ标题",
+      "default": "常见问题"
+    },
+    {
+      "type": "range",
+      "id": "items_per_page",
+      "label": "每次展示数量",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "info": "设置每次显示的FAQ项目数量，超出部分将通过分页显示"
+    },
+    {
+      "type": "range",
+      "id": "title_gap",
+      "label": "标题和item组间距",
+      "min": 0,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "图片"
+    },
+    {
+      "type": "color",
+      "id": "faq_background_color",
+      "label": "FAQ背景色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "组件背景色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "PC端边距"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "PC端上边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "PC端下边距",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "移动端边距"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端上边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端下边距",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "customer_css",
+      "label": "自定义CSS类名"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ项目",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "问题",
+          "default": "这是一个问题？"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "答案",
+          "default": "<p>这是答案内容。</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-faq-image",
+      "category": "Nyan",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "问题 1",
+            "answer": "<p>答案 1</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "问题 2",
+            "answer": "<p>答案 2</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "问题 3",
+            "answer": "<p>答案 3</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

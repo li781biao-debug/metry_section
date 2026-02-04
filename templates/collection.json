@@ -1,0 +1,204 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mt_product_category_UhGaBn": {
+      "type": "mt-product-category",
+      "name": "mt-collection-series",
+      "settings": {
+        "section_title": "Field",
+        "collection": "series1",
+        "hero_image": "shopify://shop_images/670ab3159fdf082218663f6a911a70ea.jpg",
+        "hero_heading": "Field Collection",
+        "hero_text": "A loose, laid back design that adapts to you, with soft, detached cushions that can be arranged however you'd like.",
+        "products_to_show": 6,
+        "corner_radius": 6,
+        "show_compare_price": true,
+        "meta_alignment": "left",
+        "mobile_grid_columns": "1"
+      }
+    },
+    "mt_collection_grid_MfeCmx": {
+      "type": "mt-collection-grid",
+      "blocks": {
+        "collection_item_jh79ma": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "系列 1",
+            "collection_image": "shopify://shop_images/Frame_42436.png",
+            "collection_url": "",
+            "columns": 2,
+            "rows": "2",
+            "name_position": "overlay",
+            "name_bg_color": "#00000080"
+          }
+        },
+        "collection_item_3qxQWh": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "系列 2",
+            "collection_image": "shopify://shop_images/Frame_42439.png",
+            "collection_url": "",
+            "columns": 2,
+            "rows": "1",
+            "name_position": "overlay",
+            "name_bg_color": "#00000080"
+          }
+        },
+        "collection_item_HQ98KJ": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "系列 3",
+            "collection_image": "shopify://shop_images/Frame_42477.png",
+            "collection_url": "",
+            "columns": 1,
+            "rows": "1",
+            "name_position": "overlay",
+            "name_bg_color": "#00000080"
+          }
+        },
+        "collection_item_xqcwM9": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "系列 4",
+            "collection_image": "shopify://shop_images/Frame_42477_1.png",
+            "collection_url": "",
+            "columns": 1,
+            "rows": "1",
+            "name_position": "overlay",
+            "name_bg_color": "#00000080"
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_jh79ma",
+        "collection_item_3qxQWh",
+        "collection_item_HQ98KJ",
+        "collection_item_xqcwM9"
+      ],
+      "name": "mt-collection-grid",
+      "settings": {
+        "title": "产品系列",
+        "title_alignment": "center",
+        "grid_columns": "4",
+        "max_width": "none",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "customer_css": ""
+      }
+    },
+    "mt_collection_grid_DfFwDJ": {
+      "type": "mt-collection-grid",
+      "blocks": {
+        "collection_item_y8JHFC": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "产品系列",
+            "collection_image": "shopify://shop_images/b7f01a1ee8206ae886d379a5960e0d39.webp",
+            "collection_url": "",
+            "columns": 1,
+            "rows": "1",
+            "name_position": "below",
+            "name_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "collection_item_ENyzLB": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "产品系列",
+            "collection_image": "shopify://shop_images/b7f01a1ee8206ae886d379a5960e0d39.webp",
+            "collection_url": "",
+            "columns": 1,
+            "rows": "1",
+            "name_position": "below",
+            "name_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "collection_item_d6rnzp": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "产品系列",
+            "collection_image": "shopify://shop_images/b7f01a1ee8206ae886d379a5960e0d39.webp",
+            "collection_url": "",
+            "columns": 1,
+            "rows": "1",
+            "name_position": "below",
+            "name_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "collection_item_LexG68": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "产品系列",
+            "collection_image": "shopify://shop_images/b7f01a1ee8206ae886d379a5960e0d39.webp",
+            "collection_url": "",
+            "columns": 1,
+            "rows": "1",
+            "name_position": "below",
+            "name_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "collection_item_4UXjqf": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "产品系列",
+            "collection_image": "shopify://shop_images/b7f01a1ee8206ae886d379a5960e0d39.webp",
+            "collection_url": "",
+            "columns": 1,
+            "rows": "1",
+            "name_position": "below",
+            "name_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "collection_item_8PFczE": {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "产品系列",
+            "collection_image": "shopify://shop_images/b7f01a1ee8206ae886d379a5960e0d39.webp",
+            "collection_url": "",
+            "columns": 1,
+            "rows": "1",
+            "name_position": "below",
+            "name_bg_color": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_y8JHFC",
+        "collection_item_ENyzLB",
+        "collection_item_d6rnzp",
+        "collection_item_LexG68",
+        "collection_item_4UXjqf",
+        "collection_item_8PFczE"
+      ],
+      "name": "mt-collection-grid",
+      "settings": {
+        "title": "产品系列",
+        "title_alignment": "center",
+        "grid_columns": "3",
+        "max_width": "none",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "customer_css": "other-grid"
+      }
+    }
+  },
+  "order": [
+    "mt_product_category_UhGaBn",
+    "mt_collection_grid_MfeCmx",
+    "mt_collection_grid_DfFwDJ"
+  ]
+}

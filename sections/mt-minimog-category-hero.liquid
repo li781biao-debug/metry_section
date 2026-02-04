@@ -1,0 +1,149 @@
+<link rel="stylesheet" href="{{ 'mt-minimog-category-hero.css' | asset_url }}" />
+
+<section class="minimog-category-hero" style="--mc-padding-top: {{ section.settings.padding_top_pc }}px; --mc-padding-bottom: {{ section.settings.padding_bottom_pc }}px; --mc-padding-top-mobile: {{ section.settings.padding_top_mobile }}px; --mc-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;">
+  <div class="minimog-category-hero__inner">
+    <div class="minimog-category-hero__store">
+      {{ section.settings.store_title }}
+    </div>
+
+    <h2 class="minimog-category-hero__title">
+      {{ section.settings.title }}
+    </h2>
+
+    <div class="minimog-category-hero__desc">
+      {{ section.settings.description }}
+    </div>
+
+    <a href="{{ section.settings.button_link }}" class="minimog-category-hero__btn">
+      {{ section.settings.button_text }}
+    </a>
+
+    <div class="minimog-category-hero__categories">
+      {% for block in section.blocks %}
+        {% if block.settings.link %}
+          <a href="{{ block.settings.link }}" class="minimog-category-hero__item">
+        {% else %}
+          <div class="minimog-category-hero__item">
+        {% endif %}
+            <div class="minimog-category-hero__circle">
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | image_url: width: 400 }}" alt="">
+              {% endif %}
+            </div>
+            <div class="minimog-category-hero__name">
+              {{ block.settings.title }}
+              <span class="minimog-category-hero__count">{{ block.settings.count }}</span>
+            </div>
+        {% if block.settings.link %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Minimog Category Hero",
+  "settings": [
+    {
+      "type": "number",
+      "id": "padding_top_pc",
+      "label": "Padding top (PC, px)",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_pc",
+      "label": "Padding bottom (PC, px)",
+      "default": 80
+    },
+    {
+      "type": "number",
+      "id": "padding_top_mobile",
+      "label": "Padding top (Mobile, px)",
+      "default": 80
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (Mobile, px)",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "store_title",
+      "label": "Store title",
+      "default": "Minimog Store"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Main title",
+      "default": "Living out every single day and be brave to show off your own true colors"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Our new cozy collection is made with environmentally friendly materials and simple to care for so you can stay cozy wherever."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "count",
+          "label": "Count",
+          "default": "0"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "mt-category-hero",
+      "blocks": [
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" }
+      ]
+    }
+  ]
+}
+{% endschema %}

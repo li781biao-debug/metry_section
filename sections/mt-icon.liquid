@@ -1,0 +1,100 @@
+  <style>
+   .mt-icon-box {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    }
+    .mt-icon-item {
+      display:flex;
+      justify-content:flex-start;
+      align-items:center;
+      flex-direction: column;
+    }
+    .mt-icon-item>img {
+      width:48px;
+      height:auto;
+      display:block;
+      margin-bottom:10px;
+    }
+    .mt-icon-item>p {
+      margin:0;
+      font-size:12px;
+    }
+  </style>
+  <style>
+    @media screen and (min-width: 751px) {
+         .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+     }
+    @media screen and (max-width:750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.mb-padding_top }}px;
+        padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+      }
+    }
+  </style>
+  <div class="section-{{ section.id }}-padding">
+    <div class="mt-icon-box">
+        {% for block in section.blocks %}
+            <div class="mt-icon-item">
+                <img src="{{ block.settings.icon | image_url:width:100 }}" width="100%" height="auto">
+                <p>{{ block.settings.text }}</p>
+            </div>
+        {% endfor %}
+  </div>
+{% schema %}
+  {
+    "name": "mt-icon",
+    "settings": [
+      {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "Mobile Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "default": 0
+    }
+    ],
+    "blocks":[
+        {
+            "type":"block",
+            "name":"block",
+            "settings":[
+                {
+                    "type":"image_picker",
+                    "id":"icon",
+                    "label":"icon"
+                },
+                {
+                    "type":"richtext",
+                    "id":"text",
+                    "label":"text"
+                }
+            ]
+        }
+    ],
+    "presets": [
+      {
+        "name": "mt-icon",
+        "category": "image-and-text"
+      }
+    ]
+  }
+{% endschema %}

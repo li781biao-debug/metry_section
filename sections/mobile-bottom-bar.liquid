@@ -1,0 +1,1768 @@
+<style>
+    /* =========================
+       显示规则
+    ========================= */
+    @media (min-width: 1150px) {
+      .mbb,
+      .mbb-drawer,
+      .mbb-overlay {
+        display: none !important;
+      }
+    }
+
+    /* =========================
+       底部悬浮栏
+    ========================= */
+    .mbb {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 55px;
+      background: #fff;
+      border-top: 1px solid #e5e5e5;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding:5px;
+    }
+
+    .mbb-item {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      color: #222222;
+      cursor: pointer;
+      font-family:Poppins;
+      font-weight:600;
+      text-decoration: none;
+    }
+
+    .mbb-item svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .mbb-badge {
+      position: absolute;
+      top: 1px;
+      right: 45%;
+      background: #111;
+      color: #fff;
+      font-size: 10px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      line-height: 16px;
+    }
+
+    /* =========================
+       遮罩
+    ========================= */
+    .mbb-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.4);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+      z-index: 9998;
+    }
+
+    .mbb-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* =========================
+       抽屉通用
+    ========================= */
+    .mbb-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 90%;
+      max-width: 420px;
+      height: 100%;
+      background: #fff;
+      z-index: 9999;
+      transition: right .35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mbb-drawer.active {
+      right: 0;
+    }
+
+    .mbb-drawer-header {
+      padding: 11px 20px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      font-size:16px;
+      font-family:Londrina Solid;
+      color:#222;
+      letter-spacing:0;
+    }
+    .mbb-drawer-header button {
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      padding: 0;
+      color:#878787;
+    }
+
+    /* =========================
+       Cart 内容
+    ========================= */
+    .mbb-cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0;
+    }
+
+    /* 免费配送进度条 */
+    .mbb-free-shipping {
+      padding: 10px 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .mbb-free-shipping-text {
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #878787;
+      letter-spacing:0;
+      font-family:Poppins;
+    }
+
+    .mbb-free-shipping-text strong {
+      color: #4a9d5f;
+      font-weight:400;
+    }
+
+    .mbb-progress-bar {
+      position: relative;
+      height: 9px;
+      background: #e5e5e5;
+      border-radius: 20px;
+    }
+
+    .mbb-progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        #4a9d5f,
+        #4a9d5f 10px,
+        #5db36f 10px,
+        #5db36f 20px
+      );
+      width: 100%;
+      border-radius: 20px;
+      transition: width 0.3s;
+    }
+
+    .mbb-progress-icon {
+      position: absolute;
+      right: -4px;
+      bottom: 18%;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mbb-progress-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: #4a9d5f;
+    }
+
+    /* 购物车商品列表 */
+    .mbb-cart-items {
+      padding: 16px;
+    }
+
+    .mbb-cart-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .mbb-cart-item-image {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .mbb-cart-item-details {
+      flex: 1;
+    }
+
+    .mbb-cart-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 0px;
+      font-family:Poppins;
+      line-height:18px;
+    }
+
+    .mbb-cart-item-price {
+      font-size: 14px;
+      font-weight: 500;
+      color: #868686;
+      margin-bottom: 0px;
+      font-family:Poppins;
+    }
+
+    .mbb-cart-item-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mbb-quantity-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid #222;
+      border-radius: 5px;
+      padding: 2px 10px;
+      gap: 16px;
+    }
+
+    .mbb-quantity-btn {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #222;
+    }
+
+    .mbb-quantity-value {
+      font-size: 16px;
+      font-weight: 500;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .mbb-delete-btn {
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border:none;
+    }
+
+    .mbb-delete-btn svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    /* 功能图标按钮 */
+    .mbb-cart-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 15px 16px;
+      background: #f5f5f5;
+    }
+
+    .mbb-action-btn {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+          box-shadow: 10px 7px 20px 0px rgb(0 0 0 / 0%);
+    }
+
+    .mbb-action-btn svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    /* 推荐商品区域 */
+    .mbb-also-bought {
+      margin: 20px 16px;
+      border:1px solid rgb(238 238 238);
+    }
+
+    .mbb-also-bought-title {
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px 0;
+      margin:0;
+      color: #222;
+      font-family:Londrina Solid;
+      letter-spacing:0;
+      background:#f5f5f5;
+    }
+
+    .mbb-also-bought-slider {
+      position: relative;
+    }
+
+    .mbb-also-bought-item {
+      display: flex;
+      gap: 12px;
+      background: white;
+      padding: 8px;
+      border-radius: 8px;
+      align-items: center;
+    }
+
+    .mbb-also-bought-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+    }
+
+    .mbb-also-bought-info {
+      flex: 1;
+    }
+
+    .mbb-also-bought-name {
+      font-size: 14px;
+      color: #222;
+      font-family:Poppins;
+      letter-spacing:0;
+    }
+
+    .mbb-also-bought-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: #868686;
+      font-family:Poppins;
+      letter-spacing:0;
+    }
+
+    .mbb-quick-view {
+      background: #3b0a70;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mbb-quick-view svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .mbb-quick-add {
+      background: #3b0a70;
+      color: white;
+      border: none;
+      border-radius: .3rem;
+      padding: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .mbb-quick-add:hover {
+      background: #2d0856;
+    }
+
+    .mbb-quick-add svg {
+      width: 20px;
+      height: 20px;
+      fill:#fff;
+    }
+
+    .mbb-quick-add.loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .mbb-slider-dots {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mbb-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      border:2px solid rgb(238 238 238);
+    }
+
+    .mbb-dot.active {
+      background: #222;
+      border:2px solid #222;
+    }
+
+    .mbb-slider-nav {
+      background: white;
+      border:none;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mbb-slider-nav.prev {
+      left: -16px;
+      border-right: 1px solid rgb(238 238 238);
+    }
+
+    .mbb-slider-nav.next {
+      right: -16px;
+      border-left: 1px solid rgb(238 238 238);
+    }
+
+    /* 彩带飘落动画 */
+    .mbb-confetti {
+      position: fixed;
+      width: 10px;
+      height: 30px;
+      top: -50px;
+      z-index: 10000;
+      animation: confetti-fall linear forwards;
+    }
+
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .mbb-confetti-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10000;
+      overflow: hidden;
+    }
+
+    /* 底部结算 */
+    .mbb-cart-footer {
+      padding: 20px;
+      background: white;
+      border-top: 1px solid #eee;
+      box-shadow: 0px -2px 13px 2px rgb(0 0 0 / 5%);
+    }
+
+    .mbb-subtotal {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 18px;
+      letter-spacing:0;
+      font-weight: 600;
+    }
+    .mbb-subtotal-Subtotal {
+      font-family:Londrina Solid;
+      color:#222;
+    }
+    .mbb-subtotal-price {
+      font-family:Poppins;
+      color:#222;
+      font-weight:600;
+    }
+    .mbb-slider-nav-dots {
+        display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top:1px solid rgb(238 238 238);
+    }
+
+    .mbb-shipping-note {
+      font-size: 12px;
+      color: #878787;
+      margin-bottom: 10px;
+      font-family:Poppins;
+      letter-spacing:0;
+    }
+
+    .mbb-shipping-note a {
+      color: #222;
+      text-decoration: underline;
+    }
+
+    .mbb-terms {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color:#878787;
+      font-family:Poppins;
+      letter-spacing:0;
+    }
+
+    .mbb-terms input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      margin:0;
+    }
+
+    .mbb-btn {
+      width: 100%;
+      height: 37px;
+      border-radius: 4px;
+      font-weight: 500;
+      margin-top: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family:Poppins;
+    }
+
+    .mbb-btn.primary {
+      background:rgb(255 154 16);
+      color: #fff;
+    }
+    .mbb-btn-signin {
+      font-size:14px;
+      font-family:Poppins;
+      font-weight:500;
+      letter-spacing:0;
+      text-transform: none;
+    }
+
+    .mbb-btn.dark {
+      background: #222;
+      color: #fff;
+    }
+
+    .mbb-payment-methods {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .mbb-payment-methods img {
+      height: 25px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* 禁止背景滚动 */
+    body.mbb-no-scroll {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+    }
+
+    /* =========================
+       Login
+    ========================= */
+    .mbb-login-form input {
+      width: 100%;
+      height: 50px;
+      margin-bottom: 12px;
+      padding: 0 14px;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+    }
+
+    /* =========================
+       Search Drawer
+    ========================= */
+    .mbb-search-header {
+      padding: 10px 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .mbb-search-title {
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Londrina Solid', sans-serif;
+      letter-spacing: 0;
+      margin: 0;
+      text-align: left;
+      color:#222;
+    }
+
+    .mbb-search-form {
+      padding: 20px;
+          border-bottom: 1px solid #87878724;
+    }
+
+    .mbb-category-select {
+      width: 100%;
+      height: 40px;
+      padding: 0 20px;
+      border: 1px solid #22222220;
+      border-radius: 28px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 16px;
+      background: white;
+      appearance: none;
+      background-image: url("<svg t="1770171802060" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4070" width="200" height="200"><path d="M540.672 761.344a26.112 26.112 0 0 1-18.944-8.704L176.128 368.64a25.6 25.6 0 1 1 37.888-34.304l326.656 363.008 326.656-363.008a25.6 25.6 0 0 1 37.888 34.304l-345.6 384a26.112 26.112 0 0 1-18.944 8.704z" fill="" p-id="4071"></path></svg>");
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      cursor: pointer;
+    }
+
+    .mbb-search-input-wrapper {
+      position: relative;
+    }
+
+    .mbb-search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 50px 0 20px;
+      border: 1px solid #22222220;
+      border-radius: 28px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .mbb-search-input:focus {
+      outline: none;
+    }
+
+    .mbb-search-submit {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mbb-search-submit svg {
+  width: 16px;
+      height: 16px;
+      stroke: #878787;
+      stroke-width: 1;
+    }
+
+    .mbb-search-results {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .mbb-inspiration-title {
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Londrina Solid', sans-serif;
+      padding: 12px 20px ;
+      letter-spacing: 0;
+      color:#222222;
+      margin:0;
+      border: 1px solid #22222220;
+      box-shadow: 0px 3px 9px 1px #e3e3e3;
+    }
+
+    .mbb-product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding:20px;
+    }
+
+    .mbb-product-card {
+      display: flex;
+      gap: 10px;
+      text-decoration: none;
+      color: #222;
+      transition: transform 0.2s;
+    }
+
+    .mbb-product-card:active {
+      transform: scale(0.98);
+    }
+
+    .mbb-product-image {
+      width: 80px;
+      height: 87px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .mbb-product-details {
+      flex: 1;
+    }
+
+    .mbb-product-name {
+      font-size: 14px;
+      font-weight: 400;
+      font-family: 'Poppins', sans-serif;
+      margin: 0 0 4px 0;
+      line-height: 21px;
+      color:#222;
+    }
+
+    .mbb-product-price {
+      font-size: 14px;
+      font-weight: 400;
+      font-family: 'Poppins', sans-serif;
+      color: #898989;
+      line-height:21px;
+    }
+
+    .mbb-product-price.sale {
+      color: rgb(236 1 1);
+    }
+
+    .mbb-product-compare-price {
+      font-size: 14px;
+      color: #999;
+      text-decoration: line-through;
+    }
+</style>
+
+<!-- 遮罩 -->
+<div class="mbb-overlay" data-overlay></div>
+
+<!-- 彩带飘落容器 -->
+<div class="mbb-confetti-container" id="mbb-confetti-container"></div>
+
+<!-- CART DRAWER -->
+<div class="mbb-drawer" id="mbb-cart">
+  <div class="mbb-drawer-header">
+    <span>Your cart</span>
+    <button data-close>✕</button>
+  </div>
+
+  <!-- 免费配送进度条 -->
+  <div class="mbb-free-shipping">
+    <div class="mbb-free-shipping-text"><strong>Congratulations!</strong> You've got free shipping!</div>
+    <div class="mbb-progress-bar">
+      <div class="mbb-progress-fill">
+        <div class="mbb-progress-icon">
+          <svg
+            class="hdt-free-shipping-bar-icon hdt-absolute hdt-top-0 hdt-right-0 hdt-block"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 640 512"
+            width="22"
+          >
+            <path class="hdt-ship-primary" d="M64 48C64 21.49 85.49 0 112 0H368C394.5 0 416 21.49 416 48V96H466.7C483.7 96 499.1 102.7 512 114.7L589.3 192C601.3 204 608 220.3 608 237.3V352C625.7 352 640 366.3 640 384C640 401.7 625.7 416 608 416H574.9C567.1 361.7 520.4 320 464 320C407.6 320 360.9 361.7 353.1 416H286.9C279.1 361.7 232.4 320 176 320C127.9 320 86.84 350.4 70.99 392.1C66.56 385.7 64 377.1 64 368V256H208C216.8 256 224 248.8 224 240C224 231.2 216.8 224 208 224H64V192H240C248.8 192 256 184.8 256 176C256 167.2 248.8 160 240 160H64V128H272C280.8 128 288 120.8 288 112C288 103.2 280.8 96 272 96H64L64 48zM544 256V237.3L466.7 160H416V256H544z"></path><path class="hdt-ship-secondary" d="M272 128H16C7.164 128 0 120.8 0 112C0 103.2 7.164 96 16 96H272C280.8 96 288 103.2 288 112C288 120.8 280.8 128 272 128zM240 160C248.8 160 256 167.2 256 176C256 184.8 248.8 192 240 192H48C39.16 192 32 184.8 32 176C32 167.2 39.16 160 48 160H240zM208 224C216.8 224 224 231.2 224 240C224 248.8 216.8 256 208 256H16C7.164 256 0 248.8 0 240C0 231.2 7.164 224 16 224H208zM256 432C256 476.2 220.2 512 176 512C131.8 512 96 476.2 96 432C96 387.8 131.8 352 176 352C220.2 352 256 387.8 256 432zM544 432C544 476.2 508.2 512 464 512C419.8 512 384 476.2 384 432C384 387.8 419.8 352 464 352C508.2 352 544 387.8 544 432z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mbb-cart-body">
+    <!-- 购物车商品列表 -->
+    <div class="mbb-cart-items">
+      {% if cart.item_count > 0 %}
+        {% for item in cart.items %}
+          <div class="mbb-cart-item">
+            <img
+              src="{{ item.image | image_url: width: 200 }}"
+              alt="{{ item.title }}"
+              class="mbb-cart-item-image"
+              width="100"
+              height="100"
+            >
+            <div class="mbb-cart-item-details">
+              <div class="mbb-cart-item-title">{{ item.product.title }}</div>
+              <div class="mbb-cart-item-price">{{ item.final_price | money }}</div>
+              <div class="mbb-cart-item-controls">
+                <div class="mbb-quantity-control">
+                  <button
+                    class="mbb-quantity-btn mbb-qty-decrease"
+                    data-qty-minus
+                    data-item-key="{{ item.key }}"
+                    data-current-qty="{{ item.quantity }}"
+                  >
+                    {% if item.quantity > 1 %}
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                      </svg>
+                    {% else %}
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      </svg>
+                    {% endif %}
+                  </button>
+                  <span class="mbb-quantity-value" data-item-key="{{ item.key }}">{{ item.quantity }}</span>
+                  <button class="mbb-quantity-btn" data-qty-plus data-item-key="{{ item.key }}">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </button>
+                </div>
+                <button class="mbb-delete-btn" data-remove-item data-item-key="{{ item.key }}">
+                  <svg
+                    t="1770107320013"
+                    class="icon"
+                    viewBox="0 0 1024 1024"
+                    version="1.1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    p-id="3107"
+                    width="200"
+                    height="200"
+                  >
+                    <path d="M384 298.666667v-8.533334c0-21.333333 4.266667-34.133333 8.533333-42.666666 4.266667-8.533333 12.8-17.066667 25.6-25.6 8.533333-4.266667 21.333333-8.533333 42.666667-8.533334h102.4c21.333333 0 34.133333 4.266667 42.666667 8.533334 8.533333 4.266667 17.066667 12.8 25.6 25.6 4.266667 8.533333 8.533333 21.333333 8.533333 42.666666V298.666667h149.333333c12.8 0 21.333333 8.533333 21.333334 21.333333s-8.533333 21.333333-21.333334 21.333333h-554.666666c-12.8 0-21.333333-8.533333-21.333334-21.333333s8.533333-21.333333 21.333334-21.333333H384z m42.666667 0h170.666666v-8.533334c0-12.8 0-17.066667-4.266666-21.333333 0-4.266667-4.266667-4.266667-8.533334-8.533333 0-4.266667-8.533333-4.266667-21.333333-4.266667h-102.4c-12.8 0-17.066667 0-21.333333 4.266667-4.266667 0-4.266667 4.266667-8.533334 8.533333-4.266667 0-4.266667 8.533333-4.266666 21.333333V298.666667zM341.333333 405.333333V682.666667c0 34.133333 0 46.933333 4.266667 55.466666 4.266667 8.533333 8.533333 12.8 12.8 17.066667 12.8 12.8 21.333333 12.8 51.2 12.8h209.066667c29.866667 0 38.4 0 46.933333-8.533333 8.533333-4.266667 12.8-8.533333 12.8-17.066667 4.266667-12.8 4.266667-21.333333 4.266667-59.733333V405.333333c0-12.8 8.533333-21.333333 21.333333-21.333333s21.333333 8.533333 21.333333 21.333333v285.866667c0 42.666667-4.266667 55.466667-12.8 72.533333-8.533333 17.066667-17.066667 25.6-34.133333 34.133334-12.8 8.533333-25.6 12.8-64 12.8H409.6c-38.4 0-51.2-4.266667-64-12.8s-25.6-21.333333-34.133333-34.133334c-8.533333-17.066667-12.8-34.133333-12.8-72.533333V405.333333c0-12.8 8.533333-21.333333 21.333333-21.333333s21.333333 8.533333 21.333333 21.333333z m106.666667 21.333334c12.8 0 21.333333 8.533333 21.333333 21.333333v213.333333c0 12.8-8.533333 21.333333-21.333333 21.333334s-21.333333-8.533333-21.333333-21.333334v-213.333333c0-12.8 8.533333-21.333333 21.333333-21.333333z m128 0c12.8 0 21.333333 8.533333 21.333333 21.333333v213.333333c0 12.8-8.533333 21.333333-21.333333 21.333334s-21.333333-8.533333-21.333333-21.333334v-213.333333c0-12.8 8.533333-21.333333 21.333333-21.333333z" p-id="3108"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p style="text-align:center;padding:40px 0;color:#999">Cart is empty</p>
+      {% endif %}
+    </div>
+
+    <!-- 功能按钮 -->
+    <div class="mbb-cart-actions">
+      <button class="mbb-action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="currentColor">
+          <path d="M 16 3 C 14.742188 3 13.847656 3.890625 13.40625 5 L 6 5 L 6 28 L 26 28 L 26 5 L 18.59375 5 C 18.152344 3.890625 17.257813 3 16 3 Z M 16 5 C 16.554688 5 17 5.445313 17 6 L 17 7 L 20 7 L 20 9 L 12 9 L 12 7 L 15 7 L 15 6 C 15 5.445313 15.445313 5 16 5 Z M 8 7 L 10 7 L 10 11 L 22 11 L 22 7 L 24 7 L 24 26 L 8 26 Z"></path>
+        </svg>
+      </button>
+      <button class="mbb-action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+          <path d="M 12 5 C 10.355469 5 9 6.355469 9 8 C 9 8.351563 9.074219 8.683594 9.1875 9 L 4 9 L 4 15 L 5 15 L 5 28 L 27 28 L 27 15 L 28 15 L 28 9 L 22.8125 9 C 22.925781 8.683594 23 8.351563 23 8 C 23 6.355469 21.644531 5 20 5 C 18.25 5 17.0625 6.328125 16.28125 7.4375 C 16.175781 7.585938 16.09375 7.730469 16 7.875 C 15.90625 7.730469 15.824219 7.585938 15.71875 7.4375 C 14.9375 6.328125 13.75 5 12 5 Z M 12 7 C 12.625 7 13.4375 7.671875 14.0625 8.5625 C 14.214844 8.78125 14.191406 8.792969 14.3125 9 L 12 9 C 11.433594 9 11 8.566406 11 8 C 11 7.433594 11.433594 7 12 7 Z M 20 7 C 20.566406 7 21 7.433594 21 8 C 21 8.566406 20.566406 9 20 9 L 17.6875 9 C 17.808594 8.792969 17.785156 8.78125 17.9375 8.5625 C 18.5625 7.671875 19.375 7 20 7 Z M 6 11 L 26 11 L 26 13 L 17 13 L 17 12 L 15 12 L 15 13 L 6 13 Z M 7 15 L 25 15 L 25 26 L 17 26 L 17 16 L 15 16 L 15 26 L 7 26 Z"></path>
+        </svg>
+      </button>
+      <button class="mbb-action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+          <path d="M 1 4 L 1 25 L 4.15625 25 C 4.601563 26.71875 6.148438 28 8 28 C 9.851563 28 11.398438 26.71875 11.84375 25 L 20.15625 25 C 20.601563 26.71875 22.148438 28 24 28 C 25.851563 28 27.398438 26.71875 27.84375 25 L 31 25 L 31 14.59375 L 30.71875 14.28125 L 24.71875 8.28125 L 24.40625 8 L 19 8 L 19 4 Z M 3 6 L 17 6 L 17 23 L 11.84375 23 C 11.398438 21.28125 9.851563 20 8 20 C 6.148438 20 4.601563 21.28125 4.15625 23 L 3 23 Z M 19 10 L 23.5625 10 L 29 15.4375 L 29 23 L 27.84375 23 C 27.398438 21.28125 25.851563 20 24 20 C 22.148438 20 20.601563 21.28125 20.15625 23 L 19 23 Z M 8 22 C 9.117188 22 10 22.882813 10 24 C 10 25.117188 9.117188 26 8 26 C 6.882813 26 6 25.117188 6 24 C 6 22.882813 6.882813 22 8 22 Z M 24 22 C 25.117188 22 26 22.882813 26 24 C 26 25.117188 25.117188 26 24 26 C 22.882813 26 22 25.117188 22 24 C 22 22.882813 22.882813 22 24 22 Z"></path>
+        </svg>
+      </button>
+      <button class="mbb-action-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+          <path d="M 16 5 L 15.6875 5.28125 L 4.28125 16.8125 L 3.59375 17.5 L 4.28125 18.21875 L 13.78125 27.71875 L 14.5 28.40625 L 15.1875 27.71875 L 26.71875 16.3125 L 27 16 L 27 5 Z M 16.84375 7 L 25 7 L 25 15.15625 L 14.5 25.59375 L 6.40625 17.5 Z M 22 9 C 21.449219 9 21 9.449219 21 10 C 21 10.550781 21.449219 11 22 11 C 22.550781 11 23 10.550781 23 10 C 23 9.449219 22.550781 9 22 9 Z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 推荐商品 -->
+    <div class="mbb-also-bought">
+      <h3 class="mbb-also-bought-title">{{ section.settings.recommended_title | default: 'Customers also bought' }}</h3>
+      <div class="mbb-also-bought-slider">
+        {% assign recommended_products = '' | split: ',' %}
+
+        {% comment %} 收集所有推荐商品 {% endcomment %}
+        {% if section.settings.product_1 != blank %}
+          {% assign product_1 = all_products[section.settings.product_1] %}
+          {% assign recommended_products = recommended_products | concat: product_1 | compact %}
+        {% endif %}
+        {% if section.settings.product_2 != blank %}
+          {% assign product_2 = all_products[section.settings.product_2] %}
+          {% assign recommended_products = recommended_products | push: product_2 %}
+        {% endif %}
+        {% if section.settings.product_3 != blank %}
+          {% assign product_3 = all_products[section.settings.product_3] %}
+          {% assign recommended_products = recommended_products | push: product_3 %}
+        {% endif %}
+        {% if section.settings.product_4 != blank %}
+          {% assign product_4 = all_products[section.settings.product_4] %}
+          {% assign recommended_products = recommended_products | push: product_4 %}
+        {% endif %}
+        {% if section.settings.product_5 != blank %}
+          {% assign product_5 = all_products[section.settings.product_5] %}
+          {% assign recommended_products = recommended_products | push: product_5 %}
+        {% endif %}
+
+        {% assign has_products = false %}
+        {% if section.settings.product_1 != blank
+          or section.settings.product_2 != blank
+          or section.settings.product_3 != blank
+          or section.settings.product_4 != blank
+          or section.settings.product_5 != blank
+        %}
+          {% assign has_products = true %}
+        {% endif %}
+
+        {% if has_products %}
+          {% assign slide_index = 0 %}
+
+          {% if section.settings.product_1 != blank %}
+            {% assign product = all_products[section.settings.product_1] %}
+            {% if product %}
+              {% assign slide_index = slide_index | plus: 1 %}
+              <div
+                class="mbb-also-bought-item"
+                style="{% if slide_index > 1 %}display:none;{% endif %}"
+                data-slide="{{ slide_index }}"
+              >
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 160 }}"
+                    alt="{{ product.title }}"
+                    class="mbb-also-bought-image"
+                    width="80"
+                    height="80"
+                  >
+                {% endif %}
+                <div class="mbb-also-bought-info">
+                  <div class="mbb-also-bought-name">{{ product.title | truncate: 20 }}</div>
+                  <div class="mbb-also-bought-price">{{ product.price | money }}</div>
+                </div>
+                <button class="mbb-quick-add" data-product-id="{{ product.variants.first.id }}" title="Add to cart">
+                  <svg
+                    t="1770100332914"
+                    class="icon"
+                    viewBox="0 0 1024 1024"
+                    version="1.1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    p-id="1611"
+                    width="200"
+                    height="200"
+                  >
+                    <path d="M515.2 224c-307.2 0-492.8 313.6-492.8 313.6s214.4 304 492.8 304 492.8-304 492.8-304S822.4 224 515.2 224zM832 652.8c-102.4 86.4-211.2 140.8-320 140.8s-217.6-51.2-320-140.8c-35.2-32-70.4-64-99.2-99.2-6.4-6.4-9.6-12.8-16-19.2 3.2-6.4 9.6-12.8 12.8-19.2 25.6-35.2 57.6-70.4 92.8-102.4 99.2-89.6 208-144 329.6-144s230.4 54.4 329.6 144c35.2 32 64 67.2 92.8 102.4 3.2 6.4 9.6 12.8 12.8 19.2-3.2 6.4-9.6 12.8-16 19.2C902.4 585.6 870.4 620.8 832 652.8z" p-id="1612"></path><path d="M512 345.6c-96 0-169.6 76.8-169.6 169.6 0 96 76.8 169.6 169.6 169.6 96 0 169.6-76.8 169.6-169.6C681.6 422.4 604.8 345.6 512 345.6zM512 640c-67.2 0-121.6-54.4-121.6-121.6 0-67.2 54.4-121.6 121.6-121.6 67.2 0 121.6 54.4 121.6 121.6C633.6 582.4 579.2 640 512 640z" p-id="1613"></path>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if section.settings.product_2 != blank %}
+            {% assign product = all_products[section.settings.product_2] %}
+            {% if product %}
+              {% assign slide_index = slide_index | plus: 1 %}
+              <div class="mbb-also-bought-item" style="display:none;" data-slide="{{ slide_index }}">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 160 }}"
+                    alt="{{ product.title }}"
+                    class="mbb-also-bought-image"
+                    width="80"
+                    height="80"
+                  >
+                {% endif %}
+                <div class="mbb-also-bought-info">
+                  <div class="mbb-also-bought-name">{{ product.title | truncate: 20 }}</div>
+                  <div class="mbb-also-bought-price">{{ product.price | money }}</div>
+                </div>
+                <button class="mbb-quick-add" data-product-id="{{ product.variants.first.id }}" title="Add to cart">
+                  <svg
+                    t="1770100332914"
+                    class="icon"
+                    viewBox="0 0 1024 1024"
+                    version="1.1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    p-id="1611"
+                    width="200"
+                    height="200"
+                  >
+                    <path d="M515.2 224c-307.2 0-492.8 313.6-492.8 313.6s214.4 304 492.8 304 492.8-304 492.8-304S822.4 224 515.2 224zM832 652.8c-102.4 86.4-211.2 140.8-320 140.8s-217.6-51.2-320-140.8c-35.2-32-70.4-64-99.2-99.2-6.4-6.4-9.6-12.8-16-19.2 3.2-6.4 9.6-12.8 12.8-19.2 25.6-35.2 57.6-70.4 92.8-102.4 99.2-89.6 208-144 329.6-144s230.4 54.4 329.6 144c35.2 32 64 67.2 92.8 102.4 3.2 6.4 9.6 12.8 12.8 19.2-3.2 6.4-9.6 12.8-16 19.2C902.4 585.6 870.4 620.8 832 652.8z" p-id="1612"></path><path d="M512 345.6c-96 0-169.6 76.8-169.6 169.6 0 96 76.8 169.6 169.6 169.6 96 0 169.6-76.8 169.6-169.6C681.6 422.4 604.8 345.6 512 345.6zM512 640c-67.2 0-121.6-54.4-121.6-121.6 0-67.2 54.4-121.6 121.6-121.6 67.2 0 121.6 54.4 121.6 121.6C633.6 582.4 579.2 640 512 640z" p-id="1613"></path>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if section.settings.product_3 != blank %}
+            {% assign product = all_products[section.settings.product_3] %}
+            {% if product %}
+              {% assign slide_index = slide_index | plus: 1 %}
+              <div class="mbb-also-bought-item" style="display:none;" data-slide="{{ slide_index }}">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 160 }}"
+                    alt="{{ product.title }}"
+                    class="mbb-also-bought-image"
+                    width="80"
+                    height="80"
+                  >
+                {% endif %}
+                <div class="mbb-also-bought-info">
+                  <div class="mbb-also-bought-name">{{ product.title | truncate: 20 }}</div>
+                  <div class="mbb-also-bought-price">{{ product.price | money }}</div>
+                </div>
+                <button class="mbb-quick-add" data-product-id="{{ product.variants.first.id }}" title="Add to cart">
+                  <svg
+                    t="1770100332914"
+                    class="icon"
+                    viewBox="0 0 1024 1024"
+                    version="1.1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    p-id="1611"
+                    width="200"
+                    height="200"
+                  >
+                    <path d="M515.2 224c-307.2 0-492.8 313.6-492.8 313.6s214.4 304 492.8 304 492.8-304 492.8-304S822.4 224 515.2 224zM832 652.8c-102.4 86.4-211.2 140.8-320 140.8s-217.6-51.2-320-140.8c-35.2-32-70.4-64-99.2-99.2-6.4-6.4-9.6-12.8-16-19.2 3.2-6.4 9.6-12.8 12.8-19.2 25.6-35.2 57.6-70.4 92.8-102.4 99.2-89.6 208-144 329.6-144s230.4 54.4 329.6 144c35.2 32 64 67.2 92.8 102.4 3.2 6.4 9.6 12.8 12.8 19.2-3.2 6.4-9.6 12.8-16 19.2C902.4 585.6 870.4 620.8 832 652.8z" p-id="1612"></path><path d="M512 345.6c-96 0-169.6 76.8-169.6 169.6 0 96 76.8 169.6 169.6 169.6 96 0 169.6-76.8 169.6-169.6C681.6 422.4 604.8 345.6 512 345.6zM512 640c-67.2 0-121.6-54.4-121.6-121.6 0-67.2 54.4-121.6 121.6-121.6 67.2 0 121.6 54.4 121.6 121.6C633.6 582.4 579.2 640 512 640z" p-id="1613"></path>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if section.settings.product_4 != blank %}
+            {% assign product = all_products[section.settings.product_4] %}
+            {% if product %}
+              {% assign slide_index = slide_index | plus: 1 %}
+              <div class="mbb-also-bought-item" style="display:none;" data-slide="{{ slide_index }}">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 160 }}"
+                    alt="{{ product.title }}"
+                    class="mbb-also-bought-image"
+                    width="80"
+                    height="80"
+                  >
+                {% endif %}
+                <div class="mbb-also-bought-info">
+                  <div class="mbb-also-bought-name">{{ product.title | truncate: 20 }}</div>
+                  <div class="mbb-also-bought-price">{{ product.price | money }}</div>
+                </div>
+                <button class="mbb-quick-add" data-product-id="{{ product.variants.first.id }}" title="Add to cart">
+                  <svg
+                    t="1770100332914"
+                    class="icon"
+                    viewBox="0 0 1024 1024"
+                    version="1.1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    p-id="1611"
+                    width="200"
+                    height="200"
+                  >
+                    <path d="M515.2 224c-307.2 0-492.8 313.6-492.8 313.6s214.4 304 492.8 304 492.8-304 492.8-304S822.4 224 515.2 224zM832 652.8c-102.4 86.4-211.2 140.8-320 140.8s-217.6-51.2-320-140.8c-35.2-32-70.4-64-99.2-99.2-6.4-6.4-9.6-12.8-16-19.2 3.2-6.4 9.6-12.8 12.8-19.2 25.6-35.2 57.6-70.4 92.8-102.4 99.2-89.6 208-144 329.6-144s230.4 54.4 329.6 144c35.2 32 64 67.2 92.8 102.4 3.2 6.4 9.6 12.8 12.8 19.2-3.2 6.4-9.6 12.8-16 19.2C902.4 585.6 870.4 620.8 832 652.8z" p-id="1612"></path><path d="M512 345.6c-96 0-169.6 76.8-169.6 169.6 0 96 76.8 169.6 169.6 169.6 96 0 169.6-76.8 169.6-169.6C681.6 422.4 604.8 345.6 512 345.6zM512 640c-67.2 0-121.6-54.4-121.6-121.6 0-67.2 54.4-121.6 121.6-121.6 67.2 0 121.6 54.4 121.6 121.6C633.6 582.4 579.2 640 512 640z" p-id="1613"></path>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if section.settings.product_5 != blank %}
+            {% assign product = all_products[section.settings.product_5] %}
+            {% if product %}
+              {% assign slide_index = slide_index | plus: 1 %}
+              <div class="mbb-also-bought-item" style="display:none;" data-slide="{{ slide_index }}">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 160 }}"
+                    alt="{{ product.title }}"
+                    class="mbb-also-bought-image"
+                    width="80"
+                    height="80"
+                  >
+                {% endif %}
+                <div class="mbb-also-bought-info">
+                  <div class="mbb-also-bought-name">{{ product.title | truncate: 20 }}</div>
+                  <div class="mbb-also-bought-price">{{ product.price | money }}</div>
+                </div>
+                <button class="mbb-quick-add" data-product-id="{{ product.variants.first.id }}" title="Add to cart">
+                  <svg
+                    t="1770100332914"
+                    class="icon"
+                    viewBox="0 0 1024 1024"
+                    version="1.1"
+                    xmlns="http://www.w3.org/2000/svg"
+                    p-id="1611"
+                    width="200"
+                    height="200"
+                  >
+                    <path d="M515.2 224c-307.2 0-492.8 313.6-492.8 313.6s214.4 304 492.8 304 492.8-304 492.8-304S822.4 224 515.2 224zM832 652.8c-102.4 86.4-211.2 140.8-320 140.8s-217.6-51.2-320-140.8c-35.2-32-70.4-64-99.2-99.2-6.4-6.4-9.6-12.8-16-19.2 3.2-6.4 9.6-12.8 12.8-19.2 25.6-35.2 57.6-70.4 92.8-102.4 99.2-89.6 208-144 329.6-144s230.4 54.4 329.6 144c35.2 32 64 67.2 92.8 102.4 3.2 6.4 9.6 12.8 12.8 19.2-3.2 6.4-9.6 12.8-16 19.2C902.4 585.6 870.4 620.8 832 652.8z" p-id="1612"></path><path d="M512 345.6c-96 0-169.6 76.8-169.6 169.6 0 96 76.8 169.6 169.6 169.6 96 0 169.6-76.8 169.6-169.6C681.6 422.4 604.8 345.6 512 345.6zM512 640c-67.2 0-121.6-54.4-121.6-121.6 0-67.2 54.4-121.6 121.6-121.6 67.2 0 121.6 54.4 121.6 121.6C633.6 582.4 579.2 640 512 640z" p-id="1613"></path>
+                  </svg>
+                </button>
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if slide_index > 1 %}
+            <div class="mbb-slider-nav-dots">
+              <button class="mbb-slider-nav prev" data-slide-prev>
+                <svg class="hdt-slider__button-icon" width="14" height="14" viewBox="0 0 100 100" fill="currentcolor">
+                  <path d="M 10,50 L 60,100 L 65,95 L 20,50  L 65,5 L 60,0 Z"></path>
+                </svg>
+              </button>
+              <div class="mbb-slider-dots">
+                {% for i in (1..slide_index) %}
+                  <span class="mbb-dot {% if i == 1 %}active{% endif %}" data-slide-to="{{ i }}"></span>
+                {% endfor %}
+              </div>
+              <button class="mbb-slider-nav next" data-slide-next>
+                <svg class="hdt-slider__button-icon" width="14" height="14" viewBox="0 0 100 100" fill="currentcolor">
+                  <path d="M 10,50 L 60,100 L 65,95 L 20,50  L 65,5 L 60,0 Z" class="arrow" transform="translate(100, 100) rotate(180) "></path>
+                </svg>
+              </button>
+            </div>
+          {% endif %}
+        {% else %}
+          <div class="mbb-also-bought-item">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0000/0000/products/sample.jpg"
+              alt="Product"
+              class="mbb-also-bought-image"
+              width="80"
+              height="80"
+            >
+            <div class="mbb-also-bought-info">
+              <div class="mbb-also-bought-name">No products selected</div>
+              <div class="mbb-also-bought-price">Please select products in theme settings</div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="mbb-cart-footer">
+    <div class="mbb-subtotal">
+      <span class="mbb-subtotal-Subtotal">Subtotal</span>
+      <span class="mbb-subtotal-price">{{ cart.total_price | money }} USD</span>
+    </div>
+
+    <div class="mbb-shipping-note">Taxes and <a href="#">shipping</a> calculated at checkout</div>
+
+    <label class="mbb-terms">
+      <input type="checkbox" id="agree-terms">
+      <span>I agree with the terms and conditions</span>
+    </label>
+
+    <a href="{{ routes.cart_url }}" class="mbb-btn primary">VIEW CART</a>
+    <a href="/checkout" class="mbb-btn dark">CHECK OUT</a>
+
+    <div class="mbb-payment-methods">
+      {% if section.settings.payment_icon_1 != blank %}
+        <img src="{{ section.settings.payment_icon_1 | image_url: width: 76 }}" alt="Payment method" loading="lazy">
+      {% endif %}
+      {% if section.settings.payment_icon_2 != blank %}
+        <img src="{{ section.settings.payment_icon_2 | image_url: width: 76 }}" alt="Payment method" loading="lazy">
+      {% endif %}
+      {% if section.settings.payment_icon_3 != blank %}
+        <img src="{{ section.settings.payment_icon_3 | image_url: width: 76 }}" alt="Payment method" loading="lazy">
+      {% endif %}
+      {% if section.settings.payment_icon_4 != blank %}
+        <img src="{{ section.settings.payment_icon_4 | image_url: width: 76 }}" alt="Payment method" loading="lazy">
+      {% endif %}
+      {% if section.settings.payment_icon_5 != blank %}
+        <img src="{{ section.settings.payment_icon_5 | image_url: width: 76 }}" alt="Payment method" loading="lazy">
+      {% endif %}
+      {% if section.settings.payment_icon_6 != blank %}
+        <img src="{{ section.settings.payment_icon_6 | image_url: width: 76 }}" alt="Payment method" loading="lazy">
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN DRAWER -->
+<div class="mbb-drawer" id="mbb-account">
+  <div class="mbb-drawer-header">
+    <span>LOG IN</span>
+    <button data-close>✕</button>
+  </div>
+
+  <div style="padding:24px">
+    <form method="post" action="/account/login" class="mbb-login-form">
+      <input type="email" name="customer[email]" placeholder="Email *" required>
+      <input type="password" name="customer[password]" placeholder="Password *" required>
+      <div style="margin-top:10px;text-align:left;color:#878787;font-size:14px;">
+        <a href="/account/register" style="color:#878787;font-family:Poppins;font-weight:400;letter-spacing:0;"
+          >Forgot your password?</a
+        >
+      </div>
+      <button class="mbb-btn primary mbb-btn-signin">Sign in</button>
+    </form>
+    <div style="margin-top:10px;text-align:left;color:#878787;font-size:14px;">
+      <a href="/account/register" style="color:#878787;font-family:Poppins;font-weight:400;letter-spacing:0;"
+        >Create your account</a
+      >
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH DRAWER -->
+<div class="mbb-drawer" id="mbb-search">
+  <div class="mbb-drawer-header mbb-search-header">
+    <h2 class="mbb-search-title">SEARCH OUR SITE</h2>
+    <button data-close>✕</button>
+  </div>
+
+  <div class="mbb-search-form">
+    <select class="mbb-category-select">
+      <option value="">All Categories</option>
+      {% for collection in collections %}
+        <option value="{{ collection.handle }}">{{ collection.title }}</option>
+      {% endfor %}
+    </select>
+
+    <div class="mbb-search-input-wrapper">
+      <input type="text" class="mbb-search-input" placeholder="" id="mbb-search-input">
+      <button type="submit" class="mbb-search-submit">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mbb-search-results">
+    <h3 class="mbb-inspiration-title">Need some inspiration?</h3>
+    <div class="mbb-product-grid">
+      {% assign featured_products = collections.all.products | limit: 8 %}
+      {% for product in featured_products %}
+        <a href="{{ product.url }}" class="mbb-product-card">
+          {% if product.featured_image %}
+            <img
+              src="{{ product.featured_image | image_url: width: 200 }}"
+              alt="{{ product.title }}"
+              class="mbb-product-image"
+              width="100"
+              height="100"
+            >
+          {% endif %}
+          <div class="mbb-product-details">
+            <h4 class="mbb-product-name">{{ product.title }}</h4>
+            <div class="mbb-product-price {% if product.compare_at_price > product.price %}sale{% endif %}">
+              {% if product.compare_at_price > product.price %}
+                <span class="mbb-product-compare-price">{{ product.compare_at_price | money }}</span>
+              {% endif %}
+              {{ product.price | money }}
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- 底部栏 -->
+<div class="mbb">
+  <a href="/collections/all" class="mbb-item">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="feather feather-grid"
+    >
+      <rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect>
+    </svg>
+    Shop
+  </a>
+
+  <div class="mbb-item">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="feather feather-heart"
+    >
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+    Wishlist
+  </div>
+
+  <div class="mbb-item" data-open-cart>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="feather feather-shopping-cart"
+    >
+      <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </svg>
+    Cart
+    {% if cart.item_count > 0 %}
+      <span class="mbb-badge">{{ cart.item_count }}</span>
+    {% endif %}
+  </div>
+
+  <div class="mbb-item" data-open-account>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="feather feather-user"
+    >
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+    </svg>
+    Account
+  </div>
+
+  <div class="mbb-item" data-open-search>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="feather feather-search"
+    >
+      <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    Search
+  </div>
+</div>
+
+<script>
+  const overlay = document.querySelector('[data-overlay]');
+  const cart = document.getElementById('mbb-cart');
+  const account = document.getElementById('mbb-account');
+  const search = document.getElementById('mbb-search');
+
+  // 记录滚动位置
+  let scrollPosition = 0;
+
+  // 禁止背景滚动
+  function disableScroll() {
+    scrollPosition = window.pageYOffset;
+    document.body.classList.add('mbb-no-scroll');
+    document.body.style.top = `-${scrollPosition}px`;
+  }
+
+  // 恢复背景滚动
+  function enableScroll() {
+    document.body.classList.remove('mbb-no-scroll');
+    document.body.style.top = '';
+    window.scrollTo(0, scrollPosition);
+  }
+
+  // 彩带飘落效果
+  function createConfetti() {
+    const container = document.getElementById('mbb-confetti-container');
+    const colors = [
+      '#FF6B6B',
+      '#4ECDC4',
+      '#45B7D1',
+      '#FFA07A',
+      '#98D8C8',
+      '#F7DC6F',
+      '#BB8FCE',
+      '#85C1E2',
+      '#F8B739',
+      '#52C77A',
+      '#FF1744',
+      '#00E676',
+      '#FFD600',
+      '#651FFF',
+      '#FF6E40',
+    ];
+    const confettiCount = 250;
+
+    // 清除之前的彩带
+    container.innerHTML = '';
+
+    for (let i = 0; i < confettiCount; i++) {
+      setTimeout(() => {
+        const confetti = document.createElement('div');
+        confetti.className = 'mbb-confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.width = Math.random() * 8 + 5 + 'px';
+        confetti.style.height = Math.random() * 18 + 12 + 'px';
+        confetti.style.animationDuration = Math.random() * 1.5 + 1.5 + 's';
+        confetti.style.animationDelay = '0s';
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        container.appendChild(confetti);
+
+        // 动画结束后移除元素
+        setTimeout(() => {
+          confetti.remove();
+        }, 3500);
+      }, i * 10);
+    }
+  }
+
+  document.querySelector('[data-open-cart]').onclick = () => {
+    cart.classList.add('active');
+    overlay.classList.add('active');
+    disableScroll();
+    createConfetti();
+  };
+
+  document.querySelector('[data-open-account]').onclick = () => {
+    account.classList.add('active');
+    overlay.classList.add('active');
+    disableScroll();
+  };
+
+  document.querySelector('[data-open-search]').onclick = () => {
+    search.classList.add('active');
+    overlay.classList.add('active');
+    disableScroll();
+  };
+
+  document.querySelectorAll('[data-close]').forEach((btn) => {
+    btn.onclick = closeAll;
+  });
+
+  overlay.onclick = closeAll;
+
+  function closeAll() {
+    cart.classList.remove('active');
+    account.classList.remove('active');
+    search.classList.remove('active');
+    overlay.classList.remove('active');
+    enableScroll();
+    // 清除彩带
+    document.getElementById('mbb-confetti-container').innerHTML = '';
+  }
+
+  // 更新按钮图标
+  function updateMinusButton(btn, quantity) {
+    const isOne = quantity === 1;
+    btn.innerHTML = isOne
+      ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>'
+      : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+  }
+
+  // 购物车数量调整
+  document.querySelectorAll('[data-qty-minus]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      const key = e.currentTarget.dataset.itemKey;
+      const qtyEl = document.querySelector(`.mbb-quantity-value[data-item-key="${key}"]`);
+      const currentQty = parseInt(qtyEl.textContent);
+
+      if (currentQty === 1) {
+        // 删除商品
+        await updateCartItem(key, 0);
+      } else {
+        // 减少数量
+        await updateCartItem(key, currentQty - 1);
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-qty-plus]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      const key = e.currentTarget.dataset.itemKey;
+      const qtyEl = document.querySelector(`.mbb-quantity-value[data-item-key="${key}"]`);
+      const currentQty = parseInt(qtyEl.textContent);
+      await updateCartItem(key, currentQty + 1);
+    });
+  });
+
+  // 删除商品
+  document.querySelectorAll('[data-remove-item]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      const key = e.currentTarget.dataset.itemKey;
+      await updateCartItem(key, 0);
+    });
+  });
+
+  async function updateCartItem(key, quantity) {
+    try {
+      const response = await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id: key, quantity: quantity }),
+      });
+
+      if (response.ok) {
+        const cartData = await response.json();
+
+        if (quantity === 0) {
+          // 删除商品，移除DOM元素
+          const itemEl = document.querySelector(`[data-item-key="${key}"]`).closest('.mbb-cart-item');
+          itemEl.remove();
+
+          // 检查购物车是否为空
+          if (cartData.item_count === 0) {
+            document.querySelector('.mbb-cart-items').innerHTML =
+              '<p style="text-align:center;padding:40px 0;color:#999">Cart is empty</p>';
+          }
+        } else {
+          // 更新数量显示
+          const qtyEl = document.querySelector(`.mbb-quantity-value[data-item-key="${key}"]`);
+          qtyEl.textContent = quantity;
+
+          // 更新减号按钮图标
+          const minusBtn = document.querySelector(`[data-qty-minus][data-item-key="${key}"]`);
+          updateMinusButton(minusBtn, quantity);
+        }
+
+        // 更新总价
+        document.querySelector('.mbb-subtotal span:last-child').textContent =
+          new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cartData.total_price / 100) +
+          ' USD';
+
+        // 更新购物车徽章
+        const badge = document.querySelector('.mbb-badge');
+        if (badge) {
+          if (cartData.item_count > 0) {
+            badge.textContent = cartData.item_count;
+          } else {
+            badge.remove();
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error updating cart:', error);
+    }
+  }
+
+  // 推荐商品轮播
+  let currentSlide = 1;
+  const slides = document.querySelectorAll('.mbb-also-bought-item[data-slide]');
+  const dots = document.querySelectorAll('.mbb-dot[data-slide-to]');
+  const prevBtn = document.querySelector('[data-slide-prev]');
+  const nextBtn = document.querySelector('[data-slide-next]');
+
+  function showSlide(n) {
+    if (slides.length === 0) return;
+
+    if (n > slides.length) currentSlide = 1;
+    if (n < 1) currentSlide = slides.length;
+    else currentSlide = n;
+
+    slides.forEach((slide) => (slide.style.display = 'none'));
+    dots.forEach((dot) => dot.classList.remove('active'));
+
+    if (slides[currentSlide - 1]) {
+      slides[currentSlide - 1].style.display = 'flex';
+    }
+    if (dots[currentSlide - 1]) {
+      dots[currentSlide - 1].classList.add('active');
+    }
+
+    // 更新导航按钮状态（但始终显示）
+    if (prevBtn && nextBtn) {
+      if (currentSlide === 1) {
+        prevBtn.style.opacity = '0.3';
+        prevBtn.style.cursor = 'not-allowed';
+      } else {
+        prevBtn.style.opacity = '1';
+        prevBtn.style.cursor = 'pointer';
+      }
+
+      if (currentSlide === slides.length) {
+        nextBtn.style.opacity = '0.3';
+        nextBtn.style.cursor = 'not-allowed';
+      } else {
+        nextBtn.style.opacity = '1';
+        nextBtn.style.cursor = 'pointer';
+      }
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentSlide > 1) {
+        showSlide(currentSlide - 1);
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (currentSlide < slides.length) {
+        showSlide(currentSlide + 1);
+      }
+    });
+  }
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => showSlide(index + 1));
+  });
+
+  // 快速添加到购物车
+  document.querySelectorAll('.mbb-quick-add').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      const variantId = e.currentTarget.dataset.productId;
+      if (!variantId) return;
+
+      e.currentTarget.classList.add('loading');
+
+      try {
+        const response = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            id: variantId,
+            quantity: 1,
+          }),
+        });
+
+        if (response.ok) {
+          // 刷新购物车抽屉内容
+          location.reload();
+        }
+      } catch (error) {
+        console.error('Error adding to cart:', error);
+      } finally {
+        e.currentTarget.classList.remove('loading');
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Mobile Bottom Bar",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Recommended Products"
+    },
+    {
+      "type": "text",
+      "id": "recommended_title",
+      "label": "Section Title",
+      "default": "Customers also bought"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Recommended Product 1"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Recommended Product 2"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Recommended Product 3"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Recommended Product 4"
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Recommended Product 5"
+    },
+    {
+      "type": "header",
+      "content": "Payment Method Icons"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_1",
+      "label": "Payment Icon 1",
+      "info": "Recommended size: 76x48px"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_2",
+      "label": "Payment Icon 2",
+      "info": "Recommended size: 76x48px"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_3",
+      "label": "Payment Icon 3",
+      "info": "Recommended size: 76x48px"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_4",
+      "label": "Payment Icon 4",
+      "info": "Recommended size: 76x48px"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_5",
+      "label": "Payment Icon 5",
+      "info": "Recommended size: 76x48px"
+    },
+    {
+      "type": "image_picker",
+      "id": "payment_icon_6",
+      "label": "Payment Icon 6",
+      "info": "Recommended size: 76x48px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mobile Bottom Bar"
+    }
+  ]
+}
+{% endschema %}

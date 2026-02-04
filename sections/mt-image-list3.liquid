@@ -1,0 +1,484 @@
+<section id="community-hero-carousel-{{ section.id }}" class="community-hero">
+  <div class="community-hero__inner">
+    <div class="community-hero__header">
+      <h2 class="community-hero__title">{{ section.settings.title }}</h2>
+      <div class="community-hero__meta">
+        <nav class="community-tabs" role="tablist" aria-label="Categories">
+          {% for block in section.blocks %}
+            {% if block.type == 'tab' %}
+              <button
+                class="community-tab{% if forloop.first %} is-active{% endif %}"
+                data-tab-index="{{ forloop.index0 }}"
+                role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-controls="community-slide-wrap-{{ section.id }}">
+                {{ block.settings.tab_label }}
+              </button>
+            {% endif %}
+          {% endfor %}
+        </nav>
+        <a class="community-help" href="{{ section.settings.help_link }}">Help Me Choose &gt;</a>
+      </div>
+    </div>
+
+    <div class="community-carousel" data-section-id="{{ section.id }}">
+      <button class="community-arrow community-arrow--left" aria-label="Previous slide">
+        <span class="community-arrow__inner">‹</span>
+      </button>
+
+      <div class="community-carousel__viewport">
+        <div class="community-carousel__track" id="community-slide-wrap-{{ section.id }}">
+          {% for slide in section.blocks %}
+            {% if slide.type == 'slide' %}
+              <article class="community-slide" data-index="{{ forloop.index0 }}">
+                <div class="community-slide__media">
+                  {% case slide.settings.media_type %}
+                    {% when 'video' %}
+                      {% if slide.settings.video != blank %}
+                        <video 
+                          class="community-slide__video"
+                          {% if slide.settings.video_poster != blank %}poster="{{ slide.settings.video_poster | img_url: '2048x2048' }}"{% endif %}
+                          {% if slide.settings.autoplay %}autoplay{% endif %}
+                          {% if slide.settings.muted %}muted{% endif %}
+                          loop
+                          playsinline>
+                          <source src="{{ slide.settings.video.sources[1].url }}" type="{{ slide.settings.video.sources[1].mime_type }}">
+                          <source src="{{ slide.settings.video.sources[0].url }}" type="{{ slide.settings.video.sources[0].mime_type }}">
+                        </video>
+                      {% endif %}
+                    
+                    {% when 'youtube' %}
+                      {% if slide.settings.youtube_url != blank %}
+                        {% comment %} 支持多种 YouTube URL 格式 {% endcomment %}
+                        {% assign youtube_id = '' %}
+                        {% if slide.settings.youtube_url contains 'youtu.be/' %}
+                          {% assign youtube_id = slide.settings.youtube_url | split: 'youtu.be/' | last | split: '?' | first %}
+                        {% elsif slide.settings.youtube_url contains 'youtube.com/watch?v=' %}
+                          {% assign youtube_id = slide.settings.youtube_url | split: 'v=' | last | split: '&' | first %}
+                        {% elsif slide.settings.youtube_url contains 'youtube.com/embed/' %}
+                          {% assign youtube_id = slide.settings.youtube_url | split: 'embed/' | last | split: '?' | first %}
+                        {% endif %}
+                        
+                        {% if youtube_id != blank and youtube_id != '' %}
+                          <div class="community-slide__video-wrapper">
+                            <iframe 
+                              class="community-slide__iframe"
+                              src="https://www.youtube.com/embed/{{ youtube_id }}?rel=0&showinfo=0&controls=1&modestbranding=1{% if slide.settings.autoplay_youtube %}&autoplay=1&mute=1{% endif %}"
+                              frameborder="0" 
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                              allowfullscreen>
+                            </iframe>
+                          </div>
+                        {% else %}
+                          <div class="community-slide__debug">
+                            <p>YouTube 调试信息：</p>
+                            <p>原始URL: {{ slide.settings.youtube_url }}</p>
+                            <p>提取的ID: {{ youtube_id }}</p>
+                          </div>
+                        {% endif %}
+                      {% endif %}
+                    
+                    {% when 'instagram' %}
+                      {% if slide.settings.instagram_url != blank %}
+                        {% comment %} 支持多种 Instagram URL 格式 {% endcomment %}
+                        {% assign instagram_id = '' %}
+                        {% if slide.settings.instagram_url contains '/p/' %}
+                          {% assign instagram_id = slide.settings.instagram_url | split: '/p/' | last | split: '/' | first | split: '?' | first %}
+                        {% elsif slide.settings.instagram_url contains '/reel/' %}
+                          {% assign instagram_id = slide.settings.instagram_url | split: '/reel/' | last | split: '/' | first | split: '?' | first %}
+                        {% endif %}
+                        
+                        {% if instagram_id != blank and instagram_id != '' %}
+                          <div class="community-slide__video-wrapper community-slide__instagram">
+                            <iframe 
+                              class="community-slide__iframe"
+                              src="https://www.instagram.com/p/{{ instagram_id }}/embed/captioned/"
+                              frameborder="0"
+                              scrolling="no"
+                              allowtransparency="true"
+                              allow="encrypted-media">
+                            </iframe>
+                          </div>
+                        {% endif %}
+                      {% endif %}
+                    
+                    {% else %}
+                      {% comment %} 默认图片类型 {% endcomment %}
+                      {% if slide.settings.image != blank %}
+                        {% if slide.settings.link != blank %}
+                          <a class="community-slide__link" href="{{ slide.settings.link }}">
+                            <div class="community-slide__image" style="background-image: url({{ slide.settings.image | img_url: '2048x2048' }})"></div>
+                          </a>
+                        {% else %}
+                          <div class="community-slide__image" style="background-image: url({{ slide.settings.image | img_url: '2048x2048' }})"></div>
+                        {% endif %}
+                      {% endif %}
+                    {% endcase %}
+                  
+                  {% comment %} 小图标标记 {% endcomment %}
+                  {% if slide.settings.icon_image != blank %}
+                    <img class="community-slide__icon" src="{{ slide.settings.icon_image | img_url: '100x100' }}" alt="">
+                  {% endif %}
+                </div>
+
+                <div class="community-slide__content">
+                  <h3 class="community-slide__heading">{{ slide.settings.title }}</h3>
+                  <p class="community-slide__sub">{{ slide.settings.subtitle }}</p>
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <button class="community-arrow community-arrow--right" aria-label="Next slide">
+        <span class="community-arrow__inner">›</span>
+      </button>
+    </div>
+
+    <div class="community-carousel__dots" aria-hidden="true"></div>
+    
+    <!-- 移动端 help 链接 -->
+    <div class="community-help-mobile">
+      <a class="community-help" href="{{ section.settings.help_link }}">Help Me Choose &gt;</a>
+    </div>
+  </div>
+
+  {{ 'mt-image-list3.css' | asset_url | stylesheet_tag }}
+  
+  <style>
+    #community-hero-carousel-{{ section.id }} {
+      --padding-top-desktop: {{ section.settings.padding_top_desktop | default: 32 }}px;
+      --padding-bottom-desktop: {{ section.settings.padding_bottom_desktop | default: 32 }}px;
+      --padding-left-desktop: {{ section.settings.padding_left_desktop | default: 40 }}px;
+      --padding-right-desktop: {{ section.settings.padding_right_desktop | default: 40 }}px;
+      --padding-top-mobile: {{ section.settings.padding_top_mobile | default: 18 }}px;
+      --padding-bottom-mobile: {{ section.settings.padding_bottom_mobile | default: 18 }}px;
+      --padding-left-mobile: {{ section.settings.padding_left_mobile | default: 18 }}px;
+      --padding-right-mobile: {{ section.settings.padding_right_mobile | default: 18 }}px;
+      --header-alignment: {{ section.settings.header_alignment | default: 'flex-start' }};
+      --slide-width: {{ section.settings.slide_width | default: 78 }}%;
+      --image-border-radius: {{ section.settings.image_border_radius | default: 10 }}px;
+      --show-dots: {% if section.settings.show_dots %}flex{% else %}none{% endif %};
+    }
+  </style>
+
+  <script src="{{ 'mt-image-list3.js' | asset_url }}" defer></script>
+
+  {% schema %}
+  {
+    "name": "Hero Carousel (带 Tab)",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "标题",
+        "default": "Retractable for Every Space"
+      },
+      {
+        "type": "url",
+        "id": "help_link",
+        "label": "Help 链接"
+      },
+      {
+        "type": "select",
+        "id": "header_alignment",
+        "label": "标题区域对齐方式",
+        "options": [
+          {
+            "value": "flex-start",
+            "label": "左对齐"
+          },
+          {
+            "value": "center",
+            "label": "居中对齐"
+          },
+          {
+            "value": "flex-end",
+            "label": "右对齐"
+          }
+        ],
+        "default": "flex-start"
+      },
+      {
+        "type": "range",
+        "id": "slide_width",
+        "min": 60,
+        "max": 95,
+        "step": 1,
+        "unit": "%",
+        "label": "卡片显示宽度",
+        "info": "控制主卡片的宽度，数值越小右侧露出越多",
+        "default": 78
+      },
+      {
+        "type": "checkbox",
+        "id": "show_dots",
+        "label": "显示导航点",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "image_border_radius",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "px",
+        "label": "图片圆角角度",
+        "info": "控制卡片图片的圆角程度",
+        "default": 10
+      },
+      {
+        "type": "header",
+        "content": "桌面端边距设置"
+      },
+      {
+        "type": "range",
+        "id": "padding_top_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "桌面端上边距",
+        "default": 32
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "桌面端下边距",
+        "default": 32
+      },
+      {
+        "type": "range",
+        "id": "padding_left_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "桌面端左边距",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "padding_right_desktop",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "桌面端右边距",
+        "default": 40
+      },
+      {
+        "type": "header",
+        "content": "移动端边距设置"
+      },
+      {
+        "type": "range",
+        "id": "padding_top_mobile",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "label": "移动端上边距",
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom_mobile",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "label": "移动端下边距",
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "padding_left_mobile",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "label": "移动端左边距",
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "padding_right_mobile",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "label": "移动端右边距",
+        "default": 18
+      }
+    ],
+    "blocks": [
+      {
+        "type": "tab",
+        "name": "Tab（导航）",
+        "settings": [
+          {
+            "type": "text",
+            "id": "tab_label",
+            "label": "标签名称",
+            "default": "Garden"
+          }
+        ]
+      },
+      {
+        "type": "slide",
+        "name": "Slide（轮播项）",
+        "settings": [
+          {
+            "type": "select",
+            "id": "media_type",
+            "label": "媒体类型",
+            "options": [
+              {
+                "value": "image",
+                "label": "图片"
+              },
+              {
+                "value": "video",
+                "label": "本地视频"
+              },
+              {
+                "value": "youtube",
+                "label": "YouTube 视频"
+              },
+              {
+                "value": "instagram",
+                "label": "Instagram 视频"
+              }
+            ],
+            "default": "image"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "图片",
+            "info": "媒体类型为'图片'时显示"
+          },
+          {
+            "type": "video",
+            "id": "video",
+            "label": "本地视频",
+            "info": "媒体类型为'本地视频'时显示"
+          },
+          {
+            "type": "url",
+            "id": "youtube_url",
+            "label": "YouTube 视频链接",
+            "info": "支持格式：https://www.youtube.com/watch?v=ID 或 https://youtu.be/ID"
+          },
+          {
+            "type": "url",
+            "id": "instagram_url", 
+            "label": "Instagram 视频链接",
+            "info": "支持格式：https://www.instagram.com/p/POST_ID/ 或 https://www.instagram.com/reel/POST_ID/"
+          },
+          {
+            "type": "image_picker",
+            "id": "video_poster",
+            "label": "视频封面图",
+            "info": "视频的预览图片（可选）"
+          },
+          {
+            "type": "checkbox",
+            "id": "autoplay",
+            "label": "自动播放视频",
+            "default": false,
+            "info": "仅适用于本地视频"
+          },
+          {
+            "type": "checkbox",
+            "id": "muted",
+            "label": "静音播放",
+            "default": true,
+            "info": "仅适用于本地视频"
+          },
+          {
+            "type": "checkbox",
+            "id": "autoplay_youtube",
+            "label": "YouTube 视频自动播放",
+            "default": false,
+            "info": "YouTube 视频将自动播放（静音），但可能受浏览器限制"
+          },
+          {
+            "type": "checkbox",
+            "id": "autoplay_instagram",
+            "label": "Instagram 视频自动播放",
+            "default": false,
+            "info": "Instagram 内容可能不支持自动播放"
+          },
+          {
+            "type": "image_picker",
+            "id": "icon_image",
+            "label": "小图标（可选）"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "图片跳转链接",
+            "info": "点击图片时跳转到此链接（可选）"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "标题",
+            "default": "Blooming Garden Space"
+          },
+          {
+            "type": "text",
+            "id": "subtitle",
+            "label": "副标题",
+            "default": "Simplify watering with innovative garden reels."
+          }
+        ]
+      }
+    ],
+    "max_blocks": 12,
+    "presets": [
+      {
+        "name": "mt-image-list3",
+        "category": "Hero",
+        "blocks": [
+          {
+            "type": "tab",
+            "settings": { "tab_label": "Garage" }
+          },
+          {
+            "type": "tab",
+            "settings": { "tab_label": "Garden" }
+          },
+          {
+            "type": "tab",
+            "settings": { "tab_label": "Desktop" }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "image": "shopify://shop_images/sample-hero-1.jpg",
+              "title": "Blooming Garden Space",
+              "subtitle": "Simplify watering with innovative garden reels."
+            }
+          },
+          {
+            "type": "slide",
+            "settings": {
+              "image": "shopify://shop_images/sample-hero-2.jpg",
+              "title": "Efficient Desktop Setup",
+              "subtitle": "Power your desk with clutter-free solutions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+</section>

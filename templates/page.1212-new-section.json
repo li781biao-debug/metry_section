@@ -1,0 +1,455 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_bestsellers_swiper_EXLTyb": {
+      "type": "mt-bestsellers-swiper",
+      "blocks": {
+        "slide_DnM9gM": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "title": "Seating"
+          }
+        },
+        "slide_rbKgtT": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/1426a94e4c9ed41370b9a5678ba52ae9.jpg",
+            "title": "Seating"
+          }
+        },
+        "slide_qt4rmi": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "title": "Sleeper Sofas"
+          }
+        },
+        "slide_YqEWh3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/1de3c3dbe40776e3976e6e4317cf016c.png",
+            "title": "Dining"
+          }
+        },
+        "slide_UaRyPD": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/4395528ae0fc716b7e4be4435144fa15.jpg",
+            "title": "Bedroom"
+          }
+        },
+        "slide_BadWjQ": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/22e0df2a32da381c3d2a0f921231a70f.jpg",
+            "title": "Seating"
+          }
+        }
+      },
+      "block_order": [
+        "slide_DnM9gM",
+        "slide_rbKgtT",
+        "slide_qt4rmi",
+        "slide_YqEWh3",
+        "slide_UaRyPD",
+        "slide_BadWjQ"
+      ],
+      "name": "mt-bestsellers-swiper",
+      "settings": {
+        "eyebrow_text": "SHOP BY CATEGORY",
+        "heading": "Furniture Designed for modern life at home",
+        "description": "Clever furniture solutions to address everyday problems",
+        "button_text": "Shop Bestsellers",
+        "button_link": "",
+        "text_alignment": "left",
+        "slide_width_desktop": 25,
+        "slide_width_mobile_peek": 48,
+        "slide_gap": 20,
+        "overlay_target_index": 2,
+        "show_progress_mobile": true
+      }
+    },
+    "mt_expand_text_graphic_HeeVQm": {
+      "type": "mt-expand-text-graphic",
+      "blocks": {
+        "card_giBE3c": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "title": "Heat Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_rDcARp": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "title": "Percussive Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_QwwJRr": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/4395528ae0fc716b7e4be4435144fa15.jpg",
+            "title": "Vibration Therapy*",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_gKy4hH": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/1de3c3dbe40776e3976e6e4317cf016c.png",
+            "icon": "shopify://shop_images/BFCM-BannerSplitAlt.webp",
+            "title": "Cold Therapy*",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_QwM8CA": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "title": "Heat Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_KQzzYy": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "title": "Percussive Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_giBE3c",
+        "card_rDcARp",
+        "card_QwwJRr",
+        "card_gKy4hH",
+        "card_QwM8CA",
+        "card_KQzzYy"
+      ],
+      "name": "mt-expand-text-graphic",
+      "settings": {
+        "title": "Scientifically designed attachments for every need",
+        "background_color": "#4a4a4a",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 60,
+        "link_text": "Explore the science behind Theragun Mini Plus",
+        "link_url": "",
+        "card_border_radius": 16,
+        "card_width_desktop": 320,
+        "card_width_mobile": 280
+      }
+    },
+    "mt_tab_pdf_74JHb7": {
+      "type": "mt-tab-pdf",
+      "blocks": {
+        "description_4H7i88": {
+          "type": "description",
+          "settings": {
+            "tab_title": "Beschreibung",
+            "title": "Die Fakten im Überblick",
+            "image_1": "shopify://shop_images/051116537c22ed0682f4d8c6a5c9b28d.svg",
+            "text_1": "Feature description 1",
+            "image_2": "shopify://shop_images/C1.svg",
+            "text_2": "Feature description 2",
+            "image_3": "shopify://shop_images/C4.svg",
+            "text_3": "Feature description 3",
+            "image_4": "shopify://shop_images/A1.svg",
+            "text_4": "Feature description 4",
+            "rich_text": "<h2>Envertech EVT-800-R</h2><p>Maximale Energie, minimale Sorgen: Der Envertech EVT-800-RDer Envertech EVT800-R ist ein kompakter und effizienter Mikro-Wechselrichter, entwickelt für Solaranlagen mit einer maximalen Ausgangsleistung von 800 Watt. Dank seiner MPPT-Technologie (Maximum Power Point Tracking) maximiert er die Energieausbeute, indem er kontinuierlich die optimale Leistung der Solarmodule sicherstellt. Der EVT800-R unterstützt Eingangsspannungen von 22-60V DC und liefert eine Ausgangsspannung von 230V AC bei einer Frequenz von 50/60 Hz, was ihn ideal für verschiedene Anwendungen macht.</p>"
+          }
+        },
+        "specifications_J37HzY": {
+          "type": "specifications",
+          "settings": {
+            "tab_title": "Produktinformationen",
+            "title": "Technische Daten",
+            "param_1": "Breite:",
+            "value_1": "26,4 cm",
+            "param_2": "Höhe:",
+            "value_2": "19,4 cm",
+            "param_3": "Länge:",
+            "value_3": "35,5 cm",
+            "param_4": "Höhe:",
+            "value_4": "35,5 cm",
+            "param_5": "",
+            "value_5": "",
+            "param_6": "",
+            "value_6": "",
+            "param_7": "",
+            "value_7": "",
+            "param_8": "",
+            "value_8": ""
+          }
+        },
+        "documents_PkTMAD": {
+          "type": "documents",
+          "settings": {
+            "tab_title": "Dokumente",
+            "doc_url_1": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+            "doc_name_1": "Document 1",
+            "doc_url_2": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+            "doc_name_2": "Document 2",
+            "doc_url_3": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+            "doc_name_3": "Document 3",
+            "doc_url_4": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+            "doc_name_4": "Document 4",
+            "doc_url_5": "",
+            "doc_name_5": "Document 5",
+            "doc_url_6": "",
+            "doc_name_6": "Document 6",
+            "doc_url_7": "",
+            "doc_name_7": "Document 7",
+            "doc_url_8": "",
+            "doc_name_8": "Document 8"
+          }
+        }
+      },
+      "block_order": [
+        "description_4H7i88",
+        "specifications_J37HzY",
+        "documents_PkTMAD"
+      ],
+      "name": "MT Tab Section",
+      "settings": {
+        "color": "#025b24",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mb-padding_top": 70,
+        "mb-padding_bottom": 70
+      }
+    },
+    "mt_select_products_JRTzpF": {
+      "type": "mt-select-products",
+      "blocks": {
+        "product_Wbz6gG": {
+          "type": "product",
+          "settings": {
+            "product": "dji-mic-3",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_J3Vhnm": {
+          "type": "product",
+          "settings": {
+            "product": "dji-mic-4",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_cYVgch": {
+          "type": "product",
+          "settings": {
+            "product": "osmo-pocket-3",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_QGHzKK": {
+          "type": "product",
+          "settings": {
+            "product": "osmo-nano",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_tnVAQK": {
+          "type": "product",
+          "settings": {
+            "product": "360-跟拍手机稳定器",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_yQYLCd": {
+          "type": "product",
+          "settings": {
+            "product": "dji-neo-2",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        }
+      },
+      "block_order": [
+        "product_Wbz6gG",
+        "product_J3Vhnm",
+        "product_cYVgch",
+        "product_QGHzKK",
+        "product_tnVAQK",
+        "product_yQYLCd"
+      ],
+      "name": "mt-select-products",
+      "settings": {
+        "heading": "Rad Deals",
+        "subheading": "Save big with can't-miss deals on our best-selling ebikes."
+      }
+    },
+    "mt_banner3_Pt4anq": {
+      "type": "mt-banner3",
+      "blocks": {
+        "text_XzrLRj": {
+          "type": "text",
+          "settings": {
+            "animation_text": "输入要显示的文字",
+            "animation_text_2": "第二段文字内容2",
+            "start_time": 2,
+            "end_time": 5,
+            "text_color": "#ffffff",
+            "text_position_left": 10,
+            "mobile_image": "shopify://shop_images/f9f105ab6f035945f329654c15eeabffc5e02f1a-2048x1365.webp"
+          }
+        },
+        "text_jTnEjK": {
+          "type": "text",
+          "settings": {
+            "animation_text": "输入要显示的文字",
+            "animation_text_2": "第二段文字内容2",
+            "start_time": 2,
+            "end_time": 5,
+            "text_color": "#ffffff",
+            "mobile_image": "shopify://shop_images/042ae51569f7c30a7302d43581d0ed1c063a87ef-2048x1375.avif"
+          }
+        },
+        "text_j9QFPD": {
+          "type": "text",
+          "settings": {
+            "animation_text": "输入要显示的文字",
+            "animation_text_2": "第二段文字内容2",
+            "start_time": 2,
+            "end_time": 5,
+            "text_color": "#ffffff",
+            "mobile_image": "shopify://shop_images/1b8838d5fedcdbd66905d5c61bde76e5c61a213f-2048x1375.avif"
+          }
+        }
+      },
+      "block_order": [
+        "text_XzrLRj",
+        "text_jTnEjK",
+        "text_j9QFPD"
+      ],
+      "name": "mt-banner3",
+      "settings": {
+        "video": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_bestsellers_swiper_EXLTyb",
+    "mt_expand_text_graphic_HeeVQm",
+    "mt_tab_pdf_74JHb7",
+    "mt_select_products_JRTzpF",
+    "mt_banner3_Pt4anq"
+  ]
+}

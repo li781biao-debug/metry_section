@@ -1,0 +1,14 @@
+  @media screen and (min-width: 750px) {
+    .mt-header-input-search{
+        background-color:#FFF;
+       
+            position: absolute;
+            /* top: 89px; */
+            left: 0;
+            right: 0;
+    }
+  }
+
+  @media screen and (max-width:749px){
+
+  }

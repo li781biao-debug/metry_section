@@ -1,0 +1,266 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "logo-svg": "<svg width=\"127\" height=\"40\" viewbox=\"0 0 127 40\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n<rect x=\"-10\" width=\"147\" height=\"40\" fill=\"url(#pattern0_4180_1510)\"></rect>\n<defs>\n<pattern id=\"pattern0_4180_1510\" patterncontentunits=\"objectBoundingBox\" width=\"1\" height=\"1\">\n<use xlink:href=\"#image0_4180_1510\" transform=\"matrix(0.00159128 0 0 0.00584795 -0.00125313 0)\"></use>\n</pattern>\n<image id=\"image0_4180_1510\" width=\"630\" height=\"171\" preserveaspectratio=\"none\" xlink:href=\"data:image/png;base64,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\"></image></defs></svg>",
+        "link": "",
+        "select-tab-type": "dropdown-menu",
+        "mt-tab": "mt-header",
+        "search-icon": "<svg width=\"25\" height=\"25\" viewbox=\"0 0 25 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M11.1277 17.4971C14.6445 17.4971 17.4971 14.6445 17.4971 11.0887C17.4971 7.53277 14.6445 4.71933 11.1277 4.71933C7.61092 4.71933 4.71933 7.57185 4.71933 11.1277C4.71933 14.6836 7.57185 17.4971 11.1277 17.4971ZM16.1294 17.4971C14.7618 18.5912 13.0034 19.2555 11.1277 19.2555C6.63403 19.2164 3 15.5824 3 11.1277C3 6.67311 6.63403 3 11.1277 3C15.5824 3 19.2164 6.63403 19.2164 11.0887C19.2164 13.0815 18.513 14.879 17.3408 16.2857L21.4437 20.3887L20.3496 21.6L16.1294 17.4971Z\" fill=\"currentColor\"></path>\n</svg>",
+        "cart-icon": "<svg width=\"21\" height=\"20\" viewbox=\"0 0 21 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M6.25098 16.8613C6.92576 16.8616 7.47363 17.4077 7.47363 18.0811C7.47344 18.7543 6.92564 19.2996 6.25098 19.2998C5.5761 19.2998 5.02753 18.7544 5.02734 18.0811C5.02734 17.4075 5.57599 16.8613 6.25098 16.8613ZM16.8281 16.8613C17.503 16.8614 18.0508 17.4076 18.0508 18.0811C18.0506 18.7543 17.5029 19.2997 16.8281 19.2998C16.1533 19.2998 15.6047 18.7544 15.6045 18.0811C15.6045 17.4075 16.1531 16.8613 16.8281 16.8613ZM3.36621 0.100586L3.38086 0.182617L4.06934 4.08105H20.3164L20.2988 4.19629L20.1328 5.31348V5.31543L18.2744 15.8232L18.2598 15.9062H4.81836L4.80371 15.8232L2.25488 1.41992H0.100586V0.100586H3.36621ZM5.92969 14.5889H17.1504L18.7764 5.40039H4.30469L5.92969 14.5889Z\" fill=\"currentColor\" stroke-width=\"0.2\"></path>\n</svg>",
+        "personnal-icon": "<svg width=\"25\" height=\"25\" viewbox=\"0 0 25 25\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M12.5678 3C9.46685 3 6.95117 5.51567 6.95117 8.6166C6.95117 11.7175 9.46685 14.2332 12.5678 14.2332C15.6687 14.2332 18.1844 11.7175 18.1844 8.6166C18.1844 5.51567 15.6687 3 12.5678 3ZM12.5678 12.6643C10.334 12.6643 8.52003 10.8534 8.52003 8.6166C8.52003 6.37976 10.3309 4.56885 12.5678 4.56885C14.8016 4.56885 16.6156 6.37976 16.6156 8.6166C16.6156 10.8534 14.8016 12.6643 12.5678 12.6643Z\" fill=\"currentColor\"></path>\n<path d=\"M4.5903 22.9999C4.65465 19.3321 8.1815 16.3752 12.5204 16.3752C16.8592 16.3752 20.383 19.3321 20.4474 22.9999H22.0622C22.0622 18.4159 17.7938 14.7021 12.5296 14.7021C7.26532 14.7021 3 18.4159 3 22.9999H4.5903Z\" fill=\"currentColor\"></path>\n</svg>",
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "mb_padding_top": 0,
+        "mb_padding_bottom": 0,
+        "customer_css": ""
+      }
+    },
+    "mt_mega_header_mqmjXj": {
+      "type": "mt-mega-header",
+      "blocks": {
+        "menu_product_showcase_jdgKbU": {
+          "type": "menu_product_showcase",
+          "settings": {
+            "block_heading": "",
+            "menu_item_index": 2,
+            "product_1": "aquaglide-chinook-120-inflatable-kayak",
+            "product_1_title": "可自定义（默认产品标题",
+            "product_1_icon_1": "shopify://shop_images/B1.svg",
+            "product_1_icon_1_text": "图标 1 文本",
+            "product_1_icon_2": "shopify://shop_images/C1.svg",
+            "product_1_icon_2_text": "图标 2 文本",
+            "product_1_icon_3": "shopify://shop_images/B4.svg",
+            "product_1_icon_3_text": "图标 3 文本",
+            "product_1_icon_4": "shopify://shop_images/D3.svg",
+            "product_1_icon_4_text": "图标 4文本",
+            "product_2": "短袖",
+            "product_2_title": "可自定义（默认产品标题",
+            "product_2_icon_1": "shopify://shop_images/B1.svg",
+            "product_2_icon_1_text": "图标 1 文本",
+            "product_2_icon_2": "shopify://shop_images/C1.svg",
+            "product_2_icon_2_text": "图标 2 文本",
+            "product_2_icon_3": "shopify://shop_images/B4.svg",
+            "product_2_icon_3_text": "图标 3文本",
+            "product_2_icon_4": "shopify://shop_images/D3.svg",
+            "product_2_icon_4_text": "图标 4文本",
+            "product_3": "deuter-aircontact-ultra-50-5-trekking-pack-2",
+            "product_3_title": "可自定义（默认产品标题",
+            "product_3_icon_1": "shopify://shop_images/B3.svg",
+            "product_3_icon_1_text": "图标 1 文本",
+            "product_3_icon_2": "shopify://shop_images/D1.svg",
+            "product_3_icon_2_text": "图标 2文本",
+            "product_3_icon_3": "shopify://shop_images/C2.svg",
+            "product_3_icon_3_text": "图标 3 文本",
+            "product_3_icon_4": "shopify://shop_images/A2.svg",
+            "product_3_icon_4_text": "图标 4文本",
+            "product_4": "deuter-aircontact-ultra-50-5-trekking-pack-1",
+            "product_4_title": "可自定义（默认产品标题",
+            "product_4_icon_1": "shopify://shop_images/Frame_40472_4.png",
+            "product_4_icon_1_text": "图标 1 文本",
+            "product_4_icon_2": "shopify://shop_images/B3.svg",
+            "product_4_icon_2_text": "图标 2文本",
+            "product_4_icon_3": "shopify://shop_images/Frame_40472_2.png",
+            "product_4_icon_3_text": "图标 3文本",
+            "product_4_icon_4": "shopify://shop_images/Frame_40472_1.png",
+            "product_4_icon_4_text": "图标 4文本",
+            "product_5": "petzl-corax-lt-harness-womens",
+            "product_5_title": "可自定义（默认产品标题",
+            "product_5_icon_1": "shopify://shop_images/image_6_3.png",
+            "product_5_icon_1_text": "图标 1 文本",
+            "product_5_icon_2": "shopify://shop_images/image_6.png",
+            "product_5_icon_2_text": "图标 2文本",
+            "product_5_icon_3": "shopify://shop_images/Frame_40472_4.png",
+            "product_5_icon_3_text": "图标 3文本",
+            "product_5_icon_4": "shopify://shop_images/C3.svg",
+            "product_5_icon_4_text": "图标 4文本",
+            "view_more_image": "shopify://shop_images/1.webp",
+            "view_more_title": "查看更多",
+            "view_more_link": ""
+          }
+        },
+        "menu_item_content_DLBTJM": {
+          "type": "menu_item_content",
+          "settings": {
+            "title": "这里标题1",
+            "title_link": "shopify://collections/frontpage",
+            "menu_item_index": 1,
+            "product_1": "aquaglide-chinook-120-inflatable-kayak",
+            "product_2": "climbing-knife",
+            "product_3": "deuter-aircontact-ultra-50-5-trekking-pack",
+            "product_4": "deuter-aircontact-ultra-50-5-trekking-pack-2",
+            "product_5": "短袖",
+            "product_6": "petzl-corax-lt-harness-womens",
+            "view_all_text": "View All",
+            "view_all_link": "shopify://collections"
+          }
+        },
+        "menu_item_content_cBwgdW": {
+          "type": "menu_item_content",
+          "settings": {
+            "title": "这里标题2",
+            "title_link": "shopify://collections/frontpage",
+            "menu_item_index": 1,
+            "product_1": "帐篷",
+            "product_2": "短袖",
+            "product_3": "铁楸",
+            "product_4": "deuter-aircontact-ultra-50-5-trekking-pack",
+            "product_5": "deuter-aircontact-ultra-50-5-trekking-pack-1",
+            "product_6": "petzl-ok-ball-lock-carabiner",
+            "view_all_text": "View All",
+            "view_all_link": "shopify://collections"
+          }
+        },
+        "menu_item_content_NV9jaH": {
+          "type": "menu_item_content",
+          "settings": {
+            "title": "这里标题3",
+            "title_link": "shopify://collections/frontpage",
+            "menu_item_index": 1,
+            "product_1": "aquaglide-chinook-120-inflatable-kayak",
+            "product_2": "climbing-knife",
+            "product_3": "deuter-aircontact-ultra-50-5-trekking-pack",
+            "product_4": "deuter-aircontact-ultra-50-5-trekking-pack-2",
+            "product_5": "短袖",
+            "product_6": "petzl-corax-lt-harness-womens",
+            "view_all_text": "View All",
+            "view_all_link": "shopify://collections"
+          }
+        },
+        "menu_item_content_8d8Wnr": {
+          "type": "menu_item_content",
+          "settings": {
+            "title": "这里标题4",
+            "title_link": "shopify://collections/frontpage",
+            "menu_item_index": 1,
+            "product_1": "deuter-aircontact-ultra-50-5-trekking-pack-1",
+            "product_2": "帐篷",
+            "product_3": "petzl-ok-ball-lock-carabiner",
+            "product_4": "aquaglide-chinook-120-inflatable-kayak",
+            "product_5": "womo-crystal-square-flush-mount-ceiling-light-wm1114",
+            "product_6": "deuter-aircontact-ultra-50-5-trekking-pack-1",
+            "view_all_text": "View All",
+            "view_all_link": "shopify://collections"
+          }
+        },
+        "menu_multi_menu_G8Xnct": {
+          "type": "menu_multi_menu",
+          "settings": {
+            "block_title": "",
+            "menu_item_index": 3,
+            "menu_1_title": "",
+            "menu_1": "mt-header",
+            "menu_2_title": "",
+            "menu_2": "mt-header",
+            "menu_3_title": "",
+            "menu_3": "mt-header",
+            "menu_4_title": "",
+            "menu_4": "mt-header"
+          }
+        },
+        "menu_multi_menu_CYiiG8": {
+          "type": "menu_multi_menu",
+          "settings": {
+            "block_title": "",
+            "menu_item_index": 3,
+            "menu_1_title": "",
+            "menu_1": "mt-header",
+            "menu_2_title": "",
+            "menu_2": "mt-header",
+            "menu_3_title": "",
+            "menu_3": "mt-header",
+            "menu_4_title": "",
+            "menu_4": "mt-header"
+          }
+        }
+      },
+      "block_order": [
+        "menu_product_showcase_jdgKbU",
+        "menu_item_content_DLBTJM",
+        "menu_item_content_cBwgdW",
+        "menu_item_content_NV9jaH",
+        "menu_item_content_8d8Wnr",
+        "menu_multi_menu_G8Xnct",
+        "menu_multi_menu_CYiiG8"
+      ],
+      "disabled": true,
+      "name": "Mega Header",
+      "settings": {
+        "logo_max_width": 200,
+        "menu": "customer-account-main-menu",
+        "show_search": true,
+        "show_login": true,
+        "show_cart": true,
+        "background_color": "#ffffff",
+        "desktop_padding_top": 16,
+        "desktop_padding_bottom": 16,
+        "desktop_padding_left": 80,
+        "desktop_padding_right": 80,
+        "mobile_padding_top": 12,
+        "mobile_padding_bottom": 12,
+        "mobile_padding_left": 16,
+        "mobile_padding_right": 16,
+        "custom_css": ""
+      }
+    },
+    "mt_cart_drawer_NrXaFC": {
+      "type": "mt-cart-drawer",
+      "blocks": {
+        "product_4ecgTb": {
+          "type": "product",
+          "settings": {
+            "product": "deuter-aircontact-ultra-50-5-trekking-pack-1"
+          }
+        }
+      },
+      "block_order": [
+        "product_4ecgTb"
+      ],
+      "name": "Cart Drawer",
+      "settings": {
+        "title": "Your Cart",
+        "empty_text": "Your cart is empty",
+        "continue_shopping_text": "Continue Shopping",
+        "loading_text": "Loading cart...",
+        "show_cart_note": true,
+        "cart_note_label": "Order special instructions",
+        "cart_note_placeholder": "Add a note to your order...",
+        "show_discount_code": true,
+        "discount_code_label": "Discount code",
+        "discount_code_placeholder": "Enter discount code",
+        "discount_code_button_text": "Apply",
+        "subtotal_label": "Subtotal",
+        "tax_shipping_notice": "Taxes and shipping calculated at checkout",
+        "checkout_button_text": "Check Out",
+        "enable_recommendations": true,
+        "recommendation_heading": "You may also like",
+        "recommendation_subheading": "Complete the look with these picks",
+        "recommendation_button_label": "Add to cart",
+        "recommendation_limit": 4,
+        "recommendation_source": "manual",
+        "recommendation_metafield_namespace": "recommendations",
+        "recommendation_metafield_key": "cart_drawer_products",
+        "recommendation_collection": ""
+      }
+    }
+  },
+  "order": [
+    "header",
+    "mt_mega_header_mqmjXj",
+    "mt_cart_drawer_NrXaFC"
+  ]
+}

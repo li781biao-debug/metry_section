@@ -1,0 +1,292 @@
+{{ 'mt-product-list3.css' | asset_url | stylesheet_tag }}
+<style>
+    .product-grid-section-{{ section.id }} {
+    position: relative;
+    background: {{ section.settings.bg_color }};
+  }
+  .mt-product-list3 .mt-product-card-dot {
+    background:{{ section.settings.dot_color }}
+    }
+  .mt-product-list3 .mt-product-card-dot.active {
+    background:{{ section.settings.dot_active_color }}
+    }
+    .mt-product-list3 .mt-product-list3-title {
+    text-align:{{ section.settings.position }}
+  } 
+  @media screen and (min-width: 751px) {
+       .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .mt-product-list3 .mt-product-grid-wrapper {
+        gap:{{ section.settings.product_spacing_pc }}px;
+    }
+    .mt-product-list3 .mt-product-card ,.mt-product-list3 .mt-info-card-image-wrapper,.mt-product-list3 .mt-info-card-footer{
+        border-radius:{{ section.settings.border_pc }}px;
+        height:20%;
+    }
+  }
+    {% if section.settings.info_link_text!=blank %}
+      .mt-product-list3 .mt-info-card-image-wrapper {
+        height:100% !important;
+      }
+    {% endif %}
+
+  @media screen and (max-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb_padding_top }}px;
+      padding-bottom: {{ section.settings.mb_padding_bottom }}px;
+    }
+    .mt-product-grid-wrapper {
+        gap:{{ section.settings.product_spacing_m }}px;
+    }
+    .mt-product-card,.mt-info-card-image-wrapper,.mt-info-card-footer {
+        border-radius:{{ section.settings.border_m }}px;
+    }
+  }
+</style>
+
+<div class="product-grid-section-{{ section.id }} section-{{ section.id }}-padding mt-product-list3">
+  {% if section.settings.title!=blank %}
+  <h2 class="mt-product-list3-title">{{ section.settings.title }}</h2>
+    
+  {% endif %}
+  <div class="mt-product-grid-container">
+    <div class="mt-product-grid-wrapper">
+      {%- comment -%} Product Cards {%- endcomment -%}
+      {%- for product in section.settings.products limit: 4 -%}
+        <a href="{{ product.url }}" class="mt-product-card" data-product-index="{{ forloop.index0 }}">
+          <div class="mt-product-card-image-wrapper">
+            <div class="mt-product-card-carousel" data-carousel="{{ section.id }}-{{ forloop.index0 }}" data-section-id="{{ section.id }}">
+              {%- assign image_count = 0 -%}
+              {%- for media in product.media limit: 3 -%}
+                {%- if media.media_type == 'image' -%}
+                  {%- assign image_count = image_count | plus: 1 -%}
+                  {%- if image_count == 1 -%}
+                    {{ media | image_url: width: 600 | image_tag: 
+                      loading: 'eager', 
+                      class: 'mt-product-card-image',
+                      alt: media.alt | escape
+                    }}
+                  {%- else -%}
+                    {{ media | image_url: width: 600 | image_tag: 
+                      loading: 'lazy', 
+                      class: 'mt-product-card-image',
+                      alt: media.alt | escape
+                    }}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if image_count == 0 -%}
+                {{ 'product-1' | placeholder_svg_tag: 'mt-product-card-image' }}
+              {%- endif -%}
+            </div>
+            {%- if image_count > 1 -%}
+              <button class="mt-product-card-nav prev" data-direction="prev" data-carousel="{{ section.id }}-{{ forloop.index0 }}" data-section-id="{{ section.id }}" aria-label="Previous image">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="mt-product-card-nav next" data-direction="next" data-carousel="{{ section.id }}-{{ forloop.index0 }}" data-section-id="{{ section.id }}" aria-label="Next image">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="mt-product-card-dots" data-dots="{{ section.id }}-{{ forloop.index0 }}" data-section-id="{{ section.id }}">
+                {%- for i in (1..image_count) -%}
+                  <button class="mt-product-card-dot {% if i == 1 %}active{% endif %}" data-dot-index="{{ i | minus: 1 }}" data-carousel="{{ section.id }}-{{ forloop.parentloop.index0 }}" data-section-id="{{ section.id }}" aria-label="Go to image {{ i }}"></button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="mt-product-card-box">
+            <div class="mt-product-card-separator"></div>
+            <h3 class="mt-product-card-title">{{ product.title }}</h3>
+            <p class="mt-product-card-price">{{ product.price | money }}</p>
+          </div>
+        </a>
+      {%- endfor -%}
+
+      {%- comment -%} Info Card {%- endcomment -%}
+      <div class="mt-info-card">
+        
+        {%- if section.settings.info_image -%}
+          <a href="{{ section.settings.info_link_1 }}" class="mt-info-card-image-wrapper">
+            <div class="mt-info-card-header">
+            {% if section.settings.info_title!=blank  %}
+             <h3 class="mt-info-card-title">{{ section.settings.info_title }}</h3> 
+            {% endif %}
+            {% if section.settings.info_link_1!=blank %}
+          <div class="mt-info-card-arrow" >
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            
+          </div >
+            {% endif %}
+
+        </div>
+        {% if section.settings.info_image %}
+            <img class="mt-info-card-img" src="{{ section.settings.info_image  | image_url: width: 600 }}" width="100%" height="100%">
+        {% endif %}
+          </a>
+        {%- else -%}
+          <div class="mt-info-card-image-wrapper">
+            {{ 'product-1' | placeholder_svg_tag: 'mt-info-card-image' }}
+          </div>
+        {%- endif -%}
+            {% if section.settings.info_link!=blank %}
+        <div class="mt-info-card-footer">
+              <a href="{{ section.settings.info_link  }}" class="mt-info-card-link">
+            {{ section.settings.info_link_text  }}
+            <div class="mt-info-card-arrow">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          </a>
+        </div>
+            {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ 'mt-product-list3.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "mt-product-list3",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "title"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "position",
+      "options": [
+        {"value": "left","label": "left"},
+        {"value": "center","label": "center"},
+        {"value": "right","label": "right"}
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "背景颜色",
+      "default":"#f4f5f6"
+    },
+    {
+        "type": "color",
+        "id": "dot_active_color",
+        "label": "活动dot的背景颜色",
+        "default":"#222"
+    },
+    {
+        "type": "color",
+        "id": "dot_color",
+        "label": "dotm默认背景颜色",
+        "default":"#fff"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "产品列表",
+      "limit": 3
+    },
+    {
+        "type": "number",
+        "id": "product_spacing_pc",
+        "label": "pc端产品间间距",
+        "default":20
+    },
+    {
+        "type": "number",
+        "id": "product_spacing_m",
+        "label": "m端产品间间距",
+        "default":20
+    },
+    {
+        "type": "number",
+        "id": "border_pc",
+        "label": "pc端圆角",
+        "default":20
+    },
+    {
+        "type": "number",
+        "id": "border_m",
+        "label": "m端圆角",
+        "default":20
+    },
+    {
+      "type": "header",
+      "content": "信息卡片设置"
+    },
+    {
+      "type": "text",
+      "id": "info_title",
+      "label": "信息卡片标题",
+      "default": "哪款无人机适合我?"
+    },
+    {
+        "type": "url",
+        "id": "info_link_1",
+        "label": "信息卡片第二个链接"
+    },
+    {
+      "type": "image_picker",
+      "id": "info_image",
+      "label": "信息卡片图片"
+    },
+    {
+      "type": "url",
+      "id": "info_link",
+      "label": "信息卡片链接"
+    },
+        {
+      "type": "text",
+      "id": "info_link_text",
+      "label": "信息卡片第二个标题",
+      "default": "查看所有型号"
+    },
+    {
+      "type": "header",
+      "content": "间距设置"
+    },
+    {
+    "type": "number",
+    "id": "padding_top",
+      "label": "桌面端上边距",
+      "default": 60
+  },
+  {
+    "type": "number",
+    "id": "padding_bottom",
+      "label": "桌面端下边距",
+      "default": 60
+  },
+  {
+    "type": "number",
+      "id": "mb_padding_top",
+      "label": "移动端上边距",
+      "default": 40
+  },
+  {
+    "type": "number",
+      "id": "mb_padding_bottom",
+      "label": "移动端下边距",
+      "default": 40
+  }
+  ],
+  "presets": [
+    {
+      "name": "mt-product-list3",
+      "category": "mandy"
+    }
+  ]
+}
+{% endschema %}

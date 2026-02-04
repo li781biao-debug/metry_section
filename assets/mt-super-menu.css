@@ -1,0 +1,63 @@
+@media screen and (min-width: 750px){
+    .mt-super-menu-wrapper{
+        /* background-color:#FFF; */
+        width:100%;
+
+            display: flex;
+         gap: 20px;
+    }
+    .mt-super-menu-item {
+        cursor: pointer;
+    }
+    .mt-super-menu-name .menu-name{
+        font-family: Montserrat;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: 14px;
+        color:#000;
+        line-height: 22px;
+        letter-spacing: 0%;
+        text-align: center;
+        text-decoration:none;
+         -webkit-tap-highlight-color: transparent;
+          user-select: none;
+  
+  /* 为了兼容旧版浏览器，最好带上厂商前缀 */
+  -webkit-user-select: none; /* Safari, Chrome */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE/Edge */
+        
+    }
+   .mt-super-menu-dropdown {
+        display: none; 
+        position: absolute;
+        width: 100%;
+        left: 0;
+        right: 0;
+       
+        background-color: #FFF;
+        justify-content: center;
+        z-index: 100;
+                padding: 20px 0;
+                /* background-color:yellow; */
+    }
+    .mt-super-menu-dropdown.show {
+        display: flex;
+    }
+    .mt-super-menu-secondTab{
+        display:block;
+        text-decoration:none;
+        color:#000;
+    }
+    .mt-super-menu-content{
+
+    }
+   
+}
+
+@media screen and (max-width:749px){
+     .mt-super-menu-wrapper{
+        background-color:#FFF;
+        width:100%;
+    }
+}

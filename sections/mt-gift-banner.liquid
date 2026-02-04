@@ -1,0 +1,413 @@
+{{ 'mt-gift-banner.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .mt-gift-banner-container-{{ section.id }} {
+    grid-template-columns: {{ section.settings.left_width }}% {{ section.settings.right_width }}%;
+  }
+  .mt-gift-banner-content-{{ section.id }} {
+    text-align: {{ section.settings.content_alignment }};
+    align-items: {% if section.settings.content_alignment == 'left' %}flex-start{% elsif section.settings.content_alignment == 'right' %}flex-end{% else %}center{% endif %};
+    {% if section.settings.pc_layout == 'media_left' %}
+      order: 2;
+    {% else %}
+      order: 1;
+    {% endif %}
+  }
+  .mt-gift-banner-media-{{ section.id }} {
+    {% if section.settings.pc_layout == 'media_left' %}
+      order: 1;
+    {% else %}
+      order: 2;
+    {% endif %}
+  }
+  
+  @media screen and (max-width: 768px) {
+    .mt-gift-banner-content-{{ section.id }} {
+      {% if section.settings.mobile_layout == 'media_top' %}
+        order: 2;
+      {% else %}
+        order: 1;
+      {% endif %}
+    }
+    .mt-gift-banner-media-{{ section.id }} {
+      {% if section.settings.mobile_layout == 'media_top' %}
+        order: 1;
+      {% else %}
+        order: 2;
+      {% endif %}
+    }
+  }
+</style>
+
+<div class="mt-gift-banner-section" style="background-color: {{ section.settings.bg_color }};">
+  <div class="mt-gift-banner-container mt-gift-banner-container-{{ section.id }}">
+    <div class="mt-gift-banner-content mt-gift-banner-content-{{ section.id }}">
+      {%- if section.settings.show_gift_icon -%}
+      <div class="gift-icon-wrapper">
+        <div class="gift-box">
+          <img src="{{ section.settings.gift_icon | image_url: width: 200 }}" 
+               alt="Gift" 
+               class="gift-icon"
+               width="180"
+               height="180">
+        </div>
+        <div class="question-marks">
+          <span class="question-mark q1">?</span>
+          <span class="question-mark q2">?</span>
+          <span class="question-mark q3">?</span>
+        </div>
+      </div>
+      {%- endif -%}
+
+      {%- if section.settings.enable_countdown -%}
+      <div class="countdown-timer" 
+           data-end-date="{{ section.settings.countdown_date }}"
+           data-hide-after-end="{{ section.settings.hide_countdown_after_end }}"
+           data-show-end-text="{{ section.settings.show_end_text }}"
+           data-end-text="{{ section.settings.countdown_end_text }}">
+        <div class="countdown-item">
+          <span class="countdown-number" id="days-{{ section.id }}">--</span>
+          <span class="countdown-label">DAY</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="hours-{{ section.id }}">--</span>
+          <span class="countdown-label">HRS</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="minutes-{{ section.id }}">--</span>
+          <span class="countdown-label">MIN</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="seconds-{{ section.id }}">--</span>
+          <span class="countdown-label">SEC</span>
+        </div>
+      </div>
+      <div class="countdown-end-text" style="display: none;">
+        {{ section.settings.countdown_end_text }}
+      </div>
+      {%- endif -%}
+
+      <h2 class="banner-title">{{ section.settings.title }}</h2>
+      
+      {%- if section.settings.subtitle != blank -%}
+      <p class="banner-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_text != blank -%}
+      <a href="{{ section.settings.button_link }}" class="banner-button">
+        {{ section.settings.button_text }}
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      {%- endif -%}
+    </div>
+
+    <div class="mt-gift-banner-media mt-gift-banner-media-{{ section.id }}">
+      {%- if section.settings.media_type == 'video' and section.settings.video != blank -%}
+        {{- section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'banner-video' -}}
+      {%- elsif section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1920 }}" 
+             alt="{{ section.settings.image.alt | escape }}"
+             class="banner-image"
+             loading="lazy"
+             width="{{ section.settings.image.width }}"
+             height="{{ section.settings.image.height }}">
+      {%- else -%}
+        <div class="placeholder-image">
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  
+  function initCountdown() {
+    const countdownTimers = document.querySelectorAll('.countdown-timer');
+    
+    if (countdownTimers.length === 0) return;
+    
+    countdownTimers.forEach(function(countdownTimer) {
+      const endDateStr = countdownTimer.dataset.endDate;
+      if (!endDateStr) return;
+
+      // 解析日期
+      let endDate;
+      const isoFormat = endDateStr.trim().replace(' ', 'T');
+      endDate = new Date(isoFormat).getTime();
+      
+      if (isNaN(endDate)) {
+        const match = endDateStr.match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/);
+        if (match) {
+          endDate = new Date(
+            parseInt(match[1]), 
+            parseInt(match[2]) - 1,
+            parseInt(match[3]), 
+            parseInt(match[4]), 
+            parseInt(match[5]), 
+            parseInt(match[6])
+          ).getTime();
+        }
+      }
+
+      if (isNaN(endDate)) return;
+
+      const hideAfterEnd = countdownTimer.dataset.hideAfterEnd === 'true';
+      const showEndText = countdownTimer.dataset.showEndText === 'true';
+      const endTextElement = countdownTimer.nextElementSibling;
+      
+      const firstNumber = countdownTimer.querySelector('.countdown-number');
+      if (!firstNumber) return;
+      
+      const idParts = firstNumber.id.split('-');
+      const sectionId = idParts.slice(1).join('-');
+      
+      const daysEl = document.getElementById('days-' + sectionId);
+      const hoursEl = document.getElementById('hours-' + sectionId);
+      const minutesEl = document.getElementById('minutes-' + sectionId);
+      const secondsEl = document.getElementById('seconds-' + sectionId);
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = endDate - now;
+
+        if (distance < 0) {
+          // 倒计时已结束
+          if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
+          
+          if (hideAfterEnd) {
+            countdownTimer.style.display = 'none';
+          } else {
+            if (daysEl) daysEl.innerHTML = '00';
+            if (hoursEl) hoursEl.innerHTML = '00';
+            if (minutesEl) minutesEl.innerHTML = '00';
+            if (secondsEl) secondsEl.innerHTML = '00';
+          }
+          
+          if (showEndText && endTextElement) {
+            endTextElement.style.display = 'block';
+          }
+          return false; // 表示倒计时已结束
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        if (daysEl) daysEl.innerHTML = String(days).padStart(2, '0');
+        if (hoursEl) hoursEl.innerHTML = String(hours).padStart(2, '0');
+        if (minutesEl) minutesEl.innerHTML = String(minutes).padStart(2, '0');
+        if (secondsEl) secondsEl.innerHTML = String(seconds).padStart(2, '0');
+        
+        return true; // 表示倒计时仍在进行
+      }
+
+      // 先检查一次，如果还没结束才启动定时器
+      if (updateCountdown()) {
+        var countdownInterval = setInterval(updateCountdown, 1000);
+      }
+    });
+  }
+  
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCountdown);
+  } else {
+    initCountdown();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Gift Banner",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFE14D"
+    },
+    {
+      "type": "range",
+      "id": "left_width",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Left Column Width",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "right_width",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Right Column Width",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "pc_layout",
+      "label": "PC Layout",
+      "options": [
+        {
+          "value": "content_left",
+          "label": "Content Left | Media Right"
+        },
+        {
+          "value": "media_left",
+          "label": "Media Left | Content Right"
+        }
+      ],
+      "default": "content_left",
+      "info": "Choose the layout for desktop/PC view"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout", 
+      "label": "Mobile Layout",
+      "options": [
+        {
+          "value": "content_top",
+          "label": "Content Top | Media Bottom"
+        },
+        {
+          "value": "media_top",
+          "label": "Media Top | Content Bottom"
+        }
+      ],
+      "default": "content_top",
+      "info": "Choose the layout for mobile view"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gift_icon",
+      "label": "Show Gift Icon",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "gift_icon",
+      "label": "Gift Icon Image"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_countdown",
+      "label": "Enable Countdown Timer",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "countdown_date",
+      "label": "Countdown End Date",
+      "info": "Format: YYYY-MM-DD HH:MM:SS (e.g., 2025-12-25 23:59:59)",
+      "default": "2025-12-25 23:59:59"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_countdown_after_end",
+      "label": "Hide Countdown After End",
+      "default": false,
+      "info": "Hide countdown timer when it reaches zero"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_end_text",
+      "label": "Show Text After Countdown Ends",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "countdown_end_text",
+      "label": "Countdown End Text",
+      "default": "The promotion has ended. Thank you!",
+      "info": "This text will display when countdown ends (if enabled)"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "UP TO 30% OFF EVERYTHING"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Free mystery gift on orders over $300."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SHOP CYBER MONDAY"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "radio",
+      "id": "media_type",
+      "label": "Media Type",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Upload video or add YouTube/Vimeo URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-gift-Banner"
+    }
+  ]
+}
+{% endschema %}

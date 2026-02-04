@@ -1,0 +1,1163 @@
+{{ 'mt-furnitures-header.css' | asset_url | stylesheet_tag }}
+
+<div class="mt-furnitures-header">
+  <div class="header-wrapper">
+    {%- comment -%} Desktop Header {%- endcomment -%}
+    <header class="header-desktop">
+      <div class="header-container">
+        {%- comment -%} Logo {%- endcomment -%}
+        <div class="header-logo">
+          <a href="{{ routes.root_url }}" class="logo-link">
+            {% if section.settings.logo %}
+              <img
+                src="{{ section.settings.logo | image_url: width: 200 }}"
+                alt="{{ shop.name }}"
+                width="200"
+                height="auto"
+                class="logo-image"
+              >
+            {% else %}
+              <span class="logo-text">Outstock™</span>
+            {% endif %}
+          </a>
+        </div>
+
+        {%- comment -%} Navigation Menu {%- endcomment -%}
+        <nav class="header-nav">
+          <ul class="nav-list">
+            {% for link in linklists[section.settings.menu].links %}
+              {%- assign menu_type = 'simple' -%}
+              {%- assign featured_product = null -%}
+
+              {%- comment -%} Get link identifier (use title lowercased and hyphenated) {%- endcomment -%}
+              {%- assign link_identifier = link.title | handleize -%}
+
+              {%- comment -%} DEBUG INFO - Check HTML source to see these values {%- endcomment -%}
+              <!--
+                Menu Item: {{ link.title }}
+                Identifier: {{ link_identifier }}
+              -->
+
+              {%- comment -%} Check menu settings for this specific link {%- endcomment -%}
+              {%- assign badge_config = '' -%}
+              {% for menu_setting in section.blocks %}
+                {% assign setting_handle = menu_setting.settings.menu_handle | handleize %}
+                <!--
+                  Block Config: {{ menu_setting.settings.menu_handle }}
+                  Handleized: {{ setting_handle }}
+                  Match: {% if setting_handle == link_identifier %}YES{% else %}NO{% endif %}
+                -->
+                {% if setting_handle == link_identifier %}
+                  {% assign menu_type = menu_setting.settings.menu_type %}
+                  {% assign featured_product = menu_setting.settings.featured_product %}
+                  {% assign badge_config = menu_setting.settings.badge_items %}
+                  <!--
+                    MATCHED!
+                    Type: {{ menu_type }}
+                    Product: {{ featured_product.title }}
+                    Badge Config: {{ badge_config }}
+                  -->
+                {% endif %}
+              {% endfor %}
+
+              {%- comment -%} Parse badge configuration into a lookup map {%- endcomment -%}
+              {%- assign badge_map = '' -%}
+              {% if badge_config != blank %}
+                {%- assign badge_pairs = badge_config | split: '|' -%}
+                {% for pair in badge_pairs %}
+                  {%- assign parts = pair | split: ':' -%}
+                  {% if parts.size == 2 %}
+                    {%- assign badge_title = parts[0] | strip | handleize -%}
+                    {%- assign badge_type = parts[1] | strip | downcase -%}
+                    {%- assign badge_map = badge_map
+                      | append: badge_title
+                      | append: '='
+                      | append: badge_type
+                      | append: ','
+                    -%}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+
+              <li
+                class="nav-item {% if link.links != blank %}has-dropdown{% endif %} menu-type-{{ menu_type }} {% if forloop.first %}is-active{% endif %}"
+                data-menu-handle="{{ link_identifier }}"
+              >
+                <a href="{{ link.url }}" class="nav-link">
+                  {{ link.title }}
+                  {% if link.links != blank or menu_type == 'category' %}
+                    <svg class="nav-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                      <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  {% endif %}
+                </a>
+
+                {%- comment -%} Mega Menu Dropdown {%- endcomment -%}
+                {% if link.links != blank or menu_type == 'category' %}
+                  {%- comment -%} Check if single column menu (only for non-category types) {%- endcomment -%}
+                  {%- assign has_third_level = false -%}
+                  {% if menu_type != 'category' and menu_type != 'submenu-sidebar' %}
+                    {% for childlink in link.links %}
+                      {% if childlink.links != blank %}
+                        {%- assign has_third_level = true -%}
+                        {%- break -%}
+                      {% endif %}
+                    {% endfor %}
+                  {% else %}
+                    {%- assign has_third_level = true -%}
+                  {% endif %}
+
+                  <div class="mega-menu mega-menu-{{ menu_type }} {% unless has_third_level %}mega-menu-single-column{% endunless %}">
+                    <div class="mega-menu-content">
+                      {% if menu_type != 'category' and menu_type != 'submenu-sidebar' %}
+                        <div class="mega-menu-links">
+                          {%- comment -%} Check if any childlink has third-level links {%- endcomment -%}
+                          {%- assign has_third_level = false -%}
+                          {% for childlink in link.links %}
+                            {% if childlink.links != blank %}
+                              {%- assign has_third_level = true -%}
+                              {%- break -%}
+                            {% endif %}
+                          {% endfor %}
+
+                          {% if has_third_level %}
+                            {%- comment -%} Normal multi-column layout {%- endcomment -%}
+                            {% for childlink in link.links %}
+                              <div class="mega-menu-column">
+                                {% if childlink.links != blank %}
+                                  <h3 class="mega-menu-title">{{ childlink.title }}</h3>
+                                  <ul class="mega-menu-list">
+                                    {% for sublink in childlink.links %}
+                                      <li class="mega-menu-item">
+                                        <a href="{{ sublink.url }}" class="mega-menu-link">
+                                          {{ sublink.title }}
+                                          {%- assign sublink_handle = sublink.title | handleize -%}
+                                          {%- assign badge_key = sublink_handle | append: '=' -%}
+                                          {% if badge_map contains badge_key %}
+                                            {%- assign badge_start = badge_map
+                                              | split: badge_key
+                                              | last
+                                              | split: ','
+                                              | first
+                                            -%}
+                                            <span class="badge badge-{{ badge_start }}">{{ badge_start }}</span>
+                                          {% endif %}
+                                        </a>
+                                      </li>
+                                    {% endfor %}
+                                  </ul>
+                                {% else %}
+                                  {%- comment -%} No third level - display as list item {%- endcomment -%}
+                                  <ul class="mega-menu-list">
+                                    <li class="mega-menu-item">
+                                      <a href="{{ childlink.url }}" class="mega-menu-link">
+                                        {{ childlink.title }}
+                                        {%- assign childlink_handle = childlink.title | handleize -%}
+                                        {%- assign badge_key = childlink_handle | append: '=' -%}
+                                        {% if badge_map contains badge_key %}
+                                          {%- assign badge_start = badge_map
+                                            | split: badge_key
+                                            | last
+                                            | split: ','
+                                            | first
+                                          -%}
+                                          <span class="badge badge-{{ badge_start }}">{{ badge_start }}</span>
+                                        {% endif %}
+                                      </a>
+                                    </li>
+                                  </ul>
+                                {% endif %}
+                              </div>
+                            {% endfor %}
+                          {% else %}
+                            {%- comment -%} Single column layout - all items in one list {%- endcomment -%}
+                            <div class="mega-menu-column">
+                              <ul class="mega-menu-list">
+                                {% for childlink in link.links %}
+                                  <li class="mega-menu-item">
+                                    <a href="{{ childlink.url }}" class="mega-menu-link">
+                                      {{ childlink.title }}
+                                      {%- assign childlink_handle = childlink.title | handleize -%}
+                                      {%- assign badge_key = childlink_handle | append: '=' -%}
+                                      {% if badge_map contains badge_key %}
+                                        {%- assign badge_start = badge_map
+                                          | split: badge_key
+                                          | last
+                                          | split: ','
+                                          | first
+                                        -%}
+                                        <span class="badge badge-{{ badge_start }}">{{ badge_start }}</span>
+                                      {% endif %}
+                                    </a>
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+
+                      {%- comment -%} Featured Product Section (for product menu type) {%- endcomment -%}
+                      {% if menu_type == 'product' and featured_product != blank %}
+                        <div class="mega-menu-featured">
+                          <div class="featured-product-card">
+                            {% if featured_product.metafields.custom.badge %}
+                              <span class="featured-badge badge-{{ featured_product.metafields.custom.badge }}">
+                                {{ featured_product.metafields.custom.badge }}
+                              </span>
+                            {% endif %}
+
+                            <a href="{{ featured_product.url }}" class="featured-product-image">
+                              {%- comment -%} Custom label controlled by metafield {%- endcomment -%}
+                              {% if featured_product.metafields.custom.product_label != blank %}
+                                <span class="featured-product-label">
+                                  {{- featured_product.metafields.custom.product_label -}}
+                                </span>
+                              {% endif %}
+
+                              {% if featured_product.featured_image %}
+                                <img
+                                  src="{{ featured_product.featured_image | image_url: width: 400 }}"
+                                  alt="{{ featured_product.title }}"
+                                  width="400"
+                                  height="auto"
+                                  loading="lazy"
+                                >
+                              {% endif %}
+                            </a>
+
+                            <div class="featured-product-info">
+                              <h4 class="featured-product-title">
+                                <a href="{{ featured_product.url }}">{{ featured_product.title }}</a>
+                              </h4>
+                            </div>
+                          </div>
+                        </div>
+                      {% endif %}
+
+                      {%- comment -%} Category Cards Section (for category menu type) {%- endcomment -%}
+                      {% if menu_type == 'category' %}
+                        {%- comment -%} Find category blocks for this menu {%- endcomment -%}
+                        {%- assign sidebar_products = section.blocks | where: 'type', 'category_sidebar' -%}
+                        {%- assign category_cards = section.blocks | where: 'type', 'category_card' -%}
+
+                        <div class="mega-menu-sidebar">
+                          <h3 class="sidebar-title">Popular products</h3>
+                          <div class="sidebar-products">
+                            {% for sidebar_block in sidebar_products %}
+                              {% assign sidebar_handle = sidebar_block.settings.parent_menu | handleize %}
+                              {% if sidebar_handle == link_identifier %}
+                                {%- comment -%} Product 1 {%- endcomment -%}
+                                {% if sidebar_block.settings.sidebar_product_1 != blank %}
+                                  {%- assign sidebar_product = sidebar_block.settings.sidebar_product_1 -%}
+                                  <div class="sidebar-product-item">
+                                    <a href="{{ sidebar_product.url }}" class="sidebar-product-image">
+                                      {% if sidebar_product.featured_image %}
+                                        <img
+                                          src="{{ sidebar_product.featured_image | image_url: width: 160 }}"
+                                          alt="{{ sidebar_product.title }}"
+                                          width="160"
+                                          height="160"
+                                          loading="lazy"
+                                        >
+                                      {% endif %}
+                                    </a>
+                                    <div class="sidebar-product-info">
+                                      <h4 class="sidebar-product-title">
+                                        <a href="{{ sidebar_product.url }}">{{ sidebar_product.title }}</a>
+                                      </h4>
+                                      <div class="sidebar-product-price">
+                                        <span class="price">{{ sidebar_product.price | money }}</span>
+                                        {% if sidebar_product.compare_at_price > sidebar_product.price %}
+                                          <span class="compare-price">
+                                            {{- sidebar_product.compare_at_price | money -}}
+                                          </span>
+                                        {% endif %}
+                                      </div>
+                                    </div>
+                                  </div>
+                                {% endif %}
+
+                                {%- comment -%} Product 2 {%- endcomment -%}
+                                {% if sidebar_block.settings.sidebar_product_2 != blank %}
+                                  {%- assign sidebar_product = sidebar_block.settings.sidebar_product_2 -%}
+                                  <div class="sidebar-product-item">
+                                    <a href="{{ sidebar_product.url }}" class="sidebar-product-image">
+                                      {% if sidebar_product.featured_image %}
+                                        <img
+                                          src="{{ sidebar_product.featured_image | image_url: width: 160 }}"
+                                          alt="{{ sidebar_product.title }}"
+                                          width="160"
+                                          height="160"
+                                          loading="lazy"
+                                        >
+                                      {% endif %}
+                                    </a>
+                                    <div class="sidebar-product-info">
+                                      <h4 class="sidebar-product-title">
+                                        <a href="{{ sidebar_product.url }}">{{ sidebar_product.title }}</a>
+                                      </h4>
+                                      <div class="sidebar-product-price">
+                                        <span class="price">{{ sidebar_product.price | money }}</span>
+                                        {% if sidebar_product.compare_at_price > sidebar_product.price %}
+                                          <span class="compare-price">
+                                            {{- sidebar_product.compare_at_price | money -}}
+                                          </span>
+                                        {% endif %}
+                                      </div>
+                                    </div>
+                                  </div>
+                                {% endif %}
+
+                                {%- comment -%} Product 3 {%- endcomment -%}
+                                {% if sidebar_block.settings.sidebar_product_3 != blank %}
+                                  {%- assign sidebar_product = sidebar_block.settings.sidebar_product_3 -%}
+                                  <div class="sidebar-product-item">
+                                    <a href="{{ sidebar_product.url }}" class="sidebar-product-image">
+                                      {% if sidebar_product.featured_image %}
+                                        <img
+                                          src="{{ sidebar_product.featured_image | image_url: width: 160 }}"
+                                          alt="{{ sidebar_product.title }}"
+                                          width="160"
+                                          height="160"
+                                          loading="lazy"
+                                        >
+                                      {% endif %}
+                                    </a>
+                                    <div class="sidebar-product-info">
+                                      <h4 class="sidebar-product-title">
+                                        <a href="{{ sidebar_product.url }}">{{ sidebar_product.title }}</a>
+                                      </h4>
+                                      <div class="sidebar-product-price">
+                                        <span class="price">{{ sidebar_product.price | money }}</span>
+                                        {% if sidebar_product.compare_at_price > sidebar_product.price %}
+                                          <span class="compare-price">
+                                            {{- sidebar_product.compare_at_price | money -}}
+                                          </span>
+                                        {% endif %}
+                                      </div>
+                                    </div>
+                                  </div>
+                                {% endif %}
+                              {% endif %}
+                            {% endfor %}
+                          </div>
+                        </div>
+
+                        <div class="mega-menu-categories">
+                          {%- comment -%} Get title and description from menu config {%- endcomment -%}
+                          {% for menu_setting in section.blocks %}
+                            {% if menu_setting.type == 'menu_config' %}
+                              {% assign setting_handle = menu_setting.settings.menu_handle | handleize %}
+                              {% if setting_handle == link_identifier %}
+                                <h3 class="categories-title">
+                                  {{ menu_setting.settings.category_title | default: 'Shop Categories' }}
+                                </h3>
+                                {% if menu_setting.settings.category_description != blank %}
+                                  <div class="categories-description">
+                                    {{ menu_setting.settings.category_description }}
+                                  </div>
+                                {% endif %}
+                              {% endif %}
+                            {% endif %}
+                          {% endfor %}
+
+                          <div class="category-cards">
+                            {% for card_block in category_cards %}
+                              {% assign card_handle = card_block.settings.parent_menu | handleize %}
+                              {% if card_handle == link_identifier %}
+                                {%- comment -%} Category 1 {%- endcomment -%}
+                                {% if card_block.settings.category_title_1 != blank %}
+                                  <div class="category-card">
+                                    <a href="{{ card_block.settings.category_link_1 }}" class="category-card-link">
+                                      <div class="category-card-image">
+                                        {% if card_block.settings.category_image_1 %}
+                                          <img
+                                            src="{{ card_block.settings.category_image_1 | image_url: width: 300 }}"
+                                            alt="{{ card_block.settings.category_title_1 }}"
+                                            width="300"
+                                            height="300"
+                                            loading="lazy"
+                                          >
+                                        {% else %}
+                                          <div class="category-placeholder"></div>
+                                        {% endif %}
+                                      </div>
+                                      <h4 class="category-card-title">{{ card_block.settings.category_title_1 }}</h4>
+                                    </a>
+                                  </div>
+                                {% endif %}
+
+                                {%- comment -%} Category 2 {%- endcomment -%}
+                                {% if card_block.settings.category_title_2 != blank %}
+                                  <div class="category-card">
+                                    <a href="{{ card_block.settings.category_link_2 }}" class="category-card-link">
+                                      <div class="category-card-image">
+                                        {% if card_block.settings.category_image_2 %}
+                                          <img
+                                            src="{{ card_block.settings.category_image_2 | image_url: width: 300 }}"
+                                            alt="{{ card_block.settings.category_title_2 }}"
+                                            width="300"
+                                            height="300"
+                                            loading="lazy"
+                                          >
+                                        {% else %}
+                                          <div class="category-placeholder"></div>
+                                        {% endif %}
+                                      </div>
+                                      <h4 class="category-card-title">{{ card_block.settings.category_title_2 }}</h4>
+                                    </a>
+                                  </div>
+                                {% endif %}
+
+                                {%- comment -%} Category 3 {%- endcomment -%}
+                                {% if card_block.settings.category_title_3 != blank %}
+                                  <div class="category-card">
+                                    <a href="{{ card_block.settings.category_link_3 }}" class="category-card-link">
+                                      <div class="category-card-image">
+                                        {% if card_block.settings.category_image_3 %}
+                                          <img
+                                            src="{{ card_block.settings.category_image_3 | image_url: width: 300 }}"
+                                            alt="{{ card_block.settings.category_title_3 }}"
+                                            width="300"
+                                            height="300"
+                                            loading="lazy"
+                                          >
+                                        {% else %}
+                                          <div class="category-placeholder"></div>
+                                        {% endif %}
+                                      </div>
+                                      <h4 class="category-card-title">{{ card_block.settings.category_title_3 }}</h4>
+                                    </a>
+                                  </div>
+                                {% endif %}
+
+                                {%- comment -%} Category 4 {%- endcomment -%}
+                                {% if card_block.settings.category_title_4 != blank %}
+                                  <div class="category-card">
+                                    <a href="{{ card_block.settings.category_link_4 }}" class="category-card-link">
+                                      <div class="category-card-image">
+                                        {% if card_block.settings.category_image_4 %}
+                                          <img
+                                            src="{{ card_block.settings.category_image_4 | image_url: width: 300 }}"
+                                            alt="{{ card_block.settings.category_title_4 }}"
+                                            width="300"
+                                            height="300"
+                                            loading="lazy"
+                                          >
+                                        {% else %}
+                                          <div class="category-placeholder"></div>
+                                        {% endif %}
+                                      </div>
+                                      <h4 class="category-card-title">{{ card_block.settings.category_title_4 }}</h4>
+                                    </a>
+                                  </div>
+                                {% endif %}
+                              {% endif %}
+                            {% endfor %}
+                          </div>
+                        </div>
+                      {% endif %}
+
+                      {%- comment -%} Submenu Sidebar Type (Type 4) - 全新实现 {%- endcomment -%}
+                      {% if menu_type == 'submenu-sidebar' %}
+                        <div class="mega-menu-submenu-sidebar">
+                          {%- comment -%} 左侧二级菜单列表 {%- endcomment -%}
+                          <div class="submenu-sidebar-nav">
+                            {% for childlink in link.links %}
+                              <div class="submenu-sidebar-item">
+                                <a href="{{ childlink.url }}" class="submenu-sidebar-link">
+                                  {{ childlink.title }}
+                                  {%- comment -%} 添加徽章 {%- endcomment -%}
+                                  {%- assign childlink_handle = childlink.title | handleize -%}
+                                  {%- assign badge_key = childlink_handle | append: '=' -%}
+                                  {% if badge_map contains badge_key %}
+                                    {%- assign badge_start = badge_map
+                                      | split: badge_key
+                                      | last
+                                      | split: ','
+                                      | first
+                                    -%}
+                                    <span class="badge badge-{{ badge_start }}">{{ badge_start }}</span>
+                                  {% endif %}
+                                  {%- comment -%} 如果有三级菜单，显示箭头 {%- endcomment -%}
+                                  {% if childlink.links != blank %}
+                                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                                      <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                  {% endif %}
+                                </a>
+
+                                {%- comment -%} 三级菜单面板 - 直接作为二级菜单项的子元素 {%- endcomment -%}
+                                {% if childlink.links != blank %}
+                                  <div class="submenu-sidebar-panel">
+                                    <ul class="submenu-sidebar-list">
+                                      {% for sublink in childlink.links %}
+                                        <li class="submenu-sidebar-list-item">
+                                          <a href="{{ sublink.url }}" class="submenu-sidebar-list-link">
+                                            {{ sublink.title }}
+                                            {%- comment -%} 三级菜单徽章 {%- endcomment -%}
+                                            {%- assign sublink_handle = sublink.title | handleize -%}
+                                            {%- assign badge_key = sublink_handle | append: '=' -%}
+                                            {% if badge_map contains badge_key %}
+                                              {%- assign badge_start = badge_map
+                                                | split: badge_key
+                                                | last
+                                                | split: ','
+                                                | first
+                                              -%}
+                                              <span class="badge badge-{{ badge_start }}">{{ badge_start }}</span>
+                                            {% endif %}
+                                          </a>
+                                        </li>
+                                      {% endfor %}
+                                    </ul>
+                                  </div>
+                                {% endif %}
+                              </div>
+                            {% endfor %}
+                          </div>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+
+        {%- comment -%} Header Icons {%- endcomment -%}
+        <div class="header-icons">
+          <button class="header-icon search-icon" aria-label="Search">
+            <svg
+              class="modal__toggle-open icon icon-search"
+              width="22"
+              height="24"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              x="0px"
+              y="0px"
+              viewBox="0 0 512 512"
+              xml:space="preserve"
+            >
+              <path fill="currentColor" d="M344.5,298c15-23.6,23.8-51.6,23.8-81.7c0-84.1-68.1-152.3-152.1-152.3C132.1,64,64,132.2,64,216.3c0,84.1,68.1,152.3,152.1,152.3c30.5,0,58.9-9,82.7-24.4l6.9-4.8L414.3,448l33.7-34.3L339.5,305.1L344.5,298z M301.4,131.2c22.7,22.7,35.2,52.9,35.2,85c0,32.1-12.5,62.3-35.2,85c-22.7,22.7-52.9,35.2-85,35.2c-32.1,0-62.3-12.5-85-35.2c-22.7-22.7-35.2-52.9-35.2-85c0-32.1,12.5-62.3,35.2-85c22.7-22.7,52.9-35.2,85-35.2C248.5,96,278.7,108.5,301.4,131.2z"></path>
+            </svg>
+            <span class="icon-text">Search</span>
+          </button>
+
+          <button class="header-icon cart-icon" aria-label="Open cart" data-cart-drawer-trigger>
+            <svg
+              class="icon icon-cart me-1"
+              width="19"
+              height="20"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              x="0px"
+              y="0px"
+              viewBox="0 0 512 512"
+              style="enable-background:new 0 0 512 512;"
+              xml:space="preserve"
+            >
+              <path fill="currentColor" d="M448,160h-64v-4.5C384,87,329,32,260.5,32h-8C184,32,128,87,128,155.5v4.5H64L32,480h448L448,160z M160,155.5c0-50.7,41.8-91.5,92.5-91.5h7.5h0.5c50.7,0,91.5,40.8,91.5,91.5v4.5H160V155.5z M67.8,448l24.9-256H128v36.3c-9.6,5.5-16,15.9-16,27.7c0,17.7,14.3,32,32,32s32-14.3,32-32c0-11.8-6.4-22.2-16-27.7V192h192v36.3c-9.6,5.5-16,15.9-16,27.7c0,17.7,14.3,32,32,32s32-14.3,32-32c0-11.8-6.4-22.2-16-27.7V192h35.4l24.9,256H67.8z"></path>
+            </svg>
+            <span class="icon-text"
+              >Cart(<span class="cart-count">{{ cart.item_count }}</span>)</span
+            >
+          </button>
+
+          <div class="header-account-wrapper">
+            <button class="header-icon account-icon" aria-label="Account">
+              <svg
+                class="icon icon-hamburger d-none d-lg-block"
+                width="15"
+                height="15"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                aria-hidden="true"
+                focusable="false"
+                style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);"
+                preserveAspectRatio="xMidYMid meet"
+                viewBox="0 0 1024 896"
+              >
+                <path fill="currentColor" d="M27 130q-4-4-7-9t-4-10.5T15 98q0-19 12-31t31-12h913q19 0 31 12t12 31t-12 31.5t-31 12.5H58q-19 0-31-12zm975 285q12 12 12 31t-12 31t-31 12H58q-19 0-31-12q-2-2-4-5t-3.5-6t-2.5-6t-1.5-6.5t-.5-7.5q0-19 12-31t31-12h913q19 0 31 12zm0 347q12 12 12 31t-12 31.5t-31 12.5H58q-19 0-31-12q-2-2-3.5-4.5l-3-5l-2.5-5l-2-5.5l-1-5.5V793q0-19 12-31t31-12h913q18 0 31 12z"></path>
+              </svg>
+            </button>
+
+            <div class="account-dropdown">
+              <a href="{{ routes.account_login_url }}" class="account-dropdown-link">Sign in</a>
+              <a href="{{ routes.account_register_url }}" class="account-dropdown-link">Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {%- comment -%} Mobile Header {%- endcomment -%}
+    <header class="header-mobile">
+      <div class="mobile-header-container">
+        {%- comment -%} Hamburger Menu {%- endcomment -%}
+        <button class="mobile-menu-toggle" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        {%- comment -%} Logo {%- endcomment -%}
+        <div class="mobile-logo">
+          <a href="{{ routes.root_url }}" class="logo-link">
+            {% if section.settings.logo %}
+              <img
+                src="{{ section.settings.logo | image_url: width: 150 }}"
+                alt="{{ shop.name }}"
+                width="150"
+                height="auto"
+                class="logo-image"
+              >
+            {% else %}
+              <span class="logo-text">Outstock™</span>
+            {% endif %}
+          </a>
+        </div>
+
+        {%- comment -%} Mobile Icons {%- endcomment -%}
+        <div class="mobile-icons">
+          <button class="mobile-icon search-icon" aria-label="Search">
+            <svg
+              class="modal__toggle-open icon icon-search"
+              width="22"
+              height="24"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              x="0px"
+              y="0px"
+              viewBox="0 0 512 512"
+              xml:space="preserve"
+            >
+              <path fill="currentColor" d="M344.5,298c15-23.6,23.8-51.6,23.8-81.7c0-84.1-68.1-152.3-152.1-152.3C132.1,64,64,132.2,64,216.3c0,84.1,68.1,152.3,152.1,152.3c30.5,0,58.9-9,82.7-24.4l6.9-4.8L414.3,448l33.7-34.3L339.5,305.1L344.5,298z M301.4,131.2c22.7,22.7,35.2,52.9,35.2,85c0,32.1-12.5,62.3-35.2,85c-22.7,22.7-52.9,35.2-85,35.2c-32.1,0-62.3-12.5-85-35.2c-22.7-22.7-35.2-52.9-35.2-85c0-32.1,12.5-62.3,35.2-85c22.7-22.7,52.9-35.2,85-35.2C248.5,96,278.7,108.5,301.4,131.2z"></path>
+            </svg>
+            <span class="icon-text">Search</span>
+          </button>
+
+          <button class="mobile-icon cart-icon" aria-label="Open cart" data-cart-drawer-trigger>
+            <svg
+              class="icon icon-cart me-1"
+              width="19"
+              height="20"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              x="0px"
+              y="0px"
+              viewBox="0 0 512 512"
+              style="enable-background:new 0 0 512 512;"
+              xml:space="preserve"
+            >
+              <path fill="currentColor" d="M448,160h-64v-4.5C384,87,329,32,260.5,32h-8C184,32,128,87,128,155.5v4.5H64L32,480h448L448,160z M160,155.5c0-50.7,41.8-91.5,92.5-91.5h7.5h0.5c50.7,0,91.5,40.8,91.5,91.5v4.5H160V155.5z M67.8,448l24.9-256H128v36.3c-9.6,5.5-16,15.9-16,27.7c0,17.7,14.3,32,32,32s32-14.3,32-32c0-11.8-6.4-22.2-16-27.7V192h192v36.3c-9.6,5.5-16,15.9-16,27.7c0,17.7,14.3,32,32,32s32-14.3,32-32c0-11.8-6.4-22.2-16-27.7V192h35.4l24.9,256H67.8z"></path>
+            </svg>
+            <span class="icon-text"
+              >(<span class="cart-count">{{ cart.item_count }}</span>)</span
+            >
+          </button>
+
+          <button class="mobile-icon user-icon" aria-label="Account">
+            <svg
+              class="icon icon-user d-lg-none"
+              width="18"
+              height="18"
+              viewBox="0 0 22 20"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M11 1.55556C7.99312 1.55556 5.55556 3.99312 5.55556 7C5.55556 10.0069 7.99312 12.4444 11 12.4444C14.0069 12.4444 16.4444 10.0069 16.4444 7C16.4444 3.99312 14.0069 1.55556 11 1.55556ZM4 7C4 3.13401 7.13401 0 11 0C14.866 0 18 3.13401 18 7C18 10.866 14.866 14 11 14C7.13401 14 4 10.866 4 7Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M11 14.5557C9.0876 14.5557 7.20882 15.0228 5.55245 15.9102C3.89607 16.7975 2.52044 18.0739 1.56373 19.6109C1.33221 19.9829 0.819665 20.1103 0.418926 19.8954C0.0181876 19.6804 -0.118991 19.2047 0.11253 18.8327C1.21637 17.0592 2.80356 15.5866 4.71467 14.5628C6.62578 13.539 8.7935 13 11.0001 13C13.2066 13 15.3743 13.539 17.2854 14.5629C19.1965 15.5868 20.7837 17.0594 21.8875 18.8329C22.119 19.2049 21.9818 19.6807 21.5811 19.8956C21.1803 20.1104 20.6678 19.9831 20.4363 19.6111C19.4796 18.074 18.104 16.7977 16.4476 15.9103C14.7913 15.0229 12.9125 14.5557 11 14.5557Z" fill="currentColor"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    {%- comment -%} Mobile Menu Drawer {%- endcomment -%}
+    <div class="mobile-menu-drawer">
+      <div class="mobile-menu-overlay"></div>
+      <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+          <button class="mobile-menu-close" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mobile-nav">
+          {%- comment -%} Level 1 - Main Menu {%- endcomment -%}
+          <div class="mobile-nav-panel mobile-nav-level-1 active">
+            <ul class="mobile-nav-list">
+              {% for link in linklists[section.settings.menu].links %}
+                <li class="mobile-nav-item {% if link.links != blank %}has-children{% endif %}">
+                  <div class="mobile-nav-link-wrapper">
+                    <a href="{{ link.url }}" class="mobile-nav-link">{{ link.title }}</a>
+                    {% if link.links != blank %}
+                      <button
+                        class="mobile-nav-toggle"
+                        aria-label="Open submenu"
+                        data-level="2"
+                        data-parent="{{ link.title }}"
+                      >
+                        <svg
+                          class="icon icon-arrow"
+                          viewBox="0 0 14 10"
+                          fill="none"
+                          aria-hidden="true"
+                          focusable="false"
+                          role="presentation"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor"></path>
+                        </svg>
+                      </button>
+                    {% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          {%- comment -%} Level 2 - Submenus {%- endcomment -%}
+          {% for link in linklists[section.settings.menu].links %}
+            {%- comment -%} Get badge configuration for this menu {%- endcomment -%}
+            {%- assign link_identifier = link.title | handleize -%}
+            {%- assign badge_config = '' -%}
+            {% for menu_setting in section.blocks %}
+              {% assign setting_handle = menu_setting.settings.menu_handle | handleize %}
+              {% if setting_handle == link_identifier %}
+                {% assign badge_config = menu_setting.settings.badge_items %}
+              {% endif %}
+            {% endfor %}
+
+            {%- comment -%} Parse badge configuration into a lookup map {%- endcomment -%}
+            {%- assign badge_map = '' -%}
+            {% if badge_config != blank %}
+              {%- assign badge_pairs = badge_config | split: '|' -%}
+              {% for pair in badge_pairs %}
+                {%- assign parts = pair | split: ':' -%}
+                {% if parts.size == 2 %}
+                  {%- assign badge_title = parts[0] | strip | handleize -%}
+                  {%- assign badge_type = parts[1] | strip | downcase -%}
+                  {%- assign badge_map = badge_map
+                    | append: badge_title
+                    | append: '='
+                    | append: badge_type
+                    | append: ','
+                  -%}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+            {% if link.links != blank %}
+              <div class="mobile-nav-panel mobile-nav-level-2" data-parent="{{ link.title }}">
+                <div class="mobile-nav-header">
+                  <button class="mobile-nav-back" aria-label="Back">
+                    <svg
+                      class="icon icon-arrow"
+                      viewBox="0 0 14 10"
+                      fill="none"
+                      aria-hidden="true"
+                      focusable="false"
+                      role="presentation"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor"></path>
+                    </svg>
+                  </button>
+                  <span class="mobile-nav-title">{{ link.title }}</span>
+                </div>
+                <ul class="mobile-nav-list">
+                  {% for childlink in link.links %}
+                    <li class="mobile-nav-item {% if childlink.links != blank %}has-children{% endif %}">
+                      <div class="mobile-nav-link-wrapper">
+                        <a href="{{ childlink.url }}" class="mobile-nav-link">
+                          {{ childlink.title }}
+                          {%- comment -%} Add badge if configured {%- endcomment -%}
+                          {%- assign childlink_handle = childlink.title | handleize -%}
+                          {%- assign badge_key = childlink_handle | append: '=' -%}
+                          {% if badge_map contains badge_key %}
+                            {%- assign badge_start = badge_map | split: badge_key | last | split: ',' | first -%}
+                            <span class="badge badge-{{ badge_start }}">{{ badge_start }}</span>
+                          {% endif %}
+                        </a>
+                        {% if childlink.links != blank %}
+                          <button
+                            class="mobile-nav-toggle"
+                            aria-label="Open submenu"
+                            data-level="3"
+                            data-parent="{{ childlink.title }}"
+                          >
+                            <svg
+                              class="icon icon-arrow"
+                              viewBox="0 0 14 10"
+                              fill="none"
+                              aria-hidden="true"
+                              focusable="false"
+                              role="presentation"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor"></path>
+                            </svg>
+                          </button>
+                        {% endif %}
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+
+              {%- comment -%} Level 3 - Third Level Menus {%- endcomment -%}
+              {% for childlink in link.links %}
+                {% if childlink.links != blank %}
+                  <div class="mobile-nav-panel mobile-nav-level-3" data-parent="{{ childlink.title }}">
+                    <div class="mobile-nav-header">
+                      <button class="mobile-nav-back" aria-label="Back">
+                        <svg
+                          class="icon icon-arrow"
+                          viewBox="0 0 14 10"
+                          fill="none"
+                          aria-hidden="true"
+                          focusable="false"
+                          role="presentation"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor"></path>
+                        </svg>
+                      </button>
+                      <span class="mobile-nav-title">{{ childlink.title }}</span>
+                    </div>
+                    <ul class="mobile-nav-list">
+                      {% for sublink in childlink.links %}
+                        <li class="mobile-nav-item">
+                          <div class="mobile-nav-link-wrapper">
+                            <a href="{{ sublink.url }}" class="mobile-nav-link">
+                              {{ sublink.title }}
+                              {%- comment -%} Add badge if configured {%- endcomment -%}
+                              {%- assign sublink_handle = sublink.title | handleize -%}
+                              {%- assign badge_key = sublink_handle | append: '=' -%}
+                              {% if badge_map contains badge_key %}
+                                {%- assign badge_start = badge_map | split: badge_key | last | split: ',' | first -%}
+                                <span class="badge badge-{{ badge_start }}">{{ badge_start }}</span>
+                              {% endif %}
+                            </a>
+                          </div>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Search Modal {%- endcomment -%}
+  <div class="search-modal">
+    <div class="search-modal-overlay"></div>
+    <div class="search-modal-content">
+      <div class="search-modal-container">
+        <button class="search-modal-close" aria-label="Close search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="search-modal-header">
+          <h2 class="search-modal-title">Search</h2>
+        </div>
+
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal-form">
+          <div class="search-input-wrapper">
+            <input
+              type="search"
+              name="q"
+              placeholder="Enter keywords to search..."
+              class="search-modal-input"
+              autocomplete="off"
+              aria-label="Search"
+            >
+            <button type="submit" class="search-submit-btn" aria-label="Search">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 20L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-furnitures-header.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "MT Furnitures Header",
+  "class": "mt-furnitures-header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_config",
+      "name": "Menu Configuration",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_handle",
+          "label": "Menu Handle",
+          "info": "Enter the menu item name exactly as it appears (e.g., 'Shop', 'Product', 'Collections'). Case-insensitive.",
+          "placeholder": "Shop"
+        },
+        {
+          "type": "select",
+          "id": "menu_type",
+          "label": "Menu Type",
+          "options": [
+            {
+              "value": "simple",
+              "label": "Simple List"
+            },
+            {
+              "value": "product",
+              "label": "With Featured Product"
+            },
+            {
+              "value": "category",
+              "label": "Category Cards with Sidebar"
+            },
+            {
+              "value": "submenu-sidebar",
+              "label": "Submenu with Sidebar Navigation"
+            }
+          ],
+          "default": "simple"
+        },
+        {
+          "type": "product",
+          "id": "featured_product",
+          "label": "Featured Product",
+          "info": "Only shown when 'With Featured Product' is selected"
+        },
+        {
+          "type": "text",
+          "id": "category_title",
+          "label": "Category Section Title",
+          "default": "Shop Categories",
+          "info": "Only for 'Category Cards with Sidebar' type"
+        },
+        {
+          "type": "richtext",
+          "id": "category_description",
+          "label": "Category Section Description",
+          "info": "Only for 'Category Cards with Sidebar' type"
+        },
+        {
+          "type": "header",
+          "content": "Menu Item Badges"
+        },
+        {
+          "type": "text",
+          "id": "badge_items",
+          "label": "Badge Configuration",
+          "info": "Format: MenuTitle:badge|MenuTitle:badge (e.g., Home 01:hot|Home 11:new|Home 12:new)",
+          "placeholder": "Home 01:hot|Home 11:new"
+        }
+      ]
+    },
+    {
+      "type": "category_sidebar",
+      "name": "Category Sidebar Products",
+      "settings": [
+        {
+          "type": "text",
+          "id": "parent_menu",
+          "label": "Parent Menu",
+          "info": "Enter the menu name these products belong to (e.g., 'Product', 'Shop')",
+          "placeholder": "Product"
+        },
+        {
+          "type": "header",
+          "content": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "sidebar_product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "header",
+          "content": "Product 2"
+        },
+        {
+          "type": "product",
+          "id": "sidebar_product_2",
+          "label": "Product 2"
+        },
+        {
+          "type": "header",
+          "content": "Product 3"
+        },
+        {
+          "type": "product",
+          "id": "sidebar_product_3",
+          "label": "Product 3"
+        }
+      ]
+    },
+    {
+      "type": "category_card",
+      "name": "Category Cards",
+      "settings": [
+        {
+          "type": "text",
+          "id": "parent_menu",
+          "label": "Parent Menu",
+          "info": "Enter the menu name these cards belong to (e.g., 'Product', 'Shop')",
+          "placeholder": "Product"
+        },
+        {
+          "type": "header",
+          "content": "Category 1"
+        },
+        {
+          "type": "text",
+          "id": "category_title_1",
+          "label": "Title",
+          "placeholder": "Furniture"
+        },
+        {
+          "type": "image_picker",
+          "id": "category_image_1",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "category_link_1",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Category 2"
+        },
+        {
+          "type": "text",
+          "id": "category_title_2",
+          "label": "Title",
+          "placeholder": "Illumination"
+        },
+        {
+          "type": "image_picker",
+          "id": "category_image_2",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "category_link_2",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Category 3"
+        },
+        {
+          "type": "text",
+          "id": "category_title_3",
+          "label": "Title",
+          "placeholder": "Decor Art"
+        },
+        {
+          "type": "image_picker",
+          "id": "category_image_3",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "category_link_3",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Category 4"
+        },
+        {
+          "type": "text",
+          "id": "category_title_4",
+          "label": "Title",
+          "placeholder": "Kitchen Things"
+        },
+        {
+          "type": "image_picker",
+          "id": "category_image_4",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "category_link_4",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MT Furnitures Header",
+      "blocks": [
+        {
+          "type": "menu_config",
+          "settings": {
+            "menu_handle": "shop",
+            "menu_type": "product"
+          }
+        },
+        {
+          "type": "menu_config",
+          "settings": {
+            "menu_handle": "product",
+            "menu_type": "category",
+            "category_title": "Shop Home Espresso Machines",
+            "category_description": "<p>Browse our comprehensive suite of home espresso machines. You'll quickly see we have something for all budget ranges.</p>"
+          }
+        },
+        {
+          "type": "category_sidebar",
+          "settings": {
+            "parent_menu": "Product"
+          }
+        },
+        {
+          "type": "category_card",
+          "settings": {
+            "parent_menu": "Product",
+            "category_title_1": "Furniture",
+            "category_title_2": "Illumination",
+            "category_title_3": "Decor Art",
+            "category_title_4": "Kitchen Things"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

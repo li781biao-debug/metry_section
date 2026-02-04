@@ -1,0 +1,188 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_gw_show_VpHepM": {
+      "type": "mt-gw-show",
+      "blocks": {
+        "stage_block_krxmRz": {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "OPERATION",
+            "image": "shopify://shop_images/Frame_37.png",
+            "image_alt": ""
+          }
+        },
+        "stage_block_yYwpyx": {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "DESIGN",
+            "image": "shopify://shop_images/Frame_37_1.png",
+            "image_alt": ""
+          }
+        },
+        "stage_block_nEMcqK": {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "TRAFFIC DELIVERY",
+            "image": "shopify://shop_images/Frame_37_2.png",
+            "image_alt": ""
+          }
+        },
+        "stage_block_AxJhhi": {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "INCUBATION",
+            "image": "shopify://shop_images/Frame_37_3.png",
+            "image_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "stage_block_krxmRz",
+        "stage_block_yYwpyx",
+        "stage_block_nEMcqK",
+        "stage_block_AxJhhi"
+      ],
+      "disabled": true,
+      "name": "mt-show",
+      "settings": {
+        "main_title": "TO GROWTH",
+        "global_subtitle": "Empowering china brands to grow globally",
+        "right_subtitle": "Scroll to explore",
+        "content_title": "GROWTH",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "animation_duration": 0.5,
+        "stage_height": 1
+      }
+    },
+    "mt_gw_show_wXAHK9": {
+      "type": "mt-gw-show",
+      "blocks": {
+        "stage_block_pCWU4y": {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "OPERATION",
+            "image": "shopify://shop_images/Frame_37.png",
+            "image_alt": ""
+          }
+        },
+        "stage_block_Jh8Ak7": {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "DESIGN",
+            "image": "shopify://shop_images/Frame_37_1.png",
+            "image_alt": ""
+          }
+        },
+        "stage_block_EUy39r": {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "TRAFFIC DELIVERY",
+            "image": "shopify://shop_images/Frame_37_2.png",
+            "image_alt": ""
+          }
+        },
+        "stage_block_PHqhja": {
+          "type": "stage_block",
+          "settings": {
+            "subtitle": "INCUBATION",
+            "image": "shopify://shop_images/Frame_37_3.png",
+            "image_alt": ""
+          }
+        }
+      },
+      "block_order": [
+        "stage_block_pCWU4y",
+        "stage_block_Jh8Ak7",
+        "stage_block_EUy39r",
+        "stage_block_PHqhja"
+      ],
+      "name": "mt-show",
+      "settings": {
+        "main_title": "TO GROWTH",
+        "global_subtitle": "Empowering china brands to grow globally",
+        "right_subtitle": "Scroll to explore",
+        "content_title": "GROWTH",
+        "m_bottom_img": "shopify://shop_images/Content.png",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "animation_duration": 0.5,
+        "stage_height": 1
+      }
+    },
+    "mt_gw_contact_Jkqg9W": {
+      "type": "mt-gw-contact",
+      "name": "gw contact",
+      "settings": {
+        "request": "Let's build something extraordinary together",
+        "form_email": "email",
+        "email_note": "Business email",
+        "form_message": "message",
+        "message_note": "Tell us about your project",
+        "submit_btn": "Start project",
+        "text_message": "<p>Alternatively, you can email us directly at sales<a href=\"https://@METRY.com.\" title=\"https://@METRY.com.\">@METRY.com</a>.</p>",
+        "success_note": "You have successfully subscribed",
+        "error_note": "Submission failed, please resubmit",
+        "padding_top": 56,
+        "padding_bottom": 59,
+        "mb-padding_top": 50,
+        "mb-padding_bottom": 50
+      }
+    },
+    "mt_brand_carousel_gNCM9e": {
+      "type": "mt-brand-carousel",
+      "disabled": true,
+      "name": "Brand Carousel",
+      "settings": {
+        "text": "25 years of projects, ",
+        "text2": "partnerships and trust.",
+        "image1": "shopify://shop_images/Frame_87.png",
+        "image2": "shopify://shop_images/Frame_88.png",
+        "image3": "shopify://shop_images/Frame_93.png",
+        "image4": "shopify://shop_images/Frame_90.png",
+        "image5": "shopify://shop_images/Frame_92.png",
+        "image6": "shopify://shop_images/Frame_89.png",
+        "image7": "shopify://shop_images/Frame_91.png",
+        "image1_2": "shopify://shop_images/Frame_93.png",
+        "image2_2": "shopify://shop_images/Frame_90.png",
+        "image3_2": "shopify://shop_images/Frame_92.png",
+        "image4_2": "shopify://shop_images/Frame_89.png",
+        "image5_2": "shopify://shop_images/Frame_91.png",
+        "image6_2": "shopify://shop_images/Frame_87.png",
+        "image7_2": "shopify://shop_images/Frame_88.png",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "mb_padding_top": 60,
+        "mb_padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_gw_show_VpHepM",
+    "mt_gw_show_wXAHK9",
+    "mt_gw_contact_Jkqg9W",
+    "mt_brand_carousel_gNCM9e"
+  ]
+}

@@ -1,0 +1,120 @@
+{{ 'mt-rich-text.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .hero-section[data-section-id="{{ section.id }}"] {
+    --hero-bg-color: {{ section.settings.bg_color | default: '#0a4d3c' }};
+    --hero-text-color: {{ section.settings.text_color | default: '#ffffff' }};
+    --hero-completed-bg-color: {{ section.settings.completed_bg_color | default: '#ffffff' }};
+    --hero-completed-text-color: {{ section.settings.completed_text_color | default: '#000000' }};
+    background: {{ section.settings.bg_color | default: '#0a4d3c' }};
+    color: {{ section.settings.text_color | default: '#ffffff' }};
+  }
+</style>
+
+<div class="hero-section" data-section-id="{{ section.id }}" 
+     data-bg-color="{{ section.settings.bg_color | default: '#0a4d3c' }}"
+     data-text-color="{{ section.settings.text_color | default: '#ffffff' }}"
+     data-grid-color="{{ section.settings.grid_color | default: '#ffffff' }}"
+     data-completed-bg-color="{{ section.settings.completed_bg_color | default: '#ffffff' }}"
+     data-completed-text-color="{{ section.settings.completed_text_color | default: '#000000' }}"
+     data-completed-grid-color="{{ section.settings.completed_grid_color | default: '#000000' }}"
+     data-text-line1="{{ section.settings.text_line1 | default: "That's the" }}"
+     data-subtitle="{{ section.settings.subtitle | default: "Yard Operating System" }}">
+  <!-- 动态背景网格 -->
+  <div class="hero-background">
+    <canvas id="gridCanvas-{{ section.id }}" class="grid-canvas"></canvas>
+  </div>
+
+  <!-- 主内容区域 -->
+  <div class="hero-content">
+    <div class="hero-text-line1">{{ section.settings.text_line1 | default: "That's the" }}</div>
+    <div class="hero-full-text" data-text="{{ section.settings.subtitle | default: 'Yard Operating System™' }}"></div>
+    <div class="hero-yos-layer"></div>
+    <div class="hero-scroll-hint">
+      <span class="scroll-text">{{ section.settings.scroll_text | default: "Scroll to explore" }}</span>
+      <div class="scroll-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-rich-text.js' | asset_url }}" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.querySelector('[data-section-id="{{ section.id }}"]');
+    if (section && window.HeroSection) {
+      new HeroSection(section);
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Hero Section (YOS)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_line1",
+      "label": "第一行文字",
+      "default": "That's the"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题",
+      "default": "Yard Operating System™"
+    },
+    {
+      "type": "text",
+      "id": "scroll_text",
+      "label": "滚动提示文字",
+      "default": "Scroll to explore"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "背景颜色",
+      "default": "#0a4d3c"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "grid_color",
+      "label": "网格颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "completed_bg_color",
+      "label": "聚拢后背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "completed_text_color",
+      "label": "聚拢后文字颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "completed_grid_color",
+      "label": "聚拢后网格颜色",
+      "default": "#000000"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-rich-text"
+    }
+  ]
+}
+{% endschema %}

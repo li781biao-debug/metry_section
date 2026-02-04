@@ -1,0 +1,138 @@
+{{ 'scroll-enter.css' | asset_url | stylesheet_tag }}
+{{ 'mt-our-blog-posts.css' | asset_url | stylesheet_tag }}
+
+<section class="mt-community-blog" id="community-blog-{{ section.id }}" data-scroll-enter
+  style="--mt-blog-mt-desktop: {{ section.settings.mt_desktop | default: 60 }}px; --mt-blog-mb-desktop: {{ section.settings.mb_desktop | default: 60 }}px; --mt-blog-mt-mobile: {{ section.settings.mt_mobile | default: 60 }}px; --mt-blog-mb-mobile: {{ section.settings.mb_mobile | default: 60 }}px;">
+  <div class="mt-community-blog__container">
+
+    <!-- header -->
+    <div class="mt-community-blog__header">
+      <h2 class="mt-community-blog__title enter-title">{{ section.settings.title }}</h2>
+      <p class="mt-community-blog__subtitle enter-subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <!-- slider -->
+    <div class="mt-community-blog__slider enter-content" data-slide-step="{{ section.settings.slide_step | default: '1' }}">
+      <button class="mt-community-blog__nav prev" aria-label="Previous"></button>
+
+      <div class="mt-community-blog__viewport">
+        <div class="mt-community-blog__track">
+          {% for article in blogs[section.settings.blog].articles limit: section.settings.limit %}
+            <article class="mt-community-blog__item">
+              <a class="mt-community-blog__image" href="{{ article.url }}">
+                {{ article.image | image_url: width: 1200 | image_tag }}
+              </a>
+
+              <div class="mt-community-blog__content">
+                <h3 class="mt-community-blog__item-title ">
+                  <a href="{{ article.url }}">{{ article.title }}</a>
+                </h3>
+
+                <div class="mt-community-blog__meta">
+                  By <span>{{ article.author }}</span> /
+                  {{ article.published_at | date: "%B %d, %Y" }}
+                </div>
+
+                <p class="mt-community-blog__excerpt">
+                  {{ article.excerpt_or_content | strip_html | truncate: 140 }}
+                </p>
+
+                <a class="mt-community-blog__btn" href="{{ article.url }}">Read More</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button class="mt-community-blog__nav next" aria-label="Next"></button>
+    </div>
+
+  </div>
+</section>
+
+
+<script src="{{ 'mt-our-blog-posts.js' | asset_url }}" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.ScrollEnter) {
+      ScrollEnter();
+    }
+  });
+</script>
+<script src="{{ 'scroll-enter.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Our Blog Posts Slider",
+  "settings": [
+    { "type": "text", "id": "title", "default": "Our Blog Posts", "label": "Title" },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Mirum est notare quam littera gothica quam nunc putamus parum claram!",
+      "label": "Subtitle"
+    },
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Posts count",
+      "min": 3,
+      "max": 99,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "slide_step",
+      "label": "Slide step (items per click)",
+      "options": [
+        { "value": "1", "label": "1 item (Smooth)" },
+        { "value": "3", "label": "3 items (Full page)" }
+      ],
+      "default": "1",
+      "info": "How many items to slide per click"
+    },
+    {
+      "type": "range",
+      "id": "mt_desktop",
+      "label": "Margin Top (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mb_desktop",
+      "label": "Margin Bottom (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mt_mobile",
+      "label": "Margin Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "mb_mobile",
+      "label": "Margin Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    }
+  ],
+  "presets": [
+    { "name": "Our Blog Posts Slider" }
+  ]
+}
+{% endschema %}

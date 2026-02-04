@@ -1,0 +1,573 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_animation_slideshow_CHBeWh": {
+      "type": "mt-animation-slideshow",
+      "blocks": {
+        "slide_8LAUjK": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slideshow1_945fa5b1-793e-4eb5-b9de-da2c8f78bb52.webp",
+            "subheading": "SALE UP TO 30% OFF",
+            "heading": "轮播图标题",
+            "body": "<p>为此幻灯片添加描述性文本。</p>",
+            "text_color": "",
+            "content_display": "overlay",
+            "text_align": "center",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "Phone case",
+            "button_link": "shopify://collections/all",
+            "button_text_color": "#ffffff",
+            "button_background_color": "rgba(0,0,0,0)",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        },
+        "slide_fyajrf": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slideshow2_687c425c-d1c6-4699-9f8d-bf91face701f.webp",
+            "subheading": "SALE UP TO 30% OFF",
+            "heading": "轮播图标题",
+            "body": "<p>为此幻灯片添加描述性文本。</p>",
+            "text_color": "",
+            "content_display": "overlay",
+            "text_align": "center",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        },
+        "slide_Vxf8Nm": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slideshow3.webp",
+            "subheading": "SALE UP TO 30% OFF",
+            "heading": "轮播图标题",
+            "body": "<p>为此幻灯片添加描述性文本。</p>",
+            "text_color": "",
+            "content_display": "overlay",
+            "text_align": "center",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        }
+      },
+      "block_order": [
+        "slide_8LAUjK",
+        "slide_fyajrf",
+        "slide_Vxf8Nm"
+      ],
+      "custom_css": [
+        ".mt-animation-slideshow--layout-overlay .mt-animation-slideshow__media::after {background: none;}",
+        ".mt-animation-slideshow__button {border-radius: 0px;}"
+      ],
+      "name": "mt-animation-slideshow",
+      "settings": {
+        "content_display": "overlay",
+        "content_effect": "fade-left",
+        "dot_position": "bottom",
+        "dot_style": "dot",
+        "show_arrows": true,
+        "show_dots": true,
+        "show_global_button": true,
+        "global_button_label": "立即购买",
+        "global_button_link": "shopify://collections",
+        "global_button_text_color": "#ffffff",
+        "global_button_bg_color": "rgba(0,0,0,0)",
+        "global_button_border_radius": 0,
+        "content_width": 520,
+        "content_horizontal_position": 50,
+        "content_vertical_position": 50,
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
+    "mt_font_and_text_xHxYPV": {
+      "type": "mt-font-and-text",
+      "blocks": {
+        "text_JKYx3x": {
+          "type": "text",
+          "settings": {
+            "title": "BoldCollection",
+            "des": "<p>Ultra-protective cases engineered for your boldest behavior. Dual-layer protection a 3mm raised front lip.</p>",
+            "image": "shopify://shop_images/phone_case_banner2.png_v_1728271628_width_720.webp",
+            "left_right": "right",
+            "url": "shopify://collections",
+            "button_text": "shop collection"
+          }
+        }
+      },
+      "block_order": [
+        "text_JKYx3x"
+      ],
+      "custom_css": [
+        ".mt-block-image img {border-radius: 0;}"
+      ],
+      "name": "mt-font-and-pic",
+      "settings": {
+        "pic_radio": "4/3",
+        "pc_title_alignment": "left",
+        "pc_alignment_box": "center",
+        "img_text": 100,
+        "block_block": 0,
+        "mb_title_alignment": "center",
+        "text_text_pc": "",
+        "text_text_m": "",
+        "botton_text_pc": "30",
+        "botton_text_m": "20",
+        "btn_width_pc": 150,
+        "btn_width_m": 150,
+        "btn_height_pc": 40,
+        "btn_height_m": 40,
+        "btn_font_color": "#121212",
+        "btn_border": "#121212",
+        "btn_hover_border_color": "#555555",
+        "btn_hover_font_color": "#ffffff",
+        "btn_hover_bg_color": "#121212",
+        "btn_radius": 0,
+        "btn_bg": "",
+        "btn_alignment_pc": "left",
+        "btn_alignment_m": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_collection_slider_pQhwVt": {
+      "type": "mt-collection-slider",
+      "blocks": {
+        "collection_item_qiVepd": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "dji",
+            "custom_image": "shopify://shop_images/collection1_c7e27edb-538c-4553-ae76-0b639b321b6f.jpg_v_1696229822_width_685.webp",
+            "subtitle": "",
+            "title": "",
+            "link_label": ""
+          }
+        },
+        "collection_item_4TWapj": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "dji",
+            "custom_image": "shopify://shop_images/collection2_5162211b-1f08-4c57-a8ab-bb9cf314eb94.jpg_v_1696229822_width_686.webp",
+            "subtitle": "",
+            "title": "Watch Straps",
+            "link_label": ""
+          }
+        },
+        "collection_item_NKQbDG": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "furnitures",
+            "custom_image": "shopify://shop_images/collection3_31c09e25-bc0a-46f7-b3f4-60d0dd6e18f6.jpg_v_1696229821_width_686.webp",
+            "subtitle": "",
+            "title": "",
+            "link_label": ""
+          }
+        },
+        "collection_item_gkwCQA": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "dji",
+            "custom_image": "shopify://shop_images/collection1_c7e27edb-538c-4553-ae76-0b639b321b6f.jpg_v_1696229822_width_685.webp",
+            "subtitle": "",
+            "title": "",
+            "link_label": ""
+          }
+        },
+        "collection_item_BedzhF": {
+          "type": "collection_item",
+          "settings": {
+            "collection": "frontpage",
+            "custom_image": "shopify://shop_images/collection3_31c09e25-bc0a-46f7-b3f4-60d0dd6e18f6.jpg_v_1696229821_width_686.webp",
+            "subtitle": "",
+            "title": "",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_qiVepd",
+        "collection_item_4TWapj",
+        "collection_item_NKQbDG",
+        "collection_item_gkwCQA",
+        "collection_item_BedzhF"
+      ],
+      "name": "mt-collection-slider",
+      "settings": {
+        "title": "精选产品系列",
+        "title_align": "center",
+        "card_bg": "#ffffff",
+        "item_title_color": "#111111",
+        "title_position": "overlay",
+        "show_subtitle": false,
+        "item_subtitle_color": "#6b7280",
+        "item_link_color": "#111111",
+        "fixed_title": "Discover all new items",
+        "fixed_text": "",
+        "fixed_button_label": "",
+        "fixed_button_link": "",
+        "fixed_block_bg": "#ffffff",
+        "fixed_text_color": "#121212",
+        "fixed_block_radius": 16,
+        "custom_css": ""
+      }
+    },
+    "mt_image_text_grid_Ctzk34": {
+      "type": "mt-image-text-grid",
+      "blocks": {
+        "image_text_block_eXnD7m": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f5f5f5",
+            "top_image": "shopify://shop_images/collection4.jpg_v_1696232649_width_920.webp",
+            "top_title": "",
+            "top_title_position": "below",
+            "top_link": "",
+            "btn_text_up": "",
+            "top_div_height": 800,
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 810
+          }
+        },
+        "image_text_block_TTrzwn": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f5f5f5",
+            "top_image": "shopify://shop_images/collection5.jpg_v_1696232877_width_920.webp",
+            "top_title": "",
+            "top_title_position": "below",
+            "top_link": "",
+            "btn_text_up": "",
+            "top_div_height": 390,
+            "bottom_image": "shopify://shop_images/collection6.jpg_v_1696232937_width_920.webp",
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 810
+          }
+        },
+        "image_text_block_hgHajE": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f5f5f5",
+            "top_image": "shopify://shop_images/collection7.jpg_v_1696232953_width_920.webp",
+            "top_title": "",
+            "top_title_position": "below",
+            "top_link": "",
+            "btn_text_up": "",
+            "top_div_height": 800,
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 810
+          }
+        }
+      },
+      "block_order": [
+        "image_text_block_eXnD7m",
+        "image_text_block_TTrzwn",
+        "image_text_block_hgHajE"
+      ],
+      "name": "多图文组件",
+      "settings": {
+        "title": "多图文展示",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "mb_padding_top": 24,
+        "mb_padding_bottom": 24,
+        "customer_css": "",
+        "section_background": "#ffffff",
+        "btn_active_color": "",
+        "div_border_radius": 0
+      }
+    },
+    "mt_font_and_text_4DFkiM": {
+      "type": "mt-font-and-text",
+      "blocks": {
+        "text_NBBT3D": {
+          "type": "text",
+          "settings": {
+            "title": "BoldCollection",
+            "des": "<p>Ultra-protective cases engineered for your boldest behavior. Dual-layer protection a 3mm raised front lip.</p>",
+            "image": "shopify://shop_images/phone_case_banner1.png_v_1728271628_width_720.webp",
+            "left_right": "left",
+            "url": "shopify://collections",
+            "button_text": "shop collection"
+          }
+        }
+      },
+      "block_order": [
+        "text_NBBT3D"
+      ],
+      "custom_css": [
+        ".mt-block-image img {border-radius: 0;}"
+      ],
+      "name": "mt-font-and-pic",
+      "settings": {
+        "pic_radio": "4/3",
+        "pc_title_alignment": "left",
+        "pc_alignment_box": "center",
+        "img_text": 100,
+        "block_block": 0,
+        "mb_title_alignment": "center",
+        "text_text_pc": "",
+        "text_text_m": "",
+        "botton_text_pc": "30",
+        "botton_text_m": "20",
+        "btn_width_pc": 150,
+        "btn_width_m": 150,
+        "btn_height_pc": 40,
+        "btn_height_m": 40,
+        "btn_font_color": "#121212",
+        "btn_border": "#121212",
+        "btn_hover_border_color": "#555555",
+        "btn_hover_font_color": "#ffffff",
+        "btn_hover_bg_color": "#121212",
+        "btn_bg": "",
+        "btn_alignment_pc": "left",
+        "btn_alignment_m": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_image_text_block_pJDpMn": {
+      "type": "mt-image-text-block",
+      "blocks": {
+        "image_text_item_iCBVA6": {
+          "type": "image_text_item",
+          "settings": {
+            "image": "shopify://shop_images/icon-collection-2.avif",
+            "text_position": "below",
+            "text_align": "center",
+            "subtitle": "",
+            "subtitle_color": "#666666",
+            "title": "Protects Our Oceans",
+            "title_color": "#000000",
+            "description": "Pela donates a % of every sale to Ocean Cleanup\nand Preservation Initiatives.",
+            "description_color": "#333333",
+            "button_text": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_bg_color": "#000000"
+          }
+        },
+        "image_text_item_7q6Mhc": {
+          "type": "image_text_item",
+          "settings": {
+            "image": "shopify://shop_images/icon-collection-3.avif",
+            "text_position": "below",
+            "text_align": "center",
+            "subtitle": "",
+            "subtitle_color": "#121212",
+            "title": "Inspired by Plants",
+            "title_color": "#121212",
+            "description": "Made from flax shive and a plant based biopolymer\ncreate the base for our compostable cases.",
+            "description_color": "#121212",
+            "button_text": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_bg_color": "#121212"
+          }
+        },
+        "image_text_item_E8Me4C": {
+          "type": "image_text_item",
+          "settings": {
+            "image": "shopify://shop_images/icon-collection-1.avif",
+            "text_position": "below",
+            "text_align": "center",
+            "subtitle": "",
+            "subtitle_color": "#666666",
+            "title": "100% Happiness Guarantee",
+            "title_color": "#000000",
+            "description": "Enjoy free shipping worldwide, fast and secure checkout,\nand hassle-free exchange and returns.",
+            "description_color": "#333333",
+            "button_text": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_bg_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "image_text_item_iCBVA6",
+        "image_text_item_7q6Mhc",
+        "image_text_item_E8Me4C"
+      ],
+      "custom_css": [
+        ".mt-image-text-block__image {width: 80px; margin: 0 auto;}"
+      ],
+      "name": "mt-image-text-block",
+      "settings": {
+        "columns": "3",
+        "gap": 20,
+        "mobile_gap": 15,
+        "image_border_radius": 0,
+        "custom_css": ""
+      }
+    },
+    "mt_grid_overlay_7tpADC": {
+      "type": "mt-grid-overlay",
+      "blocks": {
+        "grid_block_WnPgKM": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/instagram1_f348318a-981a-4db3-828b-b7c133ad799c.jpg_v_1697014833_width_2000.webp",
+            "link": "",
+            "columns": 2,
+            "rows": "2",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 10,
+            "border_radius": 10
+          }
+        },
+        "grid_block_ArhNz6": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/instagram2_49a9c756-6399-416a-93e5-c3debf3ca49c.jpg_v_1697014832_width_2000.webp",
+            "link": "",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 10,
+            "border_radius": 10
+          }
+        },
+        "grid_block_xM89y4": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/instagram3_abf9941a-9025-4e4e-93fe-113e4dee23d4.jpg_v_1697014831_width_2000.webp",
+            "link": "",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 10,
+            "border_radius": 10
+          }
+        },
+        "grid_block_yc6mKU": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/instagram4_53871f9b-26ec-4b70-9ba7-c47560f45a2f.jpg_v_1697014833_width_2000.webp",
+            "link": "",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 10,
+            "border_radius": 10
+          }
+        },
+        "grid_block_TEnbW4": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/instagram5_5f58ae38-95af-450f-be98-ab951a405967.jpg_v_1697014831_width_2000.webp",
+            "link": "",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 10,
+            "border_radius": 10
+          }
+        },
+        "grid_block_FHwqMw": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/instagram6_19298903-68c4-431d-98b6-5cd8668f25ea.jpg_v_1697014887_width_2000.webp",
+            "link": "",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 10,
+            "border_radius": 10
+          }
+        },
+        "grid_block_bmzMxi": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/instagram7_02ffd8fd-7a38-4ac1-a92b-52b1bd1c3415.jpg_v_1697014888_width_2000.webp",
+            "link": "",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 10,
+            "border_radius": 10
+          }
+        }
+      },
+      "block_order": [
+        "grid_block_WnPgKM",
+        "grid_block_ArhNz6",
+        "grid_block_xM89y4",
+        "grid_block_yc6mKU",
+        "grid_block_TEnbW4",
+        "grid_block_FHwqMw",
+        "grid_block_bmzMxi"
+      ],
+      "name": "mt-grid-overlay",
+      "settings": {
+        "gap": 10,
+        "custom_css": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_animation_slideshow_CHBeWh",
+    "mt_font_and_text_xHxYPV",
+    "mt_collection_slider_pQhwVt",
+    "mt_image_text_grid_Ctzk34",
+    "mt_font_and_text_4DFkiM",
+    "mt_image_text_block_pJDpMn",
+    "mt_grid_overlay_7tpADC"
+  ]
+}

@@ -1,0 +1,632 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_custom_header_8A7YTL": {
+      "type": "mt-custom-header",
+      "blocks": {
+        "menu_multi_menu_xMyL8B": {
+          "type": "menu_multi_menu",
+          "settings": {
+            "block_title": "",
+            "menu_item_index": 2,
+            "menu_1_title": "",
+            "menu_1": "collections",
+            "menu_2_title": "",
+            "menu_2": "shop-pages",
+            "menu_3_title": "",
+            "menu_3": "collections",
+            "menu_4_title": "",
+            "menu_4": "shop-pages",
+            "menu_5_title": "",
+            "menu_5": "shop-pages"
+          }
+        },
+        "menu_product_showcase_fUaztP": {
+          "type": "menu_product_showcase",
+          "settings": {
+            "menu_item_index": 3,
+            "collection_1": "otto",
+            "image_1": "shopify://shop_images/menu-image3_360x475_e3dc50c0-089f-4b01-a5ce-5a6da8169f97.jpg",
+            "title_1": "BB Creams",
+            "collection_2": "otto",
+            "image_2": "shopify://shop_images/menu-image2_360x475_f9cb9583-34bd-434d-a382-00e09197e64a.jpg",
+            "title_2": "Beauty",
+            "collection_3": "otto",
+            "image_3": "shopify://shop_images/menu-image1_360x475_252d60f0-2581-4e63-a8b5-bc0de7afe242.jpg",
+            "title_3": "Make up",
+            "collection_4": "otto",
+            "image_4": "shopify://shop_images/menu-image3_360x475_81911c3d-eb42-4b4e-9d65-d63186061426.jpg",
+            "title_4": "Skin care",
+            "collection_5": "otto",
+            "image_5": "shopify://shop_images/menu-image1_360x475_5fa4775c-57b2-4ae7-bfc5-7cb5de759de0.jpg",
+            "title_5": "Spa"
+          }
+        }
+      },
+      "block_order": [
+        "menu_multi_menu_xMyL8B",
+        "menu_product_showcase_fUaztP"
+      ],
+      "name": "自定义头部组件",
+      "settings": {
+        "logo": "shopify://shop_images/logo_dark_08cfa0cf-03fb-49f1-8ada-ea1d3e8232e0.svg",
+        "logo_max_width": 150,
+        "menu": "otto-homepage",
+        "show_search": true,
+        "show_login": true,
+        "show_cart": true,
+        "background_color": "rgba(0,0,0,0)",
+        "text_color": "#111111",
+        "hover_background_color": "rgba(0,0,0,0)",
+        "dropdown_background_color": "#ffffff",
+        "desktop_padding_top": 16,
+        "desktop_padding_bottom": 16,
+        "desktop_padding_left": 20,
+        "desktop_padding_right": 20,
+        "mobile_padding_top": 24,
+        "mobile_padding_bottom": 24,
+        "mobile_padding_left": 16,
+        "mobile_padding_right": 16,
+        "scroll_behavior": "hide-on-scroll-down-only",
+        "custom_css": ""
+      }
+    },
+    "mt_animation_slideshow_fqhbYE": {
+      "type": "mt-animation-slideshow",
+      "blocks": {
+        "slide_bRpn9H": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slide111_1920x960_ea13a158-e273-4703-af52-a55f17f877b6.webp",
+            "mobile_image": "shopify://shop_images/6398e1d4861ec76704796f1367bb1b3f.png",
+            "subheading": "",
+            "heading": "Spray Moisturizing",
+            "body": "<p>Unique as the coffee beans is intended for this little scoop will make your morning ritual a special.</p>",
+            "text_color": "",
+            "content_display": "overlay",
+            "text_align": "center",
+            "content_width": 660,
+            "content_horizontal_position": 24,
+            "content_vertical_position": 50,
+            "button_label": "DISCOVER NOW",
+            "button_link": "shopify://collections/otto",
+            "button_text_color": "#201f1f",
+            "button_background_color": "rgba(0,0,0,0)",
+            "button_hover_color": "#b97a4f",
+            "button_border_color": "#201f1f",
+            "button_border_radius": 0
+          }
+        },
+        "slide_XdMweE": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slide112_1920x960_d5f2e919-0568-4f1a-86d1-9fc018d29d2a.webp",
+            "mobile_image": "shopify://shop_images/1_2a99d086-9730-4703-a95d-86be0d6f1ab7.png",
+            "subheading": "",
+            "heading": "Spray Moisturizing",
+            "body": "<p>Unique as the coffee beans is intended for this little scoop will make your morning ritual a special.</p>",
+            "text_color": "",
+            "content_display": "overlay",
+            "text_align": "center",
+            "content_width": 660,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "DISCOVER NOW",
+            "button_link": "shopify://collections/otto",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#b97a4f",
+            "button_hover_color": "#b97a4f",
+            "button_border_color": "#b97a4f",
+            "button_border_radius": 0
+          }
+        },
+        "slide_pE3rym": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slide113_1920x960_01dd4938-b620-4118-b1f0-f05ecb9beed6.webp",
+            "mobile_image": "shopify://shop_images/2_f82f2581-2407-4e64-a5a3-4a42d9c14f14.png",
+            "subheading": "",
+            "heading": "Spray Moisturizing",
+            "body": "<p>Unique as the coffee beans is intended for this little scoop will make your morning ritual a special.</p>",
+            "text_color": "",
+            "content_display": "overlay",
+            "text_align": "center",
+            "content_width": 660,
+            "content_horizontal_position": 24,
+            "content_vertical_position": 50,
+            "button_label": "DISCOVER NOW",
+            "button_link": "shopify://collections/otto",
+            "button_text_color": "#201f1f",
+            "button_background_color": "rgba(0,0,0,0)",
+            "button_hover_color": "#333333",
+            "button_border_color": "#201f1f",
+            "button_border_radius": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide_bRpn9H",
+        "slide_XdMweE",
+        "slide_pE3rym"
+      ],
+      "custom_css": [],
+      "name": "mt-animation-slideshow",
+      "settings": {
+        "custom_class": "OTTObanner",
+        "content_display": "overlay",
+        "content_effect": "none",
+        "dot_position": "bottom",
+        "dot_style": "dot",
+        "show_arrows": true,
+        "show_dots": false,
+        "show_global_button": false,
+        "global_button_label": "立即购买",
+        "global_button_link": "",
+        "global_button_text_color": "#ffffff",
+        "global_button_bg_color": "#111111",
+        "global_button_border_radius": 4,
+        "content_width": 520,
+        "content_horizontal_position": 77,
+        "content_vertical_position": 50,
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
+    "mt_image_text_block_Lf9Y3m": {
+      "type": "mt-image-text-block",
+      "blocks": {
+        "image_text_item_q4fd3k": {
+          "type": "image_text_item",
+          "settings": {
+            "image": "shopify://shop_images/bannerg1_613x550_9fab6db0-2f87-4403-acb8-c7eb0b74da78.webp",
+            "text_position": "overlay",
+            "text_align": "left",
+            "subtitle": "New arrivals",
+            "subtitle_color": "#222222",
+            "title": "Total body wash",
+            "title_color": "#222222",
+            "description": "Top Quality Item Skincare",
+            "description_color": "#666666",
+            "button_text": "SHOP NOW",
+            "button_link": "",
+            "button_text_color": "#222222",
+            "button_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "image_text_item_ytLX7f": {
+          "type": "image_text_item",
+          "settings": {
+            "image": "shopify://shop_images/bannerg2_613x550_a9dc5b5e-a7bc-4472-8b6d-56bb450f7fdb.webp",
+            "icon": "shopify://shop_images/icon-11.webp",
+            "text_position": "overlay",
+            "text_align": "center",
+            "subtitle": "Black friday",
+            "subtitle_color": "#ffffff",
+            "title": "discount Mask",
+            "title_color": "#ffffff",
+            "description": "Accusamus et iusto odgnissimos ducimusblanditiis praesentium.",
+            "description_color": "#ffffff",
+            "button_text": "SHOP NOW",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "image_text_item_K4P4yx": {
+          "type": "image_text_item",
+          "settings": {
+            "image": "shopify://shop_images/bannerg3_613x550_3c770dcd-9cd7-4ebd-a096-7138df605d95.webp",
+            "text_position": "overlay",
+            "text_align": "left",
+            "subtitle": "Bestseller item",
+            "subtitle_color": "#222222",
+            "title": "Facial Cream",
+            "title_color": "#222222",
+            "description": "Top Quality Item Skincare",
+            "description_color": "#666666",
+            "button_text": "SHOP NOW",
+            "button_link": "",
+            "button_text_color": "#222222",
+            "button_bg_color": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "image_text_item_q4fd3k",
+        "image_text_item_ytLX7f",
+        "image_text_item_K4P4yx"
+      ],
+      "custom_css": [
+        ".mt-image-text-block__item:nth-child(2) .mt-image-text-block__button {border-color: #fff !important;}",
+        ".mt-image-text-block__item:nth-child(2) .mt-image-text-block__button:hover {border-color: transparent !important;}"
+      ],
+      "name": "mt-image-text-block",
+      "settings": {
+        "grid_width": "fullscreen-custom-padding",
+        "custom_padding": 20,
+        "mobile_custom_padding": 15,
+        "columns": "3",
+        "gap": 20,
+        "mobile_gap": 15,
+        "image_border_radius": 0,
+        "custom_css": ""
+      }
+    },
+    "mt_universal_product_grid_fmB9zW": {
+      "type": "mt-universal-product-grid",
+      "disabled": true,
+      "name": "mt-universal-product-grid",
+      "settings": {
+        "title": "Trending Products",
+        "subtitle": "",
+        "collection": "furnitures",
+        "grid_width": "default",
+        "custom_padding": 20,
+        "mobile_custom_padding": 20,
+        "limit": 8,
+        "icon_set": "default",
+        "title_price_alignment": "center",
+        "custom_button_text": "View all products",
+        "custom_button_link": "",
+        "show_load_more": true,
+        "load_more_text": "LOAD MORE",
+        "load_more_rows": "1",
+        "display_mode": "grid",
+        "slider_step": "1",
+        "show_swatches": true,
+        "enable_tooltips": true,
+        "show_addtext_form": true,
+        "actions_animation": "rotate",
+        "spacing_pt_desktop": 40,
+        "spacing_pb_desktop": 40,
+        "spacing_pt_mobile": 20,
+        "spacing_pb_mobile": 20,
+        "custom_css": ""
+      }
+    },
+    "mt_universal_product_grid_ce97mN": {
+      "type": "mt-universal-product-grid",
+      "custom_css": [
+        "@media (max-width: 749px) {.mt-upg__container {padding: 0 15px !important; } .mt-upg__subtitle {line-height: 16px; margin-bottom: 20px; } .mt-upg__grid {gap: 20px; }}",
+        ".mt-upg-quickview__info h3,.mt-upg-quickview__description,.mt-upg-quickview__price,.mt-upg-quickview__buy,.mt-upg-quickview__qty input {font-family: JosefinSans;}"
+      ],
+      "name": "mt-universal-product-grid",
+      "settings": {
+        "title": "Top Selling Products",
+        "subtitle": "Commodo sociosqu venenatis cras dolor sagittis integer luctus sem primis eget maecenas.",
+        "collection": "otto",
+        "grid_width": "1480px",
+        "custom_padding": 40,
+        "mobile_custom_padding": 15,
+        "limit": 8,
+        "icon_set": "alternative",
+        "title_price_alignment": "center",
+        "custom_button_text": "See All Products",
+        "custom_button_link": "shopify://collections/otto",
+        "show_load_more": false,
+        "load_more_text": "LOAD MORE",
+        "load_more_rows": "1",
+        "display_mode": "grid",
+        "slider_step": "1",
+        "show_swatches": true,
+        "enable_tooltips": true,
+        "show_addtext_form": false,
+        "actions_animation": "slide-down",
+        "spacing_pt_desktop": 60,
+        "spacing_pb_desktop": 100,
+        "spacing_pt_mobile": 20,
+        "spacing_pb_mobile": 20,
+        "custom_css": ".mt-upg__title:before,.mt-upg__title:after{\ndisplay:none;}\n.mt-upg__container {\n  font-family: JosefinSans;\n}\n.mt-upg__title {\n  font-family: JosefinSans;\nletter-spacing:-1.5px;\n}\n.mt-upg__subtitle{\ncolor:#666;\nfont-family:JosefinSans;\nfont-size:16px;\n}\n.mt-upg-icon-btn {\n  border-radius: 0px;\n  border: 1px solid #000;\n}\n.mt-upg-icon-btn:hover {\n  background: #b97a4f;\n  border: 1px solid #b97a4f;\n}\n.mt-upg-icon-btn[data-tooltip]:before,.mt-upg-icon-btn[data-tooltip]:after{\ndisplay:none;\n}\n.mt-upg-icon-btn:hover svg {\n  color: #fff;\n  stroke: #fff;\n}\n.mt-upg-icon-btn svg{\ncolor:#201f1f;\n}\n.mt-upg-card__title a{\ndisplay:block;\nmargin-top:20px;\ncolor:#201f1f;\ntransition:color .3s ease;\nfont-family:JosefinSans;\n    font-weight: 600;\ndisplay: -webkit-box;\n    -webkit-box-orient: vertical;\n    -webkit-line-clamp: 1;\n    line-clamp: 1;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.mt-upg-card__title a:hover{\ncolor:#b97a4f;\ntransition:color .3s ease;\n}\n.mt-upg__custom-btn {\ndisplay:inline-block;\n}\n.mt-upg-card__price{\ncolor:#666;\nfont-family:JosefinSans;\n}\n.mt-upg__custom-btn-wrapper{\nmargin-top:70px;\n}\n@media(max-width:1024px){\n.mt-upg__grid{\ngrid-template-columns:repeat(2,1fr);\n}\n}\n.mt-upg-quickview__nav-btn{\nborder-radius:99px;\nbackground:#b97a4f;\n}\n.mt-upg-quickview__buy{\nbackground:#b97a4f;\n}"
+      }
+    },
+    "mt_banner_block_bmxGHB": {
+      "type": "mt-banner-block",
+      "name": "mt-banner-block",
+      "settings": {
+        "bg_image": "shopify://shop_images/feature-bg.webp",
+        "mobile_bg_image": "shopify://shop_images/3_5b07b45e-0a23-41e5-8d2b-352f4d944685.png",
+        "icon": "shopify://shop_images/feature-logo_175x175_7fb4c8bd-f7e8-4102-b172-a51fa6b5991c.webp",
+        "block_bg": "#ffffff",
+        "text_align": "center",
+        "subtitle": "New arrivals",
+        "subtitle_color": "#201f1f",
+        "title": "Body cream organic",
+        "title_color": "#201f1f",
+        "description": "At vero eos et accusamus et iusto odi odgnissimos ducimusblanditiis praesentium volup.",
+        "description_color": "#201f1f",
+        "button_label": "Discover now",
+        "button_link": "",
+        "button_text_color": "#201f1f",
+        "button_bg_color": "rgba(0,0,0,0)",
+        "custom_css": ""
+      }
+    },
+    "mt_blog_list_q9zfCq": {
+      "type": "mt-blog-list",
+      "custom_css": [
+        ".mt-blog-list__image,.mt-blog-list__item,.mt-blog-list__image-wrapper {border-radius: 0px;}",
+        ".mt-blog-list__item {background: transparent;}",
+        ".mt-blog-list__container {font-family: JosefinSans;}"
+      ],
+      "name": "mt-blog-list",
+      "settings": {
+        "title": "Our Blog",
+        "description": "News posuere augue, vitae condimentum sapien dignissim",
+        "grid_width": "default",
+        "custom_padding": 40,
+        "mobile_custom_padding": 15,
+        "layout_mode": "middle",
+        "show_author": true,
+        "author_prefix": "Post by",
+        "show_date": false,
+        "show_description": true,
+        "button_text": "Read more",
+        "blog": "news",
+        "items_per_row": "3",
+        "mobile_items_per_row": "1",
+        "article_limit": 10,
+        "background_color": "#ffffff",
+        "button_bg_color": "#b97a4f",
+        "button_hover_color": "#b97a4f",
+        "desktop_padding_top": 72,
+        "desktop_padding_bottom": 40,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "custom_css": ".mt-blog-list__heading{\nmargin-bottom:0px;\n}\n.mt-blog-list__description{\nmargin-bottom:30px;\nmargin-top:0px;\ncolor:#666;\n}"
+      }
+    },
+    "mt_grid_overlay_UMGLiU": {
+      "type": "mt-grid-overlay",
+      "blocks": {
+        "grid_block_BYfGyD": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/ngallery7_226x226_7f789984-de4b-4bd8-ba33-f7d01bc1f404.jpg",
+            "link": "",
+            "content_text": "",
+            "text_color": "#000000",
+            "background_color": "#f5f5f5",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 50,
+            "border_radius": 0,
+            "icon": "shopify://shop_images/instagram_1.png"
+          }
+        },
+        "grid_block_DH84TN": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/ngallery9_462x462_24104715-02b4-4902-a048-f2eba8e73530.jpg",
+            "link": "",
+            "content_text": "",
+            "text_color": "#000000",
+            "background_color": "#f5f5f5",
+            "columns": 2,
+            "rows": "2",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 50,
+            "border_radius": 0,
+            "icon": "shopify://shop_images/instagram_1.png"
+          }
+        },
+        "grid_block_RJBJjT": {
+          "type": "grid_block",
+          "settings": {
+            "link": "",
+            "content_icon": "shopify://shop_images/instagram_1.png",
+            "content_text": "<p>@outstockon</p><p>Instagram</p>",
+            "text_color": "#ffffff",
+            "background_color": "#b97a4f",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 50,
+            "border_radius": 0,
+            "icon": "shopify://shop_images/SOLAR.svg"
+          }
+        },
+        "grid_block_6e3ykN": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/ngallery10_226x226_a850906e-a4af-472f-b446-328f6dd42074.jpg",
+            "link": "",
+            "content_text": "",
+            "text_color": "#000000",
+            "background_color": "#f5f5f5",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 50,
+            "border_radius": 0,
+            "icon": "shopify://shop_images/instagram_1.png"
+          }
+        },
+        "grid_block_G3dK6y": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/ngallery8_226x226_c6053785-4f6b-4f11-8010-034e22dcdccb.jpg",
+            "link": "",
+            "content_text": "",
+            "text_color": "#000000",
+            "background_color": "#f5f5f5",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 50,
+            "border_radius": 0,
+            "icon": "shopify://shop_images/instagram_1.png"
+          }
+        },
+        "grid_block_TfNBtk": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/ngallery11_226x226_cd9f6a1c-5219-4610-8627-a6ff0b407931.jpg",
+            "link": "",
+            "content_text": "",
+            "text_color": "#000000",
+            "background_color": "#f5f5f5",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 50,
+            "border_radius": 0,
+            "icon": "shopify://shop_images/instagram_1.png"
+          }
+        },
+        "grid_block_Eyptdh": {
+          "type": "grid_block",
+          "settings": {
+            "image": "shopify://shop_images/ngallery8_226x226_c6053785-4f6b-4f11-8010-034e22dcdccb.jpg",
+            "link": "",
+            "content_text": "",
+            "text_color": "#000000",
+            "background_color": "#f5f5f5",
+            "columns": 1,
+            "rows": "1",
+            "show_overlay": true,
+            "overlay_color": "#000000",
+            "overlay_opacity": 50,
+            "border_radius": 0,
+            "icon": "shopify://shop_images/instagram_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "grid_block_BYfGyD",
+        "grid_block_DH84TN",
+        "grid_block_RJBJjT",
+        "grid_block_6e3ykN",
+        "grid_block_G3dK6y",
+        "grid_block_TfNBtk",
+        "grid_block_Eyptdh"
+      ],
+      "name": "mt-grid-overlay",
+      "settings": {
+        "grid_width": "1480px",
+        "custom_padding": 40,
+        "mobile_custom_padding": 15,
+        "gap": 10,
+        "custom_css": ""
+      }
+    },
+    "mt_custom_footer_cKPJgH": {
+      "type": "mt-custom-footer",
+      "blocks": {
+        "rich_text_media_GexaAH": {
+          "type": "rich_text_media",
+          "settings": {
+            "icon": "shopify://shop_images/logo_dark_08cfa0cf-03fb-49f1-8ada-ea1d3e8232e0.svg",
+            "rich_text_1": "<p>Call us: 888.312.2456 - 666.010.1238</p>",
+            "rich_text_2": "<p>Text: 200.490.1520 - 666.010.1238</p>",
+            "rich_text_3": "<p>Email: <strong>support@domain.vn</strong></p>",
+            "rich_text_4": "",
+            "show_media_links": true,
+            "facebook_url": "#",
+            "twitter_url": "#",
+            "instagram_url": "#",
+            "youtube_url": "",
+            "pinterest_url": "",
+            "linkedin_url": ""
+          }
+        },
+        "menu_9pf9Nb": {
+          "type": "menu",
+          "settings": {
+            "menu_title": "Menu",
+            "menu": "menu"
+          }
+        },
+        "menu_UmJbDL": {
+          "type": "menu",
+          "settings": {
+            "menu_title": "Services",
+            "menu": "menu-copy"
+          }
+        },
+        "newsletter_WGMjUD": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Newsletter Sign Up",
+            "description": "Sign up for the weekly newsletter and build better ecommerce stores.",
+            "placeholder": "Enter your email",
+            "button_text": "Subscribe",
+            "success_message": "Thanks for subscribing!"
+          }
+        }
+      },
+      "block_order": [
+        "rich_text_media_GexaAH",
+        "menu_9pf9Nb",
+        "menu_UmJbDL",
+        "newsletter_WGMjUD"
+      ],
+      "name": "自定义底部导航",
+      "settings": {
+        "grid_width": "1480px",
+        "custom_padding": 0,
+        "mobile_custom_padding": 0,
+        "background_color": "#f8f3ef",
+        "text_color": "#201f1f",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 60,
+        "desktop_padding_left": 40,
+        "desktop_padding_right": 40,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 40,
+        "mobile_padding_left": 15,
+        "mobile_padding_right": 15,
+        "copyright_text": "<p>Copyright © Velatheme. All Right Reserved.</p>",
+        "show_payment_icons": true,
+        "payment_icon_1": "shopify://shop_images/Colour.png",
+        "payment_icon_2": "shopify://shop_images/Colour_26633b6f-2df4-4452-be54-051ebe4ba583.png",
+        "payment_icon_3": "shopify://shop_images/Colour_15036487-1cee-46d5-bbab-29ca3f94f96d.png",
+        "payment_icon_4": "shopify://shop_images/Colour_46c4d1d1-7a7c-4ddc-b9f4-5a744695cce4.png",
+        "payment_icon_5": "shopify://shop_images/Colour_5514f6eb-409c-413e-a01a-e0f65c4f07cc.png",
+        "custom_css": ""
+      }
+    },
+    "scroll_to_top_rLG8CW": {
+      "type": "scroll-to-top",
+      "name": "mt-to-top-btn",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "mt_custom_header_8A7YTL",
+    "mt_animation_slideshow_fqhbYE",
+    "mt_image_text_block_Lf9Y3m",
+    "mt_universal_product_grid_fmB9zW",
+    "mt_universal_product_grid_ce97mN",
+    "mt_banner_block_bmxGHB",
+    "mt_blog_list_q9zfCq",
+    "mt_grid_overlay_UMGLiU",
+    "mt_custom_footer_cKPJgH",
+    "scroll_to_top_rLG8CW"
+  ]
+}

@@ -1,0 +1,323 @@
+/* ========== Community Countdown Hero Styles ========== */
+
+.community-countdown-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.community-countdown-hero__inner {
+  position: relative;
+  padding: var(--pt, 80px) 20px var(--pb, 80px);
+}
+
+.community-countdown-hero__inner.container-fixed {
+  max-width: var(--container, 1200px);
+  margin: 0 auto;
+}
+
+.community-countdown-hero__inner-box {
+  position: relative;
+  background-color: var(--bg, #113b1e);
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  padding: 40px 20px;
+}
+
+/* 装饰图片层 */
+.community-countdown-hero__images {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.community-img {
+  position: absolute;
+  width: var(--w, 200px);
+  border-radius: var(--br, 12px);
+  overflow: hidden;
+  left: var(--x, 10%);
+  top: var(--y, 60%);
+  transform: translate(-50%, -50%);
+}
+
+.community-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 内容区域 */
+.community-countdown-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--content-max, 920px);
+  color: var(--text, #ffffff);
+}
+
+.community-countdown-hero__inner.align-left .community-countdown-hero__content {
+  margin-right: auto;
+}
+
+.community-countdown-hero__inner.align-center .community-countdown-hero__content {
+  margin: 0 auto;
+}
+
+.community-countdown-hero__inner.align-right .community-countdown-hero__content {
+  margin-left: auto;
+}
+
+.community-countdown-hero__content.items-left {
+  text-align: left;
+}
+
+.community-countdown-hero__content.items-center {
+  text-align: center;
+}
+
+.community-countdown-hero__content.items-right {
+  text-align: right;
+}
+
+/* 文本元素 */
+.community-subtitle {
+  font-size: var(--fz, 18px);
+  color: var(--muted, #c7d1c9);
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.community-title {
+  font-size: var(--fz, 72px);
+  font-weight: var(--fw, 800);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: var(--text, #ffffff);
+}
+
+.community-desc {
+  font-size: var(--fz, 18px);
+  color: var(--muted, #c7d1c9);
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+/* 倒计时容器 */
+.community-countdown-box {
+  margin: 24px 0;
+}
+
+.community-countdown-box h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.community-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.community-countdown.is-done {
+  display: none;
+}
+
+/* 倒计时项 */
+.cd-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cd-item .num {
+  background: #b60000;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  min-width: 60px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.cd-item .lab {
+  font-size: 12px;
+  color: var(--muted, #c7d1c9);
+  text-transform: uppercase;
+  display: none;
+}
+
+.community-countdown--labels .cd-item .lab {
+  display: block;
+}
+
+.cd-sep {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+/* 倒计时尺寸变化 */
+.community-countdown--small .cd-item .num {
+  min-width: 45px;
+  font-size: 20px;
+  padding: 6px 8px;
+}
+
+.community-countdown--small .cd-sep {
+  font-size: 20px;
+}
+
+.community-countdown--medium .cd-item .num {
+  min-width: 60px;
+  font-size: 28px;
+  padding: 8px 12px;
+}
+
+.community-countdown--medium .cd-sep {
+  font-size: 28px;
+}
+
+.community-countdown--large .cd-item .num {
+  min-width: 80px;
+  font-size: 36px;
+  padding: 12px 16px;
+}
+
+.community-countdown--large .cd-sep {
+  font-size: 36px;
+}
+
+/* 按钮 */
+.community-btn {
+  display: inline-block;
+  background: var(--btn-bg, #ffffff);
+  color: var(--btn-text, #122a1b);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-top: 24px;
+}
+
+.community-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== 移动端响应式 ========== */
+@media screen and (max-width: 750px) {
+  .community-countdown-hero__inner {
+    padding: var(--pt-m, 40px) 16px var(--pb-m, 40px);
+  }
+
+  .community-countdown-hero__inner-box {
+    padding: 30px 16px;
+  }
+
+  /* 移动端隐藏装饰图 */
+  .community-img.m-hidden {
+    display: none;
+  }
+
+  /* 文本元素移动端字号 */
+  .community-subtitle {
+    font-size: var(--fz-m, 16px);
+    margin-bottom: 8px;
+  }
+
+  .community-title {
+    font-size: var(--fz-m, 36px);
+    margin-bottom: 12px;
+  }
+
+  .community-desc {
+    font-size: var(--fz-m, 16px);
+    margin-bottom: 20px;
+  }
+
+  /* 移动端倒计时样式 */
+  .community-countdown {
+    gap: 6px;
+  }
+
+  .community-countdown-box h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* 移动端倒计时尺寸 */
+  .community-countdown--small .cd-item .num {
+    min-width: 35px;
+    font-size: 16px;
+    padding: 4px 6px;
+  }
+
+  .community-countdown--small .cd-sep {
+    font-size: 16px;
+  }
+
+  .community-countdown--medium .cd-item .num {
+    min-width: 45px;
+    font-size: 20px;
+    padding: 6px 8px;
+  }
+
+  .community-countdown--medium .cd-sep {
+    font-size: 20px;
+  }
+
+  .community-countdown--large .cd-item .num {
+    min-width: 55px;
+    font-size: 24px;
+    padding: 8px 10px;
+  }
+
+  .community-countdown--large .cd-sep {
+    font-size: 24px;
+  }
+
+  .cd-item .lab {
+    font-size: 10px;
+  }
+
+  /* 移动端按钮 */
+  .community-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+    margin-top: 20px;
+  }
+}
+
+/* 平板尺寸优化 */
+@media screen and (min-width: 751px) and (max-width: 1024px) {
+  .community-countdown--large .cd-item .num {
+    min-width: 70px;
+    font-size: 32px;
+  }
+
+  .community-countdown--large .cd-sep {
+    font-size: 32px;
+  }
+}
+
+/* PC端大尺寸优化 */
+@media screen and (min-width: 751px) {
+  .community-countdown--large .cd-item .num {
+    min-width: 103px;
+  }
+}

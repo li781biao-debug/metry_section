@@ -1,0 +1,605 @@
+{{ 'mt-video-text.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign section_id = 'MtVideoText-' | append: section.id
+  assign layout = section.settings.layout | default: 'overlay'
+  assign subtitle = section.settings.subtitle
+  assign title = section.settings.title
+  assign description = section.settings.description
+  assign split_title = section.settings.split_title | default: title
+  assign split_description = section.settings.split_description | default: description
+  assign button_label = section.settings.button_label
+  assign button_link = section.settings.button_link
+  assign button_style = ''
+  assign has_button = false
+
+  if section.settings.button_bg_color != blank or section.settings.button_text_color != blank
+    assign button_style = 'style="'
+    if section.settings.button_bg_color != blank
+      assign button_style = button_style | append: 'background-color:' | append: section.settings.button_bg_color | append: ';'
+    endif
+    if section.settings.button_text_color != blank
+      assign button_style = button_style | append: 'color:' | append: section.settings.button_text_color | append: ';'
+    endif
+    assign button_style = button_style | append: '"'
+  endif
+
+  if button_label != blank and button_link != blank
+    assign has_button = true
+  endif
+
+  assign overlay_position = section.settings.overlay_position | default: 'bottom'
+  assign overlay_align = section.settings.overlay_align | default: 'left'
+  
+  assign overlay_content_style = 'style="'
+  if overlay_position == 'top'
+    assign overlay_content_style = overlay_content_style | append: 'justify-content: flex-start;'
+  elsif overlay_position == 'center'
+    assign overlay_content_style = overlay_content_style | append: 'justify-content: center;'
+  else
+    assign overlay_content_style = overlay_content_style | append: 'justify-content: flex-end;'
+  endif
+  
+  if overlay_align == 'center'
+    assign overlay_content_style = overlay_content_style | append: 'align-items: center; text-align: center;'
+  elsif overlay_align == 'right'
+    assign overlay_content_style = overlay_content_style | append: 'align-items: flex-end; text-align: right;'
+  else
+    assign overlay_content_style = overlay_content_style | append: 'align-items: flex-start; text-align: left;'
+  endif
+  assign overlay_content_style = overlay_content_style | append: '"'
+
+  assign has_external_video = false
+  if section.settings.video_external != blank or section.settings.mobile_video_external != blank
+    assign has_external_video = true
+  endif
+%}
+
+<section
+  id="{{ section_id }}"
+  class="mt-video-text mt-video-text--{{ layout }}{% if has_external_video %} mt-video-text--external{% endif %}"
+  style="padding: {{ section.settings.section_padding_top | default: 40 }}px 0 {{ section.settings.section_padding_bottom | default: 40 }}px;"
+>
+  <div class="mt-video-text__inner">
+    {%- liquid
+      assign video_element_id = section_id | append: '-video'
+      assign mobile_video_element_id = section_id | append: '-video-mobile'
+      assign poster = section.settings.poster_image
+      assign mobile_poster = section.settings.mobile_poster_image | default: poster
+      
+      assign desktop_video = section.settings.video
+      assign mobile_video = section.settings.mobile_video
+      assign desktop_video_external = section.settings.video_external
+      assign mobile_video_external = section.settings.mobile_video_external
+      
+      assign has_desktop_video = false
+      assign has_mobile_video = false
+      
+      if desktop_video != blank or desktop_video_external != blank
+        assign has_desktop_video = true
+      endif
+      
+      if mobile_video != blank or mobile_video_external != blank
+        assign has_mobile_video = true
+      endif
+    -%}
+    
+    {%- capture video_markup -%}
+      <div class="mt-video-text__video-wrapper">
+        {%- comment -%} Desktop Video {%- endcomment -%}
+        {%- if has_desktop_video -%}
+          <div class="mt-video-text__video-desktop">
+            {%- if desktop_video != blank -%}
+              {{ desktop_video
+                | video_tag:
+                  class: 'mt-video-text__video',
+                  id: video_element_id,
+                  controls: false,
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  poster: poster
+                | replace: '<video', '<video data-mt-video-el'
+              }}
+            {%- elsif desktop_video_external != blank -%}
+              {%- assign host = desktop_video_external.type -%}
+              {%- assign external_id = desktop_video_external.id -%}
+              {%- assign embed_src = '' -%}
+              {%- assign autoplay_src = '' -%}
+              {%- if host == 'youtube' -%}
+                {%- assign embed_src = 'https://www.youtube.com/embed/' | append: external_id | append: '?rel=0&showinfo=0' -%}
+                {%- assign autoplay_src = embed_src | append: '&autoplay=1' -%}
+              {%- elsif host == 'vimeo' -%}
+                {%- assign embed_src = 'https://player.vimeo.com/video/' | append: external_id | append: '?title=0&byline=0&portrait=0' -%}
+                {%- assign autoplay_src = embed_src | append: '&autoplay=1' -%}
+              {%- else -%}
+                {%- assign embed_src = desktop_video_external.url -%}
+                {%- assign autoplay_src = embed_src -%}
+              {%- endif -%}
+              <div class="mt-video-text__embed">
+                <iframe
+                  class="mt-video-text__iframe"
+                  src="{{ embed_src }}"
+                  data-autoplay-src="{{ autoplay_src }}"
+                  data-mt-video-iframe
+                  title="{{ section.settings.title | default: 'Video' | escape }}"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        
+        {%- comment -%} Mobile Video {%- endcomment -%}
+        {%- if has_mobile_video -%}
+          <div class="mt-video-text__video-mobile">
+            {%- if mobile_video != blank -%}
+              {{ mobile_video
+                | video_tag:
+                  class: 'mt-video-text__video',
+                  id: mobile_video_element_id,
+                  controls: false,
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  poster: mobile_poster
+                | replace: '<video', '<video data-mt-video-el'
+              }}
+            {%- elsif mobile_video_external != blank -%}
+              {%- assign host = mobile_video_external.type -%}
+              {%- assign external_id = mobile_video_external.id -%}
+              {%- assign embed_src = '' -%}
+              {%- assign autoplay_src = '' -%}
+              {%- if host == 'youtube' -%}
+                {%- assign embed_src = 'https://www.youtube.com/embed/' | append: external_id | append: '?rel=0&showinfo=0' -%}
+                {%- assign autoplay_src = embed_src | append: '&autoplay=1' -%}
+              {%- elsif host == 'vimeo' -%}
+                {%- assign embed_src = 'https://player.vimeo.com/video/' | append: external_id | append: '?title=0&byline=0&portrait=0' -%}
+                {%- assign autoplay_src = embed_src | append: '&autoplay=1' -%}
+              {%- else -%}
+                {%- assign embed_src = mobile_video_external.url -%}
+                {%- assign autoplay_src = embed_src -%}
+              {%- endif -%}
+              <div class="mt-video-text__embed">
+                <iframe
+                  class="mt-video-text__iframe"
+                  src="{{ autoplay_src }}"
+                  data-autoplay-src="{{ autoplay_src }}"
+                  data-mt-video-iframe
+                  title="{{ section.settings.title | default: 'Video' | escape }}"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- elsif has_desktop_video -%}
+          {%- comment -%} Fallback: Use desktop video on mobile if no mobile video {%- endcomment -%}
+          <div class="mt-video-text__video-mobile">
+            {%- if desktop_video != blank -%}
+              {{ desktop_video
+                | video_tag:
+                  class: 'mt-video-text__video',
+                  id: mobile_video_element_id,
+                  controls: false,
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  playsinline: true,
+                  poster: mobile_poster
+                | replace: '<video', '<video data-mt-video-el'
+              }}
+            {%- elsif desktop_video_external != blank -%}
+              {%- assign host = desktop_video_external.type -%}
+              {%- assign external_id = desktop_video_external.id -%}
+              {%- assign embed_src = '' -%}
+              {%- assign autoplay_src = '' -%}
+              {%- if host == 'youtube' -%}
+                {%- assign embed_src = 'https://www.youtube.com/embed/' | append: external_id | append: '?rel=0&showinfo=0' -%}
+                {%- assign autoplay_src = embed_src | append: '&autoplay=1' -%}
+              {%- elsif host == 'vimeo' -%}
+                {%- assign embed_src = 'https://player.vimeo.com/video/' | append: external_id | append: '?title=0&byline=0&portrait=0' -%}
+                {%- assign autoplay_src = embed_src | append: '&autoplay=1' -%}
+              {%- else -%}
+                {%- assign embed_src = desktop_video_external.url -%}
+                {%- assign autoplay_src = embed_src -%}
+              {%- endif -%}
+              <div class="mt-video-text__embed">
+                <iframe
+                  class="mt-video-text__iframe"
+                  src="{{ autoplay_src }}"
+                  data-autoplay-src="{{ autoplay_src }}"
+                  data-mt-video-iframe
+                  title="{{ section.settings.title | default: 'Video' | escape }}"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="mt-video-text__placeholder">
+            <div class="mt-video-text__placeholder-inner">
+              <span>Add a video to display this section.</span>
+            </div>
+          </div>
+        {%- endif -%}
+        
+        <button
+          type="button"
+          class="mt-video-text__play-btn"
+          data-mt-video-play
+          aria-label="Play video"
+        >
+          <svg class="mt-video-text__play-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+          </svg>
+          <svg class="mt-video-text__pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <path d="M6 4H10V20H6V4Z" fill="currentColor"/>
+            <path d="M14 4H18V20H14V4Z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    {%- endcapture -%}
+
+    {%- if layout == 'overlay' -%}
+      <div class="mt-video-text__overlay">
+        {{ video_markup }}
+        <div class="mt-video-text__overlay-content" {{ overlay_content_style }}>
+          {%- if subtitle != blank -%}
+            <p class="mt-video-text__subtitle" style="color: {{ section.settings.subtitle_color | default: '#ffffff' }};">
+              {{ subtitle }}
+            </p>
+          {%- endif -%}
+          {%- if title != blank -%}
+            <h2 class="mt-video-text__title" style="color: {{ section.settings.title_color | default: '#ffffff' }};">
+              {{ title }}
+            </h2>
+          {%- endif -%}
+          {%- if description != blank -%}
+            <div class="mt-video-text__description" style="color: {{ section.settings.description_color | default: '#f5f5f5' }};">
+              {{ description }}
+            </div>
+          {%- endif -%}
+          {%- if has_button -%}
+            <a href="{{ button_link }}" class="mt-video-text__button" {{ button_style }}>
+              {{ button_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      <div class="mt-video-text__split">
+        <div class="mt-video-text__split-media">
+          {{ video_markup }}
+        </div>
+        <div class="mt-video-text__split-content">
+          {%- if split_title != blank -%}
+            <h2 class="mt-video-text__split-title" style="color: {{ section.settings.split_title_color | default: '#111111' }};">
+              {{ split_title }}
+            </h2>
+          {%- endif -%}
+          {%- if split_description != blank -%}
+            <div class="mt-video-text__split-description" style="color: {{ section.settings.split_description_color | default: '#444444' }};">
+              {{ split_description }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% javascript %}
+  (function() {
+    if (window.MtVideoTextInit) return;
+    window.MtVideoTextInit = true;
+
+    function updatePlayButtonState(playButton, isPlaying) {
+      const playIcon = playButton.querySelector('.mt-video-text__play-icon');
+      const pauseIcon = playButton.querySelector('.mt-video-text__pause-icon');
+      
+      if (isPlaying) {
+        playButton.classList.add('is-playing');
+        if (playIcon) playIcon.style.display = 'none';
+        if (pauseIcon) pauseIcon.style.display = 'block';
+        playButton.setAttribute('aria-label', 'Pause video');
+      } else {
+        playButton.classList.remove('is-playing');
+        if (playIcon) playIcon.style.display = 'block';
+        if (pauseIcon) pauseIcon.style.display = 'none';
+        playButton.setAttribute('aria-label', 'Play video');
+      }
+    }
+
+    document.addEventListener('click', function(event) {
+      const playButton = event.target.closest('[data-mt-video-play]');
+      if (!playButton) return;
+
+      const container = playButton.closest('.mt-video-text');
+      if (!container) return;
+
+      // Find visible video (mobile or desktop)
+      const desktopVideoWrapper = container.querySelector('.mt-video-text__video-desktop');
+      const mobileVideoWrapper = container.querySelector('.mt-video-text__video-mobile');
+      
+      let videoEl = null;
+      let iframeEl = null;
+      
+      // Check which video wrapper is visible
+      const isMobile = window.innerWidth <= 749;
+      if (isMobile && mobileVideoWrapper) {
+        videoEl = mobileVideoWrapper.querySelector('video[data-mt-video-el]');
+        iframeEl = mobileVideoWrapper.querySelector('[data-mt-video-iframe]');
+      } else if (!isMobile && desktopVideoWrapper) {
+        videoEl = desktopVideoWrapper.querySelector('video[data-mt-video-el]');
+        iframeEl = desktopVideoWrapper.querySelector('[data-mt-video-iframe]');
+      }
+      
+      // Fallback: find any video if specific wrapper not found
+      if (!videoEl && !iframeEl) {
+        videoEl = container.querySelector('video[data-mt-video-el]');
+        iframeEl = container.querySelector('[data-mt-video-iframe]');
+      }
+
+      if (videoEl) {
+        if (videoEl.paused) {
+          videoEl.play();
+          updatePlayButtonState(playButton, true);
+        } else {
+          videoEl.pause();
+          updatePlayButtonState(playButton, false);
+        }
+      } else if (iframeEl) {
+        const autoplaySrc = iframeEl.getAttribute('data-autoplay-src');
+        if (autoplaySrc && iframeEl.getAttribute('src').indexOf('autoplay=1') === -1) {
+          iframeEl.setAttribute('src', autoplaySrc);
+          updatePlayButtonState(playButton, true);
+        }
+      }
+    });
+
+    // Listen for video play/pause events to update button state
+    document.querySelectorAll('video[data-mt-video-el]').forEach(function(videoEl) {
+      const container = videoEl.closest('.mt-video-text');
+      if (!container) return;
+      const playButton = container.querySelector('[data-mt-video-play]');
+      if (!playButton) return;
+
+      // Set initial state based on video autoplay
+      if (videoEl.autoplay && !videoEl.paused) {
+        updatePlayButtonState(playButton, true);
+      }
+
+      videoEl.addEventListener('play', function() {
+        updatePlayButtonState(playButton, true);
+      });
+
+      videoEl.addEventListener('pause', function() {
+        updatePlayButtonState(playButton, false);
+      });
+
+      videoEl.addEventListener('ended', function() {
+        // Video will loop, so keep playing state
+        updatePlayButtonState(playButton, true);
+      });
+    });
+
+    // Set initial state for iframe videos (they autoplay by default)
+    document.querySelectorAll('[data-mt-video-iframe]').forEach(function(iframeEl) {
+      const container = iframeEl.closest('.mt-video-text');
+      if (!container) return;
+      const playButton = container.querySelector('[data-mt-video-play]');
+      if (!playButton) return;
+      
+      // If iframe has autoplay in src, set button to playing state
+      if (iframeEl.getAttribute('src').indexOf('autoplay=1') !== -1) {
+        updatePlayButtonState(playButton, true);
+      }
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Video + Text",
+  "tag": "section",
+  "class": "mt-video-text-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "布局样式",
+      "default": "overlay",
+      "options": [
+        { "value": "overlay", "label": "视频全宽 + 覆盖文案" },
+        { "value": "split", "label": "左右分栏（60/40）" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "全宽布局文案设置"
+    },
+    {
+      "type": "select",
+      "id": "overlay_position",
+      "label": "文案垂直位置",
+      "default": "bottom",
+      "options": [
+        { "value": "top", "label": "顶部" },
+        { "value": "center", "label": "居中" },
+        { "value": "bottom", "label": "底部" }
+      ],
+      "info": "仅在全宽布局模式下生效"
+    },
+    {
+      "type": "select",
+      "id": "overlay_align",
+      "label": "文案对齐方式",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "左对齐" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右对齐" }
+      ],
+      "info": "仅在全宽布局模式下生效"
+    },
+    {
+      "type": "header",
+      "content": "PC端视频设置"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "上传视频"
+    },
+    {
+      "type": "video_url",
+      "id": "video_external",
+      "label": "外部视频链接",
+      "accept": ["youtube", "vimeo"]
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "封面图（可选）"
+    },
+    {
+      "type": "header",
+      "content": "移动端视频设置"
+    },
+    {
+      "type": "video",
+      "id": "mobile_video",
+      "label": "移动端视频（可选）",
+      "info": "如果不上传，将默认使用PC端视频"
+    },
+    {
+      "type": "video_url",
+      "id": "mobile_video_external",
+      "label": "移动端外部视频链接（可选）",
+      "accept": ["youtube", "vimeo"],
+      "info": "如果不上传，将默认使用PC端视频"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_poster_image",
+      "label": "移动端封面图（可选）",
+      "info": "如果不上传，将默认使用PC端封面图"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "主标题",
+      "default": "打造沉浸式品牌故事"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "描述",
+      "default": "<p>使用视频展示品牌理念，让访客快速了解产品价值。</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "按钮文字",
+      "default": "了解更多"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "按钮链接"
+    },
+    {
+      "type": "text",
+      "id": "split_title",
+      "label": "分栏主标题"
+    },
+    {
+      "type": "richtext",
+      "id": "split_description",
+      "label": "分栏描述"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "副标题颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "主标题颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "描述颜色",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "按钮背景色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "按钮文字颜色",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "split_title_color",
+      "label": "分栏标题颜色",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "split_description_color",
+      "label": "分栏描述颜色",
+      "default": "#555555"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "上内边距",
+      "default": 40,
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "下内边距",
+      "default": 40,
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video + Text",
+      "category": "Media"
+    }
+  ]
+}
+{% endschema %}
+

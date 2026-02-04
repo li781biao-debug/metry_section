@@ -1,0 +1,410 @@
+{{ 'mt-hot-week-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-hot-week-slider.js' | asset_url }}" defer></script>
+
+<section
+  id="mt-community-hotweek-{{ section.id }}"
+  class="mt-community-hotweek"
+  data-mobile-layout="{{ section.settings.mobile_layout | default: 'slider' }}"
+  style="
+        --pad-top: {{ section.settings.pad_top | default: 0 }}px;
+        --pad-bottom: {{ section.settings.pad_bottom | default: 0 }}px;
+        --pad-top-m: {{ section.settings.pad_top_m | default: 0 }}px;
+       --pad-bottom-m: {{ section.settings.pad_bottom_m | default: 0 }}px;
+        --title1-size: {{ section.settings.title1_size | default: 16 }}px;
+        --title1-size-m: {{ section.settings.title1_size_m | default: 14 }}px;
+        --maintitle-size: {{ section.settings.maintitle_size | default: 48 }}px;
+        --maintitle-size-m: {{ section.settings.maintitle_size_m | default: 28 }}px;
+        --title2-size: {{ section.settings.title2_size | default: 16 }}px;
+        --title2-size-m: {{ section.settings.title2_size_m | default: 14 }}px;
+        --visible-desktop: {{ section.settings.visible_desktop | default: 1 }};
+        --visible-mobile: {{ section.settings.visible_mobile | default: 1 }};
+        --card-gap: {{ section.settings.card_gap_desktop | default: 24 }}px;
+       --card-gap-m: {{ section.settings.card_gap_mobile  | default: 12 }}px;
+      --img-opacity-global: {{ section.settings.image_opacity_global | default: 100 | divided_by: 100.0 }};
+    --kicker-size: {{ section.settings.kicker_size | default: 16 }}px;
+    --kicker-size-m: {{ section.settings.kicker_size_m | default: 14 }}px;
+    --card-title-size: {{ section.settings.card_title_size | default: 40 }}px;
+    --card-title-size-m: {{ section.settings.card_title_size_m | default: 24 }}px;
+    --card-text-size: {{ section.settings.card_text_size | default: 18 }}px;
+    --card-text-size-m: {{ section.settings.card_text_size_m | default: 16 }}px;
+    --align-text-d: {% if section.settings.card_align_desktop == 'center' %}center{% elsif section.settings.card_align_desktop == 'right' %}right{% else %}left{% endif %};
+      --align-flex-d: {% if section.settings.card_align_desktop == 'center' %}center{% elsif section.settings.card_align_desktop == 'right' %}flex-end{% else %}flex-start{% endif %};
+      --align-text-m: {% if section.settings.card_align_mobile == 'center' %}center{% elsif section.settings.card_align_mobile == 'right' %}right{% else %}left{% endif %};
+      --align-flex-m: {% if section.settings.card_align_mobile == 'center' %}center{% elsif section.settings.card_align_mobile == 'right' %}flex-end{% else %}flex-start{% endif %};
+  "
+  data-visible-desktop="{{ section.settings.visible_desktop | default: 1 }}"
+  data-visible-mobile="{{ section.settings.visible_mobile | default: 1 }}"
+>
+  <div class="mt-community-hotweek__inner">
+    <!-- 顶部标题区 -->
+    <div class="mt-community-hotweek__headers">
+      {% if section.settings.title_small_1 != blank %}
+        <div class="mt-community-hotweek__title-small mt-one">
+          {{ section.settings.title_small_1 }}
+        </div>
+      {% endif %}
+
+      <div class="mt-community-hotweek__mainrow">
+        {% if section.settings.title_main != blank %}
+          <h2 class="mt-community-hotweek__title-main">{{ section.settings.title_main }}</h2>
+        {% endif %}
+        <div class="mt-community-hotweek__arrows">
+          <button class="mt-community-hotweek__arrow mt-prev" aria-label="Previous" type="button"></button>
+          <button class="mt-community-hotweek__arrow mt-next" aria-label="Next" type="button"></button>
+        </div>
+      </div>
+
+      {% if section.settings.title_small_2 != blank %}
+        <div class="mt-community-hotweek__title-small mt-two">
+          {{ section.settings.title_small_2 }}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- 滑动卡片 -->
+    <div class="mt-community-hotweek__viewport">
+      <div class="mt-community-hotweek__track">
+        {% for block in section.blocks %}
+          {% assign b = block.settings %}
+          <article
+            class="mt-community-hotweek__card"
+            style="
+              --bg-img: {% if b.image != blank %}url({{ b.image | image_url: width: 2000 }}){% else %}none{% endif %};
+              --img-opacity: {{ b.image_opacity | default: 100 | divided_by: 100.0 }};
+            "
+            {{ block.shopify_attributes }}
+          >
+            <div class="mt-community-hotweek__card-body">
+              {% if b.kicker != blank %}
+                <div class="mt-community-hotweek__kicker">{{ b.kicker }}</div>
+              {% endif %}
+              {% if b.title != blank %}
+                <h3 class="mt-community-hotweek__card-title">{{ b.title }}</h3>
+              {% endif %}
+              {% if b.text != blank %}
+                <p class="mt-community-hotweek__card-text">{{ b.text }}</p>
+              {% endif %}
+              {% if b.btn_label != blank -%}
+                <a class="mt-community-hotweek__btn" href="{{ b.btn_link | default: '#' }}">{{ b.btn_label | replace: '<p>', '<span>' | replace: '</p>', '</span>' | strip_newlines }}</a>
+              {%- endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* 仅作用于当前组件实例的富文本按钮加粗文字 */
+    #mt-community-hotweek-{{ section.id }} .mt-community-hotweek__btn strong,
+    #mt-community-hotweek-{{ section.id }} .mt-community-hotweek__btn b {
+      color: rgb(189 132 72);
+      font-weight:500;
+      font-family:Rubik;
+      font-size:14px;
+    }
+    
+
+
+
+    
+    {%- if section.settings.custom_css != blank -%}
+    /* 用户自定义CSS - 已自动添加组件ID前缀作用域 */
+    #mt-community-hotweek-{{ section.id }} {
+      {{ section.settings.custom_css }}
+    }
+    {%- endif -%}
+  </style>
+
+  {% schema %}
+{
+  "name": "Hot Week Slider",
+  "class": "mt-community-hotweek--section",
+  "settings": [
+    { "type": "header", "content": "标题样式" },
+    { "type": "text", "id": "title_small_1", "label": "副标题一", "default": "副标题一" },
+    {
+      "type": "range",
+      "id": "title1_size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "副标题一字号(PC)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "title1_size_m",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "副标题一字号(移动)",
+      "default": 14
+    },
+    { "type": "text", "id": "title_main", "label": "主标题", "default": "Hot this week" },
+    {
+      "type": "range",
+      "id": "maintitle_size",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "label": "主标题字号(PC)",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "maintitle_size_m",
+      "min": 16,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "label": "主标题字号(移动)",
+      "default": 28
+    },
+    { "type": "text", "id": "title_small_2", "label": "副标题二", "default": "副标题二" },
+    {
+      "type": "range",
+      "id": "title2_size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "副标题二字号(PC)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "title2_size_m",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "副标题二字号(移动)",
+      "default": 14
+    },
+    { "type": "header", "content": "卡片样式" },
+    {
+      "type": "select",
+      "id": "visible_desktop",
+      "label": "PC 可见卡片数",
+      "default": "1.5",
+      "options": [
+        { "value": "1.5", "label": "1.5 (显示一张半)" },
+        { "value": "2", "label": "2" },
+        { "value": "2.5", "label": "2.5" },
+        { "value": "3", "label": "3" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "visible_mobile",
+      "label": "移动端可见卡片数（滑动模式）",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "1.2", "label": "1.2" },
+        { "value": "1.5", "label": "1.5" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "移动端布局模式",
+      "default": "slider",
+      "options": [
+        { "value": "slider", "label": "滑动切换" },
+        { "value": "stack", "label": "堆叠布局" }
+      ],
+      "info": "选择滑动切换可左右滑动查看卡片；选择堆叠布局将所有卡片垂直排列显示"
+    },
+    {
+      "type": "range",
+      "id": "card_gap_desktop",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "卡片间距（PC）",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_gap_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "卡片间距（移动端）",
+      "default": 12
+    },
+    { "type": "header", "content": "组件边距" },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "上边距（PC）",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "下边距（PC）",
+      "default": 0
+    },
+
+    {
+      "type": "range",
+      "id": "pad_top_m",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "上边距（移动端）",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_m",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "下边距（移动端）",
+      "default": 0
+    },
+        {
+      "type": "header",
+      "content": "🛠️ 自定义 CSS（仅本组件）"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "自定义 CSS",
+      "info": "输入CSS样式代码，会自动添加组件ID前缀（#mt-community-hotweek-xxx）作为作用域，只影响当前组件。例如：.mt-community-hotweek__card { border: 2px solid red; }"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "卡片",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "图片" },
+        {
+          "type": "range",
+          "id": "image_opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "背景图不透明度（仅此卡片）",
+          "default": 100
+        },
+        { "type": "text", "id": "kicker", "label": "小标题/角标", "default": "The Vacation Shop" },
+        {
+          "type": "range",
+          "id": "kicker_size",
+          "min": 10,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "label": "小标题/角标 字号（PC）",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "kicker_size_m",
+          "min": 10,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "小标题/角标 字号（移动）",
+          "default": 14
+        },
+        { "type": "text", "id": "title", "label": "卡片标题", "default": "Care for Your Beauty" },
+        {
+          "type": "range",
+          "id": "card_title_size",
+          "min": 16,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "label": "卡片标题 字号（PC）",
+          "default": 40
+        },
+        {
+          "type": "range",
+          "id": "card_title_size_m",
+          "min": 14,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "卡片标题 字号（移动）",
+          "default": 24
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "描述",
+          "default": "We create safe products that really work and are designed to make you feel good"
+        },
+        {
+          "type": "range",
+          "id": "card_text_size",
+          "min": 12,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "label": "描述 字号（PC）",
+          "default": 18
+        },
+        {
+          "type": "range",
+          "id": "card_text_size_m",
+          "min": 12,
+          "max": 22,
+          "step": 1,
+          "unit": "px",
+          "label": "描述 字号（移动）",
+          "default": 16
+        },
+        { "type": "richtext", "id": "btn_label", "label": "按钮文字（富文本）", "default": "<p>Shop Accessories</p>" },
+        { "type": "url", "id": "btn_link", "label": "按钮链接" },
+        {
+          "type": "select",
+          "id": "card_align_desktop",
+          "label": "卡片内容对齐（PC）",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "靠左" },
+            { "value": "center", "label": "居中" },
+            { "value": "right", "label": "靠右" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "card_align_mobile",
+          "label": "卡片内容对齐（移动端）",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "靠左" },
+            { "value": "center", "label": "居中" },
+            { "value": "right", "label": "靠右" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "mt-hot-week-slider"}]
+}
+  {% endschema %}
+</section>

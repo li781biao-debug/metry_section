@@ -1,0 +1,213 @@
+
+    .jfy-section {
+      padding: 80px 0;
+    }
+
+    .jfy-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .jfy-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .jfy-header__small {
+      font-family: Rouge Script, cursive !important;
+      font-size: 80px;
+      color: #72a499;
+    }
+
+    .jfy-header__title {
+      font-size: 48px;
+      color: #333;
+      line-height: 1.3;
+      text-align: center;
+      font-family: cursive;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .jfy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    /* 左侧 */
+    .jfy-left {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      min-height: 420px;
+      border-radius: 8px;
+      height:100%;
+    }
+
+    .jfy-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      background: transparent;
+      border-radius: 50%;
+      text-align: center;
+      padding: 32px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .jfy-badge__title {
+      font-family: Rouge Script, cursive;
+      font-size: 80px;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 3px;
+      color: #333;
+    }
+
+    .jfy-badge__discount {
+      font-size: 100px;
+      font-weight: 300;
+      line-height: 1;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      -ms-flex-align: center;
+      align-items: center;
+      max-width: 200px;
+      text-align: center;
+      text-transform: uppercase;
+      font-family:Rouge Script,cursive;
+    }
+  .jfy-badge__discount-off {
+      display: flex;
+      flex-direction: column;
+      font-size: 27px;
+      font-family:cursive;
+  }
+  .jfy-badge__discount-off p{
+  margin:0;
+  }
+  .jfy-right__text-left p{
+   font-family: ABeeZee;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #333;
+    margin:0;
+}
+
+    .jfy-badge__discount span {
+      font-size: 22px;
+      vertical-align: top;
+    }
+
+    .jfy-badge__btn {
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      padding: 2px 0;
+      text-transform: uppercase;
+      color: #333;
+      border-bottom: 1px solid transparent;
+      text-decoration:none;
+      font-family: Jost, Arial, Helvetica, sans-serif;
+    }
+
+    /* 右侧 */
+    .jfy-right__image {
+      position: relative;
+    }
+    .jfy-right__image::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    pointer-events: none; /* 确保伪元素不挡住鼠标点击事件 */
+    border: 1px solid #ffffff;
+  }
+
+    .jfy-right__image img {
+      width: 100%;
+      display: block;
+    }
+
+    .jfy-right__text h3 {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 3px;
+    font-family:cursive;
+    }
+
+    .jfy-right__text p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .jfy-right__text {
+        display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+    .jfy-right__btn {
+    font-weight: 600;
+    line-height: 24px;
+    padding: 15px 40px;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 500px;
+    background-color: #f9f0ee;
+    color: #333333;
+    text-decoration:none;
+    }
+
+    /* 移动端 */
+    @media (max-width: 768px) {
+    .jfy-container {
+      padding: 0 15px;
+    }
+    .jfy-header__small {
+      font-size: 46px;
+    }
+    .jfy-header__title {
+    font-size: 35px;
+    }
+      .jfy-grid {
+        grid-template-columns: 1fr;
+        gap:30px;
+      }
+
+      .jfy-left {
+        min-height: 360px;
+      }
+
+      .jfy-badge {
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .jfy-right__text {
+        align-items: flex-start;
+    flex-direction: column;
+    }
+    .jfy-badge {
+    width:340px;
+    }
+    }
+

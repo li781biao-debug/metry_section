@@ -1,0 +1,510 @@
+section {
+  overflow-y:visible
+}
+.mt-contact-box {
+  margin:auto;
+  background: #F6F6F6 !important;
+  padding-left: 80px;
+  padding-right: 80px;
+  overflow-x:hidden;
+}
+.mt-contact {
+width:100%;
+  margin:auto;
+  display:flex;
+  justify-content: space-between;
+}
+.mt-contact-left {
+  display:flex;
+  flex-direction: column;
+}
+.form__message,.contact_form_class {
+  border:0;
+}
+.mt-contact-left>h3,.mt-form-status-list{
+  font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 17px;
+letter-spacing: 0%;
+text-align: center;
+color:#C80000;
+padding:22px 187px;
+border: 1px solid #C80000;
+}
+.mt-information>h4 {
+  font-family: Inter;
+font-style: Semi Bold;
+leading-trim: NONE;
+letter-spacing: 0%;
+color:#201D1D;
+      white-space: normal !important;
+      word-break: break-word;
+  margin:0;       
+}
+.mt-information>p ,.mt-information a{
+  font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+leading-trim: NONE;
+line-height: 125%;
+letter-spacing: 0%;
+color:#5D5F69;
+text-decoration: none;
+}
+.mt-contact-left>p {
+ font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+leading-trim: NONE;
+line-height: 125%;
+letter-spacing: 0%;
+color:#565656;
+
+}
+.mt-contact-first-p {
+  color:#333333;
+  margin:0;
+}
+
+.contact__fields input,.text-area {
+  width:100%;
+  border:0;
+  font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 22px;
+leading-trim: NONE;
+line-height: 26px;
+letter-spacing: 0%;
+vertical-align: middle;
+border-bottom: 1px solid #23232333;
+}
+.contact__fields input::placeholder,.text-area::placeholder {
+color: #848484;
+}
+
+/* 浮动标签样式 */
+.email-field-wrapper,
+.message-field-wrapper {
+  position: relative;
+}
+
+/* 自定义错误提示样式 */
+.custom-error-message {
+  position: absolute;
+  left: 0;
+  font-family: Inter;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 16px;
+  line-height: 24px;
+  color: #C80000;
+  cursor: pointer;
+  z-index: 10;
+  pointer-events: auto;
+  background:#F6F6F6;
+  height:41px;
+  line-height:41px;
+  width:100%;
+
+}
+
+.email-field-wrapper.has-error {
+  margin-bottom: 30px;
+}
+
+.email-field-wrapper.has-error .email-input {
+  border-bottom-color: #C80000;
+}
+
+.floating-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: Inter;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 22px;
+  line-height: 26px;
+  color: #848484;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  transform-origin: left top;
+}
+
+.email-field-wrapper.focused .floating-label,
+.email-field-wrapper.has-value .floating-label,
+.message-field-wrapper.focused .floating-label,
+.message-field-wrapper.has-value .floating-label {
+  /* transform: translateY(-100%) scale(0.636); */
+  top: -5px;
+  font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 17px;
+letter-spacing: 0%;
+color:#848484;
+
+}
+
+
+/* 表单状态提示消息样式 */
+.form-status-message {
+  width: 100%;
+  padding: 22px 0;
+  border-radius: 5px;
+  margin-bottom: 0;
+  display: block;
+  text-align: center;
+}
+
+.form-status-message p {
+  font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 17px;
+letter-spacing: 0%;
+text-align: center;
+color:#000;
+margin:0;
+}
+
+.form-status-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.form-status-success {
+  border: 1px solid #201D1D
+}
+
+.form-status-success p {
+  color: #000;
+}
+
+.form-status-error {
+  border: 1px solid #C80000;
+}
+
+.form-status-error p {
+  color: #C80000;
+}
+
+.contact__button button {
+  margin:68px 0 0;
+  width:240px;
+ font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 16px;
+leading-trim: NONE;
+line-height: 19px;
+letter-spacing: 0%;
+text-align: center;
+  transition: all 0.5s ease;
+  background:#1A2E54;
+  height:60px;
+color:#fff;
+border:0;
+border-radius:2000px;
+}
+
+@media screen and (min-width: 768px) {
+
+ .mt-contact {
+  gap:20px;
+}
+.mt-contact-left {
+  width:492px;
+}
+.mt-contact-right {
+  width:607px;
+}
+.contact-logo {
+  width:94px;
+  margin-bottom:32px;
+}
+.mt-contact-left>h3,.mt-form-status-list{
+  margin: 0;
+/* margin:0 0 60px; */
+
+}
+.mt-information>h4 {
+  font-size:46px;
+  font-weight:600;
+  line-height:50px;
+  
+}
+
+.mt-information>p ,.mt-information a{
+  font-size:14px;
+  margin:0 0 25px;
+}
+.mt-contact-left>p {
+font-size: 16px;
+margin: 0 0 6px;
+
+}
+ .mt-contact-first-p {
+  font-size: 16px;
+line-height: 24px;
+font-weight:500;
+}
+
+.contact__fields input,.text-area {
+  width:100%;
+  padding-bottom:15px;
+  margin-bottom:68px;
+line-height: 26px;
+background:transparent;
+font-family:Inter;
+font-size:22px;
+border-bottom: 1px solid #23232333;
+height:41px;
+}
+
+/* 浮动标签在桌面端的样式调整 */
+.email-field-wrapper .floating-label {
+  top: 7.5px; /* (41px - 26px) / 2，垂直居中 */
+  line-height: 26px;
+}
+
+.email-field-wrapper.focused .floating-label,
+.email-field-wrapper.has-value .floating-label {
+  top: -25px;
+  line-height: 17px;
+}
+
+.message-field-wrapper .floating-label {
+  top: 0;
+  line-height: 26px;
+}
+
+.message-field-wrapper.focused .floating-label,
+.message-field-wrapper.has-value .floating-label {
+  top: -25px;
+  line-height: 17px;
+}
+
+/* textarea 在 focus 或有内容时添加边框 */
+.message-field-wrapper.focused .text-area,
+.message-field-wrapper.has-value .text-area {
+  border: 1px solid #23232333;
+  border-radius: 5px;
+  padding:9px 13px;
+}
+
+.text-area {
+  margin-bottom:0;
+}
+.contact__fields input:focus {
+outline: none !important;
+border-bottom: 1px solid #23232333;
+ box-shadow: none !important;
+-webkit-appearance: none; 
+}
+.text-area:focus {
+outline:none !important;
+ border-bottom: 1px solid #23232333;
+ box-shadow: none !important;
+-webkit-appearance: none; 
+}
+.text-area {
+  height:161px;
+  min-height:auto;
+}
+
+    
+   }
+  .contact__button> p,.contact__button a {
+    font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 17px;
+letter-spacing: 0%;
+text-decoration-style: solid;
+text-decoration-offset: 0%;
+text-decoration-thickness: 0%;
+text-decoration-skip-ink: auto;
+color:#201D1D;
+margin:20px 0 0;
+  }
+  .contact__button a{
+text-decoration: underline;
+
+  }
+  .field-input>span {
+    font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 17px;
+letter-spacing: 0%;
+color:#848484;
+display:none;
+  }
+  
+  @media screen and (max-width:767px) {
+    .custom-error-message {
+      top: 0px;
+      font-size: 12px;
+      line-height: 41px;
+      border-bottom:1px solid;
+    }
+    
+    .email-field-wrapper.has-error {
+      margin-bottom: 25px;
+    }
+    
+     .mt-contact-box {
+  padding-left:0;
+  padding-right:0;
+}
+    .mt-contact {
+  margin: 0 15px;
+      width: calc(100vw - 30px);
+      flex-direction:column;
+      gap:50px;
+}
+.mt-contact-left {
+  width:100%;
+}
+.mt-contact-right {
+  width:100%;
+}
+
+.mt-information>h4 {
+  font-size:28px;
+  line-height:34px;
+  font-weight:600;
+  width:100%;
+}
+ .mt-information>p,.mt-information a {
+  font-size:12px;
+  margin:0 0 25px;
+  line-height:17px;
+}
+  .mt-contact-left>p {
+font-size: 14px;
+margin:0 0 2px;
+
+}
+.mt-contact-first-p {
+  font-size: 14px;
+line-height: 21px;
+font-weight:500;
+
+}
+
+
+.contact__fields input,.text-area {
+  width:100%;
+  padding:10px 0 15px;
+  margin-bottom:25px;
+font-size: 22px;
+line-height: 26px;
+height:41px;
+background:transparent;
+}
+
+
+
+.email-field-wrapper.focused .floating-label,
+.email-field-wrapper.has-value .floating-label,
+.message-field-wrapper.focused .floating-label,
+.message-field-wrapper.has-value .floating-label {
+  top: -24px;
+}
+
+.email-field-wrapper.has-error .floating-label {
+  top: -24px;
+}
+
+/* textarea 在移动端 focus 或有内容时添加边框 */
+.message-field-wrapper.focused .text-area,
+.message-field-wrapper.has-value .text-area {
+  border: 1px solid #23232333;
+  border-radius: 0;
+}
+
+.text-area {
+  margin-bottom:0;
+}
+.contact__fields input:focus {
+outline: none !important;
+border-bottom: 1px solid #23232333 !important;
+ box-shadow: none !important;
+-webkit-appearance: none; 
+}
+.text-area:focus {
+outline:none !important;
+border-bottom: 1px solid #23232333 !important;
+ box-shadow: none !important;
+-webkit-appearance: none; 
+}
+.text-area {
+  height:180px;
+  min-height:auto;
+
+}
+.contact__button button {
+  margin:45px 0 0;
+  width:100%;
+  height:55px;
+  font-size:14px;
+  line-height:17px;
+}
+.contact__button>p,.contact__button a {
+margin-top:15px;
+font-size:10px;
+line-height:12px;
+text-align:center;
+}
+
+/* 移动端表单状态提示消息样式 */
+.form-status-message {
+  padding: 15px;
+}
+
+.form-status-message p {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.form-status-image {
+  max-width: 100%;
+  height: auto;
+}
+
+    
+}
+@media screen and (min-width: 770px) and (max-width: 1279px) {
+.mt-contact {
+  gap:180px;
+}
+}
+input:-internal-autofill-selected {
+background-color:transparent !important;
+}
+
+#test-error-btn {
+  display:none;
+}
+
+
+
+/* .mt-contact-box {
+  height:100vh;
+} */

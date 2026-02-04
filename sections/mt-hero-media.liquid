@@ -1,0 +1,406 @@
+<div class="mt-hero-media-section-box">
+<section id="mt-hero-media-{{ section.id }}" class="mt-hero-media-section">
+{{ 'mt-hero-media.css' | asset_url | stylesheet_tag}}
+<style>
+  .mt-hero-media-section-box{
+    width:100%;
+  }
+  #mt-hero-media-{{ section.id }} {
+    --height-desktop: {{ section.settings.height_desktop | default: 480 }}px;
+    --height-mobile: {{ section.settings.height_mobile | default: 360 }}px;
+
+    {% if section.settings.hero_full_width %}
+      max-width: 100%;
+      margin: 0;
+      padding: 100px 0 200px;
+    {% else %}
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: {{ section.settings.hero_padding_desktop_top | default: 0 }}px {{ section.settings.hero_padding_desktop_right | default: 0 }}px {{ section.settings.hero_padding_desktop_bottom | default: 0 }}px {{ section.settings.hero_padding_desktop_left | default: 0 }}px;
+    {% endif %}
+  }
+
+  #mt-hero-media-{{ section.id }} .mt-hero-content {
+    left: {{ section.settings.hero_content_left_desktop | default: 5 }}%;
+    top: {{ section.settings.hero_content_top_desktop | default: 50 }}%;
+    text-align: {{ section.settings.content_alignment | default: 'left' }};
+  }
+
+  #mt-hero-media-{{ section.id }} .mt-aria_label {
+    text-align: {{ section.settings.aria_label_alignment | default: 'center' }};
+    margin:0;
+  }
+
+  #mt-hero-media-{{ section.id }} .mt-media-wrapper {
+    border-radius: {{ section.settings.media_border_radius | default: 12 }}px;
+  }
+
+  @media (max-width: 767px) {
+    #mt-hero-media-{{ section.id }} .mt-hero-content {
+      left: {{ section.settings.hero_content_left_mobile | default: 5 }}%;
+      top: {{ section.settings.hero_content_top_mobile | default: 50 }}%;
+      text-align: {{ section.settings.content_alignment_mobile | default: section.settings.content_alignment | default: 'left' }};
+    }
+
+    #mt-hero-media-{{ section.id }} .mt-aria_label {
+      text-align: {{ section.settings.aria_label_alignment_mobile | default: section.settings.aria_label_alignment | default: 'center' }};
+    }
+
+    {% unless section.settings.hero_full_width %}
+      #mt-hero-media-{{ section.id }} {
+        padding: {{ section.settings.hero_padding_mobile_top | default: 0 }}px {{ section.settings.hero_padding_mobile_right | default: 0 }}px {{ section.settings.hero_padding_mobile_bottom | default: 0 }}px {{ section.settings.hero_padding_mobile_left | default: 0 }}px;
+      }
+    {% endunless %}
+  }
+ 
+</style>
+  <div class="mt-hero-inner" role="region" aria-label="{{ section.settings.aria_label | escape }}">
+    {% if section.settings.aria_label != blank %}
+      <div class="mt-aria_label">{{ section.settings.aria_label }}</div>
+    {% endif %}
+
+    <div class="mt-media-wrapper">
+      {%- assign fallback_img = '/mnt/data/f47ac34a-db68-4378-96b3-cc2279915a75.png' -%}
+
+      {%- comment -%} DESKTOP MEDIA (visible on >=768px) {%- endcomment -%}
+      <div class="mt-desktop-only" aria-hidden="false">
+        {% if section.settings.desktop_video_url != blank %}
+          <video
+            id="mt-desktop-video-{{ section.id }}"
+            class="mt-media-el mt-media"
+            {% if section.settings.desktop_video_poster != blank %}
+              poster="{{ section.settings.desktop_video_poster | img_url: 'master' }}"
+            {% endif %}
+            {% if section.settings.desktop_video_autoplay %}
+              autoplay muted playsinline
+            {% else %}
+              muted playsinline
+            {% endif %}
+            {% if section.settings.desktop_video_loop %}
+              loop
+            {% endif %}
+            preload="auto"
+            data-loop="{{ section.settings.desktop_video_loop }}"
+          >
+            {% if section.settings.desktop_video_url.sources %}
+              {% for source in section.settings.desktop_video_url.sources %}
+                <source src="{{ source.url }}" type="{{ source.mime_type }}">
+              {% endfor %}
+            {% else %}
+              <source src="{{ section.settings.desktop_video_url }}" type="video/mp4">
+            {% endif %}
+            Your browser does not support the video tag.
+          </video>
+        {% elsif section.settings.desktop_image != blank %}
+          <img
+            src="{{ section.settings.desktop_image | img_url: '2048x' }}"
+            alt="{{ section.settings.desktop_image_alt | escape }}"
+            class="mt-media-el mt-media"
+          >
+        {% else %}
+          <img src="{{ fallback_img }}" alt="fallback image" class="mt-media-el mt-media">
+        {% endif %}
+      </div>
+
+      {%- comment -%} MOBILE MEDIA (visible on <768px) {%- endcomment -%}
+      <div class="mt-mobile-only" aria-hidden="true">
+        {% if section.settings.mobile_video_url != blank %}
+          <video
+            id="mt-mobile-video-{{ section.id }}"
+            class="mt-media-el mt-media"
+            {% if section.settings.mobile_video_poster != blank %}
+              poster="{{ section.settings.mobile_video_poster | img_url: 'master' }}"
+            {% endif %}
+            {% if section.settings.mobile_video_autoplay %}
+              autoplay muted playsinline
+            {% endif %}
+            {% if section.settings.mobile_video_loop %}
+              loop
+            {% endif %}
+            preload="auto"
+            data-loop="{{ section.settings.desktop_video_loop }}"
+          >
+            {% if section.settings.mobile_video_url.sources %}
+              {% for source in section.settings.mobile_video_url.sources %}
+                <source src="{{ source.url }}" type="{{ source.mime_type }}">
+              {% endfor %}
+            {% else %}
+              <source src="{{ section.settings.mobile_video_url }}" type="video/mp4">
+            {% endif %}
+            Your browser does not support the video tag.
+          </video>
+        {% elsif section.settings.mobile_image != blank %}
+          <img
+            src="{{ section.settings.mobile_image | img_url: '2048x' }}"
+            alt="{{ section.settings.mobile_image_alt | escape }}"
+            class="mt-media-el mt-media"
+          >
+        {% else %}
+          <img src="{{ fallback_img }}" alt="fallback image" class="mt-media-el mt-media">
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="mt-hero-content" role="article">
+      {% if section.settings.eyebrow != blank %}
+        <div class="mt-eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2>{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="mt-lead">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      {% if section.settings.show_price and section.settings.price_text != blank %}
+        <p class="mt-lead" style="font-weight:700;">{{ section.settings.price_text }}</p>
+      {% endif %}
+
+      {% if section.settings.cta_text != blank %}
+        <a href="{{ section.settings.cta_url }}" class="mt-cta" aria-label="{{ section.settings.cta_text | escape }}">
+          {{ section.settings.cta_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    {%- comment -%} Media control: shown only if non-autoplay video present {%- endcomment -%}
+    <div class="mt-media-control" id="mt-media-control-{{ section.id }}" style="display:none;">
+      <button type="button" id="mt-toggle-play-{{ section.id }}" aria-pressed="false" aria-label="Play/Pause">
+        ▶︎
+      </button>
+    </div>
+  </div>
+
+
+  <script src="{{ 'mt-hero-media.js' | asset_url }}"></script>
+
+  {% schema %}
+{
+  "name": "Hero-Image-Video",
+  "settings": [
+    { "type": "text", "id": "aria_label", "label": "标题", "default": "航拍无人机" },
+    { "type": "header", "content": "内容定位" },
+    {
+      "type": "select",
+      "id": "aria_label_alignment",
+      "label": "标题对齐",
+      "options": [
+        { "value": "left", "label": "左" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "内容对齐",
+      "options": [
+        { "value": "left", "label": "左" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右" }
+      ],
+      "default": "left"
+    },
+    { "type": "text", "id": "eyebrow", "label": "上方小字（顶部小文本）", "default": "新品上市" },
+    { "type": "text", "id": "heading", "label": "主标题", "default": "DJI Neo 2" },
+    { "type": "textarea", "id": "subheading", "label": "副标题 / 描述", "default": "会飞的跟拍摄影师" },
+
+    { "type": "checkbox", "id": "show_price", "label": "显示价格文本", "default": false },
+    { "type": "text", "id": "price_text", "label": "价格文本（启用时）", "default": "¥1499 起" },
+
+    { "type": "text", "id": "cta_text", "label": "按钮文本", "default": "立即购买" },
+    { "type": "url", "id": "cta_url", "label": "按钮链接" },
+
+    { "type": "header", "content": "内容定位" },
+    {
+      "type": "range",
+      "id": "hero_content_left_desktop",
+      "label": "内容左侧（桌面 %)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "hero_content_top_desktop",
+      "label": "内容顶部（桌面 %)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "hero_content_left_mobile",
+      "label": "内容左侧（移动 %)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "hero_content_top_mobile",
+      "label": "内容顶部（移动 %)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    },
+
+    { "type": "header", "content": "区块宽度与间距" },
+    { "type": "checkbox", "id": "hero_full_width", "label": "是否满屏", "default": true },
+    {
+      "type": "range",
+      "id": "hero_padding_desktop_top",
+      "label": "桌面内边距上（px)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_desktop_right",
+      "label": "桌面内边距右（px)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_desktop_bottom",
+      "label": "桌面内边距下（px)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_desktop_left",
+      "label": "桌面内边距左（px)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_mobile_top",
+      "label": "移动内边距上（px)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_mobile_right",
+      "label": "移动内边距右（px)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_mobile_bottom",
+      "label": "移动内边距下（px)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_mobile_left",
+      "label": "移动内边距左（px)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 15
+    },
+
+    { "type": "header", "content": "媒体圆角" },
+    {
+      "type": "range",
+      "id": "media_border_radius",
+      "label": "媒体圆角（px)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 12
+    },
+
+    { "type": "header", "content": "桌面媒体（>=768px）" },
+    { "type": "video", "id": "desktop_video_url", "label": "桌面：视频" },
+    {
+      "type": "image_picker",
+      "id": "desktop_video_poster",
+      "label": "桌面：视频封面（海报）",
+      "info": "用作桌面视频的封面图"
+    },
+    {
+      "type": "checkbox",
+      "id": "desktop_video_autoplay",
+      "label": "桌面：自动播放视频（将被静音）",
+      "default": true
+    },
+    { "type": "checkbox", "id": "desktop_video_loop", "label": "桌面：循环播放视频", "default": true },
+    { "type": "image_picker", "id": "desktop_image", "label": "桌面：备用图片（当无桌面视频时）" },
+    { "type": "text", "id": "desktop_image_alt", "label": "桌面图片替代文本", "default": "Hero image" },
+
+    { "type": "header", "content": "移动媒体（<768px）" },
+    { "type": "video", "id": "mobile_video_url", "label": "移动：视频" },
+    {
+      "type": "image_picker",
+      "id": "mobile_video_poster",
+      "label": "移动：视频封面（海报）",
+      "info": "用作移动视频的封面图"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_video_autoplay",
+      "label": "移动：自动播放视频（将被静音）",
+      "default": true
+    },
+    { "type": "checkbox", "id": "mobile_video_loop", "label": "移动：循环播放视频", "default": true },
+    { "type": "image_picker", "id": "mobile_image", "label": "移动：备用图片（当无移动视频时）" },
+    { "type": "text", "id": "mobile_image_alt", "label": "移动图片替代文本", "default": "Hero mobile image" },
+
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "桌面高度（px）",
+      "min": 200,
+      "max": 1000,
+      "step": 10,
+      "default": 480
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "移动高度（px）",
+      "min": 160,
+      "max": 1000,
+      "step": 10,
+      "default": 360
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "mt-hero-image",
+      "category": "banner"
+    }
+  ]
+}
+  {% endschema %}
+</section>
+</div>

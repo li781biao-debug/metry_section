@@ -1,0 +1,221 @@
+{{ 'mt-logo-list.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-logo-list.js' | asset_url }}" defer="defer"></script>
+
+  {%- style -%}
+  #mt-section-{{ section.id }} {
+    padding-top: {{ section.settings.desktop_padding_top | default: 0 }}px;
+    padding-bottom: {{ section.settings.desktop_padding_bottom | default: 0 }}px;
+    background-color: {{ section.settings.background_color | default: 'transparent' }};
+  }
+
+  {%- if section.settings.max_width != 'none' -%}
+    #mt-section-{{ section.id }} .mt-logo-list__viewport--constrained {
+      max-width: {{ section.settings.max_width }}px;
+      margin: 0 auto;
+    }
+  {%- endif -%}
+
+   #mt-section-{{ section.id }} .mt-logo-list__title {
+    text-align: {{ section.settings.title_alignment | default: 'center' }};
+    {%- if section.settings.max_width != 'none' and section.settings.title_alignment != 'center' -%}
+      max-width: {{ section.settings.max_width }}px;
+      margin: 0 auto;
+    {%- endif -%}
+  }
+
+  @media screen and (max-width: 749px) {
+    #mt-section-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top | default: 0 }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom | default: 0 }}px;
+    }
+    #mt-section-{{ section.id }} .mt-logo-list__title {
+      {%- if section.settings.title_alignment != 'center' -%}
+        padding-left: 15px;
+        padding-right: 15px;
+      {%- endif -%}
+    }
+  }
+  
+  {{ section.settings.customer_css }}
+{%- endstyle -%}
+
+<section
+  id="mt-section-{{ section.id }}"
+  class="mt-logo-list"
+>
+  {%- if section.settings.title != blank -%}
+    <h2 class="mt-logo-list__title mt-logo-list__title--{{ section.settings.title_alignment | default: 'center' }}">{{ section.settings.title }}</h2>
+  {%- endif -%}
+
+  {%- assign gap_px = 5 -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'image_group' -%}
+      <div class="mt-logo-list__viewport{% if section.settings.max_width != 'none' %} mt-logo-list__viewport--constrained{% endif %}" data-carousel-viewport data-direction="{{ block.settings.direction }}" data-speed="{{ block.settings.speed }}" {{ block.shopify_attributes }}>
+        <div class="mt-logo-list__track" style="gap: {{ gap_px }}px;" data-carousel-track>
+          <div class="mt-logo-list__group">
+            {%- for i in (1..8) -%}
+              {%- assign key = 'image_' | append: i -%}
+              {%- assign img = block.settings[key] -%}
+              {%- if img != blank -%}
+                <div class="mt-logo-list__item">
+                  <img
+                    src="{{ img | image_url: width: 1200 }}"
+                    alt="{{ img.alt | default: section.settings.title }}"
+                    loading="lazy"
+                    class="mt-logo-list__image"
+                    width="1200"
+                    height="1200"
+                  >
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <div class="mt-logo-list__group mt-logo-list__group--clone" aria-hidden="true">
+            {%- for i in (1..8) -%}
+              {%- assign key = 'image_' | append: i -%}
+              {%- assign img = block.settings[key] -%}
+              {%- if img != blank -%}
+                <div class="mt-logo-list__item">
+                  <img
+                    src="{{ img | image_url: width: 1200 }}"
+                    alt=""
+                    loading="lazy"
+                    class="mt-logo-list__image"
+                    width="1200"
+                    height="1200"
+                  >
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "mt-logo-list",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "max_width",
+      "label": "滑动条的最大宽度",
+      "default": "none",
+      "options": [
+        { "label": "Full width", "value": "none" },
+        { "label": "1280px", "value": "1280" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "Logo List"
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "标题对齐方式",
+      "default": "center",
+      "options": [
+        { "label": "居中", "value": "center" },
+        { "label": "左对齐", "value": "left" },
+        { "label": "右对齐", "value": "right" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "组件背景色，默认白色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "pc端边距"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "pc端上边距，默认0",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "pc端下边距，默认0",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "移动端边距"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端上边距，默认0",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端下边距，默认0",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "customer_css",
+      "label": "自定义css类名"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_group",
+      "name": "图片组，最多上传8张图片",
+      "limit": 8,
+      "settings": [
+        { "type": "select", "id": "direction", "label": "滚动方向，默认向左", "options": [ {"value":"left","label":"向左"}, {"value":"right","label":"向右"} ], "default": "left" },
+        { "type": "range", "id": "speed", "label": "auto scroll speed", "min": 0, "max": 200, "step": 10, "unit": "px", "default": 60 },
+        { "type": "image_picker", "id": "image_1", "label": "Image 1" },
+        { "type": "image_picker", "id": "image_2", "label": "Image 2" },
+        { "type": "image_picker", "id": "image_3", "label": "Image 3" },
+        { "type": "image_picker", "id": "image_4", "label": "Image 4" },
+        { "type": "image_picker", "id": "image_5", "label": "Image 5" },
+        { "type": "image_picker", "id": "image_6", "label": "Image 6" },
+        { "type": "image_picker", "id": "image_7", "label": "Image 7" },
+        { "type": "image_picker", "id": "image_8", "label": "Image 8" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-logo-list",
+      "category": "Nyan"
+    }
+  ]
+}
+{% endschema %}
+
+

@@ -1,0 +1,316 @@
+{{ 'mt-header.css' | asset_url | stylesheet_tag }}
+
+{{ 'mt-super-menu.css' | asset_url | stylesheet_tag }}
+<script src="{{ "mt-super-menu.js" | asset_url }}" defer></script>
+
+{{ 'mt-dropdown-menu.css' | asset_url | stylesheet_tag }}
+<script src="{{ "mt-dropdown-menu.js" | asset_url }}" defer></script>
+
+{{ 'mt-mobile-tab.css' | asset_url | stylesheet_tag }}
+<script src="{{ "mt-mobile-tab.js" | asset_url }}" defer></script>
+
+<script src="{{ "mt-header.js" | asset_url }}" defer></script>
+
+<script src="{{ "mt-header-input-search.js" | asset_url }}" defer></script>
+{{ 'mt-header-input-search.css' | asset_url | stylesheet_tag }}
+
+{% comment %} 未移动 {% endcomment %}
+
+{% comment %} <script src="{{ "header-search.js" | asset_url }}" defer></script> {% endcomment %}
+
+
+{% comment %} <script src="{{ "main-search.js" | asset_url }}" defer></script> {% endcomment %}
+
+{% comment %} 未移动 {% endcomment %}
+
+
+{%- style -%}
+.shopify-section.shopify-section-group-header-group.mt-section{
+      position:sticky;
+      top:0;
+      left: 0;
+      right: 0;
+      z-index:10;
+      background-color:#FFF;
+     
+  }
+
+
+  @media screen and (min-width: 750px) {
+     
+  
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width:749px){
+ 
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb_padding_top }}px;
+      padding-bottom: {{ section.settings.mb_padding_bottom }}px;
+    }
+  }
+  {{- section.settings.customer_css -}}
+{%- endstyle -%}
+
+
+<div class="mt-header__container section-{{ section.id }}-padding ">
+  <div class="mt-header__wrapper">
+
+
+    <div class="mt-header-tab-mobile">
+      <div class="mt-expand-close">
+      <span class="expand">
+        <svg width="20" height="20" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11.2998 0V1.15039H0V0H11.2998Z" fill="#222222"/>
+          <path d="M11.2998 4.15039V5.30078H0V4.15039H11.2998Z" fill="#222222"/>
+          <path d="M11.2998 8.30078V9.45117H0V8.30078H11.2998Z" fill="#222222"/>
+          </svg>
+
+      </span>
+       <span class="close">
+        <svg width="25" height="25" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10.2081 13.8843L9.34024 14.7521L-0.205703 5.20619L0.662109 4.33838L10.2081 13.8843Z" fill="#222222"/>
+          <path d="M0.661089 14.7525L-0.206723 13.8847L9.33922 4.33873L10.207 5.20654L0.661089 14.7525Z" fill="#222222"/>
+          </svg>
+
+       </span>
+
+       {% render 'mt-mobile-tab',tab:section.settings['mt-tab'] %}
+       </div>
+
+        <a  class="mt-header-mobile-search">
+        {{ section.settings["search-icon"] }}
+        </a>
+
+       
+    </div>
+
+  
+   
+      <a href=" {{ routes.root_url }}" class="mt-header__header mt-header-logo">
+        {% render 'mt-header-logo',section:section %}
+      </a>
+    
+
+     <div class="mt-header__box mt-header-tab">
+      
+          {% comment %} <div class="mt-header__firstItems">
+          {% comment %} {% if section.settings["mt-tab"]!=blank %} {% endcomment %}
+            {% for link in section.settings["mt-tab"].links %}
+              <div class="mt-firstTab" data-forloop-index="{{ forloop.index }}">
+                <span>{{- link.title | escape -}}</span>
+                {% if link.links!=blank %}
+                  <span>
+                    <svg width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10.2129 0.872071L5.25098 5.87402L5.18066 5.94434L5.11035 5.87402L0.0712891 0.875977L0 0.805664L0.0703125 0.734375L0.728516 0.0712891L0.798828 0L0.869141 0.0703125L5.17383 4.34082L9.40723 0.0742191L9.47754 0.00293007L9.54883 0.0732426L10.2119 0.730469L10.2832 0.801758L10.2129 0.872071Z" fill="#222222"/>
+                    </svg>
+                  </span>
+                {% endif %}
+              </div>
+            {% endfor %}
+          
+       </div> {% endcomment %}
+
+
+        <div class="mt-header__items">
+
+          {% if section.settings["select-tab-type"] == "dropdown-menu"%}
+
+            {% render "mt-dropdown-menu",tabName:section.settings["select-tab-type"],tab:section.settings['mt-tab'] %}
+          
+          {% elsif  section.settings["select-tab-type"] == "super-menu" %}
+              {% render "mt-super-menu",tabName:section.settings["select-tab-type"],tab:section.settings['mt-tab'] %}
+          {% endif %}
+          
+        </div>
+   
+
+    
+{% comment %} 
+         <div class="mt-header-logo-search">
+        <span>
+          <svg width="22" height="20" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11.2998 0V1.15039H0V0H11.2998Z" fill="#222222"/>
+        <path d="M11.2998 4.15039V5.30078H0V4.15039H11.2998Z" fill="#222222"/>
+        <path d="M11.2998 8.30078V9.45117H0V8.30078H11.2998Z" fill="#222222"/>
+        </svg>
+        </span>
+
+        <a  class="mt-header-search">
+        {{ section.settings["search-icon"] }}
+        </a>
+        </div> {% endcomment %}
+
+
+    
+
+     </div>
+
+{% comment %}      
+      <div class="mt-header__header mt-header-logo">
+        {% render 'mt-header-logo',section:section %}
+      </div> {% endcomment %}
+  
+
+
+
+
+
+     <div class="mt-header__box mt-header-function">
+
+     
+         <a  class="mt-header-search">
+           <span class="svg-wrapper"> {{ section.settings["search-icon"] }}</span>
+          
+        </a>
+         {% render 'mt-header-input-search',input_id: 'Search-In-Modal' %}
+     
+
+         <a  href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="mt-header-personnal">
+          <span class="svg-wrapper">{{ section.settings["personnal-icon"] }}</span>
+        </a>
+
+        <a href="{{ routes.cart_url }}" class="mt-header-cart">
+        <span class="svg-wrapper">{{ section.settings["cart-icon"] }}</span>
+        </a>
+     </div>
+
+
+
+    
+  </div>
+</div>
+
+
+
+
+ {% schema %}
+{
+  "name": "header",
+  "tag": "section",
+  "class": "mt-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "header logo",
+      "info": "title、logo svg、logo img任选其一"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "title"
+    },
+    {
+      "type": "textarea",
+      "id": "logo-svg",
+      "label": "logo svg"
+    },
+     {
+      "type": "image_picker",
+      "id": "logo-img",
+      "label": "logo img"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "link"        
+    },
+   
+     {
+      "type": "header",
+      "content": "header tab"
+    },
+    {
+      "type": "select",
+      "id": "select-tab-type",
+      "label": "tab type",
+      "options": [
+        {
+          "label": "dropdown menu",
+          "value": "dropdown-menu"
+        },
+         {
+          "label": "super menu",
+          "value": "super-menu"
+        }
+      ]
+    },
+    {
+       "type": "link_list",
+       "id": "mt-tab",
+       "label": "tab"
+    },
+     {
+      "type": "header",
+      "content": "header function"
+    },
+    {
+      "type": "textarea",
+      "id": "search-icon",
+      "label": "search icon"
+    },
+    {
+      "type": "textarea",
+      "id": "cart-icon",
+      "label": "cart icon"
+    },
+      {
+      "type": "textarea",
+      "id": "personnal-icon",
+      "label": "personnal icon"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "padding_top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "padding_bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "mb_padding_top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "mb_padding_bottom",
+      "default": 0
+    },
+    {
+      "type": "textarea",
+      "id": "customer_css",
+      "label": "customer_css"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

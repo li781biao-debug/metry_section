@@ -1,0 +1,629 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_banner_switch_7jnMfy": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_VAxD3i": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slider-01.webp",
+            "image_mobile": "shopify://shop_images/slider-01.webp",
+            "title": "<p>SUMMER 2025</p>",
+            "subtitle": "New Arrival Collection",
+            "button_text": "Explore Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_rJF8iG": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slide3.webp",
+            "image_mobile": "shopify://shop_images/slide3.webp",
+            "title": "<p>NEW SEASON</p>",
+            "subtitle": "Lookbook Collection",
+            "button_text": "Explore Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_NiHnkE": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slide2.webp",
+            "image_mobile": "shopify://shop_images/slide2.webp",
+            "title": "<p>SUMMER SALE</p>",
+            "subtitle": "Save up to 70%",
+            "button_text": "Explore Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_VAxD3i",
+        "slide_rJF8iG",
+        "slide_NiHnkE"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".mt-banner-switch .mt-banner-dots,.mt-banner-switch .mt-banner-nav,.mt-banner-switch .mt-banner-dots {opacity: 1 !important;}"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "left",
+        "font_color": "#121212",
+        "btn-bg": "#121212",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 2000,
+        "autoplay_speed": 8000,
+        "dot_style_desktop": "dot",
+        "dot_style_mobile": "dot",
+        "dot_active_color": "#121212",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "dot-sides",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": ""
+      }
+    },
+    "mt_animation_slideshow_rgPVG4": {
+      "type": "mt-animation-slideshow",
+      "blocks": {
+        "slide_N3xNX7": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/slider-01.webp",
+            "mobile_image": "shopify://shop_images/slider-01.webp",
+            "subheading": "SUMMER SALE",
+            "heading": "New Arrival Collection",
+            "body": "",
+            "text_color": "#121212",
+            "content_display": "inherit",
+            "text_align": "inherit",
+            "content_width": 680,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "Explore Now",
+            "button_link": "shopify://blogs/test1/test1",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        },
+        "slide_hViYVb": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slide3.webp",
+            "mobile_image": "shopify://shop_images/slide3.webp",
+            "subheading": "NEW SEASON",
+            "heading": "Lookbook Collection",
+            "body": "",
+            "text_color": "#121212",
+            "content_display": "inherit",
+            "text_align": "inherit",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "Explore Now",
+            "button_link": "shopify://policies/terms-of-service",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        },
+        "slide_G4zkwX": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/slide2.webp",
+            "mobile_image": "shopify://shop_images/slide2.webp",
+            "subheading": "SUMMER SALE",
+            "heading": "Save up to 70%",
+            "body": "",
+            "text_color": "#121212",
+            "content_display": "inherit",
+            "text_align": "inherit",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "Explore Now",
+            "button_link": "shopify://policies/terms-of-service",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        }
+      },
+      "block_order": [
+        "slide_N3xNX7",
+        "slide_hViYVb",
+        "slide_G4zkwX"
+      ],
+      "custom_css": [
+        ".mt-animation-slideshow--layout-overlay .mt-animation-slideshow__media:after {background: transparent;}",
+        ".mt-animation-slideshow__dot {background: #999;}",
+        ".mt-animation-slideshow__dot.is-active {background: #000;}",
+        ".mt-animation-slideshow__subheading {color: #000;}",
+        "@media (max-width: 768px) {.mt-animation-slideshow__media {height: 400px; } .mt-animation-slideshow__media picture, .mt-animation-slideshow__media picture img {height: 100%; object-fit: cover; border-radius: inherit; -webkit-user-select: none; user-select: none; }}"
+      ],
+      "name": "mt-animation-slideshow",
+      "settings": {
+        "content_display": "overlay",
+        "content_effect": "drift",
+        "dot_position": "bottom",
+        "dot_style": "dot",
+        "show_arrows": true,
+        "show_dots": true,
+        "content_width": 520,
+        "content_horizontal_position": 50,
+        "content_vertical_position": 50,
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
+    "mt_image_text_grid_dRdUqW": {
+      "type": "mt-image-text-grid",
+      "blocks": {
+        "image_text_block_FcepTh": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f5f5f5",
+            "top_image": "shopify://shop_images/1_2a9471ff-024d-40f7-a4b3-a15a058ff334_2022-03-24.webp",
+            "top_title": "",
+            "top_title_position": "below",
+            "top_link": "shopify://policies/terms-of-service",
+            "btn_text_up": "Watches",
+            "top_div_height": 600,
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "",
+            "btn_text_bottom": "Watches",
+            "block_height": 600
+          }
+        },
+        "image_text_block_XBcaTx": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f5f5f5",
+            "top_image": "shopify://shop_images/2_2022-03-02.webp",
+            "top_title": "",
+            "top_title_position": "below",
+            "top_link": "shopify://blogs/test1/test1",
+            "btn_text_up": "Watches",
+            "top_div_height": 300,
+            "bottom_image": "shopify://shop_images/3_2022-03-02.webp",
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "shopify://policies/terms-of-service",
+            "btn_text_bottom": "Watches",
+            "block_height": 600
+          }
+        },
+        "image_text_block_tpKTpG": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f5f5f5",
+            "top_image": "shopify://shop_images/4_f8612457-70c3-4a0f-b808-0f322a71741c_2022-03-02.webp",
+            "top_title": "",
+            "top_title_position": "below",
+            "top_link": "shopify://blogs/test1/test1",
+            "btn_text_up": "Watches",
+            "top_div_height": 600,
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "",
+            "btn_text_bottom": "Watches",
+            "block_height": 600
+          }
+        }
+      },
+      "block_order": [
+        "image_text_block_FcepTh",
+        "image_text_block_XBcaTx",
+        "image_text_block_tpKTpG"
+      ],
+      "name": "多图文组件",
+      "settings": {
+        "title": "",
+        "padding_top": 30,
+        "padding_bottom": 100,
+        "mb_padding_top": 24,
+        "mb_padding_bottom": 76,
+        "customer_css": "",
+        "section_background": "#ffffff",
+        "btn_active_color": "#ffffff",
+        "div_border_radius": 0
+      }
+    },
+    "mt_pic_bjWbxV": {
+      "type": "mt-pic",
+      "blocks": {
+        "block_J9x6fz": {
+          "type": "block",
+          "settings": {
+            "zb": 4,
+            "img": "shopify://shop_images/5_2022-03-02.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<h1>LOOKBOOK 2025</h1><p>MAKE LOVE THIS LOOK</p>",
+            "zz": 2
+          }
+        },
+        "block_9rMkaV": {
+          "type": "block",
+          "settings": {
+            "zb": 4,
+            "img": "shopify://shop_images/6_2022-03-02_50f70a60-cd60-4f21-a6c5-9cac17242994.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>SUMMER SALE</p><h2>UP TO 70%</h2>",
+            "zz": 2
+          }
+        }
+      },
+      "block_order": [
+        "block_J9x6fz",
+        "block_9rMkaV"
+      ],
+      "custom_css": [
+        ".mt-pic2-item img {transition: all 1s ease;}",
+        ".mt-pic-box-zz {pointer-events: none;}",
+        ".mt-pic2-item:nth-child(1) picture img:hover {transform: rotate(15deg) scale(1.4);}",
+        ".mt-pic2-item:nth-child(2) picture img:hover {transform: scale(1.15) translateY(-25px);}"
+      ],
+      "name": "mt-pic",
+      "settings": {
+        "title": "",
+        "position": "left",
+        "select_position": "zdy",
+        "btn_x": 0,
+        "btn_y": 0,
+        "text_x": 0,
+        "text_y": 0,
+        "btn_x2": "right",
+        "btn_y2": "top",
+        "text_x2": "center",
+        "text_y2": "center",
+        "mobile_layout": "stack",
+        "color": "#000000",
+        "columns": 8,
+        "bg_color": "#ffffff",
+        "zz_color": "#ffffff",
+        "zz_color_a": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 75
+      }
+    },
+    "mt_product_list5_CRFACV": {
+      "type": "mt-product-list5",
+      "name": "mt-product-list5",
+      "settings": {
+        "title": "BEST SELLER",
+        "title_position": "center",
+        "num_pc": 4,
+        "num_m": 2,
+        "product_list": [
+          "deuter-aircontact-ultra-50-5-trekking-pack",
+          "deuter-aircontact-ultra-50-5-trekking-pack-1",
+          "deuter-aircontact-ultra-50-5-trekking-pack-2",
+          "帐篷"
+        ],
+        "quick_view": "Quick View",
+        "add_to_cart": "Add To Cart",
+        "sold_out": "Sold out",
+        "view_more": "Learn more",
+        "view_less": "Learn Less",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_product_list5_m7NGDx": {
+      "type": "mt-product-list5",
+      "name": "mt-product-list5",
+      "settings": {
+        "title": "BEST SELLER",
+        "title_position": "center",
+        "num_pc": 4,
+        "num_m": 2,
+        "product_list": [
+          "deuter-aircontact-ultra-50-5-trekking-pack",
+          "deuter-aircontact-ultra-50-5-trekking-pack-1",
+          "deuter-aircontact-ultra-50-5-trekking-pack-2",
+          "帐篷"
+        ],
+        "quick_view": "Quick View",
+        "add_to_cart": "Add To Cart",
+        "sold_out": "Sold out",
+        "view_more": "Learn more",
+        "view_less": "Learn Less",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mb-padding_top": 75,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_blog_multi_layout_t9ibat": {
+      "type": "mt-blog-multi-layout",
+      "name": "mt-blog-multi-layout",
+      "settings": {
+        "title": "LATEST FROM BLOG",
+        "blog": "test1",
+        "max_items": 10,
+        "show_author_date": false,
+        "show_author": true,
+        "show_date": true,
+        "show_description": false,
+        "show_progress": false,
+        "content_position": "below",
+        "desktop_item_width": 33,
+        "mobile_item_width": 85,
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 100,
+        "mobile_padding_top": 80,
+        "mobile_padding_bottom": 80,
+        "background_color": "#ffffff",
+        "button_bg_color": "#b3b3b3",
+        "button_hover_color": "#666666",
+        "button_border_radius": 22,
+        "customer_css": ""
+      }
+    },
+    "mt_prodict_list4_A8W7XC": {
+      "type": "mt-prodict-list4",
+      "blocks": {
+        "product_slide_YkAXQ3": {
+          "type": "product_slide",
+          "settings": {
+            "product": "deuter-aircontact-ultra-50-5-trekking-pack-2",
+            "background_image": "shopify://shop_images/ins8_2022-03-02.avif",
+            "hotspot_x": 50,
+            "hotspot_y": 50,
+            "hotspot_number": 1,
+            "product2": "deuter-aircontact-ultra-50-5-trekking-pack",
+            "hotspot2_x": 70,
+            "hotspot2_y": 30,
+            "hotspot2_number": 2
+          }
+        },
+        "product_slide_8PYadD": {
+          "type": "product_slide",
+          "settings": {
+            "product": "deuter-aircontact-ultra-50-5-trekking-pack-2",
+            "background_image": "shopify://shop_images/ins7_2022-03-02.avif",
+            "hotspot_x": 30,
+            "hotspot_y": 40,
+            "hotspot_number": 1,
+            "product2": "",
+            "hotspot2_x": 50,
+            "hotspot2_y": 50,
+            "hotspot2_number": 2
+          }
+        },
+        "product_slide_fVxjy8": {
+          "type": "product_slide",
+          "settings": {
+            "product": "deuter-aircontact-ultra-50-5-trekking-pack-2",
+            "background_image": "shopify://shop_images/ins6_2022-03-02.avif",
+            "hotspot_x": 20,
+            "hotspot_y": 50,
+            "hotspot_number": 1,
+            "product2": "",
+            "hotspot2_x": 50,
+            "hotspot2_y": 50,
+            "hotspot2_number": 2
+          }
+        },
+        "product_slide_XNfNm9": {
+          "type": "product_slide",
+          "settings": {
+            "product": "deuter-aircontact-ultra-50-5-trekking-pack-2",
+            "background_image": "shopify://shop_images/ins4_2022-03-02.avif",
+            "hotspot_x": 50,
+            "hotspot_y": 20,
+            "hotspot_number": 1,
+            "product2": "",
+            "hotspot2_x": 50,
+            "hotspot2_y": 50,
+            "hotspot2_number": 2
+          }
+        },
+        "product_slide_RRbDJE": {
+          "type": "product_slide",
+          "settings": {
+            "product": "deuter-aircontact-ultra-50-5-trekking-pack-2",
+            "background_image": "shopify://shop_images/ins3_2022-03-02.avif",
+            "hotspot_x": 40,
+            "hotspot_y": 80,
+            "hotspot_number": 1,
+            "product2": "",
+            "hotspot2_x": 50,
+            "hotspot2_y": 50,
+            "hotspot2_number": 2
+          }
+        }
+      },
+      "block_order": [
+        "product_slide_YkAXQ3",
+        "product_slide_8PYadD",
+        "product_slide_fVxjy8",
+        "product_slide_XNfNm9",
+        "product_slide_RRbDJE"
+      ],
+      "name": "mt-product-list4",
+      "settings": {
+        "bg": "#ffffff",
+        "theme_color": "#121212",
+        "dot_bg": "#dbdde1",
+        "quick_view": "Quick View",
+        "add_to_cart": "Add To Cart",
+        "sold_out": "Sold out",
+        "is_show_discount": "none",
+        "title": "",
+        "title_position": "left",
+        "title_spacing_pc": 50,
+        "title_spacing_m": 50,
+        "container_width_mode": "fullscreen",
+        "enable_loop": false,
+        "center_slide": false,
+        "interval": 0,
+        "mt_pc_progress_bar": false,
+        "progress_bar_color": "#64cc44",
+        "show_dots": false,
+        "dot_style": "wide",
+        "dot_color_default": "#dbdde1",
+        "dot_color": "#64cc44",
+        "pc_right_gap_mode": "equal_left_gap",
+        "control_position": "middle",
+        "control_position_style": "circle",
+        "discount_bg": "#64cc44",
+        "desktop_card_width": 320,
+        "mobile_card_width": 50,
+        "spacing_pc": 0,
+        "spacing_m": 0,
+        "border_pc": 0,
+        "border_m": 0,
+        "product_text_color": "#3f4146",
+        "product_text_align": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_icon_text_kFTCHg": {
+      "type": "mt-icon-text",
+      "blocks": {
+        "icon_text_item_qRfRw6": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/Snipaste_2025-12-22_13-30-15.png",
+            "text": "<h4>FREE SHIPPING</h4><p>Free shipping on all US orders or orders above $100</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_HC9aL6": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/Snipaste_2025-12-22_13-30-47.png",
+            "text": "<h4>SUPPORT 24/7</h4><p>Contact us 24 hours a day, 7 days a week</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_xdXtMx": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/Snipaste_2025-12-22_13-31-08.png",
+            "text": "<h4>30 DAYS RETURN</h4><p>Simply return it within 30 days for an exchange.</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_6rFF4U": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/Snipaste_2025-12-22_13-31-22.png",
+            "text": "<h4>100% PAYMENT SECURE</h4><p>We ensure secure payment with PEV</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        }
+      },
+      "block_order": [
+        "icon_text_item_qRfRw6",
+        "icon_text_item_HC9aL6",
+        "icon_text_item_xdXtMx",
+        "icon_text_item_6rFF4U"
+      ],
+      "custom_css": [
+        ".mt-icon-text-content {align-items: flex-start;}"
+      ],
+      "name": "mt-icon-text",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "desktop_columns": 4,
+        "mobile_columns": "1",
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "padding_left_desktop": 80,
+        "padding_right_desktop": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_banner_switch_7jnMfy",
+    "mt_animation_slideshow_rgPVG4",
+    "mt_image_text_grid_dRdUqW",
+    "mt_pic_bjWbxV",
+    "mt_product_list5_CRFACV",
+    "mt_product_list5_m7NGDx",
+    "mt_blog_multi_layout_t9ibat",
+    "mt_prodict_list4_A8W7XC",
+    "mt_icon_text_kFTCHg"
+  ]
+}

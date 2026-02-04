@@ -1,0 +1,248 @@
+.mt-video-list {
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+     user-select: none;
+  
+    /* 为了兼容旧版浏览器，最好带上厂商前缀 */
+    -webkit-user-select: none; /* Safari, Chrome */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* IE/Edge */
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    line-height: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+  .mt-video-list-left-btn svg {
+    transform: rotate(180deg);
+  }
+
+  .mt-video-list-left-btn,
+  .mt-video-list-right-btn {
+    background-color: #DBDDE1;
+    border-radius: 50%;
+    overflow: hidden;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  @media (min-width:750px) {
+    .pc-show {
+      display: block;
+    }
+
+    .mb-show {
+      display: none;
+    }
+
+    .mt-video-list-mainContent {
+      max-width: 1280px;
+      padding: 0 48px;
+      margin: 0 auto;
+
+    }
+
+    .mt-video-list-title-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width:100%;
+    }
+
+    .mt-video-list-title {
+      font-family: Montserrat;
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 32px;
+      color: #222222;
+      line-height: 42px;
+      letter-spacing: 0%;
+
+    }
+
+    .mt-video-list-button.title-right{
+      display: flex;
+      gap: 55px;        
+    }
+    .mt-video-list-button.image-sides { 
+        display: flex;
+        /* gap: 55px; */
+        /* margin-top: 20px; */
+        /* width: 100%; */
+        justify-content: space-between;
+        position: absolute;
+        z-index: 2;
+         top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: calc(100% + 43px);
+    }
+    .mt-video-list-button.below-image {
+        display: flex;
+        gap: 55px;
+        margin-top: 20px;
+        justify-content: center;
+    }
+
+    .mt-video-list-swiper-wrapper {
+      overflow-x: scroll;
+      overflow-y: clip;
+    }
+
+    .mt-video-list-swiper-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mt-video-list-card {
+
+      max-width: 325px;
+      /* max-height:489px; */
+
+      position: relative;
+      flex-shrink: 0;
+
+      flex-basis: 100%;
+    }
+
+    .mt-media-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .mt-media-icon-before,
+    .mt-media-icon-after {
+
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      overflow: hidden;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background-color: rgba(255, 255, 255, 0.7);
+
+
+      box-shadow:
+
+        0 0 15px 5px rgba(255, 255, 255, 0.6),
+        0 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .mt-video-list-swiper-items{
+      position: relative;
+    }
+
+
+  }
+
+
+  @media (max-width:749px) {
+    .pc-show {
+      display: none;
+    }
+
+    .mb-show {
+      display: block;
+
+    }
+
+    .mt-video-list-button {
+      display: none;
+    }
+
+    .mt-video-list-mainContent {
+      padding: 0 15px;
+
+    }
+
+    .mt-video-list-title-wrapper {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mt-video-list-title {
+
+      font-family: Montserrat;
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 24px;
+      color: #222222;
+      line-height: 36px;
+      letter-spacing: 0%;
+      text-align: center;
+      width: 100%;
+    }
+
+    .mt-video-list-swiper-wrapper {
+
+      overflow-x: scroll;
+      overflow-y: clip;
+      scroll-snap-type: x mandatory;
+      c
+    }
+
+    .mt-video-list-swiper-wrapper::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mt-video-list-card {
+      max-width: 325px;
+      max-height: 489px;
+
+      position: relative;
+      flex-shrink: 0;
+      flex-basis: 100%;
+      scroll-snap-align: start;
+    }
+
+    .mt-media-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .mt-media-icon-before,
+    .mt-media-icon-after {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(255, 255, 255, 0.7);
+      box-shadow:
+        0 0 15px 5px rgba(255, 255, 255, 0.6),
+        0 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+
+  }
+}

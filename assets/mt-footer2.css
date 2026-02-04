@@ -1,0 +1,394 @@
+/* MT Footer 2 Styles */
+
+.mt-footer {
+  background-color: var(--mt-footer-bg, #8B6F47);
+  color: var(--mt-footer-text-color, #FFFFFF);
+  padding-top: var(--mt-footer-padding-top, 60px);
+  padding-bottom: var(--mt-footer-padding-bottom, 40px);
+  width: 100%;
+}
+
+.mt-footer-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+/* 顶部区域 */
+.mt-footer-top {
+  margin-bottom: 78px;
+}
+
+.mt-footer-top-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:20px;
+}
+
+.mt-footer-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo 列 */
+.mt-footer-logo {
+  margin-bottom: 20px;
+}
+
+.mt-footer-logo-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.mt-footer-logo-img {
+  max-width: 130px;
+  height: auto;
+  display: block;
+}
+
+/* 标题样式 */
+.mt-footer-title {
+  color:rgb(255, 255, 255);
+cursor:crosshair;
+font-family:last-childPetrona, serif;
+font-size:24px;
+font-weight:500;
+line-height:28.8px;
+margin:0 0 45px;
+}
+
+/* 文本样式 */
+.mt-footer-text {
+  color:rgb(250, 250, 250);
+cursor:crosshair;
+font-family:"DM Sans", sans-serif;
+font-size:15px;
+font-weight:500;
+line-height:27px;
+margin:0;
+}
+.mt-footer-text:first-child {
+    margin-bottom:30px;
+}
+
+.mt-footer-text:last-child {
+  margin-top: 2px;
+}
+
+/* 链接样式 */
+.mt-footer-link {
+  color: var(--mt-footer-link-color, #FFFFFF);
+  text-decoration: underline;
+  transition: all 0.5s ease;
+  font-family:"DM Sans", sans-serif;
+font-size:15px;
+font-weight:500;
+line-height:27px;
+text-decoration:none;
+}
+
+.mt-footer-link:hover {
+  color: rgb(230, 158, 108);
+}
+.mt-footer-column--newsletter {
+    width:413px;
+}
+
+/* Contact Us 列 */
+.mt-footer-contact {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Support 列 */
+.mt-footer-support-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mt-footer-support-item {
+  margin-bottom: 10px;
+}
+
+.mt-footer-support-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Newsletter 列 */
+.mt-footer-newsletter-desc {
+  margin-bottom: 15px;
+}
+
+.mt-footer-newsletter-form {
+  margin-top: -2px;
+}
+.mt-footer-newsletter-message:empty {
+    display:none;
+}
+.mt-footer-newsletter-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mt-footer-newsletter-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--mt-footer-text-color, #FFFFFF);
+  color: var(--mt-footer-text-color, #FFFFFF);
+  font-size: 14px;
+  outline: none;
+}
+
+.mt-footer-newsletter-input::placeholder {
+  color: var(--mt-footer-text-color, #FFFFFF);
+  opacity: 0.7;
+}
+
+/* .mt-footer-newsletter-input:focus {
+  border-bottom-color: var(--mt-footer-title-color, #D4C4B0);
+} */
+
+.mt-footer-newsletter-submit {
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  color: var(--mt-footer-link-color, #FFFFFF);
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+    border-bottom: 2px solid #fff;
+    font-family"DM Sans", sans-serif;
+    text-decoration:none
+    
+}
+
+.mt-footer-newsletter-submit:hover {
+  color:#e69e6c;
+  border-color:#e69e6c;
+
+}
+
+
+.mt-footer-newsletter-message {
+  margin-top: 10px;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.mt-footer-newsletter-message.mt-footer-newsletter-message--success {
+  color: #90EE90;
+}
+
+.mt-footer-newsletter-message.mt-footer-newsletter-message--error {
+  color: #FFB6C1;
+}
+
+
+
+/* 底部区域 */
+.mt-footer-bottom {
+  max-width:1440px;
+padding:35px 80px 0;
+margin:auto;
+    border-top: 1px solid #837874;
+}
+
+.mt-footer-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+/* 社交媒体 */
+.mt-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+
+.mt-footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+  width:16px;
+  height:27px;
+}
+.mt-footer-social-link svg {
+     width:16px;
+  height:27px;
+}
+
+.mt-footer-social-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  object-fit: contain;
+}
+
+.mt-footer-social-text {
+  color: var(--mt-footer-text-color, #FFFFFF);
+  font-size: 14px;
+}
+
+/* 版权信息 */
+.mt-footer-copyright {
+  font-size: 14px;
+  color: var(--mt-footer-text-color, #FFFFFF);
+  text-align: center;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.mt-footer-copyright strong {
+  font-weight: 600;
+}
+
+/* 支付方式 */
+.mt-footer-payment {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mt-footer-payment-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.mt-footer-payment-icon {
+  height: 25px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.mt-footer-payment-svg {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mt-footer-payment-svg svg {
+  height: 25px;
+  width: auto;
+  display: block;
+}
+
+.mt-footer-payment-svg a {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .mt-footer-top-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .mt-footer-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .mt-footer-payment {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 750px) {
+  .mt-footer-container {
+    padding: 0 15px;
+  }
+
+  .mt-footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+
+
+  .mt-footer-column--logo {
+    align-items: self-start;
+  }
+
+  .mt-footer-column--contact,
+  .mt-footer-column--support {
+    align-items: flex-start;
+  }
+
+  .mt-footer-column--newsletter {
+    align-items: flex-start;
+    margin-top:10px;
+    width:100%;
+  }
+
+  .mt-footer-newsletter-input-wrapper {
+  
+  }
+.mt-footer-newsletter-form {
+    width:100%;
+}
+  .mt-footer-newsletter-input {
+    flex:1
+  }
+
+  .mt-footer-newsletter-submit {
+    text-align: center;
+  }
+
+  .mt-footer-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mt-footer-social {
+    justify-content: center;
+  }
+
+  .mt-footer-payment {
+    justify-content: center;
+  }
+
+  .mt-footer-title {
+    font-size: 24px;
+    line-height:28px;
+  }
+
+  .mt-footer-text {
+    text-align:start;
+  }
+
+  .mt-footer-copyright {
+    font-size: 12px;
+  }
+  .mt-footer-bottom {
+    padding:35px 15px 0;
+  }
+}
+
+
+
+@media screen and (min-width: 750px) and (max-width: 1024px) {
+    .mt-footer-social {
+        justify-content:center;
+    }
+}

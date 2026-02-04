@@ -1,0 +1,1267 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_swiper_7A8eUe": {
+      "type": "mt-swiper",
+      "blocks": {
+        "cycle_block_hCB6me": {
+          "type": "cycle_block",
+          "settings": {
+            "title": "Understand hormonal changes",
+            "description": "<p>Start your day with real-time insights on your cycle phase, so you can align your day with your body's needs.</p>",
+            "image": "shopify://shop_images/Womens_Health_2__1.webp"
+          }
+        },
+        "cycle_block_NUfmJV": {
+          "type": "cycle_block",
+          "settings": {
+            "title": "Support your body through pregnancy",
+            "description": "<p>Start your day with real-time insights on your cycle phase, so you can align your day with your body's needs.</p>",
+            "image": "shopify://shop_images/Womens_Health_1__1.webp"
+          }
+        },
+        "cycle_block_78pwDK": {
+          "type": "cycle_block",
+          "settings": {
+            "title": "Stay aligned with your body",
+            "description": "<p>Start your day with real-time insights on your cycle phase, so you can align your day with your body's needs.</p>",
+            "image": "shopify://shop_images/Women-s_Health_3__2___1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "cycle_block_hCB6me",
+        "cycle_block_NUfmJV",
+        "cycle_block_78pwDK"
+      ],
+      "name": "mt-swiper",
+      "settings": {
+        "bg": "#000000",
+        "title": "Understand your unique body and cycle",
+        "autoplay_interval": 5,
+        "progress_color": "#ffffff",
+        "default_color": "#999999",
+        "active_color": "#ffffff",
+        "radius": 0,
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_tab_pdf_hYYDMm": {
+      "type": "mt-tab-pdf",
+      "blocks": {
+        "description_kTKPtx": {
+          "type": "description",
+          "settings": {
+            "tab_title": "Beschreibung",
+            "title": "Die Fakten im Überblick",
+            "image_1": "shopify://shop_images/051116537c22ed0682f4d8c6a5c9b28d.svg",
+            "text_1": "Feature description 1",
+            "image_2": "shopify://shop_images/C1.svg",
+            "text_2": "Feature description 2",
+            "image_3": "shopify://shop_images/C4.svg",
+            "text_3": "Feature description 3",
+            "image_4": "shopify://shop_images/A1.svg",
+            "text_4": "Feature description 4",
+            "rich_text": "<h2>Envertech EVT-800-R</h2><p>Maximale Energie, minimale Sorgen: Der Envertech EVT-800-RDer Envertech EVT800-R ist ein kompakter und effizienter Mikro-Wechselrichter, entwickelt für Solaranlagen mit einer maximalen Ausgangsleistung von 800 Watt. Dank seiner MPPT-Technologie (Maximum Power Point Tracking) maximiert er die Energieausbeute, indem er kontinuierlich die optimale Leistung der Solarmodule sicherstellt. Der EVT800-R unterstützt Eingangsspannungen von 22-60V DC und liefert eine Ausgangsspannung von 230V AC bei einer Frequenz von 50/60 Hz, was ihn ideal für verschiedene Anwendungen macht.</p>"
+          }
+        },
+        "specifications_pV39wk": {
+          "type": "specifications",
+          "settings": {
+            "tab_title": "Produktinformationen",
+            "title": "Technische Daten",
+            "param_1": "Breite:",
+            "value_1": "26,4 cm",
+            "param_2": "Höhe:",
+            "value_2": "19,4 cm",
+            "param_3": "Länge:",
+            "value_3": "35,5 cm",
+            "param_4": "Höhe:",
+            "value_4": "35,5 cm",
+            "param_5": "",
+            "value_5": "",
+            "param_6": "",
+            "value_6": "",
+            "param_7": "",
+            "value_7": "",
+            "param_8": "",
+            "value_8": ""
+          }
+        },
+        "documents_pUWBH3": {
+          "type": "documents",
+          "settings": {
+            "tab_title": "Dokumente",
+            "doc_url_1": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+            "doc_name_1": "Document 1",
+            "doc_url_2": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+            "doc_name_2": "Document 2",
+            "doc_url_3": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+            "doc_name_3": "Document 3",
+            "doc_url_4": "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf",
+            "doc_name_4": "Document 4",
+            "doc_url_5": "",
+            "doc_name_5": "Document 5",
+            "doc_url_6": "",
+            "doc_name_6": "Document 6",
+            "doc_url_7": "",
+            "doc_name_7": "Document 7",
+            "doc_url_8": "",
+            "doc_name_8": "Document 8"
+          }
+        }
+      },
+      "block_order": [
+        "description_kTKPtx",
+        "specifications_pV39wk",
+        "documents_pUWBH3"
+      ],
+      "name": "MT Tab Section",
+      "settings": {
+        "color": "#025b24",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mb-padding_top": 70,
+        "mb-padding_bottom": 70
+      }
+    },
+    "mt_bestsellers_swiper_YACNF6": {
+      "type": "mt-bestsellers-swiper",
+      "blocks": {
+        "slide_dBCGwn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "title": "<p>Seating</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "slide_pbAdrm": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/1426a94e4c9ed41370b9a5678ba52ae9.jpg",
+            "title": "<p>Seating</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "slide_7AfJN7": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "title": "<p>Sleeper Sofas</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "slide_rVB37w": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/1de3c3dbe40776e3976e6e4317cf016c.png",
+            "title": "<p>Dining</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "slide_hEw3fF": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/4395528ae0fc716b7e4be4435144fa15.jpg",
+            "title": "<p>Bedroom</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "slide_T4jDGw": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/22e0df2a32da381c3d2a0f921231a70f.jpg",
+            "title": "<p>Seating</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "slide_3pfN9r": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "title": "<p>Seating</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_dBCGwn",
+        "slide_pbAdrm",
+        "slide_7AfJN7",
+        "slide_rVB37w",
+        "slide_hEw3fF",
+        "slide_T4jDGw",
+        "slide_3pfN9r"
+      ],
+      "name": "mt-bestsellers-swiper",
+      "settings": {
+        "eyebrow_text": "SHOP BY CATEGORY",
+        "top_title": "",
+        "top_subtitle": "",
+        "top_alignment": "left",
+        "heading": "Furniture Designed for modern life at home",
+        "description": "Clever furniture solutions to address everyday problems",
+        "button_text": "Shop Bestsellers",
+        "button_link": "",
+        "text_alignment": "left",
+        "slide_text_alignment": "left",
+        "slide_width_desktop": 25,
+        "slide_width_mobile_peek": 48,
+        "slide_gap": 20,
+        "overlay_target_index": 2,
+        "show_progress_mobile": true,
+        "show_content_overlay": true
+      }
+    },
+    "mt_expand_text_graphic_Nnz896": {
+      "type": "mt-expand-text-graphic",
+      "blocks": {
+        "card_AkcJJW": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "title": "Heat Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_JbKjzA": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "title": "Percussive Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_WAf7Kf": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/4395528ae0fc716b7e4be4435144fa15.jpg",
+            "title": "Vibration Therapy*",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_yiwPpx": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/1de3c3dbe40776e3976e6e4317cf016c.png",
+            "icon": "shopify://shop_images/BFCM-BannerSplitAlt.webp",
+            "title": "Cold Therapy*",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_Bt3pqj": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "title": "Heat Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_BeeQyC": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "title": "Percussive Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_66GEQM": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "title": "Percussive Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        },
+        "card_NQk7jA": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "title": "Percussive Therapy",
+            "description": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_AkcJJW",
+        "card_JbKjzA",
+        "card_WAf7Kf",
+        "card_yiwPpx",
+        "card_Bt3pqj",
+        "card_BeeQyC",
+        "card_66GEQM",
+        "card_NQk7jA"
+      ],
+      "name": "mt-expand-text-graphic",
+      "settings": {
+        "title": "Scientifically designed attachments for every need",
+        "background_color": "#4a4a4a",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 60,
+        "link_text": "Explore the science behind Theragun Mini Plus",
+        "link_url": "",
+        "card_border_radius": 16,
+        "card_width_desktop": 320,
+        "card_width_mobile": 280
+      }
+    },
+    "mt_select_products_7Ynxy4": {
+      "type": "mt-select-products",
+      "blocks": {
+        "product_Hxkmbx": {
+          "type": "product",
+          "settings": {
+            "product": "dji-mic-3",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_dJGHYz": {
+          "type": "product",
+          "settings": {
+            "product": "dji-mic-4",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_DwQFTp": {
+          "type": "product",
+          "settings": {
+            "product": "osmo-pocket-3",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_eGGcUf": {
+          "type": "product",
+          "settings": {
+            "product": "osmo-nano",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": false,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_hMBQ63": {
+          "type": "product",
+          "settings": {
+            "product": "360-跟拍手机稳定器",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        },
+        "product_WmTycy": {
+          "type": "product",
+          "settings": {
+            "product": "dji-neo-2",
+            "save_amount": "$600.00",
+            "badge_text": "Black Friday",
+            "rating": "4.4",
+            "review_count": "3832 Reviews",
+            "height_range": "5'2\" - 6'2\"",
+            "show_specs": true,
+            "spec_speed": "20 mph",
+            "spec_range": "45+ miles",
+            "spec_power": "750 W",
+            "spec_weight": "275lb",
+            "color_1": "",
+            "color_2": "",
+            "color_3": "",
+            "color_4": "",
+            "color_5": "",
+            "show_payment_info": true
+          }
+        }
+      },
+      "block_order": [
+        "product_Hxkmbx",
+        "product_dJGHYz",
+        "product_DwQFTp",
+        "product_eGGcUf",
+        "product_hMBQ63",
+        "product_WmTycy"
+      ],
+      "name": "mt-select-products",
+      "settings": {
+        "heading": "Rad Deals",
+        "subheading": "Save big with can't-miss deals on our best-selling ebikes."
+      }
+    },
+    "mt_hot_week_slider_jwxtQ3": {
+      "type": "mt-hot-week-slider",
+      "blocks": {
+        "card_8CrjCh": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/slideshow-home4_1920x_dd28c2b7-78c2-441c-800e-baa8bef20335.webp",
+            "image_opacity": 100,
+            "kicker": "The Vacation Shop",
+            "kicker_size": 16,
+            "kicker_size_m": 14,
+            "title": "Care for Your Beauty",
+            "card_title_size": 40,
+            "card_title_size_m": 24,
+            "text": "We create safe products that really work and are designed to make you feel good",
+            "card_text_size": 18,
+            "card_text_size_m": 16,
+            "btn_label": "Shop Accessories",
+            "btn_link": "",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        },
+        "card_K8UHdB": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/slideshow2-home8_1920x_f75622b0-c303-4e1c-8ebc-6dd8c0e0f023.webp",
+            "image_opacity": 100,
+            "kicker": "The Vacation Shop",
+            "kicker_size": 16,
+            "kicker_size_m": 14,
+            "title": "Care for Your Beauty",
+            "card_title_size": 40,
+            "card_title_size_m": 24,
+            "text": "We create safe products that really work and are designed to make you feel good",
+            "card_text_size": 18,
+            "card_text_size_m": 16,
+            "btn_label": "Shop Accessories",
+            "btn_link": "",
+            "card_align_desktop": "right",
+            "card_align_mobile": "left"
+          }
+        },
+        "card_KzTWVA": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Banner_2.webp",
+            "image_opacity": 100,
+            "kicker": "The Vacation Shop",
+            "kicker_size": 16,
+            "kicker_size_m": 14,
+            "title": "Care for Your Beauty",
+            "card_title_size": 40,
+            "card_title_size_m": 24,
+            "text": "We create safe products that really work and are designed to make you feel good",
+            "card_text_size": 18,
+            "card_text_size_m": 16,
+            "btn_label": "Shop Accessories",
+            "btn_link": "",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        }
+      },
+      "block_order": [
+        "card_8CrjCh",
+        "card_K8UHdB",
+        "card_KzTWVA"
+      ],
+      "disabled": true,
+      "name": "mt-hot-week-slider",
+      "settings": {
+        "title_small_1": "副标题一",
+        "title1_size": 16,
+        "title1_size_m": 14,
+        "title_main": "Hot this week",
+        "maintitle_size": 48,
+        "maintitle_size_m": 28,
+        "title_small_2": "副标题二",
+        "title2_size": 16,
+        "title2_size_m": 14,
+        "visible_desktop": "1.5",
+        "visible_mobile": "1",
+        "card_gap_desktop": 24,
+        "card_gap_mobile": 12,
+        "pad_top": 0,
+        "pad_bottom": 0,
+        "pad_top_m": 0,
+        "pad_bottom_m": 0
+      }
+    },
+    "mt_product_list_NFyVCN": {
+      "type": "mt-product-list",
+      "name": "mt-product-list",
+      "settings": {
+        "bg": "#f4f5f6",
+        "dot_bg": "#dbdde1",
+        "is_show_discount": "block",
+        "title": "全屏+左右留白",
+        "title_position": "left",
+        "title_spacing_pc": 50,
+        "title_spacing_m": 50,
+        "container_width_mode": "max_1280px",
+        "enable_loop": false,
+        "center_slide": false,
+        "interval": 0,
+        "products": [
+          "aquaglide-chinook-120-inflatable-kayak",
+          "climbing-knife",
+          "deuter-aircontact-ultra-50-5-trekking-pack",
+          "deuter-aircontact-ultra-50-5-trekking-pack-1",
+          "deuter-aircontact-ultra-50-5-trekking-pack-2",
+          "帐篷"
+        ],
+        "mt_pc_progress_bar": false,
+        "progress_bar_color": "#64cc44",
+        "show_dots": true,
+        "dot_style": "circle",
+        "dot_color_default": "#dbdde1",
+        "dot_color": "#64cc44",
+        "pc_right_gap_mode": "equal_left_gap",
+        "control_position": "bottom",
+        "control_position_style": "square",
+        "discount_bg": "#64cc44",
+        "desktop_card_width": 320,
+        "mobile_card_width": 80,
+        "spacing_pc": 209,
+        "spacing_m": 209,
+        "border_pc": 20,
+        "border_m": 20,
+        "product_text_color": "#3f4146",
+        "product_text_align": "left",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mb-padding_top": 80,
+        "mb-padding_bottom": 80,
+        "custom_css": ""
+      }
+    },
+    "mt_product_list_UgKprx": {
+      "type": "mt-product-list",
+      "name": "mt-product-list",
+      "settings": {
+        "bg": "#f4f5f6",
+        "dot_bg": "#dbdde1",
+        "is_show_discount": "none",
+        "title": "全屏+左侧留白",
+        "title_position": "left",
+        "title_spacing_pc": 100,
+        "title_spacing_m": 80,
+        "container_width_mode": "fullscreen",
+        "enable_loop": false,
+        "center_slide": false,
+        "interval": 0,
+        "products": [
+          "aquaglide-chinook-120-inflatable-kayak",
+          "climbing-knife",
+          "deuter-aircontact-ultra-50-5-trekking-pack",
+          "deuter-aircontact-ultra-50-5-trekking-pack-1",
+          "帐篷",
+          "deuter-aircontact-ultra-50-5-trekking-pack-2"
+        ],
+        "mt_pc_progress_bar": true,
+        "progress_bar_color": "#64cc44",
+        "show_dots": false,
+        "dot_style": "wide",
+        "dot_color_default": "#dbdde1",
+        "dot_color": "#64cc44",
+        "pc_right_gap_mode": "edge",
+        "control_position": "bottom",
+        "control_position_style": "circle",
+        "discount_bg": "#64cc44",
+        "desktop_card_width": 320,
+        "mobile_card_width": 80,
+        "spacing_pc": 255,
+        "spacing_m": 20,
+        "border_pc": 20,
+        "border_m": 20,
+        "product_text_color": "#3f4146",
+        "product_text_align": "left",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 80,
+        "custom_css": ""
+      }
+    },
+    "mt_product_list_A6Gakb": {
+      "type": "mt-product-list",
+      "name": "mt-product-list",
+      "settings": {
+        "bg": "#f4f5f6",
+        "dot_bg": "#dbdde1",
+        "is_show_discount": "block",
+        "title": "中间居中",
+        "title_position": "left",
+        "title_spacing_pc": 100,
+        "title_spacing_m": 80,
+        "container_width_mode": "fullscreen",
+        "enable_loop": true,
+        "center_slide": false,
+        "interval": 0,
+        "products": [
+          "aquaglide-chinook-120-inflatable-kayak",
+          "climbing-knife",
+          "deuter-aircontact-ultra-50-5-trekking-pack",
+          "deuter-aircontact-ultra-50-5-trekking-pack-1",
+          "deuter-aircontact-ultra-50-5-trekking-pack-2",
+          "帐篷"
+        ],
+        "mt_pc_progress_bar": false,
+        "progress_bar_color": "#64cc44",
+        "show_dots": true,
+        "dot_style": "countdown",
+        "dot_color_default": "#dbdde1",
+        "dot_color": "#64cc44",
+        "pc_right_gap_mode": "equal_left_gap",
+        "control_position": "middle",
+        "control_position_style": "circle",
+        "discount_bg": "#64cc44",
+        "desktop_card_width": 320,
+        "mobile_card_width": 80,
+        "spacing_pc": 20,
+        "spacing_m": 20,
+        "border_pc": 20,
+        "border_m": 20,
+        "product_text_color": "#3f4146",
+        "product_text_align": "left",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 80,
+        "custom_css": ""
+      }
+    },
+    "mt_product_list_WkxC7D": {
+      "type": "mt-product-list",
+      "name": "mt-product-list",
+      "settings": {
+        "bg": "#f4f5f6",
+        "dot_bg": "#dbdde1",
+        "is_show_discount": "none",
+        "title": "中间左对齐",
+        "title_position": "left",
+        "title_spacing_pc": 50,
+        "title_spacing_m": 50,
+        "container_width_mode": "max_1280px",
+        "enable_loop": false,
+        "center_slide": false,
+        "interval": 0,
+        "products": [
+          "deuter-aircontact-ultra-50-5-trekking-pack",
+          "climbing-knife",
+          "aquaglide-chinook-120-inflatable-kayak",
+          "deuter-aircontact-ultra-50-5-trekking-pack-1",
+          "deuter-aircontact-ultra-50-5-trekking-pack-2"
+        ],
+        "mt_pc_progress_bar": true,
+        "progress_bar_color": "#64cc44",
+        "show_dots": false,
+        "dot_style": "circle",
+        "dot_color_default": "#dbdde1",
+        "dot_color": "#64cc44",
+        "pc_right_gap_mode": "equal_left_gap",
+        "control_position": "top",
+        "control_position_style": "circle",
+        "discount_bg": "#64cc44",
+        "desktop_card_width": 320,
+        "mobile_card_width": 80,
+        "spacing_pc": 20,
+        "spacing_m": 20,
+        "border_pc": 20,
+        "border_m": 20,
+        "product_text_color": "#3f4146",
+        "product_text_align": "left",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 80,
+        "custom_css": ""
+      }
+    },
+    "mt_product_list2_EgxRhX": {
+      "type": "mt-product-list2",
+      "name": "mt-product-list2",
+      "settings": {
+        "bg": "#f4f5f6",
+        "dot_bg": "#dbdde1",
+        "is_show_discount": "none",
+        "title": "背景图片/颜色",
+        "title_position": "left",
+        "title_spacing_pc": 50,
+        "title_spacing_m": 50,
+        "container_width_mode": "fullscreen",
+        "enable_loop": false,
+        "center_slide": false,
+        "interval": 0,
+        "products": [
+          "短袖",
+          "复古五分裤",
+          "条纹短袖",
+          "短袖t恤",
+          "长裤"
+        ],
+        "mt_pc_progress_bar": true,
+        "progress_bar_color": "#64cc44",
+        "show_dots": false,
+        "dot_style": "circle",
+        "dot_color_default": "#dbdde1",
+        "dot_color": "#64cc44",
+        "pc_right_gap_mode": "equal_left_gap",
+        "control_position": "top",
+        "control_position_style": "circle",
+        "discount_bg": "#64cc44",
+        "desktop_card_width": 320,
+        "mobile_card_width": 80,
+        "spacing_pc": 20,
+        "spacing_m": 20,
+        "border_pc": 20,
+        "border_m": 20,
+        "default_btn": "Buy Now",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 80
+      }
+    },
+    "mt_product_list3_hi9qCY": {
+      "type": "mt-product-list3",
+      "name": "mt-product-list3",
+      "settings": {
+        "title": "",
+        "position": "left",
+        "bg_color": "#f4f5f6",
+        "dot_active_color": "#121212",
+        "dot_color": "#ffffff",
+        "products": [
+          "aquaglide-chinook-120-inflatable-kayak",
+          "climbing-knife",
+          "deuter-aircontact-ultra-50-5-trekking-pack-1"
+        ],
+        "product_spacing_pc": 20,
+        "product_spacing_m": 20,
+        "border_pc": 10,
+        "border_m": 10,
+        "info_title": "哪款无人机适合我?",
+        "info_link_1": "shopify://blogs/test1",
+        "info_image": "shopify://shop_images/7b1b81a5280ff6bd5c3948e294158747.png",
+        "info_link": "shopify://pages/data-sharing-opt-out",
+        "info_link_text": "查看所有型号",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "mb_padding_top": 0,
+        "mb_padding_bottom": 80
+      }
+    },
+    "mt_image_list1_LhKNYM": {
+      "type": "mt-image-list1",
+      "blocks": {
+        "card_HEYiEi": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/VacuumFlask-2.webp",
+            "video_file": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_4MHp4Q": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Gardeningtrowel-2.jpg",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 上手指南",
+            "description": "帮助你快速上手",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_Aypkga": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/VacuumFlask-3.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Mini 4 Pro: 飞行体验再升级！",
+            "description": "支持快感飞行套装，解锁沉浸飞行",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_AYfQnm": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/VacuumFlask-2.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_78XqXd": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Gardeningtrowel-2.jpg",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "DJI Avata 上手指南",
+            "description": "帮助你快速上手",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_JHVBTC": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/VacuumFlask-3.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Mini 4 Pro: 飞行体验再升级！",
+            "description": "支持快感飞行套装，解锁沉浸飞行",
+            "link": "",
+            "button_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_HEYiEi",
+        "card_4MHp4Q",
+        "card_Aypkga",
+        "card_AYfQnm",
+        "card_78XqXd",
+        "card_JHVBTC"
+      ],
+      "name": "mt-image-list1",
+      "settings": {
+        "title": "航拍无人机教程",
+        "title_align": "center",
+        "title_padding_left": 0,
+        "title_padding_left_mobile": 0,
+        "card_width": 310,
+        "card_border_radius": 16,
+        "overlay_align": "flex-end",
+        "show_overlay": true,
+        "zzz": 4,
+        "card_width_mobile": 350,
+        "grid_spacing": 200,
+        "padding_top_desktop": 60,
+        "padding_bottom_desktop": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0
+      }
+    },
+    "mt_image_list2_6QfgPe": {
+      "type": "mt-image-list2",
+      "blocks": {
+        "card_nCxTtp": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/0012.jpg",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "Ranked #1 in Sales",
+            "description": "With over 10 million units sold across the US, Canada, UK, Australia, Germany, Japan, and more.",
+            "button_text": "View more",
+            "button_link": ""
+          }
+        },
+        "card_jciL8t": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/0016.jpg",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "Ranked #1 in Sales",
+            "description": "With over 10 million units sold across the US, Canada, UK, Australia, Germany, Japan, and more.",
+            "button_text": "View more",
+            "button_link": ""
+          }
+        },
+        "card_GtXFty": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/0017.jpg",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "Ranked #1 in Sales",
+            "description": "With over 10 million units sold across the US, Canada, UK, Australia, Germany, Japan, and more.",
+            "button_text": "View more",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_nCxTtp",
+        "card_jciL8t",
+        "card_GtXFty"
+      ],
+      "name": "mt-image-list2",
+      "settings": {
+        "title": "No.1 Retractable Tool Brand",
+        "subtitle": "",
+        "title_align": "left",
+        "desktop_peek_amount": 80,
+        "mobile_peek_amount": 60,
+        "card_gap": 20,
+        "autoplay": false,
+        "autoplay_speed": 5000,
+        "slide_opacity": 0.6,
+        "card_border_radius": 0,
+        "text_position": "overlay",
+        "show_pagination_desktop": true,
+        "show_pagination_mobile": true
+      }
+    },
+    "mt_image_list3_xKV3wX": {
+      "type": "mt-image-list3",
+      "blocks": {
+        "tab_b9pn3q": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Garage"
+          }
+        },
+        "tab_DnERQ8": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Garden"
+          }
+        },
+        "tab_Q6xrEc": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Desktop"
+          }
+        },
+        "slide_ntxgri": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/bebfff6932bcb3be87f5ceb397f5b2c6.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "autoplay": false,
+            "muted": true,
+            "autoplay_youtube": false,
+            "autoplay_instagram": false,
+            "link": "",
+            "title": "Blooming Garden Space",
+            "subtitle": "Simplify watering with innovative garden reels."
+          }
+        },
+        "slide_C7E7Mj": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/P5-__x3_1e0d0603-8554-4406-9f4a-52a9cd1fd69f_1.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "autoplay": false,
+            "muted": true,
+            "autoplay_youtube": false,
+            "autoplay_instagram": false,
+            "link": "",
+            "title": "Efficient Desktop Setup",
+            "subtitle": "Power your desk with clutter-free solutions."
+          }
+        },
+        "slide_3fANkB": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/bebfff6932bcb3be87f5ceb397f5b2c6.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "autoplay": false,
+            "muted": true,
+            "autoplay_youtube": false,
+            "autoplay_instagram": false,
+            "link": "",
+            "title": "Blooming Garden Space",
+            "subtitle": "Simplify watering with innovative garden reels."
+          }
+        }
+      },
+      "block_order": [
+        "tab_b9pn3q",
+        "tab_DnERQ8",
+        "tab_Q6xrEc",
+        "slide_ntxgri",
+        "slide_C7E7Mj",
+        "slide_3fANkB"
+      ],
+      "name": "mt-image-list3",
+      "settings": {
+        "title": "Retractable for Every Space",
+        "help_link": "shopify://collections/frontpage",
+        "header_alignment": "flex-start",
+        "slide_width": 60,
+        "show_dots": false,
+        "image_border_radius": 10,
+        "padding_top_desktop": 32,
+        "padding_bottom_desktop": 32,
+        "padding_left_desktop": 40,
+        "padding_right_desktop": 40,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "padding_left_mobile": 18,
+        "padding_right_mobile": 18
+      }
+    },
+    "mt_blog_multi_layout_RGERxK": {
+      "type": "mt-blog-multi-layout",
+      "name": "mt-blog-multi-layout",
+      "settings": {
+        "title": "Latest Articles",
+        "blog": "outstock",
+        "max_items": 10,
+        "show_author_date": true,
+        "show_author": true,
+        "show_date": true,
+        "show_description": true,
+        "show_progress": true,
+        "content_position": "below",
+        "desktop_item_width": 100,
+        "mobile_item_width": 85,
+        "desktop_padding_top": 50,
+        "desktop_padding_bottom": 50,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 30,
+        "background_color": "#ffffff",
+        "button_bg_color": "#b3b3b3",
+        "button_hover_color": "#666666",
+        "button_border_radius": 22,
+        "customer_css": ""
+      }
+    },
+    "mt_blog_multi_layout_YardzM": {
+      "type": "mt-blog-multi-layout",
+      "name": "mt-blog-multi-layout",
+      "settings": {
+        "title": "Latest Articles",
+        "blog": "outstock",
+        "max_items": 12,
+        "show_author_date": true,
+        "show_author": true,
+        "show_date": true,
+        "show_description": true,
+        "show_progress": false,
+        "content_position": "below",
+        "desktop_item_width": 100,
+        "mobile_item_width": 85,
+        "desktop_padding_top": 50,
+        "desktop_padding_bottom": 50,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 30,
+        "background_color": "#ffffff",
+        "button_bg_color": "#b3b3b3",
+        "button_hover_color": "#666666",
+        "button_border_radius": 50,
+        "customer_css": ""
+      }
+    },
+    "mt_blog_multi_layout2_UPknNt": {
+      "type": "mt-blog-multi-layout2",
+      "blocks": {
+        "blog_hnWhBk": {
+          "type": "blog",
+          "settings": {
+            "blog": "outstock"
+          }
+        },
+        "blog_MjniQN": {
+          "type": "blog",
+          "settings": {
+            "blog": "test1"
+          }
+        }
+      },
+      "block_order": [
+        "blog_hnWhBk",
+        "blog_MjniQN"
+      ],
+      "name": "mt-blog-multi-layout2",
+      "settings": {
+        "title": "Latest Articles",
+        "max_items": 10,
+        "show_author_date": true,
+        "show_author": true,
+        "show_date": true,
+        "show_description": true,
+        "background_color": "#ffffff",
+        "button_bg_color": "",
+        "button_hover_color": "",
+        "button_border_radius": 0,
+        "active_tab_color": "#ff6b35",
+        "tabs_alignment": "center",
+        "desktop_item_width": 60,
+        "desktop_padding_top": 100,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 80,
+        "mobile_padding_bottom": 0,
+        "customer_css": ""
+      }
+    },
+    "mt_blog_multi_layout3_YafW6h": {
+      "type": "mt-blog-multi-layout3",
+      "name": "mt-blog-multi-layout3",
+      "settings": {
+        "title": "Latest Articles",
+        "blog": "outstock",
+        "max_items": 10,
+        "show_author_date": true,
+        "show_author": true,
+        "show_date": true,
+        "show_description": true,
+        "container_width_mode": "fullscreen",
+        "pc_right_gap_mode": "equal_left_gap",
+        "desktop_card_width": 550,
+        "mobile_card_width": 80,
+        "padding_top": 100,
+        "padding_bottom": 80,
+        "mb-padding_top": 100,
+        "mb-padding_bottom": 80,
+        "button_border_radius": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_swiper_7A8eUe",
+    "mt_tab_pdf_hYYDMm",
+    "mt_bestsellers_swiper_YACNF6",
+    "mt_expand_text_graphic_Nnz896",
+    "mt_select_products_7Ynxy4",
+    "mt_hot_week_slider_jwxtQ3",
+    "mt_product_list_NFyVCN",
+    "mt_product_list_UgKprx",
+    "mt_product_list_A6Gakb",
+    "mt_product_list_WkxC7D",
+    "mt_product_list2_EgxRhX",
+    "mt_product_list3_hi9qCY",
+    "mt_image_list1_LhKNYM",
+    "mt_image_list2_6QfgPe",
+    "mt_image_list3_xKV3wX",
+    "mt_blog_multi_layout_RGERxK",
+    "mt_blog_multi_layout_YardzM",
+    "mt_blog_multi_layout2_UPknNt",
+    "mt_blog_multi_layout3_YafW6h"
+  ]
+}

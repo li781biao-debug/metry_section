@@ -1,0 +1,305 @@
+/* mt-product-category section CSS (moved from sections/mt-product-category.liquid) */
+
+/* basic container */
+.community-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 16px;
+  box-sizing: border-box;
+}
+.community-collection-series__heading {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  color: #222;
+}
+
+/* TOP layout */
+.community-collection-series__top {
+  display: grid;
+  grid-template-columns: 1fr 0.48fr;
+  grid-gap: 28px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+.community-collection-series__hero {
+  position: relative;
+  min-height: 280px;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--cc-radius, 6px);
+  overflow: hidden;
+}
+.community-collection-series__hero-overlay {
+  position: absolute;
+  left: 40px;
+  bottom: 40px;
+  color: white;
+  max-width: 60%;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.community-collection-series__hero-title {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+.community-collection-series__hero-desc {
+  font-size: 16px;
+  margin: 0;
+  opacity: 0.95;
+  max-width: 90%;
+}
+
+/* featured right card */
+.community-collection-series__side-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.community-featured-card {
+  background: #f6f2ef;
+  padding: 18px;
+  border-radius: var(--cc-radius, 6px);
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+.community-product-card {
+  background: #fff;
+  border-radius: var(--cc-radius, 6px);
+  padding: 0;
+  overflow: visible;
+  position: relative;
+}
+.community-product-card .community-product-card__media {
+  background: #f6f2ef;
+  padding: 20px;
+  border-radius: var(--cc-radius, 6px) var(--cc-radius, 6px) 0 0;
+}
+.community-product-card__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+.community-product-card__media {
+  display: block;
+  padding: 16px 8px 8px;
+  background: transparent;
+}
+
+.community-product-card__meta {
+  padding: 8px 8px 0;
+  text-align: left;
+}
+/* 当父 section 含 .meta-center 时让 meta 居中堆叠 */
+.community-collection-series.meta-center .community-product-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.community-price-row {
+  margin-top: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.community-price {
+  font-weight: 700;
+  color: #e24d36;
+}
+.community-price--compare {
+  text-decoration: line-through;
+  color: #9b9b9b;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* SAVE pill */
+.community-save-pill {
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  background: #e86c56;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 13px;
+  z-index: 5;
+}
+.community-save-pill.small {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.community-save-pill.small {
+  left: 14px;
+  top: 14px;
+}
+
+/* swatches */
+.community-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+.community-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #cfcfcf;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.community-swatch:hover {
+  transform: scale(1.1);
+}
+/* 改为在色块外围显示激活边框（使用伪元素） */
+.community-swatch.active {
+  /* 去掉内部粗边，保留原色块视觉 */
+  border-color: rgba(0,0,0,0.12);
+}
+.community-swatch.active::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 2px;
+  border: 2px solid #222; /* 外围边框颜色，可根据主题调整 */
+  pointer-events: none;
+  box-sizing: content-box;
+}
+.community-more-options {
+  font-size: 13px;
+  color: #666;
+  margin-left: 6px;
+}
+
+/* grid */
+.community-collection-series__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.community-product-card {
+  background: #fff;
+  border-radius: var(--cc-radius, 6px);
+  padding: 0;
+  overflow: visible;
+  position: relative;
+}
+.community-product-card .community-product-card__media {
+  background: #f6f2ef;
+  padding: 20px;
+  border-radius: var(--cc-radius, 6px) var(--cc-radius, 6px) 0 0;
+}
+.community-product-card .community-product-card__media img {
+  max-width: 100%;
+  height: 160px;
+  object-fit: contain;
+}
+
+.community-product-title {
+  font-size: 16px;
+  margin: 0;
+  color: #222;
+  font-weight: 700;
+}
+.community-product-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* placeholders */
+.community-placeholder {
+  height: 160px;
+  background: #efefef;
+  border-radius: var(--cc-radius, 6px);
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .community-collection-series__top {
+    grid-template-columns: 1fr;
+    grid-gap: 18px;
+  }
+  .community-collection-series__hero-overlay {
+    left: 20px;
+    bottom: 18px;
+    max-width: 100%;
+  }
+  .community-collection-series__hero-title {
+    font-size: 40px;
+  }
+  .community-collection-series__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .community-container {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+.community-product-card .community-product-card__media {
+    padding: 10px;
+}
+.community-save-pill,
+.community-save-pill.small {
+  padding: 2px 8px;
+}
+  .community-collection-series__heading {
+    font-size: 24px;
+    padding-left: 4px;
+  }
+  .community-collection-series__hero {
+    min-height: 200px;
+    background-position: center;
+  }
+  .community-collection-series__hero-title {
+    font-size: 32px;
+  }
+  .community-collection-series__top {
+    grid-template-columns: 1fr;
+  }
+  .community-collection-series__side-card {
+    order: 2;
+  }
+  .community-collection-series__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .community-collection-series__hero-desc {
+        line-height: 19px;
+  }
+  /* 如果 section 设置为 mobile_grid_columns = '2'，会给 grid 添加 .two-columns 类，这里覆盖为两列 */
+  .community-collection-series__grid.two-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .community-product-card .community-product-card__media img {
+    height: 180px;
+    object-fit: contain;
+  }
+  .community-collection-series__hero-overlay {
+    left: 18px;
+    right: 18px;
+    bottom: 22px;
+    padding-right: 18px;
+  }
+}
+
+/* small niceties */
+.community-product-card a:hover .community-product-title {
+  text-decoration: underline;
+}

@@ -1,0 +1,541 @@
+{{ 'mt-blog-list.css' | asset_url | stylesheet_tag }}
+{{ 'scroll-enter.css' | asset_url | stylesheet_tag }}
+
+
+{%- style -%}
+  #MtBloglist-{{ section.id }} {
+    padding-top: {{ section.settings.desktop_padding_top }}px;
+    padding-bottom: {{ section.settings.desktop_padding_bottom }}px;
+    background-color: {{ section.settings.background_color }};
+  }
+
+  #MtBloglist-{{ section.id }} .mt-blog-list__container {
+    {%- if section.settings.grid_width == 'fullscreen' -%}
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    {%- elsif section.settings.grid_width == '1480px' -%}
+      max-width: 1480px !important;
+      margin: 0 auto !important;
+      padding: 0 40px !important;
+    {%- elsif section.settings.grid_width == 'fullscreen-custom-padding' -%}
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 {{ section.settings.custom_padding | default: 20 }}px !important;
+    {%- else -%}
+      max-width: 1480px !important;
+      margin: 0 auto !important;
+      padding: 0 40px !important;
+    {%- endif -%}
+  }
+
+  {%- liquid
+    assign items_per_row = section.settings.items_per_row | default: 2
+    assign gap_count = items_per_row | minus: 1
+    assign total_gaps = gap_count | times: 24
+    assign width_percent = 100 | divided_by: items_per_row
+    assign gap_per_item = total_gaps | divided_by: items_per_row
+  -%}
+  
+  #MtBloglist-{{ section.id }} .mt-blog-list__item {
+    min-width: calc({{ width_percent }}% - {{ gap_per_item }}px);
+    max-width: calc({{ width_percent }}% - {{ gap_per_item }}px);
+  }
+
+  /* 当后台选择每行 3 个时，在中等屏幕（768-968px）强制显示 2 个 */
+  {%- if section.settings.items_per_row == '3' -%}
+    {%- liquid
+      assign mid_items_per_row = 2
+      assign mid_gap_count = mid_items_per_row | minus: 1
+      assign mid_total_gaps = mid_gap_count | times: 24
+      assign mid_width_percent = 100 | divided_by: mid_items_per_row
+      assign mid_gap_per_item = mid_total_gaps | divided_by: mid_items_per_row
+    -%}
+    @media screen and (min-width: 766px) and (max-width: 968px) {
+      #MtBloglist-{{ section.id }} .mt-blog-list__item {
+        min-width: calc({{ mid_width_percent }}% - {{ mid_gap_per_item }}px);
+        max-width: calc({{ mid_width_percent }}% - {{ mid_gap_per_item }}px);
+      }
+    }
+  {%- endif -%}
+
+  /* 按钮颜色 */
+  {%- if section.settings.button_bg_color != blank -%}
+    #MtBloglist-{{ section.id }} .mt-blog-list__arrow .arrow-bg {
+      fill: {{ section.settings.button_bg_color }};
+      fill-opacity: 1;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.button_hover_color != blank -%}
+    #MtBloglist-{{ section.id }} .mt-blog-list__arrow:hover .arrow-bg {
+      fill: {{ section.settings.button_hover_color }};
+      fill-opacity: 1;
+    }
+  {%- endif -%}
+
+  @media screen and (max-width: 749px) {
+    #MtBloglist-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+
+    #MtBloglist-{{ section.id }} .mt-blog-list__container {
+      {%- if section.settings.grid_width == 'fullscreen' -%}
+        padding: 0 !important;
+      {%- elsif section.settings.grid_width == 'fullscreen-custom-padding' -%}
+        padding: 0 {{ section.settings.mobile_custom_padding | default: section.settings.custom_padding | default: 20 }}px !important;
+      {%- else -%}
+        padding: 0 15px !important;
+      {%- endif -%}
+    }
+
+    {%- liquid
+      assign mobile_items_per_row = section.settings.mobile_items_per_row | plus: 0 | default: 1
+      assign mobile_gap_count = mobile_items_per_row | minus: 1
+      assign mobile_total_gaps = mobile_gap_count | times: 24
+      assign mobile_width_percent = 100 | divided_by: mobile_items_per_row
+      assign mobile_gap_per_item = mobile_total_gaps | divided_by: mobile_items_per_row
+    -%}
+    
+    #MtBloglist-{{ section.id }} .mt-blog-list__item {
+      min-width: calc({{ mobile_width_percent }}% - {{ mobile_gap_per_item }}px);
+      max-width: calc({{ mobile_width_percent }}% - {{ mobile_gap_per_item }}px);
+    }
+  }
+  {{ section.settings.custom_css }}
+{%- endstyle -%}
+
+<div
+  id="MtBloglist-{{ section.id }}"
+  class="mt-blog-list mt-blog-list--{{ section.settings.layout_mode | default: 'bottom' }}"
+  data-items-per-row="{{ section.settings.items_per_row | default: 2 }}"
+  data-mobile-items-per-row="{{ section.settings.mobile_items_per_row | default: 1 }}"
+  data-scroll-enter
+>
+  <div class="mt-blog-list__container">
+    {%- liquid
+      assign layout_mode = section.settings.layout_mode | default: 'bottom'
+      
+      # 获取指定博客的文章
+      if section.settings.blog != blank
+        assign blog_articles = section.settings.blog.articles
+      else
+        assign blog_articles = blogs['news'].articles
+      endif
+      
+      # 按发布时间排序（最新的在前）
+      assign sorted_articles = blog_articles | sort: 'published_at' | reverse
+      
+      # 限制文章数量
+      assign article_limit = section.settings.article_limit | default: 10
+      assign limited_articles = sorted_articles | slice: 0, article_limit
+    -%}
+    
+    {%- if layout_mode == 'top' -%}
+      <div class="mt-blog-list__header-top">
+        <div class="mt-blog-list__header-content">
+          {%- if section.settings.title != blank -%}
+            <h2 class="enter-btitle mt-blog-list__heading">{{ section.settings.title }}</h2>
+          {%- endif -%}
+          {%- if section.settings.description != blank -%}
+            <div class="mt-blog-list__description">{{ section.settings.description }}</div>
+          {%- endif -%}
+        </div>
+        {%- if limited_articles.size > 2 -%}
+          <div class="mt-blog-list__arrows-only">
+            <button type="button" class="mt-blog-list__arrow mt-blog-list__arrow--prev" aria-label="Previous">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="44" height="44" rx="22" transform="matrix(-1 0 0 1 44 0)" fill="#B3B3B3" fill-opacity="0.3" class="arrow-bg"/>
+                <path d="M25.5 15L18.5 22L25.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button type="button" class="mt-blog-list__arrow mt-blog-list__arrow--next" aria-label="Next">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="arrow-gradient-{{ section.id }}-top" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#87E9FF" />
+                    <stop offset="100%" stop-color="#00BCE5" />
+                  </linearGradient>
+                </defs>
+                <rect width="44" height="44" rx="22" fill="#B3B3B3" fill-opacity="0.3" class="arrow-bg"/>
+                <path d="M18.5 15L25.5 22L18.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      {%- if section.settings.title != blank -%}
+        <h2 class="mt-blog-list__heading enter-title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <div class="mt-blog-list__description">{{ section.settings.description }}</div>
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="mt-blog-list__wrapper enter-content">
+      <div class="mt-blog-list__track">
+        
+        {%- for article in limited_articles -%}
+          <a href="{{ article.url }}" class="mt-blog-list__item">
+            <div class="mt-blog-list__image-wrapper">
+              {%- if article.image != blank -%}
+                {{
+                  article.image
+                  | image_url: width: 300
+                  | image_tag: class: 'mt-blog-list__image', loading: 'lazy', widths: '2000'
+                }}
+              {%- else -%}
+                <div class="mt-blog-list__image mt-blog-list__image--placeholder">
+                  {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                </div>
+              {%- endif -%}
+            </div>
+            <h3 class="mt-blog-list__title">{{ article.title }}</h3>
+            {%- if section.settings.show_author or section.settings.show_date -%}
+              <div class="mt-blog-list__meta">
+                {%- if section.settings.show_author and article.author != blank -%}
+                  {%- if section.settings.author_prefix != blank -%}
+                    <span class="mt-blog-list__author-prefix">{{ section.settings.author_prefix }}</span>
+                  {%- endif -%}
+                  <span class="mt-blog-list__author">{{ article.author }}</span>
+                {%- endif -%}
+                {%- if section.settings.show_date and article.published_at != blank -%}
+                  <span class="mt-blog-list__date">{{ article.published_at | date: "%B %d, %Y" }}</span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+            {%- if section.settings.show_description -%}
+              {%- liquid
+                assign excerpt_content = ''
+                if article.excerpt != blank
+                  assign excerpt_content = article.excerpt
+                elsif article.content != blank
+                  assign excerpt_content = article.content | strip_html | truncatewords: 50
+                endif
+              -%}
+              {%- if excerpt_content != blank -%}
+                <div class="mt-blog-list__excerpt">{{ excerpt_content }}</div>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if section.settings.button_text != blank -%}
+              <div class="mt-blog-list__button-wrapper">
+                <span class="mt-blog-list__button">{{ section.settings.button_text }}</span>
+              </div>
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      </div>
+      {%- if limited_articles.size > 2 and layout_mode == 'middle' -%}
+        <button type="button" class="mt-blog-list__arrow mt-blog-list__arrow--prev" aria-label="Previous">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" rx="22" transform="matrix(-1 0 0 1 44 0)" fill="#B3B3B3" fill-opacity="0.3" class="arrow-bg"/>
+            <path d="M25.5 15L18.5 22L25.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" class="mt-blog-list__arrow mt-blog-list__arrow--next" aria-label="Next">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="arrow-gradient-{{ section.id }}-middle" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#87E9FF" />
+                <stop offset="100%" stop-color="#00BCE5" />
+              </linearGradient>
+            </defs>
+            <rect width="44" height="44" rx="22" fill="#B3B3B3" fill-opacity="0.3" class="arrow-bg"/>
+            <path d="M18.5 15L25.5 22L18.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- if limited_articles.size > 2 and layout_mode == 'bottom' -%}
+      <div class="mt-blog-list__controls">
+        <div class="mt-blog-list__progress">
+          <span class="mt-blog-list__progress-bar"></span>
+        </div>
+        <div class="mt-blog-list__arrows">
+          <button type="button" class="mt-blog-list__arrow mt-blog-list__arrow--prev" aria-label="Previous">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="44" height="44" rx="22" transform="matrix(-1 0 0 1 44 0)" fill="#B3B3B3" fill-opacity="0.3" class="arrow-bg"/>
+              <path d="M25.5 15L18.5 22L25.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="mt-blog-list__arrow mt-blog-list__arrow--next" aria-label="Next">
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="arrow-gradient-{{ section.id }}" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#87E9FF" />
+                  <stop offset="100%" stop-color="#00BCE5" />
+                </linearGradient>
+              </defs>
+              <rect width="44" height="44" rx="22" fill="#B3B3B3" fill-opacity="0.3" class="arrow-bg"/>
+              <path d="M18.5 15L25.5 22L18.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.ScrollEnter) {
+      ScrollEnter();
+    }
+  });
+</script>
+<script src="{{ 'mt-blog-list.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'scroll-enter.js' | asset_url }}" defer="defer"></script>
+
+
+{% schema %}
+{
+  "name": "mt-blog-list",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "组件标题",
+      "default": "Latest News"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "组件描述",
+      "info": "显示在标题下方的描述文本"
+    },
+    {
+      "type": "header",
+      "content": "布局设置"
+    },
+    {
+      "type": "select",
+      "id": "grid_width",
+      "label": "网格宽度",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "默认（1280px，左右40px padding）"
+        },
+        {
+          "value": "fullscreen",
+          "label": "全屏宽度"
+        },
+        {
+          "value": "1480px",
+          "label": "1480px宽度"
+        },
+        {
+          "value": "fullscreen-custom-padding",
+          "label": "全屏减去自定义两边padding"
+        }
+      ],
+      "info": "选择网格容器的宽度布局方式"
+    },
+    {
+      "type": "range",
+      "id": "custom_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "自定义左右padding（桌面端）",
+      "default": 20,
+      "info": "仅在选择「全屏减去自定义两边padding」时生效"
+    },
+    {
+      "type": "range",
+      "id": "mobile_custom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "自定义左右padding（移动端）",
+      "default": 20,
+      "info": "仅在选择「全屏减去自定义两边padding」时生效，留空则使用桌面端设置"
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "布局模式",
+      "options": [
+        { "value": "bottom", "label": "按钮在下（带滚动条）" },
+        { "value": "top", "label": "按钮在上（无滚动条）" },
+        { "value": "middle", "label": "按钮在中间（左右居中）" }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "header",
+      "content": "作者和日期设置"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "显示作者",
+      "default": false,
+      "info": "在文章标题下方显示作者"
+    },
+    {
+      "type": "text",
+      "id": "author_prefix",
+      "label": "作者前缀文本",
+      "info": "显示在作者名字前面的自定义文本（例如：作者：），留空则不显示前缀"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "显示日期",
+      "default": false,
+      "info": "在文章标题下方显示发布日期"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "显示文章摘要",
+      "default": false,
+      "info": "在文章标题下方显示文章摘要"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "按钮文本",
+      "default": "Read More",
+      "info": "在文章摘要下方显示的按钮文本"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "选择博客",
+      "info": "选择要显示的博客"
+    },
+    {
+      "type": "select",
+      "id": "items_per_row",
+      "label": "每行显示数量",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "2",
+      "info": "控制一屏显示的博客数量（桌面端）"
+    },
+    {
+      "type": "select",
+      "id": "mobile_items_per_row",
+      "label": "移动端每行显示数量",
+      "options": [
+        {
+          "value": "1",
+          "label": "1个"
+        },
+        {
+          "value": "2",
+          "label": "2个"
+        }
+      ],
+      "default": "1",
+      "info": "控制移动端一屏显示的博客数量"
+    },
+    {
+      "type": "range",
+      "id": "article_limit",
+      "label": "最大显示数量",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "info": "按时间顺序显示最新的文章"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "按钮颜色"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "按钮背景颜色",
+      "default": "#B3B3B3",
+      "info": "按钮默认背景色"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "按钮悬停颜色",
+      "default": "#00BCE5",
+      "info": "鼠标悬停时的按钮颜色"
+    },
+    {
+      "type": "header",
+      "content": "PC端间距"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "顶部间距",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "底部间距",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "移动端间距"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "顶部间距",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "底部间距",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "自定义 CSS",
+      "info": "在这里添加自定义CSS样式"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-blog-grid"
+    }
+  ]
+}
+{% endschema %}
+

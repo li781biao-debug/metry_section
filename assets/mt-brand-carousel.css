@@ -1,0 +1,132 @@
+/* 品牌轮播样式 */
+.mt-brand-carousel-section {
+  position: relative;
+  width: 100%;
+  min-height:100vh;
+}
+
+.mt-brand-carousel-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  opacity: 1;
+  background: transparent;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  -webkit-perspective: 1000px;
+  perspective: 1000px;
+}
+
+.mt-brand-carousel-wrapper-des,.mt-brand-carousel-wrapper-des2 {
+  width: 100%;
+  text-align: left;
+  font-family: Inter;
+font-weight: 600;
+font-style: Semi Bold;
+font-size: 18px;
+leading-trim: NONE;
+line-height: 24px;
+letter-spacing: 0%;
+  color: #201D1D;
+  max-width:1440px;
+  padding:0 80px;
+  margin:0;
+}
+.mt-brand-carousel-wrapper-des {
+    margin-left:147px;
+}
+
+.mt-brand-carousel-track {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: fit-content;
+  will-change: transform;
+  min-width: 100%;
+  position: relative;
+  z-index: 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  white-space: nowrap;
+  -webkit-perspective: 1000px;
+  perspective: 1000px;
+  margin-top:30px;
+}
+
+.mt-brand-carousel-track-2 {
+  margin-top: 15px;
+}
+
+.mt-brand-carousel-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: width;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.mt-brand-image {
+  width: 100%;
+  border-radius: 10px;
+  height: auto;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  display: block;
+  height: 160px;
+  width: 260px;
+}
+
+.mt-brand-image:hover {
+  opacity: 1;
+}
+
+/* 移动端样式 */
+@media screen and (max-width: 768px) {
+    .mt-brand-carousel-wrapper-des, .mt-brand-carousel-wrapper-des2 {
+        font-size:22px;
+        line-height:26px;
+        padding:0 15px;
+    }
+    .mt-brand-carousel-wrapper-des {
+        margin-left:205px;
+    }
+    .mt-brand-carousel-track {
+        gap:10px;
+    }
+  .mt-brand-carousel-track-2 {
+    margin-top: 10px;
+  }
+
+
+  .mt-brand-image {
+    width: 111px;
+    height: auto;
+  }
+}
+
+/* iOS优化 */
+@supports (-webkit-touch-callout: none) {
+  .mt-brand-carousel-track,
+  .mt-brand-carousel-item,
+  .mt-brand-carousel-wrapper {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-perspective: 1000px;
+    perspective: 1000px;
+  }
+}
+

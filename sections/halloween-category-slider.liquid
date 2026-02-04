@@ -1,0 +1,257 @@
+<section class="img-category-slider" id="img-category-slider-{{ section.id }}">
+  <div class="img-category-slider__inner">
+
+    <!-- 标题 -->
+    <div class="img-category-slider__header">
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.subtitle }}</p>
+    </div>
+
+    <!-- 横向滑动区域 -->
+    <div class="img-category-slider__track">
+      {% for block in section.blocks %}
+        <a
+          href="{{ block.settings.link }}"
+          class="img-category-slider__item"
+          {{ block.shopify_attributes }}
+        >
+          {% if block.settings.image != blank %}
+            <div class="img-category-slider__image">
+              <img
+                src="{{ block.settings.image | img_url: '600x' }}"
+                alt=""
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+
+          <div class="img-category-slider__text">
+            <h3>{{ block.settings.title }}</h3>
+            <span class="img-category-slider__cta">Shop now</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* =========================
+   基础
+========================= */
+.img-category-slider {
+  padding: 40px 0px 20px;
+  color: #fff;
+  overflow: hidden;
+}
+
+.img-category-slider__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding:0 15px;
+}
+
+/* =========================
+   标题
+========================= */
+.img-category-slider__header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.img-category-slider__header h2 {
+  font-size: 40px;
+  font-weight: 700;
+  margin:0 0 12px 0;
+font-family: Londrina Solid;
+line-height:100%;
+letter-spacing:0;
+}
+
+.img-category-slider__header p {
+  font-size: 16px;
+  color:#d1d1d1;
+  font-family:Poppins;
+  margin:0;
+  letter-spacing:0;
+}
+
+/* =========================
+   横向滑动容器（核心）
+========================= */
+.img-category-slider__track {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+}
+
+.img-category-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================
+   单项
+========================= */
+.img-category-slider__item {
+  flex-shrink: 0;
+  text-decoration: none;
+  color: #fff;
+  scroll-snap-align: start;
+      display: flex;
+    flex-direction: column;
+    align-items: center;
+        position: relative;
+}
+
+
+/* =========================
+   图片
+========================= */
+.img-category-slider__image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================
+   文字在图片下方
+========================= */
+.img-category-slider__text {
+  text-align: center;
+  margin-top: 20px;
+      position: absolute;
+    bottom: 20px;
+}
+
+.img-category-slider__text h3 {
+  font-size: 24px;
+  margin:0 0 12px 0;
+  color:#fff;
+  font-family:Londrina Solid;
+    line-height:100%;
+}
+
+.img-category-slider__cta {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FF9A10;
+  font-family:Poppins;
+  line-height:100%;
+  letter-spacing:0;
+  transition:all 0.3s ease;
+}
+.img-category-slider__cta:hover {
+  color: #50179b;
+}
+
+/* ≥1150px：4个 */
+@media (min-width: 1150px) {
+  .img-category-slider__item {
+    width: calc((100% - 96px) / 4);
+  }
+}
+
+/* 767–1149px：3个 */
+@media (min-width: 767px) and (max-width: 1149px) {
+  .img-category-slider__item {
+    width: calc((100% - 64px) / 3);
+  }
+  .img-category-slider__text h3 {
+margin:0;
+}
+.img-category-slider__text {
+bottom: 5px;
+}
+.img-category-slider__header h2 {
+font-size:30px;
+}
+.img-category-slider__header p {
+font-size:15px;}
+.img-category-slider__header {
+margin-bottom:25px;
+}
+
+}
+
+/* <767px：2个 */
+@media (max-width: 766px) {
+  .img-category-slider__item {
+    width: calc((100% - 32px) / 2);
+  }
+
+  .img-category-slider__header h2 {
+    font-size: 24px;
+        margin: 0 0 6px 0;
+  }
+  .img-category-slider__header p {
+   font-size:14px;
+}
+.img-category-slider__header {
+    margin-bottom: 25px;
+}
+.img-category-slider__text h3 {
+font-size:20px;
+margin:0;
+}
+.img-category-slider__cta{
+font-size:12px;
+}
+.img-category-slider__text {
+bottom:0;
+}
+}
+</style>
+
+{% schema %}
+{
+  "name": "Image Category Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "Find Your Fright"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题",
+      "default": "Find exactly what you need for the ultimate Halloween look."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "分类项",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片（已含边框）"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Costumes"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "跳转链接"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "图片分类滑动（单行）"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,135 @@
+.mt-banner-box {
+    width:100%;
+    position: relative;
+}
+.mt-banner-img-desktop {
+    display: block;
+}
+.mt-banner-img-mobile {
+    display: none;
+}
+@media screen and (max-width: 1279px) {
+    .mt-banner-img-desktop {
+        display: none;
+    }
+    .mt-banner-img-mobile {
+        display: block;
+    }
+}
+.mt-banner-img {
+    width:100%;
+    height:auto;
+    display:block;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: auto;
+    -ms-interpolation-mode: bicubic;
+    object-fit: cover;
+    object-position: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+.mt-banner-zz {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 3;
+    max-width: 1440px;
+    width: 100%;
+    padding: 0 80px;
+    box-sizing: border-box;
+}
+.mt-banner-zz-box {
+    width:528px;
+}
+.mt-banner-zz-box>h2 {
+    color:rgb(255, 255, 255);
+cursor:pointer;
+font-family:Petrona, serif;
+font-size:62px;
+font-weight:500;
+line-height:74.4px;
+margin:0
+}
+.mt-banner-zz-box>p {
+    color:rgb(255, 255, 255);
+cursor:pointer;
+font-family:"DM Sans", sans-serif;
+font-size:17px;
+font-weight:500;
+line-height27.2px;
+margin:24px 0 48px
+}
+.mt-banner-zz-box>a {
+    width:244px;
+    height:50px;
+    border-radius:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+font-family:"DM Sans", sans-serif;
+font-size:14px;
+font-weight:600;
+line-height:18px;
+background:rgb(230, 158, 108);
+position:relative;
+text-decoration:none;
+color:#fff;
+transition:all 0.5s ease;
+text-transform:uppercase;
+}
+
+@media screen and (max-width:750px)  {
+    .mt-banner-zz-box>h2 {
+        font-size:45px;
+        line-height:54px;
+        margin:0 0 31px;
+    }
+    .mt-banner-zz-box>p{
+        font-size:15px;
+        line-height:27px;
+        margin:0 0 16px
+    }
+    .mt-banner-zz-box>a {
+        font-size:14px;
+    }
+    .mt-banner-zz {
+        position:relative;
+        background:rgb(243, 238, 231) !important;
+        margin-left:0;
+    }
+    .mt-banner-zz-box {
+        width:100%;
+        padding:30px;
+    }
+    .mt-banner-zz {
+        padding:0
+    }
+}
+.mt-banner-zz-box>a {
+    z-index:1;
+}
+.mt-banner-zz-box>a::before {
+    content:"";
+    width:0;
+    position:absolute;
+    left:auto;
+    right:0;
+    top:0;
+    height:100%;
+    background:rgb(223, 129, 64);
+    transition: all 0.5s ease;
+    z-index:-1
+}
+.mt-banner-zz-box>a:hover::before {
+    width:100%;
+    left:0;
+    right:auto;
+}

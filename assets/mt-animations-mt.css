@@ -1,0 +1,14 @@
+.mt-anim-box .mt-anim-item,
+.mt-anim-box > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+}
+
+/* 进入视口后，依次加上这个类：渐显 + 上移归位 */
+.mt-anim-box .mt-anim-item-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

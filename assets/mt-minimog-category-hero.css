@@ -1,0 +1,146 @@
+.minimog-category-hero {
+  padding: var(--mc-padding-top, 40px) 24px var(--mc-padding-bottom, 80px);
+  text-align: center;
+}
+
+.minimog-category-hero__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.minimog-category-hero__store {
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.minimog-category-hero__title {
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 500;
+  max-width: 600px;
+  margin: 0 auto 32px;
+  color: #000;
+}
+
+.minimog-category-hero__desc {
+  font-size: 18px;
+  color: #777;
+  max-width: 720px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.minimog-category-hero__btn {
+  display: inline-block;
+  font-size: 16px;
+  color: #000;
+  text-decoration: none;
+  border-bottom: 2px solid #111;
+  padding-bottom: 4px;
+  margin-bottom: 60px;
+}
+
+.minimog-category-hero__categories {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+}
+
+.minimog-category-hero__item {
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+/* 当 item 是 <a> 时，去掉浏览器默认的蓝色和下划线，并保持文本继承父颜色 */
+.minimog-category-hero__item,
+.minimog-category-hero__item:link,
+.minimog-category-hero__item:visited {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 使用 focus-visible：仅在键盘聚焦时显示可见焦点（鼠标点击不会显示） */
+.minimog-category-hero__item:focus {
+  outline: none;
+}
+.minimog-category-hero__item:focus-visible {
+  outline: 2px solid rgba(0,0,0,0.12);
+  outline-offset: 2px;
+}
+
+/* 确保内部标题在 hover 时不出现下划线 */
+.minimog-category-hero__item:hover .minimog-category-hero__name {
+  text-decoration: none;
+}
+
+.minimog-category-hero__item:hover .minimog-category-hero__circle img {
+    transition:all 0.3s ease;
+}
+.minimog-category-hero__item:hover .minimog-category-hero__circle img {
+    transform: scale(1.05);
+}
+
+.minimog-category-hero__circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0 auto 20px;
+}
+
+.minimog-category-hero__circle img {
+  width: 90%;
+  height: auto;
+  object-fit: contain;
+}
+
+.minimog-category-hero__name {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.minimog-category-hero__count {
+  font-size: 12px;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+@media (max-width: 768px) {
+  .minimog-category-hero {
+    padding: var(--mc-padding-top-mobile, 80px) 16px var(--mc-padding-bottom-mobile, 60px);
+  }
+
+  .minimog-category-hero__title {
+    font-size: 24px;
+  }
+
+  .minimog-category-hero__desc {
+    font-size: 11px;
+  }
+
+  .minimog-category-hero__categories {
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 32px;
+    padding-bottom: 8px;
+  }
+
+  .minimog-category-hero__categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .minimog-category-hero__circle {
+    width: 200px;
+    height: 200px;
+  }
+
+  .minimog-category-hero__name {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,2530 @@
+{{ 'mt-header2.css' | asset_url | stylesheet_tag }}
+{{ 'mt-mega-menu.css' | asset_url | stylesheet_tag }}
+
+<style>
+  /* 为当前 section 注入可配置的配色变量 */
+  #mt-header-{{ section.id }} {
+    --mt-header-bg: {{ section.settings.header_bg_color | default: '#F5F1EB' }};
+    --mt-header-text: {{ section.settings.header_text_color | default: '#FFFFFF' }};
+  }
+</style>
+
+<header class="mt-header" id="mt-header-{{ section.id }}" data-section-id="{{ section.id }}" data-sticky-enabled="{{ section.settings.enable_sticky }}">
+  {% comment %} 桌面端 Header {% endcomment %}
+  <div class="mt-header-desktop">
+    <div class="mt-header-container">
+      {% comment %} 左侧导航菜单 {% endcomment %}
+      <nav class="mt-header-nav">
+        {% if section.settings.menu != blank %}
+          {% for link in section.settings.menu.links %}
+            {% assign link_handle = link.title | handleize %}
+            {% assign has_mega_menu = false %}
+            {% assign has_image_grid_menu = false %}
+            {% assign nav_badge = null %}
+            {% comment %} 先检查 mega_menu {% endcomment %}
+            {% for block in section.blocks %}
+              {% if block.type == 'mega_menu' %}
+                {% assign parent_title = block.settings.parent_link_title | strip | downcase %}
+                {% assign link_title = link.title | strip | downcase %}
+                {% if parent_title == link_title %}
+                  {% assign has_mega_menu = true %}
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% comment %} 检查 image_grid_menu {% endcomment %}
+            {% for block in section.blocks %}
+              {% if block.type == 'image_grid_menu' %}
+                {% assign parent_title = block.settings.parent_link_title | strip | downcase %}
+                {% assign link_title = link.title | strip | downcase %}
+                {% if parent_title == link_title %}
+                  {% assign has_image_grid_menu = true %}
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% comment %} 再检查 nav_badge {% endcomment %}
+            {% for block in section.blocks %}
+              {% if block.type == 'nav_badge' %}
+                {% assign nav_names = block.settings.nav_names | strip %}
+                {% if nav_names != blank %}
+                  {% assign nav_names_array = nav_names | split: ';' %}
+                  {% assign link_title_raw = link.title %}
+                  {% assign link_title = link.title | strip %}
+                  {% for nav_name in nav_names_array %}
+                    {% assign nav_name_stripped = nav_name | strip %}
+                    {% comment %} 多种匹配方式：精确匹配、去除空格匹配、忽略大小写匹配 {% endcomment %}
+                    {% if nav_name_stripped == link_title or nav_name_stripped == link_title_raw or nav_name == link_title or nav_name == link_title_raw %}
+                      {% assign nav_badge = block %}
+                      {% break %}
+                    {% endif %}
+                    {% comment %} 忽略大小写匹配 {% endcomment %}
+                    {% assign nav_name_lower = nav_name_stripped | downcase %}
+                    {% assign link_title_lower = link_title | downcase %}
+                    {% if nav_name_lower == link_title_lower %}
+                      {% assign nav_badge = block %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            <div class="mt-header-nav-item{% if has_mega_menu %} mt-header-nav-item--has-mega-menu{% elsif has_image_grid_menu %} mt-header-nav-item--has-image-grid-menu{% elsif link.links != blank %} mt-header-nav-item--has-children{% endif %}">
+              <a 
+                href="{{ link.url }}" 
+                class="mt-header-nav-link{% if link.active %} mt-header-nav-link--active{% endif %}"
+                data-nav-link="{{ link_handle }}"
+              >
+                {{ link.title }}
+                {% if nav_badge != null and nav_badge.settings.badge_text != blank %}
+                  <span class="mt-header-nav-badge" style="background-color: {{ nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                    {{ nav_badge.settings.badge_text }}
+                  </span>
+                {% endif %}
+              </a>
+              
+              {% comment %} PC端：普通子菜单下拉（如果没有 mega menu block 和 image grid menu block） {% endcomment %}
+              {% if link.links != blank and has_mega_menu == false and has_image_grid_menu == false %}
+                <div class="mt-header-nav-dropdown" data-nav-dropdown="{{ link_handle }}">
+                  <div class="mt-header-nav-dropdown-container">
+                    {% comment %} 左侧：主菜单项列表 {% endcomment %}
+                    <div class="mt-header-nav-dropdown-left">
+                      <ul class="mt-header-nav-dropdown-list">
+                        {% for child_link in link.links %}
+                          {% assign child_nav_badge = null %}
+                          {% comment %} 检查二级菜单项的 nav_badge {% endcomment %}
+                          {% for nav_badge_block in section.blocks %}
+                            {% if nav_badge_block.type == 'nav_badge' %}
+                              {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                              {% if nav_names != blank %}
+                                {% assign nav_names_array = nav_names | split: ';' %}
+                                {% assign child_link_title_raw = child_link.title %}
+                                {% assign child_link_title = child_link.title | strip %}
+                                {% for nav_name in nav_names_array %}
+                                  {% assign nav_name_stripped = nav_name | strip %}
+                                  {% if nav_name_stripped == child_link_title or nav_name_stripped == child_link_title_raw or nav_name == child_link_title or nav_name == child_link_title_raw %}
+                                    {% assign child_nav_badge = nav_badge_block %}
+                                    {% break %}
+                                  {% endif %}
+                                  {% comment %} 忽略大小写匹配 {% endcomment %}
+                                  {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                  {% assign child_link_title_lower = child_link_title | downcase %}
+                                  {% if nav_name_lower == child_link_title_lower %}
+                                    {% assign child_nav_badge = nav_badge_block %}
+                                    {% break %}
+                                  {% endif %}
+                                {% endfor %}
+                              {% endif %}
+                            {% endif %}
+                          {% endfor %}
+                          <li class="mt-header-nav-dropdown-item" data-nav-item="{{ child_link.title | handleize }}" data-parent-item="{{ link_handle }}">
+                            <a href="{{ child_link.url }}" class="mt-header-nav-dropdown-link">
+                              {{ child_link.title }}
+                              {% if child_nav_badge != null and child_nav_badge.settings.badge_text != blank %}
+                                <span class="mt-header-nav-badge" style="background-color: {{ child_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ child_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                  {{ child_nav_badge.settings.badge_text }}
+                                </span>
+                              {% endif %}
+                            </a>
+                            {% if child_link.links != blank %}
+                              <svg class="mt-header-nav-dropdown-arrow" width="8" height="12" viewBox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L7 6L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            {% endif %}
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    </div>
+                    
+                    {% comment %} 右侧：子菜单内容（仅在悬浮二级菜单时显示） {% endcomment %}
+                    <div class="mt-header-nav-dropdown-right">
+                      {% comment %} 每个子菜单项的内容 {% endcomment %}
+                      {% for child_link in link.links %}
+                        {% if child_link.links != blank %}
+                          <div class="mt-header-nav-dropdown-content" data-content="{{ child_link.title | handleize }}" data-parent="{{ link_handle }}">
+                            <ul class="mt-header-nav-dropdown-sublist">
+                              {% for grandchild_link in child_link.links %}
+                                {% assign grandchild_nav_badge = null %}
+                                {% comment %} 检查三级菜单项的 nav_badge {% endcomment %}
+                                {% for nav_badge_block in section.blocks %}
+                                  {% if nav_badge_block.type == 'nav_badge' %}
+                                    {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                                    {% if nav_names != blank %}
+                                      {% assign nav_names_array = nav_names | split: ';' %}
+                                      {% assign grandchild_link_title_raw = grandchild_link.title %}
+                                      {% assign grandchild_link_title = grandchild_link.title | strip %}
+                                      {% for nav_name in nav_names_array %}
+                                        {% assign nav_name_stripped = nav_name | strip %}
+                                        {% if nav_name_stripped == grandchild_link_title or nav_name_stripped == grandchild_link_title_raw or nav_name == grandchild_link_title or nav_name == grandchild_link_title_raw %}
+                                          {% assign grandchild_nav_badge = nav_badge_block %}
+                                          {% break %}
+                                        {% endif %}
+                                        {% comment %} 忽略大小写匹配 {% endcomment %}
+                                        {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                        {% assign grandchild_link_title_lower = grandchild_link_title | downcase %}
+                                        {% if nav_name_lower == grandchild_link_title_lower %}
+                                          {% assign grandchild_nav_badge = nav_badge_block %}
+                                          {% break %}
+                                        {% endif %}
+                                      {% endfor %}
+                                    {% endif %}
+                                  {% endif %}
+                                {% endfor %}
+                                <li>
+                                  <a href="{{ grandchild_link.url }}" class="mt-header-nav-dropdown-sublink">
+                                    {{ grandchild_link.title }}
+                                    {% if grandchild_nav_badge != null and grandchild_nav_badge.settings.badge_text != blank %}
+                                      <span class="mt-header-nav-badge" style="background-color: {{ grandchild_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ grandchild_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                        {{ grandchild_nav_badge.settings.badge_text }}
+                                      </span>
+                                    {% endif %}
+                                  </a>
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          </div>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+      </nav>
+
+      {% comment %} PC端 Mega Menu 下拉菜单 {% endcomment %}
+      {% if section.blocks.size > 0 %}
+        <div class="mt-mega-menu-wrapper" data-section-id="{{ section.id }}">
+          {% for block in section.blocks %}
+            {% if block.type == 'mega_menu' %}
+              <div 
+                class="mt-mega-menu" 
+                data-parent-link="{{ block.settings.parent_link_title | handleize }}"
+                data-block-id="{{ block.id }}"
+                {{ block.shopify_attributes }}
+              >
+                {% comment %} PC端下拉菜单 {% endcomment %}
+                <div class="mt-mega-menu-dropdown">
+                  <div class="mt-mega-menu-container{% if block.settings.layout_style == 'two_images' %} mt-mega-menu-container--two-images{% endif %}">
+                    {% comment %} 左侧：3个目录总结和导航目录 {% endcomment %}
+                    <div class="mt-mega-menu-categories">
+                      {% if block.settings.category_1_title != blank %}
+                        <div class="mt-mega-menu-category">
+                          <h3 class="mt-mega-menu-category-title">{{ block.settings.category_1_title }}</h3>
+                          {% if block.settings.nav_menu_1 != blank %}
+                            <ul class="mt-mega-menu-nav-list">
+                              {% for link in block.settings.nav_menu_1.links %}
+                                {% assign mega_nav_badge = null %}
+                                {% for nav_badge_block in section.blocks %}
+                                  {% if nav_badge_block.type == 'nav_badge' %}
+                                    {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                                    {% if nav_names != blank %}
+                                      {% assign nav_names_array = nav_names | split: ';' %}
+                                      {% assign link_title_raw = link.title %}
+                                      {% assign link_title = link.title | strip %}
+                                      {% for nav_name in nav_names_array %}
+                                        {% assign nav_name_stripped = nav_name | strip %}
+                                        {% if nav_name_stripped == link_title or nav_name_stripped == link_title_raw or nav_name == link_title or nav_name == link_title_raw %}
+                                          {% assign mega_nav_badge = nav_badge_block %}
+                                          {% break %}
+                                        {% endif %}
+                                        {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                        {% assign link_title_lower = link_title | downcase %}
+                                        {% if nav_name_lower == link_title_lower %}
+                                          {% assign mega_nav_badge = nav_badge_block %}
+                                          {% break %}
+                                        {% endif %}
+                                      {% endfor %}
+                                    {% endif %}
+                                  {% endif %}
+                                {% endfor %}
+                                <li>
+                                  <a href="{{ link.url }}" class="mt-mega-menu-nav-link">
+                                    {{ link.title }}
+                                    {% if mega_nav_badge != null and mega_nav_badge.settings.badge_text != blank %}
+                                      <span class="mt-header-nav-badge" style="background-color: {{ mega_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ mega_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                        {{ mega_nav_badge.settings.badge_text }}
+                                      </span>
+                                    {% endif %}
+                                  </a>
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+
+                      {% if block.settings.category_2_title != blank %}
+                        <div class="mt-mega-menu-category">
+                          <h3 class="mt-mega-menu-category-title">{{ block.settings.category_2_title }}</h3>
+                          {% if block.settings.nav_menu_2 != blank %}
+                            <ul class="mt-mega-menu-nav-list">
+                              {% for link in block.settings.nav_menu_2.links %}
+                                {% assign mega_nav_badge = null %}
+                                {% for nav_badge_block in section.blocks %}
+                                  {% if nav_badge_block.type == 'nav_badge' %}
+                                    {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                                    {% if nav_names != blank %}
+                                      {% assign nav_names_array = nav_names | split: ';' %}
+                                      {% assign link_title_raw = link.title %}
+                                      {% assign link_title = link.title | strip %}
+                                      {% for nav_name in nav_names_array %}
+                                        {% assign nav_name_stripped = nav_name | strip %}
+                                        {% if nav_name_stripped == link_title or nav_name_stripped == link_title_raw or nav_name == link_title or nav_name == link_title_raw %}
+                                          {% assign mega_nav_badge = nav_badge_block %}
+                                          {% break %}
+                                        {% endif %}
+                                        {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                        {% assign link_title_lower = link_title | downcase %}
+                                        {% if nav_name_lower == link_title_lower %}
+                                          {% assign mega_nav_badge = nav_badge_block %}
+                                          {% break %}
+                                        {% endif %}
+                                      {% endfor %}
+                                    {% endif %}
+                                  {% endif %}
+                                {% endfor %}
+                                <li>
+                                  <a href="{{ link.url }}" class="mt-mega-menu-nav-link">
+                                    {{ link.title }}
+                                    {% if mega_nav_badge != null and mega_nav_badge.settings.badge_text != blank %}
+                                      <span class="mt-header-nav-badge" style="background-color: {{ mega_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ mega_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                        {{ mega_nav_badge.settings.badge_text }}
+                                      </span>
+                                    {% endif %}
+                                  </a>
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+
+                      {% if block.settings.category_3_title != blank %}
+                        <div class="mt-mega-menu-category">
+                          <h3 class="mt-mega-menu-category-title">{{ block.settings.category_3_title }}</h3>
+                          {% if block.settings.nav_menu_3 != blank %}
+                            <ul class="mt-mega-menu-nav-list">
+                              {% for link in block.settings.nav_menu_3.links %}
+                                {% assign mega_nav_badge = null %}
+                                {% for nav_badge_block in section.blocks %}
+                                  {% if nav_badge_block.type == 'nav_badge' %}
+                                    {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                                    {% if nav_names != blank %}
+                                      {% assign nav_names_array = nav_names | split: ';' %}
+                                      {% assign link_title_raw = link.title %}
+                                      {% assign link_title = link.title | strip %}
+                                      {% for nav_name in nav_names_array %}
+                                        {% assign nav_name_stripped = nav_name | strip %}
+                                        {% if nav_name_stripped == link_title or nav_name_stripped == link_title_raw or nav_name == link_title or nav_name == link_title_raw %}
+                                          {% assign mega_nav_badge = nav_badge_block %}
+                                          {% break %}
+                                        {% endif %}
+                                        {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                        {% assign link_title_lower = link_title | downcase %}
+                                        {% if nav_name_lower == link_title_lower %}
+                                          {% assign mega_nav_badge = nav_badge_block %}
+                                          {% break %}
+                                        {% endif %}
+                                      {% endfor %}
+                                    {% endif %}
+                                  {% endif %}
+                                {% endfor %}
+                                <li>
+                                  <a href="{{ link.url }}" class="mt-mega-menu-nav-link">
+                                    {{ link.title }}
+                                    {% if mega_nav_badge != null and mega_nav_badge.settings.badge_text != blank %}
+                                      <span class="mt-header-nav-badge" style="background-color: {{ mega_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ mega_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                        {{ mega_nav_badge.settings.badge_text }}
+                                      </span>
+                                    {% endif %}
+                                  </a>
+                                </li>
+                              {% endfor %}
+                            </ul>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    </div>
+
+                    {% comment %} 右侧：图片区域 {% endcomment %}
+                    {% if block.settings.layout_style == 'two_images' %}
+                      {% comment %} 双图片布局 {% endcomment %}
+                      <div class="mt-mega-menu-images-grid">
+                        {% comment %} 第一张图片 {% endcomment %}
+                        {% if block.settings.menu_image_1 != blank or block.settings.image_1_title != blank or block.settings.image_1_description != blank %}
+                          <div class="mt-mega-menu-image-block">
+                            {% if block.settings.menu_image_1 != blank %}
+                              <a href="{{ block.settings.image_link_1 | default: '#' }}" class="mt-mega-menu-image-link">
+                                <img 
+                                  src="{{ block.settings.menu_image_1 | image_url: width: 600 }}" 
+                                  alt="{{ block.settings.menu_image_1.alt | default: block.settings.image_1_title }}"
+                                  class="mt-mega-menu-image"
+                                >
+                              </a>
+                            {% elsif block.settings.image_link_1 != blank %}
+                              <a href="{{ block.settings.image_link_1 }}" class="mt-mega-menu-image-link">
+                                <div class="mt-mega-menu-image-placeholder"></div>
+                              </a>
+                            {% endif %}
+                            {% if block.settings.image_1_title != blank or block.settings.image_1_description != blank %}
+                              <div class="mt-mega-menu-image-text">
+                                {% if block.settings.image_1_title != blank %}
+                                  <h4 class="mt-mega-menu-image-title">{{ block.settings.image_1_title }}</h4>
+                                {% endif %}
+                                {% if block.settings.image_1_description != blank %}
+                                  <p class="mt-mega-menu-image-description">{{ block.settings.image_1_description }}</p>
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                          </div>
+                        {% endif %}
+                        {% comment %} 第二张图片 {% endcomment %}
+                        {% if block.settings.menu_image_2 != blank or block.settings.image_2_title != blank or block.settings.image_2_description != blank %}
+                          <div class="mt-mega-menu-image-block">
+                            {% if block.settings.menu_image_2 != blank %}
+                              <a href="{{ block.settings.image_link_2 | default: '#' }}" class="mt-mega-menu-image-link">
+                                <img 
+                                  src="{{ block.settings.menu_image_2 | image_url: width: 600 }}" 
+                                  alt="{{ block.settings.menu_image_2.alt | default: block.settings.image_2_title }}"
+                                  class="mt-mega-menu-image"
+                                >
+                              </a>
+                            {% elsif block.settings.image_link_2 != blank %}
+                              <a href="{{ block.settings.image_link_2 }}" class="mt-mega-menu-image-link">
+                                <div class="mt-mega-menu-image-placeholder"></div>
+                              </a>
+                            {% endif %}
+                            {% if block.settings.image_2_title != blank or block.settings.image_2_description != blank %}
+                              <div class="mt-mega-menu-image-text">
+                                {% if block.settings.image_2_title != blank %}
+                                  <h4 class="mt-mega-menu-image-title">{{ block.settings.image_2_title }}</h4>
+                                {% endif %}
+                                {% if block.settings.image_2_description != blank %}
+                                  <p class="mt-mega-menu-image-description">{{ block.settings.image_2_description }}</p>
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% else %}
+                      {% comment %} 单图片布局（原有样式） {% endcomment %}
+                      {% if block.settings.menu_image != blank %}
+                        <div class="mt-mega-menu-image-wrapper">
+                          <a href="{{ block.settings.image_link | default: '#' }}" class="mt-mega-menu-image-link">
+                            <img 
+                              src="{{ block.settings.menu_image | image_url: width: 600 }}" 
+                              alt="{{ block.settings.menu_image.alt | default: block.settings.category_1_title }}"
+                              class="mt-mega-menu-image"
+                            >
+                            {% if block.settings.image_overlay_text != blank %}
+                              <div class="mt-mega-menu-image-overlay-text">
+                                {{ block.settings.image_overlay_text }}
+                              </div>
+                            {% endif %}
+                            {% if block.settings.image_hover_text != blank %}
+                              <div class="mt-mega-menu-image-hover-text">
+                                {{ block.settings.image_hover_text }}
+                              </div>
+                            {% endif %}
+                          </a>
+                        </div>
+                      {% endif %}
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+            {% if block.type == 'image_grid_menu' %}
+              <div 
+                class="mt-image-grid-menu" 
+                data-parent-link="{{ block.settings.parent_link_title | handleize }}"
+                data-block-id="{{ block.id }}"
+                {{ block.shopify_attributes }}
+              >
+                {% comment %} PC端图片网格下拉菜单 {% endcomment %}
+                <div class="mt-image-grid-menu-dropdown">
+                  <div class="mt-image-grid-menu-container">
+                    <div class="mt-image-grid-menu-grid">
+                      {% comment %} Item 1 {% endcomment %}
+                      {% if block.settings.image_1 != blank or block.settings.text_1 != blank %}
+                        <div class="mt-image-grid-menu-item">
+                          {% if block.settings.image_1 != blank %}
+                            <a href="{{ block.settings.link_1 | default: '#' }}" class="mt-image-grid-menu-link">
+                              <img 
+                                src="{{ block.settings.image_1 | image_url: width: 300 }}" 
+                                alt="{{ block.settings.image_1.alt | default: block.settings.text_1 }}"
+                                class="mt-image-grid-menu-image"
+                              >
+                            </a>
+                          {% endif %}
+                          {% if block.settings.text_1 != blank %}
+                            <div class="mt-image-grid-menu-text">
+                              <a href="{{ block.settings.link_1 | default: '#' }}" class="mt-image-grid-menu-text-link">
+                                {{ block.settings.text_1 }}
+                              </a>
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                      {% comment %} Item 2 {% endcomment %}
+                      {% if block.settings.image_2 != blank or block.settings.text_2 != blank %}
+                        <div class="mt-image-grid-menu-item">
+                          {% if block.settings.image_2 != blank %}
+                            <a href="{{ block.settings.link_2 | default: '#' }}" class="mt-image-grid-menu-link">
+                              <img 
+                                src="{{ block.settings.image_2 | image_url: width: 300 }}" 
+                                alt="{{ block.settings.image_2.alt | default: block.settings.text_2 }}"
+                                class="mt-image-grid-menu-image"
+                              >
+                            </a>
+                          {% endif %}
+                          {% if block.settings.text_2 != blank %}
+                            <div class="mt-image-grid-menu-text">
+                              <a href="{{ block.settings.link_2 | default: '#' }}" class="mt-image-grid-menu-text-link">
+                                {{ block.settings.text_2 }}
+                              </a>
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                      {% comment %} Item 3 {% endcomment %}
+                      {% if block.settings.image_3 != blank or block.settings.text_3 != blank %}
+                        <div class="mt-image-grid-menu-item">
+                          {% if block.settings.image_3 != blank %}
+                            <a href="{{ block.settings.link_3 | default: '#' }}" class="mt-image-grid-menu-link">
+                              <img 
+                                src="{{ block.settings.image_3 | image_url: width: 300 }}" 
+                                alt="{{ block.settings.image_3.alt | default: block.settings.text_3 }}"
+                                class="mt-image-grid-menu-image"
+                              >
+                            </a>
+                          {% endif %}
+                          {% if block.settings.text_3 != blank %}
+                            <div class="mt-image-grid-menu-text">
+                              <a href="{{ block.settings.link_3 | default: '#' }}" class="mt-image-grid-menu-text-link">
+                                {{ block.settings.text_3 }}
+                              </a>
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                      {% comment %} Item 4 {% endcomment %}
+                      {% if block.settings.image_4 != blank or block.settings.text_4 != blank %}
+                        <div class="mt-image-grid-menu-item">
+                          {% if block.settings.image_4 != blank %}
+                            <a href="{{ block.settings.link_4 | default: '#' }}" class="mt-image-grid-menu-link">
+                              <img 
+                                src="{{ block.settings.image_4 | image_url: width: 300 }}" 
+                                alt="{{ block.settings.image_4.alt | default: block.settings.text_4 }}"
+                                class="mt-image-grid-menu-image"
+                              >
+                            </a>
+                          {% endif %}
+                          {% if block.settings.text_4 != blank %}
+                            <div class="mt-image-grid-menu-text">
+                              <a href="{{ block.settings.link_4 | default: '#' }}" class="mt-image-grid-menu-text-link">
+                                {{ block.settings.text_4 }}
+                              </a>
+                            </div>
+                          {% endif %}
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% comment %} 中间 Logo {% endcomment %}
+      <div class="mt-header-logo">
+        {% if section.settings.logo != blank or section.settings.logo_transparent != blank %}
+          <a href="{{ routes.root_url }}" class="mt-header-logo-link">
+            {% comment %} 透明背景时的logo {% endcomment %}
+            {% if section.settings.logo_transparent != blank %}
+              <img 
+                src="{{ section.settings.logo_transparent | image_url: width: 200 }}" 
+                alt="{{ section.settings.logo_transparent.alt | default: shop.name }}"
+                class="mt-header-logo-img mt-header-logo-img--transparent"
+              >
+            {% endif %}
+            {% comment %} 普通logo（有背景时显示） {% endcomment %}
+            {% if section.settings.logo != blank %}
+              <img 
+                src="{{ section.settings.logo | image_url: width: 200 }}" 
+                alt="{{ section.settings.logo.alt | default: shop.name }}"
+                class="mt-header-logo-img mt-header-logo-img--active"
+              >
+            {% endif %}
+          </a>
+        {% else %}
+          <a href="{{ routes.root_url }}" class="mt-header-logo-link">
+            <span class="mt-header-logo-text">{{ section.settings.logo_text | default: shop.name }}</span>
+          </a>
+        {% endif %}
+      </div>
+
+      {% comment %} 右侧功能区 {% endcomment %}
+      <div class="mt-header-actions">
+        {% comment %} Sign In / Register {% endcomment %}
+        {% if section.settings.show_account_links %}
+          <div class="mt-header-account">
+            <a href="{{ routes.account_login_url }}" class="mt-header-account-link">Sign In</a>
+            <span class="mt-header-account-separator">/</span>
+            <a href="{{ routes.account_register_url }}" class="mt-header-account-link">Register</a>
+          </div>
+        {% endif %}
+
+        {% comment %} 国家/货币选择器 {% endcomment %}
+        {% if section.settings.show_country_selector %}
+          <div class="mt-header-country-selector">
+            <button class="mt-header-country-btn" id="mt-country-btn-{{ section.id }}" aria-label="Select country and currency">
+              {% if localization.country.currency.iso_code %}
+                <span class="mt-header-country-flag">
+                  {% assign country_code = localization.country.iso_code | downcase %}
+                  <img 
+                    src="https://cdn.shopify.com/s/files/1/0000/0000/files/flag-{{ country_code }}.svg" 
+                    alt="{{ localization.country.name }}"
+                    onerror="this.style.display='none'"
+                    class="mt-header-flag-img"
+                  >
+                </span>
+                <span class="mt-header-currency-code">{{ localization.country.currency.iso_code }}</span>
+              {% else %}
+                <span class="mt-header-currency-code">{{ cart.currency.iso_code }}</span>
+              {% endif %}
+              <svg class="mt-header-country-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="mt-header-country-dropdown" id="mt-country-dropdown-{{ section.id }}">
+              {% if localization.available_countries.size > 0 %}
+                <ul class="mt-header-country-list">
+                  {% for country in localization.available_countries %}
+                    <li class="mt-header-country-item">
+                      <a 
+                        href="{{ routes.localization_url }}?country={{ country.iso_code }}"
+                        class="mt-header-country-option{% if country.iso_code == localization.country.iso_code %} mt-header-country-option--active{% endif %}"
+                      >
+                        <span class="mt-header-country-flag">
+                          {% assign country_code = country.iso_code | downcase %}
+                          <img 
+                            src="https://cdn.shopify.com/s/files/1/0000/0000/files/flag-{{ country_code }}.svg" 
+                            alt="{{ country.name }}"
+                            onerror="this.style.display='none'"
+                            class="mt-header-flag-img"
+                          >
+                        </span>
+                        <span class="mt-header-country-name">{{ country.name }}</span>
+                        <span class="mt-header-country-currency">{{ country.currency.iso_code }}</span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% comment %} 搜索图标 {% endcomment %}
+        {% if section.settings.show_search %}
+          <button class="mt-header-search-btn" id="mt-search-btn-{{ section.id }}" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        {% endif %}
+
+        {% comment %} 购物车图标 {% endcomment %}
+        <a href="{{ routes.cart_url }}" class="mt-header-cart-btn" aria-label="Shopping cart">
+          <svg width="24" height="24" aria-hidden="true" focusable="false" data-prefix="fal" data-icon="shopping-bag" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="svg-cart"><path fill="currentColor" d="M352 128C352 57.421 294.579 0 224 0 153.42 0 96 57.421 96 128H0v304c0 44.183 35.817 80 80 80h288c44.183 0 80-35.817 80-80V128h-96zM224 32c52.935 0 96 43.065 96 96H128c0-52.935 43.065-96 96-96zm192 400c0 26.467-21.533 48-48 48H80c-26.467 0-48-21.533-48-48V160h64v48c0 8.837 7.164 16 16 16s16-7.163 16-16v-48h192v48c0 8.837 7.163 16 16 16s16-7.163 16-16v-48h64v272z" class=""></path></svg>
+          {% if cart.item_count > 0 %}
+            <span class="mt-header-cart-badge" id="mt-cart-count-{{ section.id }}" style="display: flex;">{{ cart.item_count }}</span>
+          {% else %}
+            <span class="mt-header-cart-badge mt-header-cart-badge--empty" id="mt-cart-count-{{ section.id }}">0</span>
+          {% endif %}
+        </a>
+
+        {% comment %} PC端右侧边栏汉堡图标 {% endcomment %}
+        {% if section.settings.show_right_sidebar %}
+          <button class="mt-header-right-sidebar-btn" id="mt-right-sidebar-btn-{{ section.id }}" aria-label="Open right sidebar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% comment %} PC端右侧边栏 {% endcomment %}
+  {% if section.settings.show_right_sidebar %}
+    <div class="mt-header-right-sidebar" id="mt-right-sidebar-{{ section.id }}">
+      <div class="mt-header-right-sidebar-overlay" id="mt-right-sidebar-overlay-{{ section.id }}"></div>
+      <div class="mt-header-right-sidebar-content">
+        {% comment %} 顶部栏 {% endcomment %}
+        <div class="mt-header-right-sidebar-header">
+
+          {% comment %} 图标组 {% endcomment %}
+          <div class="mt-header-right-sidebar-icons">
+            {% comment %} 关闭按钮 {% endcomment %}
+            <button class="mt-header-right-sidebar-close" id="mt-right-sidebar-close-{{ section.id }}" aria-label="Close sidebar">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+         {% comment %} Logo {% endcomment %}
+          <div class="mt-header-right-sidebar-logo">
+            {% if section.settings.logo != blank %}
+              <a href="{{ routes.root_url }}" class="mt-header-right-sidebar-logo-link">
+                <img 
+                  src="{{ section.settings.logo | image_url: width: 150 }}" 
+                  alt="{{ section.settings.logo.alt | default: shop.name }}"
+                  class="mt-header-right-sidebar-logo-img"
+                >
+              </a>
+            {% else %}
+              <a href="{{ routes.root_url }}" class="mt-header-right-sidebar-logo-link">
+                <span class="mt-header-right-sidebar-logo-text">{{ section.settings.logo_text | default: shop.name }}</span>
+              </a>
+            {% endif %}
+          </div>
+
+        {% comment %} 促销文案 {% endcomment %}
+        {% if section.settings.sidebar_promotional_text != blank %}
+          <div class="mt-header-right-sidebar-promo">
+            <p>{{ section.settings.sidebar_promotional_text }}</p>
+          </div>
+        {% endif %}
+
+        {% comment %} 导航链接 {% endcomment %}
+        {% if section.settings.sidebar_menu != blank %}
+          <nav class="mt-header-right-sidebar-nav">
+            <ul class="mt-header-right-sidebar-nav-list">
+              {% for link in section.settings.sidebar_menu.links %}
+                <li>
+                  <a href="{{ link.url }}" class="mt-header-right-sidebar-nav-link">{{ link.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </nav>
+        {% endif %}
+
+        {% comment %} Newsletter 部分 {% endcomment %}
+        {% if section.settings.show_newsletter %}
+          <div class="mt-header-right-sidebar-newsletter">
+            <h3 class="mt-header-right-sidebar-newsletter-title">{{ section.settings.newsletter_title | default: 'Newsletter' }}</h3>
+            <form action="{{ section.settings.newsletter_action | default: '#' }}" method="post" class="mt-header-right-sidebar-newsletter-form">
+              <input 
+                type="email" 
+                name="email" 
+                placeholder="{{ section.settings.newsletter_placeholder | default: 'Your email' }}"
+                class="mt-header-right-sidebar-newsletter-input"
+                required
+              >
+              <button type="submit" class="mt-header-right-sidebar-newsletter-submit">
+                <svg t="1768373609110" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2696" width="200" height="200"><path d="M933.546667 198.826667c-9.045333-13.653333-21.504-9.045333-22.528-8.874667L102.912 390.997333c-7.509333 1.877333-13.312 7.68-15.36 15.018667-2.048 7.509333 0 15.36 5.461333 20.821333l152.405333 151.552 43.690667 238.933333c0 0.512 1.706667 14.165333 16.042667 16.896 11.946667 2.218667 17.92-3.754667 18.261333-3.925333l97.450667-77.482667 76.288 75.946667c4.608 4.437333 10.752 6.826667 17.066667 6.144 6.314667-0.682667 11.946667-3.925333 15.701333-9.386667l403.968-602.794667C934.4 221.866667 941.226667 210.602667 933.546667 198.826667zM150.016 423.253333l611.84-152.064L268.970667 541.525333 150.016 423.253333zM314.538667 718.677333l-25.429333-139.434667 348.16-190.976L353.621333 595.456c0 0-3.754667 3.072-5.290667 5.12-1.365333 1.877333-2.730667 6.314667-2.730667 6.314667L314.538667 718.677333zM370.858667 675.84l30.890667 37.717333-53.248 42.325333L370.858667 675.84zM509.952 778.581333l-125.098667-153.088 0 0L831.146667 299.349333 509.952 778.581333z" p-id="2697" fill="#ffffff"></path></svg>
+              </button>
+            </form>
+          </div>
+        {% endif %}
+
+        {% comment %} 社交媒体图标 {% endcomment %}
+        {% if section.settings.show_social_icons %}
+          <div class="mt-header-right-sidebar-social">
+            {% if section.settings.social_facebook != blank %}
+              <a href="{{ section.settings.social_facebook }}" target="_blank" rel="noopener noreferrer" class="mt-header-right-sidebar-social-link" aria-label="Facebook">
+                <svg width="20" height="20" t="1768373844238" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4580" width="200" height="200"><path d="M725.333333 149.333333a21.333333 21.333333 0 0 0-21.333333-21.333333H597.333333a203.52 203.52 0 0 0-213.333333 192v115.2H277.333333a21.333333 21.333333 0 0 0-21.333333 21.333333v110.933334a21.333333 21.333333 0 0 0 21.333333 21.333333H384v285.866667a21.333333 21.333333 0 0 0 21.333333 21.333333h128a21.333333 21.333333 0 0 0 21.333334-21.333333v-285.866667h111.786666a21.333333 21.333333 0 0 0 20.906667-15.786667l30.72-110.933333a21.333333 21.333333 0 0 0-20.48-26.88H554.666667V320a42.666667 42.666667 0 0 1 42.666666-38.4h106.666667a21.333333 21.333333 0 0 0 21.333333-21.333333z" p-id="4581" fill="#8a8a8a"></path></svg>
+              </a>
+            {% endif %}
+            {% if section.settings.social_twitter != blank %}
+              <a href="{{ section.settings.social_twitter }}" target="_blank" rel="noopener noreferrer" class="mt-header-right-sidebar-social-link" aria-label="Twitter">
+                <svg width="20" height="20" t="1768373892674" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="5687" width="200" height="200"><path d="M928 254.3c-30.6 13.2-63.9 22.7-98.2 26.4 35.4-21.1 62.3-54.4 75-94-32.7 19.5-69.7 33.8-108.2 41.2C765.4 194.6 721.1 174 672 174c-94.5 0-170.5 76.6-170.5 170.6 0 13.2 1.6 26.4 4.2 39.1-141.5-7.4-267.7-75-351.6-178.5-14.8 25.4-23.2 54.4-23.2 86.1 0 59.2 30.1 111.4 76 142.1-28-1.1-54.4-9-77.1-21.7v2.1c0 82.9 58.6 151.6 136.7 167.4-14.3 3.7-29.6 5.8-44.9 5.8-11.1 0-21.6-1.1-32.2-2.6C211 652 273.9 701.1 348.8 702.7c-58.6 45.9-132 72.9-211.7 72.9-14.3 0-27.5-0.5-41.2-2.1C171.5 822 261.2 850 357.8 850 671.4 850 843 590.2 843 364.7c0-7.4 0-14.8-0.5-22.2 33.2-24.3 62.3-54.4 85.5-88.2z" p-id="5688" fill="#8a8a8a"></path></svg>
+              </a>
+            {% endif %}
+            {% if section.settings.social_pinterest != blank %}
+              <a href="{{ section.settings.social_pinterest }}" target="_blank" rel="noopener noreferrer" class="mt-header-right-sidebar-social-link" aria-label="Pinterest">
+                <svg width="20" height="20" t="1768373933291" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6716" width="200" height="200"><path d="M512 85.333333C276.352 85.333333 85.333333 276.352 85.333333 512c0 180.736 112.469333 335.104 271.146667 397.269333-3.712-33.749333-7.082667-85.504 1.493333-122.368 7.765333-33.28 50.048-212.053333 50.048-212.053333s-12.757333-25.6-12.757333-63.36c0-59.349333 34.389333-103.594667 77.226667-103.594667 36.352 0 53.930667 27.306667 53.930666 60.074667 0 36.608-23.296 91.306667-35.328 142.08-10.069333 42.453333 21.333333 77.056 63.189334 77.056 75.818667 0 134.101333-79.957333 134.101333-195.370667 0-102.144-73.386667-173.568-178.218667-173.568-121.344 0-192.64 91.050667-192.64 185.173334 0 36.650667 14.122667 75.946667 31.744 97.322666a12.8 12.8 0 0 1 2.986667 12.245334c-3.242667 13.482667-10.453333 42.453333-11.861333 48.426666-1.877333 7.765333-6.186667 9.429333-14.250667 5.674667-53.333333-24.789333-86.613333-102.698667-86.613333-165.290667 0-134.613333 97.749333-258.176 281.898666-258.176 148.010667 0 263.04 105.472 263.04 246.4 0 147.072-92.714667 265.386667-221.44 265.386667-43.178667 0-83.84-22.442667-97.749333-49.024 0 0-21.418667 81.493333-26.581333 101.461333-9.642667 37.034667-35.626667 83.541333-53.034667 111.872 39.936 12.330667 82.346667 18.986667 126.293333 18.986667C747.690667 938.666667 938.666667 747.605333 938.666667 512 938.666667 276.394667 747.648 85.333333 512 85.333333" fill="#8a8a8a" p-id="6717"></path></svg>
+              </a>
+            {% endif %}
+            {% if section.settings.social_instagram != blank %}
+              <a href="{{ section.settings.social_instagram }}" target="_blank" rel="noopener noreferrer" class="mt-header-right-sidebar-social-link" aria-label="Instagram">
+                <svg width="20" height="20" t="1768373974824" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7743" width="200" height="200"><path d="M585.152 512q0-60.576-42.848-103.424t-103.424-42.848-103.424 42.848T292.608 512t42.848 103.424 103.424 42.848 103.424-42.848T585.152 512z m78.848 0q0 93.728-65.728 159.424t-159.424 65.728-159.424-65.728T213.696 512t65.728-159.424 159.424-65.728 159.424 65.728T664 512z m61.728-234.272q0 21.728-15.424 37.152t-37.152 15.424-37.152-15.424-15.424-37.152 15.424-37.152 37.152-15.424 37.152 15.424 15.424 37.152zM438.848 152l-43.712-0.288q-39.712-0.288-60.288 0t-55.136 1.728-58.848 5.728-40.864 10.56q-28.576 11.424-50.272 33.152T96.576 253.152q-6.272 16.576-10.56 40.864t-5.728 58.848-1.728 55.136 0 60.288T78.848 512t-0.288 43.712 0 60.288 1.728 55.136 5.728 58.848 10.56 40.864q11.424 28.576 33.152 50.272t50.272 33.152q16.576 6.272 40.864 10.56t58.848 5.728 55.136 1.728 60.288 0 43.712-0.288 43.712 0.288 60.288 0 55.136-1.728 58.848-5.728 40.864-10.56q28.576-11.424 50.272-33.152t33.152-50.272q6.272-16.576 10.56-40.864t5.728-58.848 1.728-55.136 0-60.288T798.848 512t0.288-43.712 0-60.288-1.728-55.136-5.728-58.848-10.56-40.864q-11.424-28.576-33.152-50.272t-50.272-33.152q-16.576-6.272-40.864-10.56t-58.848-5.728-55.136-1.728-60.288 0-43.712 0.288zM877.728 512q0 130.848-2.848 181.152-5.728 118.848-70.848 184t-184 70.848q-50.272 2.848-181.152 2.848t-181.152-2.848q-118.848-5.728-184-70.848T2.88 693.152Q0.032 642.88 0.032 512t2.848-181.152q5.728-118.848 70.848-184t184-70.848q50.272-2.848 181.152-2.848t181.152 2.848q118.848 5.728 184 70.848t70.848 184q2.848 50.272 2.848 181.152z" fill="#8a8a8a" p-id="7744"></path></svg>
+              </a>
+            {% endif %}
+            {% if section.settings.social_youtube != blank %}
+              <a href="{{ section.settings.social_youtube }}" target="_blank" rel="noopener noreferrer" class="mt-header-right-sidebar-social-link" aria-label="YouTube">
+                <svg width="20" height="20" t="1768374011603" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8801" width="200" height="200"><path d="M941.3 296.1c-10.3-38.6-40.7-69-79.2-79.3C792.2 198 512 198 512 198s-280.2 0-350.1 18.7C123.3 227 93 257.4 82.7 296 64 366 64 512 64 512s0 146 18.7 215.9c10.3 38.6 40.7 69 79.2 79.3C231.8 826 512 826 512 826s280.2 0 350.1-18.8c38.6-10.3 68.9-40.7 79.2-79.3C960 658 960 512 960 512s0-146-18.7-215.9zM423 646V378l232 133-232 135z" p-id="8802" fill="#8a8a8a"></path></svg>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% comment %} 移动端 Header {% endcomment %}
+  <div class="mt-header-mobile">
+    <div class="mt-header-mobile-container">
+      {% comment %} 汉堡菜单 {% endcomment %}
+      <button class="mt-header-mobile-menu-btn" id="mt-mobile-menu-btn-{{ section.id }}" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      {% comment %} Logo {% endcomment %}
+      <div class="mt-header-mobile-logo">
+        {% if section.settings.logo != blank %}
+          <a href="{{ routes.root_url }}" class="mt-header-mobile-logo-link">
+            <img 
+              src="{{ section.settings.logo | image_url: width: 300 }}" 
+              alt="{{ section.settings.logo.alt | default: shop.name }}"
+              class="mt-header-mobile-logo-img"
+            >
+          </a>
+        {% else %}
+          <a href="{{ routes.root_url }}" class="mt-header-mobile-logo-link">
+            <span class="mt-header-mobile-logo-text">{{ section.settings.logo_text | default: shop.name }}</span>
+          </a>
+        {% endif %}
+      </div>
+
+      {% comment %} 购物车 {% endcomment %}
+      <a href="{{ routes.cart_url }}" class="mt-header-mobile-cart-btn" aria-label="Shopping cart">
+        <svg width="20" height="20" t="1768374945875" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="22841" width="200" height="200"><path d="M1009.663104 888.216001l-56.115099-532.479041a122.879779 122.879779 0 0 0-122.879779-109.977402h-88.268641v-22.52796A219.545205 219.545205 0 0 0 523.05918 3.891193h-22.11836A219.545205 219.545205 0 0 0 281.600415 223.231598V245.759558H192.512575a122.879779 122.879779 0 0 0-122.879779 109.977402l-55.2959 532.479041a122.879779 122.879779 0 0 0 122.879779 135.782156h750.385849a122.879779 122.879779 0 0 0 122.06058-135.782156zM332.800323 223.231598a168.345297 168.345297 0 0 1 168.140497-168.140497h22.11836a168.345297 168.345297 0 0 1 168.140497 168.140497V245.759558h-358.399354z m608.050105 725.809894a70.860672 70.860672 0 0 1-53.247904 23.756757H136.397476a71.679871 71.679871 0 0 1-71.270272-79.257457l56.115099-532.479042A71.475071 71.475071 0 0 1 192.512575 296.959465h89.08784v89.907039a40.959926 40.959926 0 1 0 51.199908 3.071994V296.959465h358.399354V389.1193a40.959926 40.959926 0 1 0 51.199908-3.071995V296.959465h89.08784a71.475071 71.475071 0 0 1 71.270272 64.102285l56.115099 532.479042a70.860672 70.860672 0 0 1-18.022368 55.5007z" p-id="22842" fill="#8a8a8a"></path></svg>
+        {% if cart.item_count > 0 %}
+          <span class="mt-header-mobile-cart-badge" id="mt-mobile-cart-count-{{ section.id }}" style="display: flex;">{{ cart.item_count }}</span>
+        {% else %}
+          <span class="mt-header-mobile-cart-badge mt-header-mobile-cart-badge--empty" id="mt-mobile-cart-count-{{ section.id }}" style="display: none;">0</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+
+  {% comment %} 移动端侧边栏菜单 {% endcomment %}
+  <div class="mt-header-mobile-sidebar" id="mt-mobile-sidebar-{{ section.id }}">
+    <div class="mt-header-mobile-sidebar-overlay" id="mt-mobile-sidebar-overlay-{{ section.id }}"></div>
+    <div class="mt-header-mobile-sidebar-content">
+      {% comment %} 关闭按钮 {% endcomment %}
+      <button class="mt-header-mobile-sidebar-close" id="mt-mobile-sidebar-close-{{ section.id }}" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      {% comment %} 搜索框 {% endcomment %}
+      <div class="mt-header-mobile-search">
+        <form action="{{ routes.search_url }}" method="get" class="mt-header-mobile-search-form">
+          <input 
+            type="search" 
+            name="q" 
+            placeholder="Search Products..." 
+            class="mt-header-mobile-search-input"
+            autocomplete="off"
+          >
+          <button type="submit" class="mt-header-mobile-search-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      {% comment %} 导航菜单 {% endcomment %}
+      <nav class="mt-header-mobile-nav">
+        {% if section.settings.menu != blank %}
+          {% for link in section.settings.menu.links %}
+            {% assign link_handle = link.title | handleize %}
+            {% assign has_mega_menu = false %}
+            {% assign mega_menu_block = null %}
+            {% assign nav_badge = null %}
+            {% comment %} 先检查 mega_menu {% endcomment %}
+            {% for block in section.blocks %}
+              {% if block.type == 'mega_menu' %}
+                {% assign parent_title = block.settings.parent_link_title | strip | downcase %}
+                {% assign link_title = link.title | strip | downcase %}
+                {% if parent_title == link_title %}
+                  {% assign has_mega_menu = true %}
+                  {% assign mega_menu_block = block %}
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% comment %} 再检查 nav_badge {% endcomment %}
+            {% for block in section.blocks %}
+              {% if block.type == 'nav_badge' %}
+                {% assign nav_names = block.settings.nav_names | strip %}
+                {% if nav_names != blank %}
+                  {% assign nav_names_array = nav_names | split: ';' %}
+                  {% assign link_title_raw = link.title %}
+                  {% assign link_title = link.title | strip %}
+                  {% for nav_name in nav_names_array %}
+                    {% assign nav_name_stripped = nav_name | strip %}
+                    {% comment %} 多种匹配方式：精确匹配、去除空格匹配、忽略大小写匹配 {% endcomment %}
+                    {% if nav_name_stripped == link_title or nav_name_stripped == link_title_raw or nav_name == link_title or nav_name == link_title_raw %}
+                      {% assign nav_badge = block %}
+                      {% break %}
+                    {% endif %}
+                    {% comment %} 忽略大小写匹配 {% endcomment %}
+                    {% assign nav_name_lower = nav_name_stripped | downcase %}
+                    {% assign link_title_lower = link_title | downcase %}
+                    {% if nav_name_lower == link_title_lower %}
+                      {% assign nav_badge = block %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            
+            {% if has_mega_menu and mega_menu_block %}
+              {% comment %} 有 Mega Menu 的项 {% endcomment %}
+              <div class="mt-header-mobile-nav-item mt-header-mobile-nav-item--has-children">
+                <button class="mt-header-mobile-nav-link mt-header-mobile-nav-link--parent" data-mt-nav-toggle data-mega-menu-parent="{{ link_handle }}">
+                  <span>
+                    {{ link.title }}
+                    {% if nav_badge != null %}
+                      <span class="mt-header-nav-badge" style="background-color: {{ nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                        {{ nav_badge.settings.badge_text }}
+                      </span>
+                    {% endif %}
+                  </span>
+                  <span class="mt-header-mobile-nav-arrow">
+                    <svg class="mt-header-mobile-nav-arrow-icon mt-header-mobile-nav-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg class="mt-header-mobile-nav-arrow-icon mt-header-mobile-nav-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="mt-header-mobile-nav-submenu">
+                  {% comment %} Mega Menu 移动端结构 {% endcomment %}
+                  <div class="mt-mega-menu-mobile" data-block-id="{{ mega_menu_block.id }}">
+                    {% if mega_menu_block.settings.category_1_title != blank %}
+                      <div class="mt-mega-menu-mobile-category">
+                        <button class="mt-mega-menu-mobile-category-toggle" data-mt-mega-category-toggle>
+                          <span>{{ mega_menu_block.settings.category_1_title }}</span>
+                          <span class="mt-mega-menu-mobile-category-arrow">
+                            <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </span>
+                        </button>
+                                {% if mega_menu_block.settings.nav_menu_1 != blank %}
+                                  <div class="mt-mega-menu-mobile-nav-list">
+                                    {% for nav_link in mega_menu_block.settings.nav_menu_1.links %}
+                                      {% assign mega_mobile_nav_badge = null %}
+                                      {% for nav_badge_block in section.blocks %}
+                                        {% if nav_badge_block.type == 'nav_badge' %}
+                                          {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                                          {% if nav_names != blank %}
+                                            {% assign nav_names_array = nav_names | split: ';' %}
+                                            {% assign link_title_raw = nav_link.title %}
+                                            {% assign link_title = nav_link.title | strip %}
+                                            {% for nav_name in nav_names_array %}
+                                              {% assign nav_name_stripped = nav_name | strip %}
+                                              {% if nav_name_stripped == link_title or nav_name_stripped == link_title_raw or nav_name == link_title or nav_name == link_title_raw %}
+                                                {% assign mega_mobile_nav_badge = nav_badge_block %}
+                                                {% break %}
+                                              {% endif %}
+                                              {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                              {% assign link_title_lower = link_title | downcase %}
+                                              {% if nav_name_lower == link_title_lower %}
+                                                {% assign mega_mobile_nav_badge = nav_badge_block %}
+                                                {% break %}
+                                              {% endif %}
+                                            {% endfor %}
+                                          {% endif %}
+                                        {% endif %}
+                                      {% endfor %}
+                                      <a href="{{ nav_link.url }}" class="mt-mega-menu-mobile-nav-link">
+                                        {{ nav_link.title }}
+                                        {% if mega_mobile_nav_badge != null and mega_mobile_nav_badge.settings.badge_text != blank %}
+                                          <span class="mt-header-nav-badge" style="background-color: {{ mega_mobile_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ mega_mobile_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                            {{ mega_mobile_nav_badge.settings.badge_text }}
+                                          </span>
+                                        {% endif %}
+                                      </a>
+                                    {% endfor %}
+                                  </div>
+                                {% endif %}
+                      </div>
+                    {% endif %}
+
+                    {% if mega_menu_block.settings.category_2_title != blank %}
+                      <div class="mt-mega-menu-mobile-category">
+                        <button class="mt-mega-menu-mobile-category-toggle" data-mt-mega-category-toggle>
+                          <span>{{ mega_menu_block.settings.category_2_title }}</span>
+                          <span class="mt-mega-menu-mobile-category-arrow">
+                            <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </span>
+                        </button>
+                        {% if mega_menu_block.settings.nav_menu_2 != blank %}
+                          <div class="mt-mega-menu-mobile-nav-list">
+                            {% for nav_link in mega_menu_block.settings.nav_menu_2.links %}
+                              {% assign mega_mobile_nav_badge = null %}
+                              {% for nav_badge_block in section.blocks %}
+                                {% if nav_badge_block.type == 'nav_badge' %}
+                                  {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                                  {% if nav_names != blank %}
+                                    {% assign nav_names_array = nav_names | split: ';' %}
+                                    {% assign link_title_raw = nav_link.title %}
+                                    {% assign link_title = nav_link.title | strip %}
+                                    {% for nav_name in nav_names_array %}
+                                      {% assign nav_name_stripped = nav_name | strip %}
+                                      {% if nav_name_stripped == link_title or nav_name_stripped == link_title_raw or nav_name == link_title or nav_name == link_title_raw %}
+                                        {% assign mega_mobile_nav_badge = nav_badge_block %}
+                                        {% break %}
+                                      {% endif %}
+                                      {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                      {% assign link_title_lower = link_title | downcase %}
+                                      {% if nav_name_lower == link_title_lower %}
+                                        {% assign mega_mobile_nav_badge = nav_badge_block %}
+                                        {% break %}
+                                      {% endif %}
+                                    {% endfor %}
+                                  {% endif %}
+                                {% endif %}
+                              {% endfor %}
+                              <a href="{{ nav_link.url }}" class="mt-mega-menu-mobile-nav-link">
+                                {{ nav_link.title }}
+                                {% if mega_mobile_nav_badge != null and mega_mobile_nav_badge.settings.badge_text != blank %}
+                                  <span class="mt-header-nav-badge" style="background-color: {{ mega_mobile_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ mega_mobile_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                    {{ mega_mobile_nav_badge.settings.badge_text }}
+                                  </span>
+                                {% endif %}
+                              </a>
+                            {% endfor %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+
+                    {% if mega_menu_block.settings.category_3_title != blank %}
+                      <div class="mt-mega-menu-mobile-category">
+                        <button class="mt-mega-menu-mobile-category-toggle" data-mt-mega-category-toggle>
+                          <span>{{ mega_menu_block.settings.category_3_title }}</span>
+                          <span class="mt-mega-menu-mobile-category-arrow">
+                            <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </span>
+                        </button>
+                        {% if mega_menu_block.settings.nav_menu_3 != blank %}
+                          <div class="mt-mega-menu-mobile-nav-list">
+                            {% for nav_link in mega_menu_block.settings.nav_menu_3.links %}
+                              {% assign mega_mobile_nav_badge = null %}
+                              {% for nav_badge_block in section.blocks %}
+                                {% if nav_badge_block.type == 'nav_badge' %}
+                                  {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                                  {% if nav_names != blank %}
+                                    {% assign nav_names_array = nav_names | split: ';' %}
+                                    {% assign link_title_raw = nav_link.title %}
+                                    {% assign link_title = nav_link.title | strip %}
+                                    {% for nav_name in nav_names_array %}
+                                      {% assign nav_name_stripped = nav_name | strip %}
+                                      {% if nav_name_stripped == link_title or nav_name_stripped == link_title_raw or nav_name == link_title or nav_name == link_title_raw %}
+                                        {% assign mega_mobile_nav_badge = nav_badge_block %}
+                                        {% break %}
+                                      {% endif %}
+                                      {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                      {% assign link_title_lower = link_title | downcase %}
+                                      {% if nav_name_lower == link_title_lower %}
+                                        {% assign mega_mobile_nav_badge = nav_badge_block %}
+                                        {% break %}
+                                      {% endif %}
+                                    {% endfor %}
+                                  {% endif %}
+                                {% endif %}
+                              {% endfor %}
+                              <a href="{{ nav_link.url }}" class="mt-mega-menu-mobile-nav-link">
+                                {{ nav_link.title }}
+                                {% if mega_mobile_nav_badge != null and mega_mobile_nav_badge.settings.badge_text != blank %}
+                                  <span class="mt-header-nav-badge" style="background-color: {{ mega_mobile_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ mega_mobile_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                    {{ mega_mobile_nav_badge.settings.badge_text }}
+                                  </span>
+                                {% endif %}
+                              </a>
+                            {% endfor %}
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% elsif link.links != blank %}
+              {% comment %} 有子菜单的项（普通菜单） {% endcomment %}
+              <div class="mt-header-mobile-nav-item mt-header-mobile-nav-item--has-children">
+                <button class="mt-header-mobile-nav-link mt-header-mobile-nav-link--parent" data-mt-nav-toggle>
+                  <span>
+                    {{ link.title }}
+                    {% if nav_badge != null %}
+                      <span class="mt-header-nav-badge" style="background-color: {{ nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                        {{ nav_badge.settings.badge_text }}
+                      </span>
+                    {% endif %}
+                  </span>
+                  <span class="mt-header-mobile-nav-arrow">
+                    <svg class="mt-header-mobile-nav-arrow-icon mt-header-mobile-nav-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg class="mt-header-mobile-nav-arrow-icon mt-header-mobile-nav-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
+                <div class="mt-header-mobile-nav-submenu">
+                  {% for child_link in link.links %}
+                    {% comment %} 检查子菜单项是否有 mega_menu {% endcomment %}
+                    {% assign child_has_mega_menu = false %}
+                    {% assign child_mega_menu_block = null %}
+                    {% for block in section.blocks %}
+                      {% if block.type == 'mega_menu' %}
+                        {% assign parent_title = block.settings.parent_link_title | strip | downcase %}
+                        {% assign child_title = child_link.title | strip | downcase %}
+                        {% if parent_title == child_title %}
+                          {% assign child_has_mega_menu = true %}
+                          {% assign child_mega_menu_block = block %}
+                          {% break %}
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+                    
+                    {% if child_has_mega_menu and child_mega_menu_block %}
+                      {% comment %} 子菜单项有 Mega Menu {% endcomment %}
+                      {% assign child_mobile_nav_badge = null %}
+                      {% comment %} 检查二级菜单项的 nav_badge {% endcomment %}
+                      {% for nav_badge_block in section.blocks %}
+                        {% if nav_badge_block.type == 'nav_badge' %}
+                          {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                          {% if nav_names != blank %}
+                            {% assign nav_names_array = nav_names | split: ';' %}
+                            {% assign child_link_title_raw = child_link.title %}
+                            {% assign child_link_title = child_link.title | strip %}
+                            {% for nav_name in nav_names_array %}
+                              {% assign nav_name_stripped = nav_name | strip %}
+                              {% if nav_name_stripped == child_link_title or nav_name_stripped == child_link_title_raw or nav_name == child_link_title or nav_name == child_link_title_raw %}
+                                {% assign child_mobile_nav_badge = nav_badge_block %}
+                                {% break %}
+                              {% endif %}
+                              {% assign nav_name_lower = nav_name_stripped | downcase %}
+                              {% assign child_link_title_lower = child_link_title | downcase %}
+                              {% if nav_name_lower == child_link_title_lower %}
+                                {% assign child_mobile_nav_badge = nav_badge_block %}
+                                {% break %}
+                              {% endif %}
+                            {% endfor %}
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+                      <div class="mt-header-mobile-nav-item mt-header-mobile-nav-item--has-children">
+                        <button class="mt-header-mobile-nav-link mt-header-mobile-nav-link--parent" data-mt-nav-toggle data-mega-menu-parent="{{ child_link.title | handleize }}">
+                          <span>
+                            {{ child_link.title }}
+                            {% if child_mobile_nav_badge != null and child_mobile_nav_badge.settings.badge_text != blank %}
+                              <span class="mt-header-nav-badge" style="background-color: {{ child_mobile_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ child_mobile_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                {{ child_mobile_nav_badge.settings.badge_text }}
+                              </span>
+                            {% endif %}
+                          </span>
+                          <span class="mt-header-mobile-nav-arrow">
+                            <svg class="mt-header-mobile-nav-arrow-icon mt-header-mobile-nav-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <svg class="mt-header-mobile-nav-arrow-icon mt-header-mobile-nav-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </span>
+                        </button>
+                        <div class="mt-header-mobile-nav-submenu">
+                          {% comment %} Mega Menu 移动端结构 {% endcomment %}
+                          <div class="mt-mega-menu-mobile" data-block-id="{{ child_mega_menu_block.id }}">
+                            {% if child_mega_menu_block.settings.category_1_title != blank %}
+                              <div class="mt-mega-menu-mobile-category">
+                                <button class="mt-mega-menu-mobile-category-toggle" data-mt-mega-category-toggle>
+                                  <span>{{ child_mega_menu_block.settings.category_1_title }}</span>
+                                  <span class="mt-mega-menu-mobile-category-arrow">
+                                    <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                                      <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                  </span>
+                                </button>
+                                {% if child_mega_menu_block.settings.nav_menu_1 != blank %}
+                                  <div class="mt-mega-menu-mobile-nav-list">
+                                    {% for nav_link in child_mega_menu_block.settings.nav_menu_1.links %}
+                                      <a href="{{ nav_link.url }}" class="mt-mega-menu-mobile-nav-link">{{ nav_link.title }}</a>
+                                    {% endfor %}
+                                  </div>
+                                {% endif %}
+                              </div>
+                            {% endif %}
+
+                            {% if child_mega_menu_block.settings.category_2_title != blank %}
+                              <div class="mt-mega-menu-mobile-category">
+                                <button class="mt-mega-menu-mobile-category-toggle" data-mt-mega-category-toggle>
+                                  <span>{{ child_mega_menu_block.settings.category_2_title }}</span>
+                                  <span class="mt-mega-menu-mobile-category-arrow">
+                                    <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                                      <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                  </span>
+                                </button>
+                                {% if child_mega_menu_block.settings.nav_menu_2 != blank %}
+                                  <div class="mt-mega-menu-mobile-nav-list">
+                                    {% for nav_link in child_mega_menu_block.settings.nav_menu_2.links %}
+                                      <a href="{{ nav_link.url }}" class="mt-mega-menu-mobile-nav-link">{{ nav_link.title }}</a>
+                                    {% endfor %}
+                                  </div>
+                                {% endif %}
+                              </div>
+                            {% endif %}
+
+                            {% if child_mega_menu_block.settings.category_3_title != blank %}
+                              <div class="mt-mega-menu-mobile-category">
+                                <button class="mt-mega-menu-mobile-category-toggle" data-mt-mega-category-toggle>
+                                  <span>{{ child_mega_menu_block.settings.category_3_title }}</span>
+                                  <span class="mt-mega-menu-mobile-category-arrow">
+                                    <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <svg class="mt-mega-menu-mobile-category-arrow-icon mt-mega-menu-mobile-category-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                                      <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                  </span>
+                                </button>
+                                {% if child_mega_menu_block.settings.nav_menu_3 != blank %}
+                                  <div class="mt-mega-menu-mobile-nav-list">
+                                    {% for nav_link in child_mega_menu_block.settings.nav_menu_3.links %}
+                                      <a href="{{ nav_link.url }}" class="mt-mega-menu-mobile-nav-link">{{ nav_link.title }}</a>
+                                    {% endfor %}
+                                  </div>
+                                {% endif %}
+                              </div>
+                            {% endif %}
+                          </div>
+                        </div>
+                      </div>
+                    {% elsif child_link.links != blank %}
+                      {% comment %} 三级菜单 {% endcomment %}
+                      {% assign child_mobile_nav_badge = null %}
+                      {% comment %} 检查二级菜单项的 nav_badge {% endcomment %}
+                      {% for nav_badge_block in section.blocks %}
+                        {% if nav_badge_block.type == 'nav_badge' %}
+                          {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                          {% if nav_names != blank %}
+                            {% assign nav_names_array = nav_names | split: ';' %}
+                            {% assign child_link_title_raw = child_link.title %}
+                            {% assign child_link_title = child_link.title | strip %}
+                            {% for nav_name in nav_names_array %}
+                              {% assign nav_name_stripped = nav_name | strip %}
+                              {% if nav_name_stripped == child_link_title or nav_name_stripped == child_link_title_raw or nav_name == child_link_title or nav_name == child_link_title_raw %}
+                                {% assign child_mobile_nav_badge = nav_badge_block %}
+                                {% break %}
+                              {% endif %}
+                              {% assign nav_name_lower = nav_name_stripped | downcase %}
+                              {% assign child_link_title_lower = child_link_title | downcase %}
+                              {% if nav_name_lower == child_link_title_lower %}
+                                {% assign child_mobile_nav_badge = nav_badge_block %}
+                                {% break %}
+                              {% endif %}
+                            {% endfor %}
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+                      <div class="mt-header-mobile-nav-item mt-header-mobile-nav-item--has-children">
+                        <button class="mt-header-mobile-nav-link mt-header-mobile-nav-link--parent" data-mt-nav-toggle>
+                          <span>
+                            {{ child_link.title }}
+                            {% if child_mobile_nav_badge != null and child_mobile_nav_badge.settings.badge_text != blank %}
+                              <span class="mt-header-nav-badge" style="background-color: {{ child_mobile_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ child_mobile_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                {{ child_mobile_nav_badge.settings.badge_text }}
+                              </span>
+                            {% endif %}
+                          </span>
+                          <span class="mt-header-mobile-nav-arrow">
+                            <svg class="mt-header-mobile-nav-arrow-icon mt-header-mobile-nav-arrow-icon--plus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <svg class="mt-header-mobile-nav-arrow-icon mt-header-mobile-nav-arrow-icon--minus" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </span>
+                        </button>
+                        <div class="mt-header-mobile-nav-submenu">
+                          {% for grandchild_link in child_link.links %}
+                            {% assign grandchild_mobile_nav_badge = null %}
+                            {% comment %} 检查三级菜单项的 nav_badge {% endcomment %}
+                            {% for nav_badge_block in section.blocks %}
+                              {% if nav_badge_block.type == 'nav_badge' %}
+                                {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                                {% if nav_names != blank %}
+                                  {% assign nav_names_array = nav_names | split: ';' %}
+                                  {% assign grandchild_link_title_raw = grandchild_link.title %}
+                                  {% assign grandchild_link_title = grandchild_link.title | strip %}
+                                  {% for nav_name in nav_names_array %}
+                                    {% assign nav_name_stripped = nav_name | strip %}
+                                    {% if nav_name_stripped == grandchild_link_title or nav_name_stripped == grandchild_link_title_raw or nav_name == grandchild_link_title or nav_name == grandchild_link_title_raw %}
+                                      {% assign grandchild_mobile_nav_badge = nav_badge_block %}
+                                      {% break %}
+                                    {% endif %}
+                                    {% assign nav_name_lower = nav_name_stripped | downcase %}
+                                    {% assign grandchild_link_title_lower = grandchild_link_title | downcase %}
+                                    {% if nav_name_lower == grandchild_link_title_lower %}
+                                      {% assign grandchild_mobile_nav_badge = nav_badge_block %}
+                                      {% break %}
+                                    {% endif %}
+                                  {% endfor %}
+                                {% endif %}
+                              {% endif %}
+                            {% endfor %}
+                            <a href="{{ grandchild_link.url }}" class="mt-header-mobile-nav-link">
+                              {{ grandchild_link.title }}
+                              {% if grandchild_mobile_nav_badge != null and grandchild_mobile_nav_badge.settings.badge_text != blank %}
+                                <span class="mt-header-nav-badge" style="background-color: {{ grandchild_mobile_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ grandchild_mobile_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                                  {{ grandchild_mobile_nav_badge.settings.badge_text }}
+                                </span>
+                              {% endif %}
+                            </a>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    {% else %}
+                      {% assign child_mobile_nav_badge = null %}
+                      {% comment %} 检查二级菜单项的 nav_badge {% endcomment %}
+                      {% for nav_badge_block in section.blocks %}
+                        {% if nav_badge_block.type == 'nav_badge' %}
+                          {% assign nav_names = nav_badge_block.settings.nav_names | strip %}
+                          {% if nav_names != blank %}
+                            {% assign nav_names_array = nav_names | split: ';' %}
+                            {% assign child_link_title_raw = child_link.title %}
+                            {% assign child_link_title = child_link.title | strip %}
+                            {% for nav_name in nav_names_array %}
+                              {% assign nav_name_stripped = nav_name | strip %}
+                              {% if nav_name_stripped == child_link_title or nav_name_stripped == child_link_title_raw or nav_name == child_link_title or nav_name == child_link_title_raw %}
+                                {% assign child_mobile_nav_badge = nav_badge_block %}
+                                {% break %}
+                              {% endif %}
+                              {% assign nav_name_lower = nav_name_stripped | downcase %}
+                              {% assign child_link_title_lower = child_link_title | downcase %}
+                              {% if nav_name_lower == child_link_title_lower %}
+                                {% assign child_mobile_nav_badge = nav_badge_block %}
+                                {% break %}
+                              {% endif %}
+                            {% endfor %}
+                          {% endif %}
+                        {% endif %}
+                      {% endfor %}
+                      <a href="{{ child_link.url }}" class="mt-header-mobile-nav-link">
+                        {{ child_link.title }}
+                        {% if child_mobile_nav_badge != null and child_mobile_nav_badge.settings.badge_text != blank %}
+                          <span class="mt-header-nav-badge" style="background-color: {{ child_mobile_nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ child_mobile_nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                            {{ child_mobile_nav_badge.settings.badge_text }}
+                          </span>
+                        {% endif %}
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            {% else %}
+              {% comment %} 无子菜单的项 {% endcomment %}
+              <a href="{{ link.url }}" class="mt-header-mobile-nav-link">
+                {{ link.title }}
+                {% if nav_badge != null %}
+                  <span class="mt-header-nav-badge" style="background-color: {{ nav_badge.settings.badge_color | default: '#FF6B35' }}; color: {{ nav_badge.settings.badge_text_color | default: '#FFFFFF' }};">
+                    {{ nav_badge.settings.badge_text }}
+                  </span>
+                {% endif %}
+              </a>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        {% comment %} Sign In / Register {% endcomment %}
+      {% if section.settings.show_account_links %}
+          <a href="{{ routes.account_login_url }}" class="mt-header-mobile-nav-link">Sign In</a>
+          <a href="{{ routes.account_register_url }}" class="mt-header-mobile-nav-link">Register</a>
+      {% endif %}
+      </nav>
+
+      
+    </div>
+  </div>
+</header>
+
+{% comment %} 搜索弹窗 Snippet {% endcomment %}
+{% render 'mt-search', section_id: section.id %}
+
+<script src="{{ 'mt-header2.js' | asset_url }}" defer></script>
+<script src="{{ 'mt-mega-menu.js' | asset_url }}" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const sectionId = '{{ section.id }}';
+    const stickyEnabled = {{ section.settings.enable_sticky | json }};
+    
+    // 粘性头部功能
+    (function() {
+      if (!stickyEnabled) return;
+      
+      const header = document.getElementById('mt-header-' + sectionId);
+      if (!header) return;
+      
+      function isDesktop() {
+        return window.innerWidth >= 769;
+      }
+      
+      let ticking = false;
+      
+      function updateHeader() {
+        if (!isDesktop()) {
+          // 移动端时移除粘性效果
+          header.classList.remove('mt-header--sticky', 'mt-header--desktop-active');
+          document.body.classList.remove('mt-header-sticky-active');
+          ticking = false;
+          return;
+        }
+        
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollThreshold = 100; // 滚动超过100px时启用粘性
+        
+        if (scrollY > scrollThreshold) {
+          if (!header.classList.contains('mt-header--sticky')) {
+            header.classList.add('mt-header--sticky');
+            document.body.classList.add('mt-header-sticky-active');
+          }
+          
+          // 添加激活状态（显示背景色）
+          if (!header.classList.contains('mt-header--desktop-active')) {
+            header.classList.add('mt-header--desktop-active');
+          }
+        } else {
+          if (header.classList.contains('mt-header--sticky')) {
+            header.classList.remove('mt-header--sticky');
+            document.body.classList.remove('mt-header-sticky-active');
+          }
+          
+          // 移除激活状态（透明背景）
+          if (scrollY === 0) {
+            header.classList.remove('mt-header--desktop-active');
+          }
+        }
+        
+        ticking = false;
+      }
+      
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      }
+      
+      // 监听滚动事件
+      window.addEventListener('scroll', onScroll, { passive: true });
+      
+      // 初始检查
+      updateHeader();
+      
+      // 监听窗口大小变化，重新检查
+      let resizeTimer;
+      window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          updateHeader();
+        }, 100);
+      });
+      
+      // 鼠标悬浮效果
+      let isHovering = false;
+      
+      header.addEventListener('mouseenter', function() {
+        if (!isDesktop()) return;
+        isHovering = true;
+        // 悬浮时添加激活状态（显示背景色和白色文字）
+        if (!header.classList.contains('mt-header--desktop-active')) {
+          header.classList.add('mt-header--desktop-active');
+        }
+      });
+      
+      header.addEventListener('mouseleave', function() {
+        if (!isDesktop()) return;
+        isHovering = false;
+        // 离开时，根据滚动位置决定是否移除激活状态
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollThreshold = 100;
+        // 如果不在滚动阈值内，移除激活状态
+        if (scrollY <= scrollThreshold) {
+          header.classList.remove('mt-header--desktop-active');
+        }
+      });
+    })();
+
+    // 移动端左侧边栏功能
+    (function() {
+      const mobileMenuBtn = document.getElementById('mt-mobile-menu-btn-' + sectionId);
+      const mobileSidebar = document.getElementById('mt-mobile-sidebar-' + sectionId);
+      const mobileSidebarClose = document.getElementById('mt-mobile-sidebar-close-' + sectionId);
+      const mobileSidebarOverlay = document.getElementById('mt-mobile-sidebar-overlay-' + sectionId);
+
+      if (!mobileMenuBtn || !mobileSidebar || !mobileSidebarClose || !mobileSidebarOverlay) return;
+
+      // 打开移动端左侧边栏
+      mobileMenuBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        mobileSidebar.classList.add('mt-header-mobile-sidebar--open');
+        document.body.style.overflow = 'hidden';
+      });
+
+      // 关闭移动端左侧边栏
+      function closeMobileSidebar() {
+        mobileSidebar.classList.remove('mt-header-mobile-sidebar--open');
+        document.body.style.overflow = '';
+      }
+
+      mobileSidebarClose.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMobileSidebar();
+      });
+
+      mobileSidebarOverlay.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMobileSidebar();
+      });
+
+      // ESC 键关闭
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          if (mobileSidebar.classList.contains('mt-header-mobile-sidebar--open')) {
+            closeMobileSidebar();
+          }
+        }
+      });
+
+      // 移动端导航菜单展开/折叠
+      const navToggles = mobileSidebar.querySelectorAll('[data-mt-nav-toggle]');
+      navToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          
+          const item = this.closest('.mt-header-mobile-nav-item');
+          if (!item) return;
+          
+          const isOpen = item.classList.contains('mt-header-mobile-nav-item--open');
+          
+          // 关闭其他同级的打开项（同时关闭其子菜单）
+          const siblings = item.parentElement.querySelectorAll('.mt-header-mobile-nav-item--open');
+          siblings.forEach(sibling => {
+            if (sibling !== item) {
+              // 关闭一级菜单时，同时关闭其内部的所有二级菜单
+              const childCategories = sibling.querySelectorAll('.mt-mega-menu-mobile-category--open');
+              childCategories.forEach(category => {
+                category.classList.remove('mt-mega-menu-mobile-category--open');
+              });
+              sibling.classList.remove('mt-header-mobile-nav-item--open');
+            }
+          });
+          
+          // 切换当前项
+          if (isOpen) {
+            // 关闭一级菜单时，同时关闭其内部的所有二级菜单
+            const childCategories = item.querySelectorAll('.mt-mega-menu-mobile-category--open');
+            childCategories.forEach(category => {
+              category.classList.remove('mt-mega-menu-mobile-category--open');
+            });
+            item.classList.remove('mt-header-mobile-nav-item--open');
+          } else {
+            item.classList.add('mt-header-mobile-nav-item--open');
+          }
+        });
+      });
+    })();
+
+    // PC端右侧边栏功能
+    {% if section.settings.show_right_sidebar %}
+    (function() {
+      const sidebarBtn = document.getElementById('mt-right-sidebar-btn-' + sectionId);
+      const sidebar = document.getElementById('mt-right-sidebar-' + sectionId);
+      const sidebarClose = document.getElementById('mt-right-sidebar-close-' + sectionId);
+      const sidebarOverlay = document.getElementById('mt-right-sidebar-overlay-' + sectionId);
+
+      if (!sidebarBtn || !sidebar || !sidebarClose || !sidebarOverlay) return;
+
+      // 打开侧边栏
+      sidebarBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        sidebar.classList.add('mt-header-right-sidebar--open');
+        document.body.style.overflow = 'hidden';
+      });
+
+      // 关闭侧边栏
+      function closeSidebar() {
+        sidebar.classList.remove('mt-header-right-sidebar--open');
+        document.body.style.overflow = '';
+      }
+
+      sidebarClose.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSidebar();
+      });
+
+      sidebarOverlay.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSidebar();
+      });
+
+      // ESC 键关闭
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          if (sidebar.classList.contains('mt-header-right-sidebar--open')) {
+            closeSidebar();
+          }
+        }
+      });
+    })();
+    {% endif %}
+
+    // 更新购物车数量
+    function updateCartCount() {
+      fetch('/cart.js')
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(cartData) {
+          const sectionId = '{{ section.id }}';
+          const itemCount = cartData.item_count || 0;
+          
+          // 更新PC端购物车徽章
+          const cartBadge = document.getElementById('mt-cart-count-' + sectionId);
+          if (cartBadge) {
+            if (itemCount > 0) {
+              cartBadge.textContent = itemCount;
+              cartBadge.classList.remove('mt-header-cart-badge--empty');
+              cartBadge.style.display = 'flex';
+            } 
+            {% comment %} else {
+              cartBadge.style.display = 'none';
+            } {% endcomment %}
+          }
+          
+          // 更新移动端购物车徽章
+          const mobileCartBadge = document.getElementById('mt-mobile-cart-count-' + sectionId);
+          if (mobileCartBadge) {
+            if (itemCount > 0) {
+              mobileCartBadge.textContent = itemCount;
+              mobileCartBadge.classList.remove('mt-header-mobile-cart-badge--empty');
+              mobileCartBadge.style.display = 'flex';
+            }
+             {% comment %} else {
+              mobileCartBadge.style.display = 'none';
+            } {% endcomment %}
+          }
+        })
+        .catch(function(error) {
+          console.error('Error updating cart count:', error);
+        });
+    }
+
+    // 初始化时更新一次
+    updateCartCount();
+
+    // 监听购物车更新事件（多种方式确保及时更新）
+    const cartUpdateHandler = function() {
+      updateCartCount();
+    };
+
+    // Document 事件
+    document.addEventListener('cart:updated', cartUpdateHandler);
+    document.addEventListener('cart:refresh', cartUpdateHandler);
+    document.addEventListener('cart:change', cartUpdateHandler);
+    
+    // Window 事件
+    window.addEventListener('cart:updated', cartUpdateHandler);
+    window.addEventListener('cart:refresh', cartUpdateHandler);
+    window.addEventListener('cart:change', cartUpdateHandler);
+
+    // 拦截 fetch 请求，监听购物车相关的 API 调用
+    const originalFetch = window.fetch;
+    window.fetch = function(...args) {
+      const url = args[0];
+      const isCartRequest = typeof url === 'string' && (
+        url.includes('/cart/add.js') || 
+        url.includes('/cart/update.js') || 
+        url.includes('/cart/change.js') ||
+        url.includes('/cart/clear.js')
+      );
+      
+      if (isCartRequest) {
+        return originalFetch.apply(this, args).then(function(response) {
+          // 延迟一下确保服务器已更新
+          setTimeout(updateCartCount, 150);
+          return response;
+        }).catch(function(error) {
+          return Promise.reject(error);
+        });
+      }
+      
+      return originalFetch.apply(this, args);
+    };
+
+    // 定期检查购物车数量（作为备用方案，每3秒检查一次）
+    let lastCartCount = null;
+    const checkInterval = setInterval(function() {
+      fetch('/cart.js')
+        .then(function(response) {
+          return response.json();
+        })
+        .then(function(cartData) {
+          const currentCount = cartData.item_count || 0;
+          if (lastCartCount !== null && lastCartCount !== currentCount) {
+            updateCartCount();
+          }
+          lastCartCount = currentCount;
+        })
+        .catch(function(error) {
+          // 静默失败
+        });
+    }, 3000);
+
+    // 页面卸载时清理定时器
+    window.addEventListener('beforeunload', function() {
+      if (checkInterval) {
+        clearInterval(checkInterval);
+      }
+    });
+
+    // 购物车按钮点击处理
+    (function() {
+      // PC端购物车按钮
+      const cartBtn = document.querySelector('.mt-header-cart-btn');
+      // 移动端购物车按钮
+      const mobileCartBtn = document.querySelector('.mt-header-mobile-cart-btn');
+
+      function handleCartClick(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        // 查找购物车抽屉元素
+        const cartDrawer = document.querySelector('.mt-cart-drawer');
+        
+        if (cartDrawer) {
+          // 设置 aria-hidden 为 false
+          cartDrawer.setAttribute('aria-hidden', 'false');
+          
+          // 尝试打开购物车抽屉
+          // 方法1: 如果 cartDrawer 有 open 方法
+          if (typeof cartDrawer.open === 'function') {
+            cartDrawer.open();
+          }
+          // 方法2: 如果 cartDrawer 内部有 cart-drawer 自定义元素
+          else {
+            const cartDrawerElement = cartDrawer.querySelector('cart-drawer');
+            if (cartDrawerElement && typeof cartDrawerElement.open === 'function') {
+              cartDrawerElement.open();
+            }
+            // 方法3: 使用全局 CartDrawer
+            else if (window.CartDrawer && typeof window.CartDrawer.open === 'function') {
+              window.CartDrawer.open();
+            }
+            // 方法4: 使用全局 openCartDrawer 函数
+            else if (typeof window.openCartDrawer === 'function') {
+              window.openCartDrawer();
+            }
+            // 方法5: 添加类名来显示抽屉（如果使用 CSS 控制显示）
+            else {
+              cartDrawer.classList.add('is-open', 'open', 'active');
+              cartDrawer.style.display = 'block';
+              cartDrawer.style.visibility = 'visible';
+              cartDrawer.style.opacity = '1';
+            }
+          }
+        } else {
+          // 如果没有找到 .mt-cart-drawer，尝试查找 cart-drawer 自定义元素
+          const cartDrawerElement = document.querySelector('cart-drawer');
+          if (cartDrawerElement) {
+            cartDrawerElement.setAttribute('aria-hidden', 'false');
+            if (typeof cartDrawerElement.open === 'function') {
+              cartDrawerElement.open();
+            }
+          } else {
+            // 如果都没有找到，跳转到购物车页面（从按钮的 href 获取）
+            const cartUrl = e.currentTarget.getAttribute('href') || '/cart';
+            window.location.href = cartUrl;
+          }
+        }
+      }
+
+      if (cartBtn) {
+        cartBtn.addEventListener('click', handleCartClick);
+      }
+
+      if (mobileCartBtn) {
+        mobileCartBtn.addEventListener('click', handleCartClick);
+      }
+    })();
+
+    // PC端搜索弹窗功能
+    {% if section.settings.show_search %}
+    (function() {
+      const searchBtn = document.getElementById('mt-search-btn-' + sectionId);
+      const searchModal = document.getElementById('mt-search-modal-' + sectionId);
+      const searchModalClose = document.getElementById('mt-search-modal-close-' + sectionId);
+      const searchModalOverlay = document.getElementById('mt-search-modal-overlay-' + sectionId);
+      const searchInput = document.getElementById('mt-search-input-' + sectionId);
+      const searchClear = document.getElementById('mt-search-clear-' + sectionId);
+      const searchResults = document.getElementById('mt-search-results-' + sectionId);
+      const searchResultsList = document.getElementById('mt-search-results-list-' + sectionId);
+
+      if (!searchBtn || !searchModal || !searchModalClose || !searchModalOverlay) return;
+
+      let searchTimeout = null;
+      let currentSearchController = null;
+
+      // 显示/隐藏清除按钮
+      function toggleClearButton() {
+        if (searchClear && searchInput) {
+          if (searchInput.value.trim().length > 0) {
+            searchClear.style.display = 'flex';
+          } else {
+            searchClear.style.display = 'none';
+          }
+        }
+      }
+
+      // 清除搜索
+      function clearSearch() {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.focus();
+          toggleClearButton();
+          hideResults();
+        }
+      }
+
+      // 显示搜索结果
+      function showResults() {
+        if (searchResults) {
+          searchResults.style.display = 'block';
+        }
+      }
+
+      // 隐藏搜索结果
+      function hideResults() {
+        if (searchResults) {
+          searchResults.style.display = 'none';
+        }
+        if (searchResultsList) {
+          searchResultsList.innerHTML = '';
+        }
+      }
+
+      // 格式化价格
+      function formatMoney(cents) {
+        if (!cents) return '';
+        if (window.themeVariables && window.themeVariables.settings.moneyFormat) {
+          const format = window.themeVariables.settings.moneyFormat;
+          const amount = (cents / 100).toFixed(2);
+          return format.replace(/\{\{\s*amount\s*\}\}/, amount);
+        }
+        const amount = cents / 100;
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: '{{ cart.currency.iso_code }}' || 'USD'
+        }).format(amount);
+      }
+
+      // 执行搜索
+      function performSearch(query) {
+        if (!query || query.trim().length < 1) {
+          hideResults();
+          return;
+        }
+
+        // 取消之前的搜索请求
+        if (currentSearchController) {
+          currentSearchController.abort();
+        }
+
+        // 创建新的 AbortController
+        currentSearchController = new AbortController();
+
+        // 使用 Shopify 搜索建议 API (更适合实时搜索)
+        const searchUrl = '/search/suggest.json?q=' + encodeURIComponent(query) + '&resources[type]=product&resources[limit]=10&resources[options][unavailable_products]=last';
+        
+        fetch(searchUrl, {
+          signal: currentSearchController.signal,
+          headers: {
+            'Accept': 'application/json'
+          }
+        })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Search request failed');
+          }
+          return response.json();
+        })
+        .then(data => {
+          // Shopify 搜索建议 API 返回格式: { resources: { results: { products: [...] } } }
+          let products = [];
+          
+          if (data && data.resources && data.resources.results && data.resources.results.products) {
+            products = data.resources.results.products;
+          } else if (data && data.results) {
+            products = data.results;
+          } else if (data && data.products) {
+            products = data.products;
+          }
+          
+          if (products && products.length > 0) {
+            displayResults(products);
+            showResults();
+          } else {
+            hideResults();
+          }
+        })
+        .catch(error => {
+          if (error.name !== 'AbortError') {
+            console.error('Search error:', error);
+            hideResults();
+          }
+        });
+      }
+
+      // 显示搜索结果
+      function displayResults(results) {
+        if (!searchResultsList) return;
+
+        const html = results.slice(0, 10).map(product => {
+          // Shopify 搜索建议 API 返回的产品数据结构
+          let imageUrl = '';
+          if (product.image) {
+            imageUrl = typeof product.image === 'string' ? product.image : (product.image.src || product.image.url || '');
+          } else if (product.featured_image) {
+            imageUrl = typeof product.featured_image === 'string' ? product.featured_image : (product.featured_image.src || product.featured_image.url || '');
+          }
+          
+          // 处理图片 URL，确保是完整路径
+          if (imageUrl && !imageUrl.startsWith('http') && !imageUrl.startsWith('//')) {
+            if (imageUrl.startsWith('/')) {
+              imageUrl = window.location.origin + imageUrl;
+            } else {
+              imageUrl = 'https:' + imageUrl;
+            }
+          }
+          
+          const productUrl = product.url || product.handle ? '/products/' + product.handle : '#';
+          const productTitle = product.title || 'Untitled';
+          
+          // 处理价格 - 搜索建议 API 可能返回 price_min 和 price_max
+          let productPrice = '';
+          let comparePrice = '';
+          
+          if (product.price) {
+            productPrice = formatMoney(product.price);
+          } else if (product.price_min) {
+            productPrice = formatMoney(product.price_min);
+          }
+          
+          if (product.compare_at_price && product.compare_at_price > (product.price || product.price_min || 0)) {
+            comparePrice = formatMoney(product.compare_at_price);
+          } else if (product.compare_at_price_min && product.compare_at_price_min > (product.price || product.price_min || 0)) {
+            comparePrice = formatMoney(product.compare_at_price_min);
+          }
+
+          return `
+            <a href="${productUrl}" class="mt-search-result-item">
+              ${imageUrl ? `
+                <div class="mt-search-result-image">
+                  <img src="${imageUrl}" alt="${productTitle}" loading="lazy" onerror="this.style.display='none'">
+                </div>
+              ` : '<div class="mt-search-result-image" style="background-color: #f5f5f5;"></div>'}
+              <div class="mt-search-result-info">
+                <div class="mt-search-result-title">${productTitle}</div>
+                ${productPrice ? `
+                  <div class="mt-search-result-price">
+                    ${comparePrice ? `<span class="mt-search-result-compare-price">${comparePrice}</span>` : ''}
+                    <span class="mt-search-result-current-price">${productPrice}</span>
+                  </div>
+                ` : ''}
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        searchResultsList.innerHTML = html;
+      }
+
+      // 打开搜索弹窗
+      searchBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        searchModal.classList.add('mt-search-modal--open');
+        document.body.style.overflow = 'hidden';
+        
+        // 延迟聚焦输入框，确保弹窗已显示
+        setTimeout(function() {
+          if (searchInput) {
+            searchInput.focus();
+          }
+        }, 100);
+      });
+
+      // 关闭搜索弹窗
+      function closeSearchModal() {
+        searchModal.classList.remove('mt-search-modal--open');
+        document.body.style.overflow = '';
+        if (searchInput) {
+          searchInput.value = '';
+        }
+        toggleClearButton();
+        hideResults();
+        
+        // 取消正在进行的搜索
+        if (currentSearchController) {
+          currentSearchController.abort();
+        }
+      }
+
+      searchModalClose.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSearchModal();
+      });
+
+      searchModalOverlay.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSearchModal();
+      });
+
+      // 清除按钮点击事件
+      if (searchClear) {
+        searchClear.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          clearSearch();
+        });
+      }
+
+      // 输入框输入事件 - 模糊搜索
+      if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+          const query = this.value.trim();
+          toggleClearButton();
+
+          // 清除之前的定时器
+          if (searchTimeout) {
+            clearTimeout(searchTimeout);
+          }
+
+          // 延迟搜索，避免频繁请求
+          searchTimeout = setTimeout(function() {
+            performSearch(query);
+          }, 300);
+        });
+
+        // 输入框聚焦时，如果有内容则显示结果
+        searchInput.addEventListener('focus', function() {
+          if (this.value.trim().length >= 1) {
+            performSearch(this.value.trim());
+          }
+        });
+      }
+
+      // ESC 键关闭
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          if (searchModal.classList.contains('mt-search-modal--open')) {
+            closeSearchModal();
+          }
+        }
+      });
+    })();
+    {% endif %}
+  });
+</script>
+
+{% schema %}
+{
+  "name": "MT Header",
+  "tag": "header",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image",
+      "info": "Default logo displayed when header has background"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_transparent",
+      "label": "Transparent Logo Image",
+      "info": "Logo displayed when header is transparent (PC desktop only)"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "feats.",
+      "info": "If no logo image is uploaded, this text will be displayed"
+    },
+    {
+      "type": "header",
+      "content": "Menu Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_links",
+      "label": "Show Sign In / Register Links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_selector",
+      "label": "Show Country / Currency Selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Search Button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_right_sidebar",
+      "label": "Show Right Sidebar (Hamburger Icon)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Right Sidebar Settings"
+    },
+    {
+      "type": "textarea",
+      "id": "sidebar_promotional_text",
+      "label": "Promotional Text",
+      "default": "Time to shop! Find your favorite product, check the latest collection & don't miss out the best discounts with Letta!"
+    },
+    {
+      "type": "link_list",
+      "id": "sidebar_menu",
+      "label": "Sidebar Navigation Menu",
+      "info": "Menu links to display in the sidebar (e.g., FAQ, STOCKIST, PRESS, AFFILIATES)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show Newsletter Section",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Title",
+      "default": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Newsletter Input Placeholder",
+      "default": "Your email"
+    },
+    {
+      "type": "url",
+      "id": "newsletter_action",
+      "label": "Newsletter Form Action URL",
+      "info": "URL where the newsletter form will be submitted"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_icons",
+      "label": "Show Social Media Icons",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter",
+      "label": "Twitter URL"
+    },
+    {
+      "type": "url",
+      "id": "social_pinterest",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "header",
+      "content": "Header Behavior"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable Sticky Header",
+      "default": true,
+      "info": "Header will stick to the top when scrolling"
+    },
+    {
+      "type": "color",
+      "id": "header_bg_color",
+      "label": "Header Background Color",
+      "default": "#F5F1EB"
+    },
+    {
+      "type": "color",
+      "id": "header_text_color",
+      "label": "Header Text Color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu",
+      "name": "Mega Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "parent_link_title",
+          "label": "Parent Navigation Link Title",
+          "info": "Enter the exact title of the navigation link that should trigger this mega menu"
+        },
+        {
+          "type": "select",
+          "id": "layout_style",
+          "label": "Layout Style",
+          "options": [
+            {
+              "value": "single_image",
+              "label": "Single Image (with overlay text)"
+            },
+            {
+              "value": "two_images",
+              "label": "Two Images (with text below)"
+            }
+          ],
+          "default": "single_image"
+        },
+        {
+          "type": "header",
+          "content": "Category 1"
+        },
+        {
+          "type": "text",
+          "id": "category_1_title",
+          "label": "Category 1 Title"
+        },
+        {
+          "type": "link_list",
+          "id": "nav_menu_1",
+          "label": "Navigation Menu 1"
+        },
+        {
+          "type": "header",
+          "content": "Category 2"
+        },
+        {
+          "type": "text",
+          "id": "category_2_title",
+          "label": "Category 2 Title"
+        },
+        {
+          "type": "link_list",
+          "id": "nav_menu_2",
+          "label": "Navigation Menu 2"
+        },
+        {
+          "type": "header",
+          "content": "Category 3"
+        },
+        {
+          "type": "text",
+          "id": "category_3_title",
+          "label": "Category 3 Title"
+        },
+        {
+          "type": "link_list",
+          "id": "nav_menu_3",
+          "label": "Navigation Menu 3"
+        },
+        {
+          "type": "header",
+          "content": "Image Settings (Single Image Layout)"
+        },
+        {
+          "type": "image_picker",
+          "id": "menu_image",
+          "label": "Menu Image"
+        },
+        {
+          "type": "url",
+          "id": "image_link",
+          "label": "Image Link URL"
+        },
+        {
+          "type": "text",
+          "id": "image_overlay_text",
+          "label": "Image Overlay Text",
+          "info": "Text displayed on the image (e.g., 'SALE OFF 50%')"
+        },
+        {
+          "type": "text",
+          "id": "image_hover_text",
+          "label": "Image Hover Text",
+          "info": "Text shown when hovering over the image (e.g., 'Shop Now')",
+          "default": "Shop Now"
+        },
+        {
+          "type": "header",
+          "content": "Image 1 Settings (Two Images Layout)"
+        },
+        {
+          "type": "image_picker",
+          "id": "menu_image_1",
+          "label": "Image 1"
+        },
+        {
+          "type": "url",
+          "id": "image_link_1",
+          "label": "Image 1 Link URL"
+        },
+        {
+          "type": "text",
+          "id": "image_1_title",
+          "label": "Image 1 Title",
+          "info": "Text displayed below image 1"
+        },
+        {
+          "type": "textarea",
+          "id": "image_1_description",
+          "label": "Image 1 Description",
+          "info": "Description text displayed below image 1"
+        },
+        {
+          "type": "header",
+          "content": "Image 2 Settings (Two Images Layout)"
+        },
+        {
+          "type": "image_picker",
+          "id": "menu_image_2",
+          "label": "Image 2"
+        },
+        {
+          "type": "url",
+          "id": "image_link_2",
+          "label": "Image 2 Link URL"
+        },
+        {
+          "type": "text",
+          "id": "image_2_title",
+          "label": "Image 2 Title",
+          "info": "Text displayed below image 2"
+        },
+        {
+          "type": "textarea",
+          "id": "image_2_description",
+          "label": "Image 2 Description",
+          "info": "Description text displayed below image 2"
+        }
+      ]
+    },
+    {
+      "type": "nav_badge",
+      "name": "Navigation Badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "nav_names",
+          "label": "Navigation Names",
+          "info": "Enter the navigation link titles that should display this badge, separated by semicolons (;)",
+          "placeholder": "Home;Products;Sale"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text",
+          "default": "NEW",
+          "info": "Text to display on the badge"
+        },
+        {
+          "type": "color",
+          "id": "badge_color",
+          "label": "Badge Background Color",
+          "default": "#FF6B35"
+        },
+        {
+          "type": "color",
+          "id": "badge_text_color",
+          "label": "Badge Text Color",
+          "default": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "type": "image_grid_menu",
+      "name": "Image Grid Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "parent_link_title",
+          "label": "Parent Navigation Link Title",
+          "info": "Enter the exact title of the navigation link that should trigger this image grid menu"
+        },
+        {
+          "type": "header",
+          "content": "Item 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Image 1"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "Link 1"
+        },
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "Text 1"
+        },
+        {
+          "type": "header",
+          "content": "Item 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Image 2"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "Link 2"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "Text 2"
+        },
+        {
+          "type": "header",
+          "content": "Item 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Image 3"
+        },
+        {
+          "type": "url",
+          "id": "link_3",
+          "label": "Link 3"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "Text 3"
+        },
+        {
+          "type": "header",
+          "content": "Item 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_4",
+          "label": "Image 4"
+        },
+        {
+          "type": "url",
+          "id": "link_4",
+          "label": "Link 4"
+        },
+        {
+          "type": "text",
+          "id": "text_4",
+          "label": "Text 4"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-header2",
+      "category": "Mandy"
+    }
+  ]
+}
+{% endschema %}
+

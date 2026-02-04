@@ -1,0 +1,264 @@
+/* Cycle Section Styles */
+.mt-cycle-section {
+  width: 100%;
+  position: relative;
+}
+
+.mt-cycle-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.mt-cycle-title {
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin:0 0 60px;
+  text-align: left;
+}
+
+.mt-cycle-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.mt-cycle-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+/* 左侧竖着的进度条列表 */
+.mt-cycle-progress-list {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.mt-cycle-progress-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mt-cycle-progress-dot {
+  width: 4px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  overflow: hidden;
+}
+
+.mt-cycle-progress-item--active .mt-cycle-progress-dot {
+  background: rgba(255, 255, 255, 0.3);
+  height:120px;
+}
+
+.mt-cycle-progress-fill {
+  width: 100%;
+  height: 0%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--mt-progress-color, #ffffff);
+  transition: height 0.05s linear;
+  will-change: height;
+  display:block !important;
+}
+
+/* 中间文字内容列表 - 所有都显示 */
+.mt-cycle-text-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 500px;
+}
+
+.mt-cycle-text-item {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+
+
+.mt-cycle-text-item:hover .mt-cycle-text-description {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mt-cycle-text-title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.mt-cycle-text-item--active .mt-cycle-text-title {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.mt-cycle-text-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.mt-cycle-text-item--active .mt-cycle-text-description {
+  color: #ffffff;
+}
+
+.mt-cycle-text-description p {
+  margin: 0;
+}
+
+/* 右侧图片 - 轮播切换 */
+.mt-cycle-image-wrapper {
+  flex-shrink: 0;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.mt-cycle-image-item {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+  display:none;
+}
+
+.mt-cycle-image-item--active {
+  opacity: 1;
+  visibility: visible;
+  display:block;
+}
+
+.mt-cycle-image-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.mt-cycle-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 1024px) {
+  .mt-cycle-content {
+    gap: 30px;
+  }
+  
+  .mt-cycle-image-wrapper {
+    width: 400px;
+    flex:auto;
+  }
+  
+  .mt-cycle-title {
+    font-size: 40px;
+  }
+}
+
+@media screen and (max-width: 750px) {
+  .mt-cycle-container {
+    padding: 0 16px;
+  }
+  
+  .mt-cycle-title {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  
+  .mt-cycle-content {
+    flex-direction: column;
+    gap: 30px;
+    align-items: flex-start;
+  }
+  
+  .mt-cycle-progress-list {
+        flex-direction: row;
+        width: 100%;
+        order: 3;
+        justify-content: center;
+
+  }
+  
+  .mt-cycle-progress-dot {
+    width: 40px;
+    height: 4px;
+  }
+  .mt-cycle-progress-item--active .mt-cycle-progress-dot {
+    width:80px;
+    height:4px;
+  }
+  
+  .mt-cycle-progress-fill {
+    width: 0%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: width 0.05s linear;
+    will-change: width;
+  }
+  
+  .mt-cycle-text-list {
+    order: 2;
+    max-width: 100%;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: scroll;
+  }
+  .mt-cycle-text-item {
+    min-width:218px;
+  }
+  .mt-cycle-text-title {
+    font-size: 20px;
+  }
+  
+  .mt-cycle-text-description {
+    font-size: 14px;
+  }
+  
+  .mt-cycle-image-wrapper {
+    order: 1;
+    width: 100%;
+  }
+}
+
+/* 动画效果 */
+@keyframes mt-cycle-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mt-cycle-image-item--active {
+  animation: mt-cycle-fade-in 0.6s ease-out;
+}

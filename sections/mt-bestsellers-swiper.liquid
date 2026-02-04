@@ -1,0 +1,299 @@
+{{ 'mt-bestsellers-swiper.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="mt-bestsellers-swiper-section"
+  data-section-id="{{ section.id }}"
+  data-slide-width-desktop="{{ section.settings.slide_width_desktop | default: 25 }}"
+  data-slide-width-tablet="{{ section.settings.slide_width_tablet | default: 33.333 }}"
+  data-slide-width-mobile-peek="{{ section.settings.slide_width_mobile_peek | default: 48 }}"
+  data-slide-gap="{{ section.settings.slide_gap | default: 20 }}"
+  data-overlay-target="{{ section.settings.overlay_target_index | default: 2 }}"
+>
+
+  {% if section.settings.top_title != blank or section.settings.top_subtitle != blank %}
+  <div class="section-top-header" style="text-align: {{ section.settings.top_alignment | default: 'left' }};">
+    {% if section.settings.top_title != blank %}
+      <h2 class="section-top-title">{{ section.settings.top_title }}</h2>
+    {% endif %}
+    {% if section.settings.top_subtitle != blank %}
+      <p class="section-top-subtitle">{{ section.settings.top_subtitle }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="container">
+    <!-- 文字框层 - 覆盖在Swiper上方 -->
+    {% if section.settings.show_content_overlay %}
+    <div class="content-overlay">
+      <div class="content-overlay-inner">
+        <!-- 文字内容 -->
+        <div class="text-content text-content--{{ section.settings.text_alignment | default: 'left' }}">
+          <!-- 切换按钮 -->
+          <div class="nav-buttons">
+            <button class="nav-btn prev-btn" aria-label="Previous">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="nav-btn next-btn" aria-label="Next">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          {% if section.settings.eyebrow_text != blank %}
+            <p class="eyebrow-text">{{ section.settings.eyebrow_text }}</p>
+          {% endif %}
+
+          {% if section.settings.heading != blank %}
+            <h2 class="main-heading">{{ section.settings.heading }}</h2>
+          {% endif %}
+
+          {% if section.settings.description != blank %}
+            <p class="description">{{ section.settings.description }}</p>
+          {% endif %}
+
+          {% if section.settings.button_text != blank %}
+            <a href="{{ section.settings.button_link }}" class="cta-button">
+              {{ section.settings.button_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Swiper 轮播图 -->
+    <div class="bestsellers-swiper-wrapper">
+      <div class="swiper bestsellers-swiper">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide" {{ block.shopify_attributes }}>
+              <div class="slide-content">
+                {% if block.settings.image != blank %}
+                  <div class="slide-image">
+                    <img
+                      src="{{ block.settings.image | image_url: width: 800 }}"
+                      srcset="
+                        {{ block.settings.image | image_url: width: 400 }} 400w,
+                        {{ block.settings.image | image_url: width: 600 }} 600w,
+                        {{ block.settings.image | image_url: width: 800 }} 800w,
+                        {{ block.settings.image | image_url: width: 1200 }} 1200w
+                      "
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      alt="{{ block.settings.image.alt | escape }}"
+                      loading="lazy"
+                      width="{{ block.settings.image.width }}"
+                      height="{{ block.settings.image.height }}"
+                    >
+                  </div>
+                {% endif %}
+
+                <div class="slide-text" style="text-align: {{ section.settings.slide_text_alignment | default: 'left' }};">
+                  {% if block.settings.title != blank %}
+                    <div class="slide-title rte">{{ block.settings.title }}</div>
+                  {% endif %}
+                  {% if block.settings.link_text != blank %}
+                    <a class="slide-title-btn" href="{{ block.settings.link_url | default: '#' }}">{{ block.settings.link_text }}</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% comment %} 可选的移动端滚动进度条，后台通过 show_progress_mobile 控制 {% endcomment %}
+      {% if section and section.settings.show_progress_mobile %}
+        <div class="bestsellers-progress" aria-hidden="true">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-bestsellers-swiper.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Bestsellers Swiper",
+  "tag": "section",
+  "class": "section-bestsellers-swiper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow_text",
+      "label": "Eyebrow Text",
+      "default": "SHOP BY CATEGORY"
+    },
+    {
+      "type": "text",
+      "id": "top_title",
+      "label": "Top title",
+    },
+    {
+      "type": "textarea",
+      "id": "top_subtitle",
+      "label": "Top subtitle",
+    },
+    {
+      "type": "select",
+      "id": "top_alignment",
+      "label": "Top title alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Furniture Designed for modern life at home"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Clever furniture solutions to address everyday problems"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Bestsellers"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "slide_text_alignment",
+      "label": "Slide title/link alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "number",
+      "id": "slide_width_desktop",
+      "label": "Slide width (desktop, %)",
+      "default": 25
+    },
+    {
+      "type": "number",
+      "id": "slide_width_mobile_peek",
+      "label": "Mobile peek width (px)",
+
+      "default": 48
+    },
+    {
+      "type": "number",
+      "id": "slide_gap",
+      "label": "Slide gap (px)",
+
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "overlay_target_index",
+      "label": "Overlay target slide (which slide to align to, 1 = first)",
+      "default": 2
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_progress_mobile",
+      "label": "Show progress bar on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_content_overlay",
+      "label": "Show content overlay (文字框层)",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "<p>Seating</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text",
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-bestsellers-swiper",
+      "category": "swiper",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "title": "<p>Seating</p>"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "<p>Sleeper Sofas</p>"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "<p>Dining</p>"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "title": "<p>Bedroom</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

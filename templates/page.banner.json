@@ -1,0 +1,651 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_banner3_Pt4anq": {
+      "type": "mt-banner3",
+      "blocks": {
+        "text_XzrLRj": {
+          "type": "text",
+          "settings": {
+            "animation_text": "输入要显示的文字",
+            "animation_text_2": "第二段文字内容2",
+            "start_time": 2,
+            "end_time": 5,
+            "text_color": "#ffffff",
+            "text_color_m": "#000000",
+            "text_position_left": 10,
+            "mobile_image": "shopify://shop_images/f9f105ab6f035945f329654c15eeabffc5e02f1a-2048x1365.webp"
+          }
+        },
+        "text_jTnEjK": {
+          "type": "text",
+          "settings": {
+            "animation_text": "输入要显示的文字",
+            "animation_text_2": "第二段文字内容2",
+            "start_time": 8,
+            "end_time": 10,
+            "text_color": "#ffffff",
+            "text_color_m": "#000000",
+            "text_position_left": 60,
+            "mobile_image": "shopify://shop_images/042ae51569f7c30a7302d43581d0ed1c063a87ef-2048x1375.avif"
+          }
+        },
+        "text_j9QFPD": {
+          "type": "text",
+          "settings": {
+            "animation_text": "输入要显示的文字",
+            "animation_text_2": "第二段文字内容2",
+            "start_time": 12,
+            "end_time": 16,
+            "text_color": "#ffffff",
+            "text_color_m": "#000000",
+            "text_position_left": 10,
+            "mobile_image": "shopify://shop_images/1b8838d5fedcdbd66905d5c61bde76e5c61a213f-2048x1375.avif"
+          }
+        }
+      },
+      "block_order": [
+        "text_XzrLRj",
+        "text_jTnEjK",
+        "text_j9QFPD"
+      ],
+      "name": "mt-banner3",
+      "settings": {
+        "video": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_banner_switch_EGfrGU": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_HTKege": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/bebfff6932bcb3be87f5ceb397f5b2c6.webp",
+            "image_mobile": "shopify://shop_images/VacuumFlask-3.webp",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "Buy Now",
+            "button_link": ""
+          }
+        },
+        "slide_XdnJwe": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/P5-__x3_1e0d0603-8554-4406-9f4a-52a9cd1fd69f_1.webp",
+            "image_mobile": "shopify://shop_images/VacuumFlask-2.webp",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "Buy Now",
+            "button_link": ""
+          }
+        },
+        "slide_wWNfjb": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/bebfff6932bcb3be87f5ceb397f5b2c6.webp",
+            "image_mobile": "shopify://shop_images/ForestBlueStripeTee-3.webp",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "Buy Now",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_HTKege",
+        "slide_XdnJwe",
+        "slide_wWNfjb"
+      ],
+      "disabled": true,
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "center",
+        "autoplay_speed": 2000,
+        "dot_style_desktop": "hybrid",
+        "dot_style_mobile": "bar",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "dot-sides",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 40,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 80,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 12,
+        "text_border_radius-topright": 12,
+        "text_border_radius-bottomright": 12,
+        "text_border_radius-bottomleft": 12
+      }
+    },
+    "mt_gift_banner_UphCbX": {
+      "type": "mt-gift-banner",
+      "name": "mt-gift-Banner",
+      "settings": {
+        "bg_color": "#ffe14d",
+        "left_width": 50,
+        "right_width": 50,
+        "content_alignment": "center",
+        "pc_layout": "content_left",
+        "mobile_layout": "content_top",
+        "show_gift_icon": true,
+        "gift_icon": "shopify://shop_images/BFCM-BannerSplitAlt.webp",
+        "enable_countdown": true,
+        "countdown_date": "2025-12-25 23:59:59",
+        "hide_countdown_after_end": false,
+        "show_end_text": false,
+        "countdown_end_text": "The promotion has ended. Thank you!",
+        "title": "UP TO 30% OFF EVERYTHING",
+        "subtitle": "Free mystery gift on orders over $300.",
+        "button_text": "SHOP CYBER MONDAY",
+        "button_link": "",
+        "media_type": "video",
+        "video": "shopify://files/videos/4k (1)_a9031c29-4a9d-4d41-9498-7012ca1435b6.mp4"
+      }
+    },
+    "mt_hotspot_6ycy4Q": {
+      "type": "mt-hotspot",
+      "blocks": {
+        "hotspot_geL8Pe": {
+          "type": "hotspot",
+          "settings": {
+            "product": "短袖",
+            "horizontal_position": 77,
+            "vertical_position": 62,
+            "mobile_horizontal_position": 90,
+            "mobile_vertical_position": 60,
+            "card_position": "auto"
+          }
+        },
+        "hotspot_MxhGBd": {
+          "type": "hotspot",
+          "settings": {
+            "product": "提包",
+            "horizontal_position": 30,
+            "vertical_position": 63,
+            "mobile_horizontal_position": 19,
+            "mobile_vertical_position": 60,
+            "card_position": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_geL8Pe",
+        "hotspot_MxhGBd"
+      ],
+      "name": "mt-hotspot",
+      "settings": {
+        "image": "shopify://shop_images/20251125111743_72_1.jpg",
+        "mobile_image": "shopify://shop_images/20250814-155553.png",
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 36,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 20,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "button_position": "below",
+        "desktop_display_mode": "click",
+        "show_compare_price": true,
+        "mobile_button_position": "overlay",
+        "content_alignment": "left"
+      }
+    },
+    "mt_hero_media_R8wxw6": {
+      "type": "mt-hero-media",
+      "name": "mt-hero-image",
+      "settings": {
+        "aria_label": "航拍无人机",
+        "aria_label_alignment": "center",
+        "content_alignment": "left",
+        "eyebrow": "新品上市",
+        "heading": "DJI Neo 2",
+        "subheading": "会飞的跟拍摄影师",
+        "show_price": false,
+        "price_text": "¥1499 起",
+        "cta_text": "立即购买",
+        "cta_url": "",
+        "hero_content_left_desktop": 5,
+        "hero_content_top_desktop": 50,
+        "hero_content_left_mobile": 5,
+        "hero_content_top_mobile": 50,
+        "hero_full_width": true,
+        "hero_padding_desktop_top": 0,
+        "hero_padding_desktop_right": 40,
+        "hero_padding_desktop_bottom": 0,
+        "hero_padding_desktop_left": 40,
+        "hero_padding_mobile_top": 0,
+        "hero_padding_mobile_right": 15,
+        "hero_padding_mobile_bottom": 49,
+        "hero_padding_mobile_left": 15,
+        "media_border_radius": 0,
+        "desktop_video_url": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+        "desktop_video_poster": "shopify://shop_images/800f8f675c11bfeca75219240f1e8d2d.jpg",
+        "desktop_video_autoplay": true,
+        "desktop_video_loop": true,
+        "desktop_image": "shopify://shop_images/800f8f675c11bfeca75219240f1e8d2d.jpg",
+        "desktop_image_alt": "Hero image",
+        "mobile_video_url": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+        "mobile_video_poster": "shopify://shop_images/800f8f675c11bfeca75219240f1e8d2d.jpg",
+        "mobile_video_autoplay": true,
+        "mobile_video_loop": true,
+        "mobile_image": "shopify://shop_images/800f8f675c11bfeca75219240f1e8d2d.jpg",
+        "mobile_image_alt": "Hero mobile image",
+        "height_desktop": 870,
+        "height_mobile": 520
+      }
+    },
+    "mt_animation_slideshow_QytXkX": {
+      "type": "mt-animation-slideshow",
+      "blocks": {
+        "slide_pVkEVk": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0012.jpg",
+            "mobile_image": "shopify://shop_images/Frame_41618.png",
+            "subheading": "",
+            "heading": "Slideshow heading",
+            "body": "<p>Add descriptive text for this slide.</p>",
+            "text_color": "#ffffff",
+            "content_display": "overlay",
+            "text_align": "center",
+            "content_width": 420,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 65,
+            "button_label": "button",
+            "button_link": "shopify://products/短袖",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#00ff00",
+            "button_hover_color": "#334fb4",
+            "button_border_radius": 99
+          }
+        },
+        "slide_wedw3J": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0015.jpg",
+            "mobile_image": "shopify://shop_images/Frame_41618.png",
+            "subheading": "",
+            "heading": "Slideshow heading",
+            "body": "<p>Add descriptive text for this slide.</p>",
+            "text_color": "",
+            "content_display": "inherit",
+            "text_align": "right",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        },
+        "slide_aWLkBP": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0002.jpg",
+            "mobile_image": "shopify://shop_images/Frame_41618.png",
+            "subheading": "",
+            "heading": "Slideshow heading",
+            "body": "<p>Add descriptive text for this slide.</p>",
+            "text_color": "",
+            "content_display": "inherit",
+            "text_align": "inherit",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        }
+      },
+      "block_order": [
+        "slide_pVkEVk",
+        "slide_wedw3J",
+        "slide_aWLkBP"
+      ],
+      "name": "mt-animation-slideshow",
+      "settings": {
+        "content_display": "overlay",
+        "content_effect": "fade-left",
+        "dot_position": "bottom",
+        "dot_style": "dot",
+        "show_arrows": false,
+        "show_dots": true,
+        "content_width": 520,
+        "content_horizontal_position": 50,
+        "content_vertical_position": 50,
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0
+      }
+    },
+    "mt_animation_slideshow_3ARPNQ": {
+      "type": "mt-animation-slideshow",
+      "blocks": {
+        "slide_PTqz7j": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0012.jpg",
+            "subheading": "",
+            "heading": "Slideshow heading",
+            "body": "<p>Add descriptive text for this slide.</p>",
+            "text_color": "#121212",
+            "content_display": "inherit",
+            "text_align": "left",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "button",
+            "button_link": "shopify://products/短袖",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#334fb4",
+            "button_border_radius": 100
+          }
+        },
+        "slide_HXBGpt": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0015.jpg",
+            "subheading": "",
+            "heading": "Slideshow heading",
+            "body": "<p>Add descriptive text for this slide.</p>",
+            "text_color": "",
+            "content_display": "inherit",
+            "text_align": "right",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        },
+        "slide_8Y6E38": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0002.jpg",
+            "subheading": "",
+            "heading": "Slideshow heading",
+            "body": "<p>Add descriptive text for this slide.</p>",
+            "text_color": "",
+            "content_display": "inherit",
+            "text_align": "inherit",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_radius": 99
+          }
+        }
+      },
+      "block_order": [
+        "slide_PTqz7j",
+        "slide_HXBGpt",
+        "slide_8Y6E38"
+      ],
+      "disabled": true,
+      "name": "mt-animation-slideshow",
+      "settings": {
+        "content_display": "split",
+        "content_effect": "drift",
+        "dot_position": "bottom",
+        "dot_style": "dot",
+        "show_arrows": true,
+        "show_dots": false,
+        "content_width": 520,
+        "content_horizontal_position": 50,
+        "content_vertical_position": 50,
+        "desktop_padding_top": 100,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 100,
+        "mobile_padding_bottom": 80
+      }
+    },
+    "mt_rich_text_4ELkrm": {
+      "type": "mt-rich-text",
+      "name": "mt-rich-text",
+      "settings": {
+        "text_line1": "That's the",
+        "subtitle": "Yard Operating System™",
+        "scroll_text": "Scroll to explore",
+        "bg_color": "#0a4d3c",
+        "text_color": "#ffffff",
+        "grid_color": "#ffffff",
+        "completed_bg_color": "#ffffff",
+        "completed_text_color": "#000000",
+        "completed_grid_color": "#000000"
+      }
+    },
+    "mt_banner_hgCKLg": {
+      "type": "mt-banner",
+      "blocks": {
+        "text_aB7Vi9": {
+          "type": "text",
+          "settings": {
+            "animation_text": "输入要显示的文字，会一个字一个字地出现",
+            "start_time": 4,
+            "end_time": 5,
+            "text_color": "#00ff00",
+            "text_complete_color": "#ffffff"
+          }
+        },
+        "text_xBA6FQ": {
+          "type": "text",
+          "settings": {
+            "animation_text": "aaaaaaaaaaaa",
+            "start_time": 8,
+            "end_time": 12,
+            "text_color": "#00ff00",
+            "text_complete_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "text_aB7Vi9",
+        "text_xBA6FQ"
+      ],
+      "name": "mt-banner",
+      "settings": {
+        "video": "shopify://files/videos/C300宣传视频_6358bc72-4858-4645-ba87-e13ba9de1a37.mp4",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "sk_banner_nBkYCy": {
+      "type": "mt-banner",
+      "blocks": {
+        "text_Ucy9tL": {
+          "type": "text",
+          "settings": {
+            "animation_text": "输入要显示的文字，会一个字一个字地出现",
+            "start_time": 2,
+            "end_time": 5,
+            "text_color": "#00ff00",
+            "text_complete_color": "#ffffff"
+          }
+        },
+        "text_LzzUXc": {
+          "type": "text",
+          "settings": {
+            "animation_text": "2222222222222222222",
+            "start_time": 2,
+            "end_time": 5,
+            "text_color": "#00ff00",
+            "text_complete_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "text_Ucy9tL",
+        "text_LzzUXc"
+      ],
+      "disabled": true,
+      "name": "mt-banner",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_scroll_gallery_hgh7kW": {
+      "type": "mt-scroll-gallery",
+      "blocks": {
+        "slide_dxc6Mb": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0012.jpg",
+            "image_alt": "",
+            "eyebrow": "",
+            "heading": "Define your adventure",
+            "body": "<p>Highlight the hero story or product combination with immersive imagery and descriptive copy.</p>",
+            "link_label": "Discover",
+            "link_url": "",
+            "content_bg_start": "",
+            "content_bg_end": "",
+            "content_bg_angle": 135,
+            "heading_color": "",
+            "body_color": "",
+            "eyebrow_color": "",
+            "link_color": "",
+            "link_hover_color": "",
+            "mobile_content_bg_start": "",
+            "mobile_content_bg_end": "",
+            "mobile_content_bg_angle": 135,
+            "mobile_heading_color": "",
+            "mobile_body_color": "",
+            "mobile_eyebrow_color": "",
+            "mobile_link_color": "",
+            "mobile_link_hover_color": ""
+          }
+        },
+        "slide_w89cHf": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_41.png",
+            "image_alt": "",
+            "eyebrow": "",
+            "heading": "Equip for every step",
+            "body": "<p>Present key details or benefits while keeping the audience engaged with scroll-driven transitions.</p>",
+            "link_label": "Shop now",
+            "link_url": "",
+            "content_bg_start": "",
+            "content_bg_end": "",
+            "content_bg_angle": 135,
+            "heading_color": "",
+            "body_color": "",
+            "eyebrow_color": "",
+            "link_color": "",
+            "link_hover_color": "",
+            "mobile_content_bg_start": "",
+            "mobile_content_bg_end": "",
+            "mobile_content_bg_angle": 135,
+            "mobile_heading_color": "",
+            "mobile_body_color": "",
+            "mobile_eyebrow_color": "",
+            "mobile_link_color": "",
+            "mobile_link_hover_color": ""
+          }
+        },
+        "slide_eHMWHU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/107b7b4b3876a046e0d12a083a28f383.jpg",
+            "image_alt": "",
+            "eyebrow": "",
+            "heading": "Headline text",
+            "body": "<p>Add supporting copy for this slide.</p>",
+            "link_label": "Learn more",
+            "link_url": "",
+            "content_bg_start": "",
+            "content_bg_end": "",
+            "content_bg_angle": 135,
+            "heading_color": "",
+            "body_color": "",
+            "eyebrow_color": "",
+            "link_color": "",
+            "link_hover_color": "",
+            "mobile_content_bg_start": "",
+            "mobile_content_bg_end": "",
+            "mobile_content_bg_angle": 135,
+            "mobile_heading_color": "",
+            "mobile_body_color": "",
+            "mobile_eyebrow_color": "",
+            "mobile_link_color": "",
+            "mobile_link_hover_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_dxc6Mb",
+        "slide_w89cHf",
+        "slide_eHMWHU"
+      ],
+      "disabled": true,
+      "name": "MT Scroll Gallery",
+      "settings": {
+        "cover_distance": 500
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_banner3_Pt4anq",
+    "mt_banner_switch_EGfrGU",
+    "mt_gift_banner_UphCbX",
+    "mt_hotspot_6ycy4Q",
+    "mt_hero_media_R8wxw6",
+    "mt_animation_slideshow_QytXkX",
+    "mt_animation_slideshow_3ARPNQ",
+    "mt_rich_text_4ELkrm",
+    "mt_banner_hgCKLg",
+    "sk_banner_nBkYCy",
+    "mt_scroll_gallery_hgh7kW"
+  ]
+}

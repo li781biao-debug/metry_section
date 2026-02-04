@@ -1,0 +1,333 @@
+{{ 'mt-collection-grid.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #mt-collection-grid-{{ section.id }} {
+    padding-top: {{ section.settings.desktop_padding_top | default: 0 }}px;
+    padding-bottom: {{ section.settings.desktop_padding_bottom | default: 0 }}px;
+    background-color: {{ section.settings.background_color | default: 'transparent' }};
+  }
+
+  {%- if section.settings.max_width != 'none' -%}
+    #mt-collection-grid-{{ section.id }} .mt-collection-grid__container {
+      max-width: {{ section.settings.max_width }}px;
+      margin: 0 auto;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.title != blank -%}
+    #mt-collection-grid-{{ section.id }} .mt-collection-grid__title {
+      text-align: {{ section.settings.title_alignment | default: 'center' }};
+    }
+  {%- endif -%}
+
+  @media screen and (max-width: 749px) {
+    #mt-collection-grid-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top | default: 0 }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom | default: 0 }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign grid_columns = section.settings.grid_columns | default: '4'
+-%}
+<section
+  id="mt-collection-grid-{{ section.id }}"
+  class="mt-collection-grid mt-collection-grid--columns-{{ grid_columns }}{% if section.settings.customer_css != blank %} {{ section.settings.customer_css }}{% endif %}"
+>
+  <div class="mt-collection-grid__container">
+    {%- if section.settings.title != blank -%}
+      <h2 class="mt-collection-grid__title mt-collection-grid__title--{{ section.settings.title_alignment | default: 'center' }}">
+        {{ section.settings.title }}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="mt-collection-grid__grid mt-collection-grid__grid--columns-{{ grid_columns }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'collection_item' -%}
+            {%- liquid
+              assign cols = block.settings.columns | default: 1
+              if grid_columns == '3' and cols > 3
+                assign cols = 3
+              endif
+              assign rows_value = block.settings.rows | default: '1'
+              assign rows = rows_value | plus: 0
+              assign collection_name = block.settings.collection_name | default: 'Collection'
+              assign collection_image = block.settings.collection_image
+              assign name_bg_color = block.settings.name_bg_color | default: 'rgba(0, 0, 0, 0.5)'
+              assign collection_url = block.settings.collection_url
+              assign name_position = block.settings.name_position | default: 'overlay'
+              assign sizes_value = '(min-width: 750px) calc((100vw - 10rem) / ' | append: grid_columns | append: '), 100vw'
+            -%}
+            
+            <div
+              class="mt-collection-grid__item mt-collection-grid__item--cols-{{ cols }} mt-collection-grid__item--name-{{ name_position }}"
+              style="grid-column: span {{ cols }}; grid-row: span {{ rows }};"
+              {{ block.shopify_attributes }}
+            >
+              <a href="{{ collection_url | default: '#' }}" class="mt-collection-grid__link">
+                <div class="mt-collection-grid__image-wrapper">
+                  {%- if collection_image != blank -%}
+                    {{
+                      collection_image
+                      | image_url: width: 1200
+                      | image_tag:
+                        loading: 'lazy',
+                        sizes: sizes_value,
+                        widths: '375, 550, 750, 1100, 1200',
+                        class: 'mt-collection-grid__image',
+                        alt: collection_name | escape
+                    }}
+                  {%- else -%}
+                    <div class="mt-collection-grid__placeholder">
+                      <span>请上传图片</span>
+                    </div>
+                  {%- endif -%}
+                  
+                  {%- if name_position == 'overlay' -%}
+                    <div class="mt-collection-grid__name mt-collection-grid__name--overlay" style="background-color: {{ name_bg_color }};">
+                      {{ collection_name }}
+                    </div>
+                  {%- endif -%}
+                </div>
+                {%- if name_position == 'below' -%}
+                  <div class="mt-collection-grid__name mt-collection-grid__name--below" style="background-color: {{ name_bg_color }};">
+                    {{ collection_name }}
+                  </div>
+                {%- endif -%}
+              </a>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="mt-collection-grid__empty">
+        <p>请添加产品系列区块</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "mt-collection-grid",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "产品系列"
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "标题对齐方式",
+      "default": "center",
+      "options": [
+        { "label": "居中", "value": "center" },
+        { "label": "左对齐", "value": "left" },
+        { "label": "右对齐", "value": "right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "grid_columns",
+      "label": "网格列数",
+      "default": "4",
+      "options": [
+        { "label": "4列", "value": "4" },
+        { "label": "3列", "value": "3" }
+      ],
+      "info": "选择网格布局的列数"
+    },
+    {
+      "type": "select",
+      "id": "max_width",
+      "label": "容器最大宽度",
+      "default": "none",
+      "options": [
+        { "label": "Full width", "value": "none" },
+        { "label": "1200px", "value": "1200" },
+        { "label": "1280px", "value": "1280" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "组件背景色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "PC端边距"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "PC端上边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "PC端下边距",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "移动端边距"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端上边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端下边距",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "customer_css",
+      "label": "自定义CSS类名"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_item",
+      "name": "产品系列",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "collection_name",
+          "label": "系列名称",
+          "default": "产品系列"
+        },
+        {
+          "type": "image_picker",
+          "id": "collection_image",
+          "label": "系列图片"
+        },
+        {
+          "type": "url",
+          "id": "collection_url",
+          "label": "系列链接"
+        },
+        {
+          "type": "header",
+          "content": "布局设置"
+        },
+        {
+          "type": "range",
+          "id": "columns",
+          "label": "占几列",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 1,
+          "info": "根据选择的网格列数（3列或4列），可选择占1-4列。注意：3列布局时最多占3列"
+        },
+        {
+          "type": "select",
+          "id": "rows",
+          "label": "占几行（1-2行）",
+          "default": "1",
+          "options": [
+            { "label": "1行", "value": "1" },
+            { "label": "2行", "value": "2" }
+          ],
+          "info": "网格为2行布局，可选择占1-2行"
+        },
+        {
+          "type": "header",
+          "content": "样式设置"
+        },
+        {
+          "type": "select",
+          "id": "name_position",
+          "label": "系列名称位置",
+          "default": "overlay",
+          "options": [
+            { "label": "附着在图片上", "value": "overlay" },
+            { "label": "在图片下面", "value": "below" }
+          ],
+          "info": "选择系列名称显示在图片上还是图片下方"
+        },
+        {
+          "type": "color",
+          "id": "name_bg_color",
+          "label": "系列名称背景色",
+          "default": "rgba(0, 0, 0, 0.5)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-collection-grid",
+      "category": "Nyan",
+      "blocks": [
+        {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "系列 1",
+            "columns": 1,
+            "rows": "1"
+          }
+        },
+        {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "系列 2",
+            "columns": 1,
+            "rows": "1"
+          }
+        },
+        {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "系列 3",
+            "columns": 1,
+            "rows": "1"
+          }
+        },
+        {
+          "type": "collection_item",
+          "settings": {
+            "collection_name": "系列 4",
+            "columns": 1,
+            "rows": "1"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

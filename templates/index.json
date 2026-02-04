@@ -1,0 +1,835 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mt_banner_switch_EGfrGU": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_HTKege": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/bebfff6932bcb3be87f5ceb397f5b2c6.webp",
+            "image_mobile": "shopify://shop_images/VacuumFlask-3.webp",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "Buy Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_XdnJwe": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/P5-__x3_1e0d0603-8554-4406-9f4a-52a9cd1fd69f_1.webp",
+            "image_mobile": "shopify://shop_images/VacuumFlask-2.webp",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "Buy Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_wWNfjb": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/bebfff6932bcb3be87f5ceb397f5b2c6.webp",
+            "image_mobile": "shopify://shop_images/ForestBlueStripeTee-3.webp",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "Buy Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_HTKege",
+        "slide_XdnJwe",
+        "slide_wWNfjb"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "center",
+        "font_color": "#ffffff",
+        "btn-bg": "#ff6900",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 6,
+        "autoplay_speed": 2000,
+        "dot_style_desktop": "hybrid",
+        "dot_style_mobile": "bar",
+        "dot_active_color": "#64cc44",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "dot-sides",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 40,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 80,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 12,
+        "text_border_radius-topright": 12,
+        "text_border_radius-bottomright": 12,
+        "text_border_radius-bottomleft": 12,
+        "custom_css": ""
+      }
+    },
+    "mt_banner_switch_me6nwc": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_CiwVkg": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/bebfff6932bcb3be87f5ceb397f5b2c6.webp",
+            "image_mobile": "shopify://shop_images/1_6320a44d-c2f5-4182-98ec-ad35be712d85.png",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_BfKKQ3": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/P5-__x3_1e0d0603-8554-4406-9f4a-52a9cd1fd69f_1.webp",
+            "image_mobile": "shopify://shop_images/UPS-_5.png",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_KYPqAM": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/bebfff6932bcb3be87f5ceb397f5b2c6.webp",
+            "image_mobile": "shopify://shop_images/1_6320a44d-c2f5-4182-98ec-ad35be712d85.png",
+            "title": "<p>UBHOME MIOSmart Robotic Lawn Mower</p>",
+            "subtitle": "Smart Mow, Live More",
+            "button_text": "",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_CiwVkg",
+        "slide_BfKKQ3",
+        "slide_KYPqAM"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "1280px",
+        "text_position": "top",
+        "text_align": "center",
+        "font_color": "#ffffff",
+        "btn-bg": "#ff6900",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 6,
+        "autoplay_speed": 2000,
+        "dot_style_desktop": "dot",
+        "dot_style_mobile": "bar",
+        "dot_active_color": "#64cc44",
+        "nav_position_desktop": "below-image",
+        "nav_position_mobile": "dot-sides",
+        "margin_top_desktop": 40,
+        "margin_bottom_desktop": 100,
+        "padding_left_desktop": 40,
+        "padding_right_desktop": 40,
+        "margin_top_mobile": 20,
+        "margin_bottom_mobile": 80,
+        "padding_left_mobile": 16,
+        "padding_right_mobile": 16,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 32,
+        "image_border_radius-bottomleft": 32,
+        "text_border_radius-topleft": 32,
+        "text_border_radius-topright": 32,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": ""
+      }
+    },
+    "mt_icon_text_jj4zCt": {
+      "type": "mt-icon-text",
+      "blocks": {
+        "icon_text_item_MgN8Pz": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/WIFI.svg",
+            "text": "<p>Free Shipping On Orders Over €79</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_8NXxty": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/AC_89e0dc9f-fd45-455b-b2e8-e6e3bd2f57aa.svg",
+            "text": "<p>Expert Customer Service Support</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_Wpraea": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/c34b8c02bc790c4d89bc0a2978df4050.svg",
+            "text": "<p>1-Year Warranty</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_V3xGHt": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/01ab65232b06aa2e632e58c019af3d77.svg",
+            "text": "<p>30-Day Returns</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        }
+      },
+      "block_order": [
+        "icon_text_item_MgN8Pz",
+        "icon_text_item_8NXxty",
+        "icon_text_item_Wpraea",
+        "icon_text_item_V3xGHt"
+      ],
+      "name": "mt-icon-text",
+      "settings": {
+        "bg_color": "#242833",
+        "text_color": "#ffffff",
+        "desktop_columns": 4,
+        "mobile_columns": "2",
+        "padding_top_desktop": 30,
+        "padding_bottom_desktop": 30,
+        "padding_left_desktop": 50,
+        "padding_right_desktop": 50,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15
+      }
+    },
+    "mt_compare_KeaFBY": {
+      "type": "mt-compare",
+      "blocks": {
+        "comparison_feature_6b6F3k": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode"
+          }
+        },
+        "comparison_feature_RkdQrF": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "anti theft",
+            "metafield_key": "anti_theft"
+          }
+        },
+        "comparison_feature_TWC4Da": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "",
+            "metafield_key": ""
+          }
+        },
+        "comparison_feature_pdhQeq": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode1"
+          }
+        },
+        "comparison_feature_MVyCkc": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode2"
+          }
+        },
+        "comparison_feature_fNiP7F": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode3"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_feature_6b6F3k",
+        "comparison_feature_RkdQrF",
+        "comparison_feature_TWC4Da",
+        "comparison_feature_pdhQeq",
+        "comparison_feature_MVyCkc",
+        "comparison_feature_fNiP7F"
+      ],
+      "name": "mt-compare",
+      "settings": {
+        "product1": "帐篷",
+        "product2": "deuter-aircontact-ultra-50-5-trekking-pack",
+        "vs_text": "",
+        "vs_alignment": "center",
+        "icon_alignment": "type2",
+        "correct_text": "真",
+        "error_text": "假",
+        "pic_alignment": "right",
+        "bg_color": "#f3f3f3",
+        "border_color": "#e2e3e3",
+        "table_radius_pc": 24,
+        "table_radius_m": 24,
+        "picture_radius_pc": 99,
+        "picture_radius_m": 99,
+        "spacing_pc": 17.5,
+        "spacing_m": 16.5,
+        "correct_color": "#64cc44",
+        "error_color": "#000000",
+        "padding_top": 100,
+        "padding_bottom": 99,
+        "mb-padding_top": 70,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_font_and_text_3rXrry": {
+      "type": "mt-font-and-text",
+      "blocks": {
+        "text_CqazB6": {
+          "type": "text",
+          "settings": {
+            "title": "Smart Obstacle Avoidance",
+            "des": "<p>9 high-precision sensors detect and turn back from toys, pets, sprinklers, and more. Returns to missed spots automatically.</p>",
+            "image": "shopify://shop_images/P6-worksite_x3_e4194fce-9016-4c94-a27e-1e8d5c319463.webp",
+            "left_right": "right",
+            "url": "shopify://pages/data-sharing-opt-out",
+            "button_text": "learn more"
+          }
+        },
+        "text_rqDXHL": {
+          "type": "text",
+          "settings": {
+            "title": "Smart Obstacle Avoidance",
+            "des": "<p>9 high-precision sensors detect and turn back from toys, pets, sprinklers, and more. Returns to missed spots automatically.</p>",
+            "image": "shopify://shop_images/P6-RV_x3_62f316f6-c358-49cf-8cf8-6e0659738138.webp",
+            "left_right": "left",
+            "url": "shopify://blogs/test1",
+            "button_text": "learn more"
+          }
+        }
+      },
+      "block_order": [
+        "text_CqazB6",
+        "text_rqDXHL"
+      ],
+      "name": "mt-font-and-pic",
+      "settings": {
+        "pic_radio": "4/3",
+        "pc_title_alignment": "right",
+        "pc_alignment_box": "center",
+        "img_text": 40,
+        "block_block": 40,
+        "mb_title_alignment": "center",
+        "block_block_m": 40,
+        "text_text_pc": "30",
+        "text_text_m": "30",
+        "botton_text_pc": "40",
+        "botton_text_m": "20",
+        "btn_width_pc": 200,
+        "btn_width_m": 100,
+        "btn_height_pc": 40,
+        "btn_height_m": 40,
+        "btn_font_color": "#ffffff",
+        "btn_border": "",
+        "btn_hover_border_color": "#64cc44",
+        "btn_hover_font_color": "#64cc44",
+        "btn_hover_bg_color": "#ffffff",
+        "btn_radius": 10,
+        "btn_bg": "linear-gradient(91.69deg, rgba(1, 255, 95, 1) 0.15%, rgba(4, 205, 247, 1) 99.85%)",
+        "btn_alignment_pc": "right",
+        "btn_alignment_m": "right",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_atc_7qhPbY": {
+      "type": "mt-atc",
+      "name": "mt-atc",
+      "settings": {
+        "disappear_class": "mt-icon-text-section",
+        "isShow": "true",
+        "main_form_selector": ".product-form",
+        "submit_button_selector": ".product-form",
+        "quantity_input_selector": ".product-form",
+        "image_selector": ".image-magnify-lightbox",
+        "radius_pc": 0,
+        "radius_m": 0,
+        "button_bg_color": "linear-gradient(91.69deg, rgba(1, 255, 95, 1) 0.15%, rgba(4, 205, 247, 1) 99.85%)",
+        "font_color": "#64cc44"
+      }
+    },
+    "mt_video_list_2_qeLMAi": {
+      "type": "mt-video-list-2",
+      "blocks": {
+        "video_card_nRr9cf": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "poster_image": "shopify://shop_images/1200X628-3-jpg_1_1_1.webp"
+          }
+        },
+        "video_card_EgYJnE": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "poster_image": "shopify://shop_images/1200X628-3-jpg_1_1_1.webp"
+          }
+        },
+        "video_card_DNJ4ee": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "poster_image": "shopify://shop_images/1200X628-3-jpg_1_1_1.webp"
+          }
+        },
+        "video_card_VyyH8A": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "poster_image": "shopify://shop_images/1200X628-3-jpg_1_1_1.webp"
+          }
+        },
+        "video_card_kKeNff": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "poster_image": "shopify://shop_images/1200X628-3-jpg_1_1_1.webp"
+          }
+        },
+        "video_card_fTk7GY": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "poster_image": "shopify://shop_images/1200X628-3-jpg_1_1_1.webp"
+          }
+        },
+        "video_card_nqRC96": {
+          "type": "video_card",
+          "settings": {
+            "video": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4",
+            "poster_image": "shopify://shop_images/1200X628-3-jpg_1_1_1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "video_card_nRr9cf",
+        "video_card_EgYJnE",
+        "video_card_DNJ4ee",
+        "video_card_VyyH8A",
+        "video_card_kKeNff",
+        "video_card_fTk7GY",
+        "video_card_nqRC96"
+      ],
+      "name": "mt-video-list-2",
+      "settings": {
+        "title-1": "See What Experts Say",
+        "title-position-pc": "center",
+        "bgcolor": "#ffffff",
+        "title-gap-pc": 50,
+        "title-gap-mb": 38,
+        "nav_position_desktop": "image-sides",
+        "card-border-radius-pc": 20,
+        "card-border-radius-mb": 15,
+        "card-gap-pc": 20,
+        "card-gap-mb": 10,
+        "padding-top-pc": 112,
+        "padding-bottom-pc": 112,
+        "padding-top-mb": 40,
+        "padding-bottom-mb": 40,
+        "customer-css": ""
+      }
+    },
+    "mt_logo_list_zRFpqL": {
+      "type": "mt-logo-list",
+      "blocks": {
+        "image_group_d4fbGt": {
+          "type": "image_group",
+          "settings": {
+            "direction": "right",
+            "speed": 60,
+            "image_1": "shopify://shop_images/Frame_41775_2.png",
+            "image_2": "shopify://shop_images/Frame_41773_2.png",
+            "image_3": "shopify://shop_images/Frame_41772_2.png",
+            "image_4": "shopify://shop_images/Frame_41774_2.png",
+            "image_5": "shopify://shop_images/Frame_41771_2.png"
+          }
+        },
+        "image_group_7brmez": {
+          "type": "image_group",
+          "settings": {
+            "direction": "left",
+            "speed": 60,
+            "image_1": "shopify://shop_images/Frame_41775_2.png",
+            "image_2": "shopify://shop_images/Frame_41773_2.png",
+            "image_3": "shopify://shop_images/Frame_41772_2.png",
+            "image_4": "shopify://shop_images/Frame_41774_2.png",
+            "image_5": "shopify://shop_images/Frame_41771_2.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_group_d4fbGt",
+        "image_group_7brmez"
+      ],
+      "name": "mt-logo-list",
+      "settings": {
+        "max_width": "1200",
+        "title": "Our Partners",
+        "title_alignment": "center",
+        "background_color": "#e2e3e3",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 50,
+        "customer_css": ""
+      }
+    },
+    "mt_blog_list_9A7mK8": {
+      "type": "mt-blog-list",
+      "name": "mt-blog-grid",
+      "settings": {
+        "title": "Latest News",
+        "layout_mode": "top",
+        "show_author_date": true,
+        "show_description": true,
+        "blog": "test1",
+        "items_per_row": "3",
+        "mobile_items_per_row": "1",
+        "article_limit": 8,
+        "background_color": "#f3f3f3",
+        "button_bg_color": "#b3b3b3",
+        "button_hover_color": "#000000",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 60,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "customer_css": ""
+      }
+    },
+    "faq_como_hD4E8a": {
+      "type": "mt-faq-como",
+      "blocks": {
+        "six_text_RjfJ3d": {
+          "type": "six-text",
+          "settings": {
+            "text-1": "What is the recommended treatment plan?",
+            "viceText-1": "<p>1、Close up time! Be sure your pet's photo is taken in a well lit area. Ideally without a filter and in natural lighting.</p><p>2、Close up and head on, showing as much of the ears, head, neck, and chest as possible. This will allow us to get a good crop of your pets face.</p>"
+          }
+        },
+        "six_text_MWA94n": {
+          "type": "six-text",
+          "settings": {
+            "text-1": "What is the recommended treatment plan?",
+            "viceText-1": ""
+          }
+        },
+        "six_text_VLGyVY": {
+          "type": "six-text",
+          "settings": {
+            "text-1": "What is the recommended treatment plan?",
+            "viceText-1": ""
+          }
+        },
+        "six_text_gdUQ3M": {
+          "type": "six-text",
+          "settings": {
+            "text-1": "What is the recommended treatment plan?",
+            "viceText-1": "<p>Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors.</p>"
+          }
+        },
+        "six_text_EXPEka": {
+          "type": "six-text",
+          "settings": {
+            "text-1": "What is the recommended treatment plan?",
+            "viceText-1": "<p>Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors.</p>"
+          }
+        },
+        "six_text_39mfE6": {
+          "type": "six-text",
+          "settings": {
+            "text-1": "What is the recommended treatment plan?",
+            "viceText-1": "<p>Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "six_text_RjfJ3d",
+        "six_text_MWA94n",
+        "six_text_VLGyVY",
+        "six_text_gdUQ3M",
+        "six_text_EXPEka",
+        "six_text_39mfE6"
+      ],
+      "name": "mt-faq-como",
+      "settings": {
+        "title": "FAQ",
+        "como-customer-css": "",
+        "bgcolor": "#f3f3f3",
+        "load_more_text": "LOAD MORE",
+        "como-padding-top-pc": 88,
+        "como-padding-bottom-pc": 88,
+        "como-padding-top-mb": 88,
+        "como-padding-bottom-mb": 88,
+        "como-padding-left-mb": 15,
+        "como-padding-right-mb": 15
+      }
+    },
+    "cl_countdown_hero_VeRBJ4": {
+      "type": "cl-countdown-hero",
+      "blocks": {
+        "subtitle_MyDkyy": {
+          "type": "subtitle",
+          "settings": {
+            "text": "Biggest deals with the limited stock!",
+            "fz_pc": 18,
+            "fz_m": 16
+          }
+        },
+        "title_EXY3dy": {
+          "type": "title",
+          "settings": {
+            "text": "<p>EXTRA 35% OFF</p>",
+            "fz_pc": 56,
+            "fz_m": 36,
+            "fw": "800"
+          }
+        },
+        "desc_d6b7Rx": {
+          "type": "desc",
+          "settings": {
+            "text": "Discount codes applied automatically",
+            "fz_pc": 18,
+            "fz_m": 16
+          }
+        },
+        "countdown_EGE6Ue": {
+          "type": "countdown",
+          "settings": {
+            "title": "",
+            "mode": "fixed",
+            "size": "large",
+            "show_labels": true,
+            "period_hours": 2,
+            "end_datetime": "2025/12/31 22:00"
+          }
+        },
+        "button_LVp8Nc": {
+          "type": "button",
+          "settings": {
+            "label": "Learn more",
+            "link": "",
+            "newtab": false
+          }
+        }
+      },
+      "block_order": [
+        "subtitle_MyDkyy",
+        "title_EXY3dy",
+        "desc_d6b7Rx",
+        "countdown_EGE6Ue",
+        "button_LVp8Nc"
+      ],
+      "name": "mt-countdown-banner",
+      "settings": {
+        "container_mode": "full",
+        "bg_color": "#113b1e",
+        "text_color": "#ffffff",
+        "important_color": "#900001",
+        "muted_color": "#c7d1c9",
+        "content_max": 920,
+        "content_align": "center",
+        "items_align": "center",
+        "pad_top": 80,
+        "pad_bottom": 80,
+        "pad_top_m": 40,
+        "pad_bottom_m": 40,
+        "btn_bg": "#ffffff",
+        "btn_text": "#122a1b"
+      }
+    },
+    "mt_image_product_anchor_Qf8fFn": {
+      "type": "mt-image-product-anchor",
+      "blocks": {
+        "anchor_UyiNgY": {
+          "type": "anchor",
+          "settings": {
+            "position_x": 18,
+            "position_y": 64,
+            "product": "aquaglide-chinook-120-inflatable-kayak"
+          }
+        },
+        "anchor_ikwADM": {
+          "type": "anchor",
+          "settings": {
+            "position_x": 67,
+            "position_y": 89,
+            "product": "climbing-knife"
+          }
+        },
+        "anchor_TnQLQi": {
+          "type": "anchor",
+          "settings": {
+            "position_x": 77,
+            "position_y": 28,
+            "product": "deuter-aircontact-ultra-50-5-trekking-pack"
+          }
+        },
+        "product_K6Y6EA": {
+          "type": "product",
+          "settings": {
+            "product": "aquaglide-chinook-120-inflatable-kayak"
+          }
+        },
+        "product_jBbEFn": {
+          "type": "product",
+          "settings": {
+            "product": "climbing-knife"
+          }
+        },
+        "product_8nwAch": {
+          "type": "product",
+          "settings": {
+            "product": "deuter-aircontact-ultra-50-5-trekking-pack"
+          }
+        }
+      },
+      "block_order": [
+        "anchor_UyiNgY",
+        "anchor_ikwADM",
+        "anchor_TnQLQi",
+        "product_K6Y6EA",
+        "product_jBbEFn",
+        "product_8nwAch"
+      ],
+      "name": "mt-image-product-anchor",
+      "settings": {
+        "padding_top": 94,
+        "padding_bottom": 36,
+        "mb_padding_top": 42,
+        "mb_padding_bottom": 36,
+        "image": "shopify://shop_images/MISELA_08_1327_769b7d9a-af90-45b5-bdf3-6110ac56c865.webp",
+        "title": "Product Showcase",
+        "subTitle": "Product Showcase"
+      }
+    },
+    "mt_video_list_D3i6XB": {
+      "type": "mt-video-list",
+      "blocks": {
+        "video_card_LYmCrA": {
+          "type": "video_card",
+          "settings": {
+            "video_type": "youtube",
+            "youtube_url": "https://www.youtube.com/watch?v=lund-ohY79I"
+          }
+        },
+        "video_card_WnBBgn": {
+          "type": "video_card",
+          "settings": {
+            "video_type": "youtube",
+            "youtube_url": "https://www.youtube.com/watch?v=lund-ohY79I"
+          }
+        },
+        "video_card_enEYfM": {
+          "type": "video_card",
+          "settings": {
+            "video_type": "youtube",
+            "youtube_url": "https://www.youtube.com/watch?v=lund-ohY79I"
+          }
+        },
+        "video_card_L7pRHD": {
+          "type": "video_card",
+          "settings": {
+            "video_type": "youtube",
+            "youtube_url": "https://www.youtube.com/watch?v=lund-ohY79I"
+          }
+        }
+      },
+      "block_order": [
+        "video_card_LYmCrA",
+        "video_card_WnBBgn",
+        "video_card_enEYfM",
+        "video_card_L7pRHD"
+      ],
+      "name": "mt-video-list",
+      "settings": {
+        "title-1": "",
+        "title-position-pc": "flex-end",
+        "bgcolor": "#ffffff",
+        "title-gap-pc": 50,
+        "title-gap-mb": 35,
+        "nav_position_desktop": "image-sides",
+        "card-border-radius-pc": 20,
+        "card-border-radius-mb": 15,
+        "card-gap-pc": 20,
+        "card-gap-mb": 10,
+        "padding-top-pc": 20,
+        "padding-bottom-pc": 20,
+        "padding-top-mb": 20,
+        "padding-bottom-mb": 20,
+        "customer-css": ""
+      }
+    }
+  },
+  "order": [
+    "mt_banner_switch_EGfrGU",
+    "mt_banner_switch_me6nwc",
+    "mt_icon_text_jj4zCt",
+    "mt_compare_KeaFBY",
+    "mt_font_and_text_3rXrry",
+    "mt_atc_7qhPbY",
+    "mt_video_list_2_qeLMAi",
+    "mt_logo_list_zRFpqL",
+    "mt_blog_list_9A7mK8",
+    "faq_como_hD4E8a",
+    "cl_countdown_hero_VeRBJ4",
+    "mt_image_product_anchor_Qf8fFn",
+    "mt_video_list_D3i6XB"
+  ]
+}

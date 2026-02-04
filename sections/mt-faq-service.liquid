@@ -1,0 +1,442 @@
+
+
+<section id="faq-service-{{ section.id }}" class="faq-service-section">
+  <style>
+    /* --- Layout & variables --- */
+    #faq-service-{{ section.id }} {
+      --maxw: 1280px;
+      --gutter: 36px;
+      --accent: #0b84ff;
+      font-family: system-ui, -apple-system, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #222;
+      padding: 50px 40px;
+      box-sizing: border-box;
+      background: {{ section.settings.bg_color }};
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .faq-service-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gutter);
+      align-items: start;
+    }
+
+    /* --- Left column (eyebrow + title + button + optional image) --- */
+    .faq-left {
+    display: flex;
+    flex-direction: column;
+    }
+
+    .faq-eyebrow {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 18px;
+    font-family: Poppins;
+    font-weight: 400;
+    line-height: 21px;
+    }
+
+    .faq-title {
+    font-size: 36px;
+    line-height: 34px;
+    font-family: Poppins;
+    color: #1D1D1D;
+    font-weight: 600;
+    margin: 0 0 60px 0;
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    letter-spacing: 0;
+    }
+
+    /* 裁切式下划线（蓝色条）对齐图片中效果 */
+    .faq-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      height: 6px;
+      width: 64%;
+      background: var(--accent);
+      border-radius: 2px;
+      z-index: -1;
+      opacity: 0.98;
+    }
+
+    .faq-subtext {
+      margin-bottom: 18px;
+      color: #666;
+      font-size: 15px;
+    }
+
+    .faq-cta {
+    display: inline-block;
+    padding: 8px 30px;
+    border-radius: 8px;
+    border: 1px solid #fd6900;
+    background: #fd6900;
+    max-width: 134px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 23px;
+    font-family: Poppins;
+    letter-spacing: 0;
+    transition:all 0.3s ease;
+    }
+    .faq-cta:hover {
+    background:transparent;
+    color:#fd6900;
+    }
+
+    /* --- Right column (accordion) --- */
+   .accordion {
+    border:0;
+    }
+    .accordion >:first-child .acc-trigger {
+    padding:0;
+    }
+    .faq-right {
+      padding: 0;
+    }
+    .acc-item {
+      border-bottom: 1px solid #C4C4C499;
+    }
+
+    .acc-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0 0;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    width: 100%;
+    text-align: left;
+    font-size: 20px;
+    font-family: Poppins;
+    line-height: 30px;
+    letter-spacing: 0;
+    color: #1D1D1D;
+    font-weight: 600;
+    }
+
+    .acc-trigger .acc-title {
+      flex: 1;
+      margin-right: 12px;
+    }
+
+    .acc-icon {
+      flex: 0 0 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      border-radius: 50%;
+      color: #777;
+    }
+
+    .acc-content {
+    padding: 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 21px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 320ms cubic-bezier(.2,.8,.2,1), padding 220ms;
+      padding: 35px 0 0;
+      font-family: Poppins;
+    }
+    .acc-content p{
+    margin:0;
+    }
+
+    .acc-item.open .acc-content {
+      max-height: 600px; /* 足够大以容纳内容 */
+      padding: 20px 0 35px;
+    }
+
+    /* 展开时 + -> - 的视觉转换 */
+    .acc-item.open .acc-icon::before {
+      content: "—";
+      font-size: 14px;
+      display: inline-block;
+    }
+
+    .acc-icon::before {
+      content: "+";
+      font-size: 20px;
+      display: inline-block;
+      font-weight:400;
+    }
+
+    /* 描边线样式（图中细线） */
+    .acc-separator {
+      height: 1px;
+      background: transparent;
+    }
+
+    /* --- Responsive (mobile 按效果图堆叠) --- */
+    @media (max-width: 767px) {
+    #faq-service-{{ section.id }} { 
+    padding:60px 15px;
+    }
+    .faq-eyebrow {
+    margin-bottom: 10px;
+   }
+      .faq-service-inner {
+        grid-template-columns: 1fr;
+        gap:50px;
+        padding:0;
+      }
+      .faq-left {
+        order: 1;
+      }
+      .faq-title {
+        font-size: 20px;
+        line-height:30px;
+        margin-bottom:26px;
+      }
+      .acc-trigger {
+        font-size: 14px;
+        line-height: 23px;
+    }
+    .acc-content {
+       padding: 20px 0 0;
+    }
+    .acc-item.open .acc-content {
+    padding: 20px 0 20px;
+    font-size:12px;    
+    font-family:Poppins;
+    letter-spacing: 0;
+    }
+      .faq-title::after {
+        width: 36%;
+        bottom: -6px;
+        height: 4px;
+      }
+      .faq-right {
+        order: 2;
+      }
+      /* 模仿效果图中：第一个 acc 项默认是 open（在编辑器中可设置） */
+      .accordion .acc-item + .acc-item .acc-trigger {
+        padding-top: 20px;
+      }
+    }
+
+    /* small polish */
+    .faq-left .preview-image {
+      margin-top: 18px;
+      max-width: 100%;
+      border-radius: 6px;
+      display: none; /* 默认隐藏，编辑时可以打开 */
+    }
+  </style>
+
+  <div class="faq-service-inner">
+    <!-- LEFT -->
+    <div class="faq-left">
+      {% if section.settings.eyebrow != blank %}
+        <div class="faq-eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+
+      <h2 class="faq-title">{{ section.settings.heading }}</h2>
+
+      {% if section.settings.subtext != blank %}
+        <div class="faq-subtext">{{ section.settings.subtext }}</div>
+      {% endif %}
+
+      <a class="faq-cta" href="{{ section.settings.button_url }}" {% if section.settings.button_target_blank %}target="_blank"{% endif %}>
+        {{ section.settings.button_label }}
+      </a>
+
+      {% if section.settings.preview_image != blank %}
+        <img class="preview-image" src="{{ section.settings.preview_image | img_url: '800x' }}" alt="preview image" />
+      {% endif %}
+    </div>
+
+    <!-- RIGHT (Accordion) -->
+    <div class="faq-right">
+      <div class="accordion" role="list">
+        {% for block in section.blocks %}
+          <div class="acc-item {% if forloop.first and section.settings.first_open %}open{% endif %}" data-acc-index="{{ forloop.index0 }}">
+            <button class="acc-trigger" aria-expanded="{% if forloop.first and section.settings.first_open %}true{% else %}false{% endif %}" aria-controls="acc-content-{{ forloop.index0 }}" id="acc-trigger-{{ forloop.index0 }}">
+              <div class="acc-title">{{ block.settings.question }}</div>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+
+            <div id="acc-content-{{ forloop.index0 }}" class="acc-content" role="region" aria-labelledby="acc-trigger-{{ forloop.index0 }}">
+              {{ block.settings.answer }}
+            </div>
+          </div>
+        {% else %}
+          <!-- 默认示例项（编辑器没有 block 时） -->
+          <div class="acc-item open" data-acc-index="0">
+            <button class="acc-trigger" aria-expanded="true" aria-controls="acc-content-0" id="acc-trigger-0">
+              <div class="acc-title">What is virtual staging?</div>
+              <div class="acc-icon" aria-hidden="true"></div>
+            </button>
+            <div id="acc-content-0" class="acc-content" role="region" aria-labelledby="acc-trigger-0">
+              The cost of services offered by the best digital staging companies ranges from $20 to $100 per photo. When it comes to luxury virtual staging, the cost of every image can be $150–$200.
+            </div>
+          </div>
+          <div class="acc-item" data-acc-index="1">
+            <button class="acc-trigger" aria-expanded="false" aria-controls="acc-content-1" id="acc-trigger-1">
+              <div class="acc-title">How much does virtual staging cost?</div>
+              <div class="acc-icon" aria-hidden="true"></div>
+            </button>
+            <div id="acc-content-1" class="acc-content" role="region" aria-labelledby="acc-trigger-1">
+              Typical pricing ranges and short answer here.
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const root = document.getElementById('faq-service-{{ section.id }}');
+      if (!root) return;
+
+      // Delegate clicks inside the accordion
+      root.addEventListener('click', function(e) {
+        const btn = e.target.closest('.acc-trigger');
+        if (!btn) return;
+        const item = btn.closest('.acc-item');
+        const isOpen = item.classList.contains('open');
+
+        // 单展开：先关闭所有
+        const items = root.querySelectorAll('.acc-item');
+        items.forEach(i => {
+          i.classList.remove('open');
+          const trigger = i.querySelector('.acc-trigger');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+
+          // smooth scroll into view on mobile when opened
+          if (window.innerWidth < 768) {
+            setTimeout(() => {
+              item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 160);
+          }
+        }
+      }, false);
+
+      // Keyboard support: Enter / Space toggle
+      root.addEventListener('keydown', function(e) {
+        const key = e.key;
+        if (key !== 'Enter' && key !== ' ') return;
+        const active = document.activeElement;
+        if (!active || !active.classList.contains('acc-trigger')) return;
+        e.preventDefault();
+        active.click();
+      }, false);
+    })();
+  </script>
+
+  {% schema %}
+  {
+    "name": "FAQ & Service",
+    "settings": [
+      {
+        "type": "text",
+        "id": "eyebrow",
+        "label": "Eyebrow（小字）",
+        "default": "Need a Help?"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "主标题",
+        "default": "FAQ and Service Information What\nwhat"
+      },
+      {
+        "type": "textarea",
+        "id": "subtext",
+        "label": "副标题/描述",
+      },
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "按钮链接",
+      },
+      {
+        "type": "text",
+        "id": "button_label",
+        "label": "按钮文字",
+        "default": "View More"
+      },
+      {
+        "type": "checkbox",
+        "id": "button_target_blank",
+        "label": "按钮在新标签打开",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "first_open",
+        "label": "初始时自动展开第一个问答（移动端效果图中常见）",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Section 背景颜色",
+        "default": "#ffffff"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "faq_item",
+        "name": "FAQ 项",
+        "settings": [
+          {
+            "type": "text",
+            "id": "question",
+            "label": "问题",
+            "default": "What is virtual staging?"
+          },
+          {
+            "type": "richtext",
+            "id": "answer",
+            "label": "回答",
+            "default": "<p>The cost of services offered by the best digital staging companies ranges from $20 to $100 per photo. When it comes to luxury virtual staging, the cost of every image can be $150–$200.</p>"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 12,
+    "presets": [
+      {
+        "name": "mt-FAQ-service",
+        "blocks": [
+          {
+            "type": "faq_item",
+            "settings": {
+              "question": "What is virtual staging?",
+              "answer": "<p>The cost of services offered by the best digital staging companies ranges from $20 to $100 per photo.</p>"
+            }
+          },
+          {
+            "type": "faq_item",
+            "settings": {
+              "question": "How much does virtual staging cost?",
+              "answer": "<p>Typical pricing ranges and short answer here.</p>"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+</section>

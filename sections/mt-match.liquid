@@ -1,0 +1,203 @@
+{{ 'mt-match.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .mt-match-section { margin-top: var(--mt-match-desktop-mt, 40px); margin-bottom: var(--mt-match-desktop-mb, 40px); }
+  @media (max-width: 749px) {
+    .mt-match-section { margin-top: var(--mt-match-mobile-mt, 20px); margin-bottom: var(--mt-match-mobile-mb, 20px); }
+  }
+</style>
+
+<div class="mt-match-section" style="--mt-match-desktop-mt: {{ section.settings.desktop_margin_top }}px; --mt-match-desktop-mb: {{ section.settings.desktop_margin_bottom }}px; --mt-match-mobile-mt: {{ section.settings.mobile_margin_top }}px; --mt-match-mobile-mb: {{ section.settings.mobile_margin_bottom }}px;">
+  <div class="page-width">
+    <h2 class="mt-match-title">{{ section.settings.title }}</h2>
+    
+    <div class="mt-match-grid">
+      {% for block in section.blocks %}
+        <div class="mt-match-item" data-block-id="{{ block.id }}">
+          <div class="mt-match-image-wrapper">
+            {% if block.settings.image %}
+              <img 
+                src="{{ block.settings.image | image_url: width: 600 }}"
+                alt="{{ block.settings.image.alt | escape }}"
+                loading="lazy"
+                class="mt-match-image"
+              >
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+            
+            <button class="mt-match-cart-btn" aria-label="Shop this look">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 2L7.17 4H4C2.9 4 2 4.9 2 6V19C2 20.1 2.9 21 4 21H20C21.1 21 22 20.1 22 19V6C22 4.9 21.1 4 20 4H16.83L15 2H9ZM12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7Z" fill="currentColor"/>
+                <path d="M3 6H21V8H3V6Z" fill="currentColor"/>
+                <path d="M9 11H11V9H13V11H15V13H13V15H11V13H9V11Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          
+          <p class="mt-match-description">{{ block.settings.description }}</p>
+          
+          <!-- Desktop Popup -->
+          <div class="mt-match-popup desktop-popup">
+            <div class="mt-match-popup-header">
+              <h3>Shop this look</h3>
+              <button class="mt-match-close-btn" aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="mt-match-products">
+              {% if block.settings.product_1 != blank %}
+                {% assign product_1 = all_products[block.settings.product_1] %}
+                <div class="mt-match-product-item">
+                  <img src="{{ product_1.featured_image | image_url: width: 80 }}" alt="{{ product_1.title }}">
+                  <div class="mt-match-product-info">
+                    <h4>{{ product_1.title }}</h4>
+                    <p class="mt-match-price">{{ product_1.price | money }}</p>
+                  </div>
+                  <button class="mt-match-arrow-btn" onclick="window.location.href='{{ product_1.url }}'">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M7 3L14 10L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+              {% endif %}
+              
+              {% if block.settings.product_2 != blank %}
+                {% assign product_2 = all_products[block.settings.product_2] %}
+                <div class="mt-match-product-item">
+                  <img src="{{ product_2.featured_image | image_url: width: 80 }}" alt="{{ product_2.title }}">
+                  <div class="mt-match-product-info">
+                    <h4>{{ product_2.title }}</h4>
+                    <p class="mt-match-price">{{ product_2.price | money }}</p>
+                  </div>
+                  <button class="mt-match-arrow-btn" onclick="window.location.href='{{ product_2.url }}'">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M7 3L14 10L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Bottom Sheet -->
+<div class="mt-match-mobile-sheet">
+  <div class="mt-match-sheet-overlay"></div>
+  <div class="mt-match-sheet-content">
+    <div class="mt-match-popup-header">
+      <h3>Shop this look</h3>
+      <button class="mt-match-close-btn" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mt-match-products" id="mobile-products-container">
+      <!-- Products will be inserted here via JavaScript -->
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-match.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Mix & Match",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Check out mix & match"
+    },
+    {
+      "type": "range",
+      "id": "desktop_margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "PC - 上边距 (px)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "desktop_margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "PC - 下边距 (px)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "移动端 - 上边距 (px)",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "移动端 - 下边距 (px)",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Look Image"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Beautifully Functional. Purposefully Designed."
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-match",
+      "blocks": [
+        {
+          "type": "look"
+        },
+        {
+          "type": "look"
+        },
+        {
+          "type": "look"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

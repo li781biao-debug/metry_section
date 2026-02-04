@@ -1,0 +1,349 @@
+{{ 'mt-click-image-text.css' | asset_url | stylesheet_tag }}
+
+{%- assign desktop_order = section.settings.desktop_columns_order | default: 'options-left' -%}
+{%- assign mobile_order = section.settings.mobile_stack_order | default: 'options-top' -%}
+{%- assign mobile_text_display = section.settings.mobile_text_display | default: 'overlay' -%}
+
+<div
+  class="mt-click-image-text-section desktop-{{ desktop_order }} mobile-{{ mobile_order }}"
+  data-section-id="{{ section.id }}"
+  data-mobile-text-display="{{ mobile_text_display }}"
+  style="--mt-overlay-text-color: {{ section.settings.overlay_text_color | default: '#ffffff' }}; --mt-image-radius: {{ section.settings.image_border_radius | default: 8 }}px; --mt-overlay-top-desktop: {{ section.settings.overlay_top_desktop | default: 50 }}%; --mt-overlay-left-desktop: {{ section.settings.overlay_left_desktop | default: 50 }}%; --mt-overlay-top-mobile: {{ section.settings.overlay_top_mobile | default: 50 }}%; --mt-overlay-left-mobile: {{ section.settings.overlay_left_mobile | default: 50 }}%;"
+>
+  <div class="container">
+    <div class="mt-click-image-text-wrapper">
+      <div class="content-wrapper">
+        <!-- 左侧选项列表 -->
+        <div class="options-list">
+          {%- if section.settings.heading != blank -%}
+            <div class="section-heading">
+              <h2 class="main-title">{{ section.settings.heading }}</h2>
+              {%- if section.settings.subheading != blank -%}
+                <p class="subtitle">{{ section.settings.subheading }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- for block in section.blocks -%}
+            <div
+              class="option-item {% if forloop.first %}active{% endif %}"
+              data-index="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if block.settings.icon != blank -%}
+                <span class="option-icon">{{ block.settings.icon }}</span>
+              {%- endif -%}
+              <span class="option-text">{{ block.settings.title }}</span>
+              <span class="arrow-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+
+            <!-- 内联抽屉：在对应 option-item 下方展开 -->
+            <div class="option-drawer {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}">
+              <div class="drawer-content">
+                <h3 class="drawer-title">{{ block.settings.content_title }}</h3>
+                <div class="drawer-description">{{ block.settings.description }}</div>
+              </div>
+            </div>
+          {%- endfor -%}
+
+          <!-- 移动端抽屉 - 仅在抽屉模式下显示 -->
+          <div class="mobile-text-drawer">
+            <div class="drawer-handle">
+              <span class="drawer-line"></span>
+            </div>
+            <div class="drawer-content">
+              {%- for block in section.blocks -%}
+                <div class="drawer-text-item {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}">
+                  <h3 class="drawer-title">{{ block.settings.content_title }}</h3>
+                  <div class="drawer-description">{{ block.settings.description }}</div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧内容区域 -->
+        <div class="content-display">
+          {%- for block in section.blocks -%}
+            {%- assign pos = 'overlay' -%}
+            <div
+              class="content-item {% if forloop.first %}active{% endif %} text-pos-{{ pos }}"
+              data-index="{{ forloop.index0 }}"
+              data-text-position="{{ pos }}"
+            >
+              {%- if pos == 'above' -%}
+                <div class="text-content">
+                  <h3 class="content-title">{{ block.settings.content_title }}</h3>
+                  <div class="content-description">
+                    {{ block.settings.description }}
+                  </div>
+                </div>
+
+                <div class="image-wrapper" style="border-radius: var(--mt-image-radius); overflow: hidden;">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 1200 }}"
+                      srcset="
+                        {{ block.settings.image | image_url: width: 600 }} 600w,
+                        {{ block.settings.image | image_url: width: 900 }} 900w,
+                        {{ block.settings.image | image_url: width: 1200 }} 1200w
+                      "
+                      sizes="(min-width: 990px) 50vw, 100vw"
+                      alt="{{ block.settings.title }}"
+                      loading="lazy"
+                      width="{{ block.settings.image.width }}"
+                      height="{{ block.settings.image.height }}"
+                    >
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </div>
+
+              {%- elsif pos == 'overlay' -%}
+                <div class="image-wrapper image-with-overlay" style="border-radius: var(--mt-image-radius); overflow: hidden;">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 1200 }}"
+                      srcset="
+                        {{ block.settings.image | image_url: width: 600 }} 600w,
+                        {{ block.settings.image | image_url: width: 900 }} 900w,
+                        {{ block.settings.image | image_url: width: 1200 }} 1200w
+                      "
+                      sizes="(min-width: 990px) 50vw, 100vw"
+                      alt="{{ block.settings.title }}"
+                      loading="lazy"
+                      width="{{ block.settings.image.width }}"
+                      height="{{ block.settings.image.height }}"
+                    >
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+
+                  <div class="text-content overlay">
+                    <h3 class="content-title">{{ block.settings.content_title }}</h3>
+                    <div class="content-description">
+                      {{ block.settings.description }}
+                    </div>
+                  </div>
+                </div>
+
+              {%- else -%}
+                <div class="image-wrapper" style="border-radius: var(--mt-image-radius); overflow: hidden;">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 1200 }}"
+                      srcset="
+                        {{ block.settings.image | image_url: width: 600 }} 600w,
+                        {{ block.settings.image | image_url: width: 900 }} 900w,
+                        {{ block.settings.image | image_url: width: 1200 }} 1200w
+                      "
+                      sizes="(min-width: 990px) 50vw, 100vw"
+                      alt="{{ block.settings.title }}"
+                      loading="lazy"
+                      width="{{ block.settings.image.width }}"
+                      height="{{ block.settings.image.height }}"
+                    >
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </div>
+
+                <div class="text-content">
+                  <h3 class="content-title">{{ block.settings.content_title }}</h3>
+                  <div class="content-description">
+                    {{ block.settings.description }}
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-click-image-text.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Click Image Text",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Engineered to Put Safety First"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Explore our first-class safety features for all rider types."
+    },
+    {
+      "type": "color",
+      "id": "overlay_text_color",
+      "label": "Overlay text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image border radius (px)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "desktop_columns_order",
+      "label": "PC 栏目位置",
+      "default": "options-left",
+      "options": [
+        { "value": "options-left", "label": "左侧：选项，右侧：内容" },
+        { "value": "options-right", "label": "左侧：内容，右侧：选项" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_stack_order",
+      "label": "移动端堆叠顺序",
+      "default": "options-top",
+      "options": [
+        { "value": "options-top", "label": "上：选项，下：内容" },
+        { "value": "content-top", "label": "上：内容，下：选项" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "overlay_top_desktop",
+      "label": "Overlay top - PC (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "overlay_left_desktop",
+      "label": "Overlay left - PC (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "overlay_top_mobile",
+      "label": "Overlay top - Mobile (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "overlay_left_mobile",
+      "label": "Overlay left - Mobile (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_display",
+      "label": "移动端文本显示方式",
+      "default": "overlay",
+      "options": [
+        { "value": "overlay", "label": "覆盖在图片上" },
+        { "value": "drawer", "label": "抽屉形式（选项标题下方）" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji or text)",
+          "default": "●"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Option Title",
+          "default": "Visibility"
+        },
+        {
+          "type": "text",
+          "id": "content_title",
+          "label": "Content Title",
+          "default": "All eyes on you"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>All 2024 models feature a bright 200 lumen headlight for safer night riding and dual turn signals that let cars, pedestrians, and fellow cyclists know your next move.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-click-image-text",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Safety Certified",
+            "content_title": "Industry Leading",
+            "description": "<p>Our products meet the highest safety standards.</p>"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "●",
+            "title": "Visibility",
+            "content_title": "All eyes on you",
+            "description": "<p>All 2024 models feature a bright 200 lumen headlight for safer night riding and dual turn signals that let cars, pedestrians, and fellow cyclists know your next move.</p>"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "All-Weather Support",
+            "content_title": "Rain or Shine",
+            "description": "<p>Built to withstand any weather conditions.</p>"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Secure Rides",
+            "content_title": "Peace of Mind",
+            "description": "<p>Advanced security features for worry-free riding.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

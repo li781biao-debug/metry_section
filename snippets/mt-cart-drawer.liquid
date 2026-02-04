@@ -1,0 +1,64 @@
+<div id="MtCartDrawer" class="mt-cart-drawer" aria-hidden="true">
+  <!-- Overlay -->
+  <div class="mt-cart-drawer__overlay" data-cart-drawer-overlay></div>
+
+  <!-- Drawer Content -->
+  <div class="mt-cart-drawer__inner" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <!-- Header -->
+    <div class="mt-cart-drawer__header">
+      <h2 id="cart-drawer-title" class="mt-cart-drawer__title">Your Cart</h2>
+      <button type="button" class="mt-cart-drawer__close" data-cart-drawer-close aria-label="Close cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Content -->
+    <div class="mt-cart-drawer__content">
+      <!-- Cart Items -->
+      <div class="mt-cart-drawer__items" data-cart-drawer-items>
+        <!-- Items will be loaded here via JavaScript -->
+      </div>
+
+      <!-- Empty Cart -->
+      <div class="mt-cart-drawer__empty" data-cart-drawer-empty style="display: none;">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 20h4l1.5 6M28 42h16l2-10M16 42l-2-10M12 20h4M20 20v22a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="mt-cart-drawer__empty-text">Your cart is empty</p>
+        <a href="{{ routes.all_products_collection_url }}" class="mt-cart-drawer__empty-link">Continue Shopping</a>
+      </div>
+
+      <!-- Loading State -->
+      <div class="mt-cart-drawer__loading" data-cart-drawer-loading style="display: none;">
+        <div class="mt-cart-drawer__spinner"></div>
+        <p>Loading cart...</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-cart-drawer__footer" data-cart-drawer-footer style="display: none;">
+      <!-- Cart Note -->
+      <div class="mt-cart-drawer__note">
+        <label for="cart-note" class="mt-cart-drawer__note-label">Order special instructions</label>
+        <textarea id="cart-note" name="note" class="mt-cart-drawer__note-input" rows="3" placeholder="Add a note to your order..."></textarea>
+      </div>
+
+      <!-- Subtotal -->
+      <div class="mt-cart-drawer__subtotal">
+        <span class="mt-cart-drawer__subtotal-label">Subtotal</span>
+        <span class="mt-cart-drawer__subtotal-price" data-cart-drawer-total>{{ cart.total_price | money }}</span>
+      </div>
+
+      <!-- Tax & Shipping Notice -->
+      <p class="mt-cart-drawer__notice">Taxes and shipping calculated at checkout</p>
+
+      <!-- Checkout Button -->
+      <a href="{{ routes.cart_url }}" class="mt-cart-drawer__checkout-btn">Check Out</a>
+
+      <!-- Continue Shopping -->
+      <a href="{{ routes.all_products_collection_url }}" class="mt-cart-drawer__continue-btn">Continue Shopping</a>
+    </div>
+  </div>
+</div>

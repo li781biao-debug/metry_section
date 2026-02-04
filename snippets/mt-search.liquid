@@ -1,0 +1,57 @@
+{% comment %}
+  MT Search Modal Snippet
+  Usage: {% render 'mt-search', section_id: section.id %}
+{% endcomment %}
+
+<div class="mt-search-modal" id="mt-search-modal-{{ section_id }}">
+  <div class="mt-search-modal-overlay" id="mt-search-modal-overlay-{{ section_id }}"></div>
+  <div class="mt-search-modal-content">
+    
+    <div class="mt-search-modal-content-box">
+      {% comment %} 关闭按钮 {% endcomment %}
+    <button class="mt-search-modal-close" id="mt-search-modal-close-{{ section_id }}" aria-label="Close search">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+      {% comment %} 搜索提示文字 {% endcomment %}
+      <div class="mt-search-modal-header">
+        <h2 class="mt-search-modal-title">WHAT ARE YOU LOOKING FOR?</h2>
+      </div>
+
+      {% comment %} 搜索表单 {% endcomment %}
+      <form action="{{ routes.search_url }}" method="get" class="mt-search-modal-form">
+        <div class="mt-search-modal-input-wrapper">
+          <input 
+            type="search" 
+            name="q" 
+            placeholder="Search Products..." 
+            class="mt-search-modal-input"
+            id="mt-search-input-{{ section_id }}"
+            autocomplete="off"
+            autofocus
+          >
+          <button type="button" class="mt-search-modal-clear" id="mt-search-clear-{{ section_id }}" aria-label="Clear search" style="display: none;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="submit" class="mt-search-modal-submit" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      {% comment %} 搜索结果区域 {% endcomment %}
+      <div class="mt-search-results" id="mt-search-results-{{ section_id }}" style="display: none;">
+        <div class="mt-search-results-list" id="mt-search-results-list-{{ section_id }}"></div>
+      </div>
+    </div>
+  </div>
+</div>
+

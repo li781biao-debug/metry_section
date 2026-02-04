@@ -1,0 +1,232 @@
+{% liquid
+  assign layout = section.settings.layout | default: 'image_left'
+  assign button_bg_color = section.settings.button_bg_color | default: '#111111'
+  assign button_border_color = section.settings.button_border_color | default: 'transparent'
+  assign button_text_color = section.settings.button_text_color | default: '#ffffff'
+  assign button_shadow_color = section.settings.button_shadow_color | default: 'rgba(0,0,0,0.18)'
+%}
+{% capture section_styles %}
+  {% if section.settings.desktop_padding_top != blank %}--mt-split-padding-top: {{ section.settings.desktop_padding_top }}px;{% endif %}
+  {% if section.settings.desktop_padding_bottom != blank %}--mt-split-padding-bottom: {{ section.settings.desktop_padding_bottom }}px;{% endif %}
+  {% if section.settings.mobile_padding_top != blank %}--mt-split-mobile-padding-top: {{ section.settings.mobile_padding_top }}px;{% endif %}
+  {% if section.settings.mobile_padding_bottom != blank %}--mt-split-mobile-padding-bottom: {{ section.settings.mobile_padding_bottom }}px;{% endif %}
+{% endcapture %}
+{% assign section_styles = section_styles | strip | strip_newlines %}
+<section id="MtSplitMedia-{{ section.id }}" class="mt-split-media mt-split-media--{{ layout }}" {% if section_styles != '' %}style="{{ section_styles }}"{% endif %}>
+  <div class="mt-split-media__inner">
+    <div class="mt-split-media__media">
+      {% if section.settings.image %}
+        {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', class: 'mt-split-media__image', alt: section.settings.image_alt | default: section.settings.heading | escape }}
+      {% else %}
+        <div class="mt-split-media__image-placeholder">
+          <span>Image placeholder</span>
+        </div>
+      {% endif %}
+    </div>
+    <div class="mt-split-media__content"
+      style="
+        {% if section.settings.background_color != blank %}--mt-split-bg: {{ section.settings.background_color }};{% endif %}
+        {% if section.settings.initial_letter_color != blank %}--mt-letter-initial-color: {{ section.settings.initial_letter_color }};{% endif %}
+        {% if section.settings.active_letter_color != blank %}--mt-letter-active-color: {{ section.settings.active_letter_color }};{% endif %}
+      "
+    >
+      {% if section.settings.eyebrow != blank %}
+        <p class="mt-split-media__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="mt-split-media__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div
+          class="mt-split-media__text"
+          data-letter-scroll
+          data-letter-scroll-start="{{ section.settings.effect_start | default: 0 }}"
+          data-letter-scroll-end="{{ section.settings.effect_end | default: 100 }}"
+        >
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+        <a
+          class="mt-split-media__button"
+          href="{{ section.settings.button_link }}"
+          style="
+            --mt-split-btn-bg: {{ button_bg_color }};
+            --mt-split-btn-border: {{ button_border_color }};
+            --mt-split-btn-text: {{ button_text_color }};
+            --mt-split-btn-shadow: {{ button_shadow_color }};
+          "
+        >
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{{ 'mt-split-media.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-split-media.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "mt-split-media",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "布局",
+      "options": [
+        { "label": "图片左侧，文本右侧", "value": "image_left" },
+        { "label": "图片右侧，文本左侧", "value": "image_right" }
+      ],
+      "default": "image_left"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "图片"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "副标题"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "标题",
+      "default": "标题"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "正文",
+      "default": "<p>这是一个描述性的段落，当用户滚动时，将逐个字母动画显示。</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "按钮标签"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "按钮链接"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "按钮背景色",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "按钮文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "按钮边框颜色",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "button_shadow_color",
+      "label": "按钮阴影颜色",
+      "default": "rgba(0,0,0,0.18)"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "内容背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "间距"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "label": "桌面端顶部内边距",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "label": "桌面端底部内边距",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "移动端顶部内边距",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "移动端底部内边距",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "initial_letter_color",
+      "label": "初始字母颜色",
+      "default": "#9a9a9a"
+    },
+    {
+      "type": "color",
+      "id": "active_letter_color",
+      "label": "激活字母颜色",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "effect_start",
+      "label": "效果开始（%）",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 10,
+      "info": "元素可见百分比，字母开始改变颜色前。"
+    },
+    {
+      "type": "range",
+      "id": "effect_end",
+      "label": "效果结束（%）",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 90,
+      "info": "元素可见百分比，字母全部改变颜色后。"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-split-media"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,49 @@
+{%- assign title_position = title_position | default: 'below' -%}
+{%- assign has_image = false -%}
+{%- if image != blank -%}
+  {%- assign has_image = true -%}
+{%- endif -%}
+
+<div class="mt-image-text-grid__div-content">
+  {%- if title_position == 'above' and title != blank -%}
+    <div class="mt-image-text-grid__title-wrapper mt-image-text-grid__title-wrapper--above">
+      <h3 class="mt-image-text-grid__div-title">{{ title }}</h3>
+    </div>
+  {%- endif -%}
+
+  <div class="mt-image-text-grid__media-wrapper">
+    {%- if has_image -%}
+      <div class="mt-image-text-grid__image-container">
+        {%- if link != blank -%}
+          <a href="{{ link }}" class="mt-image-text-grid__image-link">
+        {%- endif -%}
+          {{-
+            image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              sizes: '(min-width: 750px) 25vw, 100vw',
+              widths: '200,300,400,500,600,700,800,1000,1200,1400,1600,1800,2000',
+              class: 'mt-image-text-grid__image',
+              alt: image.alt | default: title | escape
+          -}}
+        {%- if link != blank -%}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if title_position == 'overlay' and title != blank -%}
+      <div class="mt-image-text-grid__title-wrapper mt-image-text-grid__title-wrapper--overlay">
+        <h3 class="mt-image-text-grid__div-title">{{ title }}</h3>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if title_position == 'below' and title != blank -%}
+    <div class="mt-image-text-grid__title-wrapper mt-image-text-grid__title-wrapper--below">
+      <h3 class="mt-image-text-grid__div-title">{{ title }}</h3>
+    </div>
+  {%- endif -%}
+</div>
+

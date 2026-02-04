@@ -1,0 +1,1093 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_see_convenience_9XR8R4": {
+      "type": "mt-see-convenience",
+      "blocks": {
+        "video_item_bFeChP": {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Cleaning",
+            "description": "",
+            "video_pc": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+            "poster_pc": "shopify://shop_images/1_1_cf71a46b-8821-4d92-9535-31dee89456ca.webp"
+          }
+        },
+        "video_item_4Yzg3d": {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Watering",
+            "description": "",
+            "video_pc": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+            "poster_pc": "shopify://shop_images/3_1_9a00ed50-4d00-470d-b082-85f6199ba972.webp"
+          }
+        },
+        "video_item_8b83WM": {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Watering",
+            "description": "",
+            "video_pc": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+            "poster_pc": "shopify://shop_images/3_1_9a00ed50-4d00-470d-b082-85f6199ba972.webp"
+          }
+        },
+        "video_item_M49rEb": {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Watering",
+            "description": "",
+            "video_pc": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+            "poster_pc": "shopify://shop_images/8004_37.webp"
+          }
+        }
+      },
+      "block_order": [
+        "video_item_bFeChP",
+        "video_item_4Yzg3d",
+        "video_item_8b83WM",
+        "video_item_M49rEb"
+      ],
+      "disabled": true,
+      "name": "mt-see-convenience",
+      "settings": {
+        "heading": "See Convenience in Action",
+        "background_color": "#ffffff",
+        "padding_top_desktop": 30,
+        "padding_bottom_desktop": 30,
+        "padding_left_desktop": 50,
+        "padding_right_desktop": 50,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15
+      }
+    },
+    "mt_compare2_VHyF4W": {
+      "type": "mt-compare2",
+      "blocks": {
+        "comparison_feature_aBfyeJ": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode"
+          }
+        },
+        "comparison_feature_YxhGrd": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode"
+          }
+        },
+        "comparison_feature_nNmxXJ": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode"
+          }
+        },
+        "comparison_feature_i3J336": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode"
+          }
+        },
+        "comparison_feature_dFMNhD": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_feature_aBfyeJ",
+        "comparison_feature_YxhGrd",
+        "comparison_feature_nNmxXJ",
+        "comparison_feature_i3J336",
+        "comparison_feature_dFMNhD"
+      ],
+      "name": "mt-compare2",
+      "settings": {
+        "bg": "#fffcf5",
+        "title": "Compare Theragun Mini Plus with Theragun Prime Plus",
+        "description": "You have specific needs, and we have tailored products designed to meet them. Find the perfect match so you get exactly what you’re looking for.",
+        "product1": "deuter-aircontact-ultra-50-5-trekking-pack",
+        "product2": "帐篷",
+        "compare_url": "Shop Prime Plus",
+        "btn_color": "#f0e9db",
+        "icon_alignment": "type2",
+        "icon_active_color": "#ffb48f",
+        "correct_text": "",
+        "error_text": "",
+        "pic_alignment": "up",
+        "bg_color": "",
+        "table_border_color": "#999999",
+        "table_border_radius": 10,
+        "correct_color": "#121212",
+        "error_color": "#111111",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mb-padding_top": 70,
+        "mb-padding_bottom": 70
+      }
+    },
+    "mt_click_image_text_dL7VYR": {
+      "type": "mt-click-image-text",
+      "blocks": {
+        "feature_rFBdHh": {
+          "type": "feature",
+          "settings": {
+            "icon": "●",
+            "title": "Safety Certified",
+            "content_title": "Industry Leading",
+            "description": "<p>Our products meet the highest safety standards.</p>",
+            "image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg"
+          }
+        },
+        "feature_LNVty4": {
+          "type": "feature",
+          "settings": {
+            "icon": "●",
+            "title": "Visibility",
+            "content_title": "Engineered to Put Safety First",
+            "description": "<p>Engineered to Put Safety First Engineered to Put Safety First</p>",
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg"
+          }
+        },
+        "feature_YDaBqq": {
+          "type": "feature",
+          "settings": {
+            "icon": "●",
+            "title": "All-Weather Support",
+            "content_title": "Rain or Shine",
+            "description": "<p>Built to withstand any weather conditions.</p>",
+            "image": "shopify://shop_images/1de3c3dbe40776e3976e6e4317cf016c.png"
+          }
+        },
+        "feature_a6XqNb": {
+          "type": "feature",
+          "settings": {
+            "icon": "●",
+            "title": "Secure Rides",
+            "content_title": "Peace of Mind",
+            "description": "<p>Advanced security features for worry-free riding.</p>",
+            "image": "shopify://shop_images/4395528ae0fc716b7e4be4435144fa15.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "feature_rFBdHh",
+        "feature_LNVty4",
+        "feature_YDaBqq",
+        "feature_a6XqNb"
+      ],
+      "name": "mt-click-image-text",
+      "settings": {
+        "heading": "Engineered to Put Safety First",
+        "subheading": "Explore our first-class safety features for all rider types.",
+        "overlay_text_color": "#ffffff",
+        "image_border_radius": 0,
+        "desktop_columns_order": "options-left",
+        "mobile_stack_order": "options-top",
+        "overlay_top_desktop": 20,
+        "overlay_left_desktop": 37,
+        "overlay_top_mobile": 35,
+        "overlay_left_mobile": 45,
+        "mobile_text_display": "overlay"
+      }
+    },
+    "mt_shopify_fixed_image_accordion_tLzi9A": {
+      "type": "mt-shopify-fixed-image-accordion",
+      "blocks": {
+        "accordion_item_rjyQQf": {
+          "type": "accordion_item",
+          "settings": {
+            "image": "shopify://shop_images/22e0df2a32da381c3d2a0f921231a70f.jpg",
+            "video": "",
+            "video_autoplay": true,
+            "video_loop": true,
+            "video_muted": true,
+            "title": "Flawless finishes",
+            "content": "<p>Designed to resist wear and fading, our materials are built to last through daily use—without sacrificing beauty.</p>"
+          }
+        },
+        "accordion_item_tUQrxr": {
+          "type": "accordion_item",
+          "settings": {
+            "image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "video": "",
+            "video_autoplay": true,
+            "video_loop": true,
+            "video_muted": true,
+            "title": "Engineered for longevity",
+            "content": "<p>Designed to resist wear and fading, our materials are built to last through daily use—without sacrificing beauty.</p>"
+          }
+        },
+        "accordion_item_CrtAwk": {
+          "type": "accordion_item",
+          "settings": {
+            "image": "shopify://shop_images/1426a94e4c9ed41370b9a5678ba52ae9.jpg",
+            "video": "",
+            "video_autoplay": true,
+            "video_loop": true,
+            "video_muted": true,
+            "title": "Crafted with care",
+            "content": "<p>Each light is made in our California Digital Factory, blending cutting-edge tech with thoughtful, hands-on craftsmanship.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "accordion_item_rjyQQf",
+        "accordion_item_tUQrxr",
+        "accordion_item_CrtAwk"
+      ],
+      "name": "mt-fixed-image-accordion",
+      "settings": {
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "desktop_media_position": "left",
+        "mobile_media_position": "bottom",
+        "grid_left_width": 55,
+        "image_radius": 0
+      }
+    },
+    "mt_hero_split_slider_GNrU3R": {
+      "type": "mt-hero-split-slider",
+      "blocks": {
+        "slide_af9wD7": {
+          "type": "slide",
+          "settings": {
+            "slide_image": "shopify://shop_images/cdf5a700a3619d7f32a31fc675164c56.jpg",
+            "big_heading": "From Regular Folks to (Literal) Royalty",
+            "right_bg_color": "#d2904b",
+            "right_text_color": "#121212",
+            "title": "Rad Ebikes for Rad People",
+            "content": "What do a Pacific Northwest hair stylist, a Pennsylvania adventure-seeker...",
+            "button_text": "Meet Our Riders",
+            "button_link": "",
+            "button_text_color": "#111111",
+            "button_border_color": "#121212",
+            "button_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "slide_7YeQmf": {
+          "type": "slide",
+          "settings": {
+            "slide_image": "shopify://shop_images/32218c7c3866a798a4b9dab31b4ab758.jpg",
+            "big_heading": "From Regular Folks to (Literal) Royalty",
+            "right_bg_color": "#8eacd1",
+            "right_text_color": "#ffffff",
+            "title": "Rad Ebikes for Rad People",
+            "content": "What do a Pacific Northwest hair stylist, a Pennsylvania adventure-seeker...",
+            "button_text": "Meet Our Riders",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_border_color": "#ffffff",
+            "button_bg_color": "rgba(0,0,0,0)"
+          }
+        },
+        "slide_8zL6aA": {
+          "type": "slide",
+          "settings": {
+            "slide_image": "shopify://shop_images/22e0df2a32da381c3d2a0f921231a70f.jpg",
+            "big_heading": "From Regular Folks to (Literal) Royalty",
+            "right_bg_color": "#6d5340",
+            "right_text_color": "#ffffff",
+            "title": "Rad Ebikes for Rad People",
+            "content": "What do a Pacific Northwest hair stylist, a Pennsylvania adventure-seeker...",
+            "button_text": "Meet Our Riders",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_border_color": "#ffffff",
+            "button_bg_color": "rgba(0,0,0,0)"
+          }
+        }
+      },
+      "block_order": [
+        "slide_af9wD7",
+        "slide_7YeQmf",
+        "slide_8zL6aA"
+      ],
+      "name": "mt-hero-split-slider",
+      "settings": {
+        "left_width": 50,
+        "desktop_layout": "row",
+        "mobile_layout": "column",
+        "desktop_margin_top": 0,
+        "desktop_margin_bottom": 0,
+        "mobile_margin_top": 0,
+        "mobile_margin_bottom": 0
+      }
+    },
+    "mt_product_introduction_JPy3be": {
+      "type": "mt-product-introduction",
+      "blocks": {
+        "content_block_xwdBAK": {
+          "type": "content_block",
+          "settings": {
+            "title": "产品介绍",
+            "image": "shopify://shop_images/430e5ace562ff01dfc8b5ccd1dfabd88.png",
+            "icon_1": "shopify://shop_images/Frame_42219_1.png",
+            "icon_1_label": "这里填图标文本",
+            "icon_2": "shopify://shop_images/Frame_42219_2.png",
+            "icon_2_label": "这里填图标文本",
+            "icon_3": "shopify://shop_images/Frame_42219_4.png",
+            "icon_3_label": "这里填图标文本",
+            "icon_4": "shopify://shop_images/Frame_42219_3.png",
+            "icon_4_label": "这里填图标文本",
+            "richtext": ""
+          }
+        },
+        "specifications_R4EUPg": {
+          "type": "specifications",
+          "settings": {
+            "title": "规格说明",
+            "metafield_namespace": "custom",
+            "metafield_key": ""
+          }
+        }
+      },
+      "block_order": [
+        "content_block_xwdBAK",
+        "specifications_R4EUPg"
+      ],
+      "name": "mt-product-introduction",
+      "settings": {
+        "product": "360-跟拍手机稳定器",
+        "product_link_text": "查看详情",
+        "layout": "right",
+        "section_padding_top": 60,
+        "section_padding_bottom": 60
+      }
+    },
+    "mt_text_scroll_image_xTtjkU": {
+      "type": "mt-text-scroll-image",
+      "name": "mt-text-scroll-image",
+      "settings": {
+        "center_image": "shopify://shop_images/20251208-170934.png",
+        "center_top_position": 50,
+        "center_image_width": 400,
+        "left_title": "左侧标题",
+        "left_description": "<p>左侧描述</p>",
+        "left_top_position": 79,
+        "right_title": "右侧标题",
+        "right_description": "<p>右侧描述</p>",
+        "right_top_position": 78,
+        "scroll_text": "这里填需要循环滚动的文本",
+        "scroll_text_color": "#000000",
+        "scroll_text_size": 120,
+        "background_color": "#ffffff",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "left_top_position_mobile": 49,
+        "right_top_position_mobile": 55,
+        "center_top_position_mobile": 50,
+        "center_image_width_mobile": 300,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "customer_css": ""
+      }
+    },
+    "mt_faq_image_MjVF39": {
+      "type": "mt-faq-image",
+      "blocks": {
+        "faq_item_JeWjkY": {
+          "type": "faq_item",
+          "settings": {
+            "question": "这是一个问题？",
+            "answer": "<p>这是答案内容。</p>"
+          }
+        },
+        "faq_item_UiDhKx": {
+          "type": "faq_item",
+          "settings": {
+            "question": "这是一个问题？",
+            "answer": "<p>这是答案内容。</p>"
+          }
+        },
+        "faq_item_CkUhBg": {
+          "type": "faq_item",
+          "settings": {
+            "question": "这是一个问题？",
+            "answer": "<p>这是答案内容。</p>"
+          }
+        },
+        "faq_item_yrfTDX": {
+          "type": "faq_item",
+          "settings": {
+            "question": "这是一个问题？",
+            "answer": "<p>这是答案内容。</p>"
+          }
+        },
+        "faq_item_fdkrJF": {
+          "type": "faq_item",
+          "settings": {
+            "question": "这是一个问题？",
+            "answer": "<p>这是答案内容。</p>"
+          }
+        },
+        "faq_item_JVnFkE": {
+          "type": "faq_item",
+          "settings": {
+            "question": "这是一个问题？",
+            "answer": "<p>这是答案内容。</p>"
+          }
+        },
+        "faq_item_WRkjF9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "这是一个问题？",
+            "answer": "<p>这是答案内容。</p>"
+          }
+        },
+        "faq_item_4d7pJq": {
+          "type": "faq_item",
+          "settings": {
+            "question": "问题 1",
+            "answer": "<p>答案 1</p>"
+          }
+        },
+        "faq_item_3Cj8rw": {
+          "type": "faq_item",
+          "settings": {
+            "question": "问题 2",
+            "answer": "<p>答案 2</p>"
+          }
+        },
+        "faq_item_nVkLmn": {
+          "type": "faq_item",
+          "settings": {
+            "question": "问题 3",
+            "answer": "<p>答案 3</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_JeWjkY",
+        "faq_item_UiDhKx",
+        "faq_item_CkUhBg",
+        "faq_item_yrfTDX",
+        "faq_item_fdkrJF",
+        "faq_item_JVnFkE",
+        "faq_item_WRkjF9",
+        "faq_item_4d7pJq",
+        "faq_item_3Cj8rw",
+        "faq_item_nVkLmn"
+      ],
+      "name": "mt-faq-image",
+      "settings": {
+        "layout": "faq-left",
+        "faq_title": "常见问题",
+        "items_per_page": 6,
+        "title_gap": 200,
+        "image": "shopify://shop_images/20251208-170934.png",
+        "faq_background_color": "#ffffff",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "customer_css": ""
+      }
+    },
+    "mt_pic_zNRrkL": {
+      "type": "mt-pic",
+      "blocks": {
+        "block_dqPLBV": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/Frame_42059.png",
+            "url": "shopify://pages/contact",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#121212",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_RWzbqh": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/Frame_42059.png",
+            "url": "shopify://pages/banner",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#121212",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_NtwHah": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/Frame_42059.png",
+            "url": "shopify://blogs/test1/test1",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#121212",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_NVU4Dw": {
+          "type": "block",
+          "settings": {
+            "zb": 3,
+            "img": "shopify://shop_images/Frame_42059_1.png",
+            "url": "shopify://pages/contact",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#121212",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_pigxWk": {
+          "type": "block",
+          "settings": {
+            "zb": 3,
+            "img": "shopify://shop_images/Frame_42059_1.png",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#121212",
+            "zz_p_color": "#ffffff",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 3
+          }
+        }
+      },
+      "block_order": [
+        "block_dqPLBV",
+        "block_RWzbqh",
+        "block_NtwHah",
+        "block_NVU4Dw",
+        "block_pigxWk"
+      ],
+      "name": "mt-pic",
+      "settings": {
+        "title": "<p>深入了解</p>",
+        "position": "left",
+        "radius": 0,
+        "select_position": "zdy",
+        "btn_x": 0,
+        "btn_y": 0,
+        "text_x": 0,
+        "text_y": 0,
+        "btn_x2": "right",
+        "btn_y2": "top",
+        "text_x2": "center",
+        "text_y2": "center",
+        "mobile_layout": "stack",
+        "color": "#000000",
+        "columns": 6,
+        "bg_color": "#ffffff",
+        "zz_color": "#ffffff",
+        "zz_color_a": "#ffffff",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "mb-padding_top": 50,
+        "mb-padding_bottom": 50
+      }
+    },
+    "mt_image_text_grid_DbYFbw": {
+      "type": "mt-image-text-grid",
+      "blocks": {
+        "image_text_block_AxtLHj": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#ffffff",
+            "top_image": "shopify://shop_images/7b1b81a5280ff6bd5c3948e294158747.png",
+            "top_title": "11111111",
+            "top_title_position": "overlay",
+            "top_link": "",
+            "btn_text_up": "",
+            "top_div_height": 320,
+            "bottom_image": "shopify://shop_images/2_1_01e9f958-eddf-46aa-a86c-9475dbe4081e.webp",
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 600
+          }
+        },
+        "image_text_block_rwCtbh": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#ffffff",
+            "top_image": "shopify://shop_images/7b1b81a5280ff6bd5c3948e294158747.png",
+            "top_title": "",
+            "top_title_position": "below",
+            "top_link": "",
+            "btn_text_up": "",
+            "top_div_height": 280,
+            "bottom_image": "shopify://shop_images/2_1_01e9f958-eddf-46aa-a86c-9475dbe4081e.webp",
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 600
+          }
+        },
+        "image_text_block_C7xQRk": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#ffffff",
+            "top_image": "shopify://shop_images/7b1b81a5280ff6bd5c3948e294158747.png",
+            "top_title": "",
+            "top_title_position": "below",
+            "top_link": "",
+            "btn_text_up": "",
+            "top_div_height": 240,
+            "bottom_image": "shopify://shop_images/2_1_01e9f958-eddf-46aa-a86c-9475dbe4081e.webp",
+            "bottom_title": "",
+            "bottom_title_position": "below",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 600
+          }
+        }
+      },
+      "block_order": [
+        "image_text_block_AxtLHj",
+        "image_text_block_rwCtbh",
+        "image_text_block_C7xQRk"
+      ],
+      "name": "多图文组件",
+      "settings": {
+        "title": "多图文展示",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "mb_padding_top": 24,
+        "mb_padding_bottom": 24,
+        "customer_css": "",
+        "section_background": "#ffffff",
+        "btn_active_color": "",
+        "div_border_radius": 0
+      }
+    },
+    "mt_offer_card_XUYJtz": {
+      "type": "mt-offer-card",
+      "blocks": {
+        "card_FbbpDb": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/B1.svg",
+            "icon_alignment": "left",
+            "title": "Automated Battery Control",
+            "text": "<p>Charges during cheap daytime rates,   use and sells during price spikes automatically.</p>",
+            "card_link": "shopify://products/短袖",
+            "text_alignment": "left",
+            "text_size": "medium",
+            "title_color": "#121212",
+            "subtitle_color": "#888888",
+            "description_color": "#666666",
+            "card_bg_color": "#9a9a9a",
+            "card_radius": 12,
+            "card_box_shadow": "0 2px 10px rgba(0,0,0,0.0)"
+          }
+        },
+        "card_BGBMz4": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/B4.svg",
+            "icon_alignment": "center",
+            "title": "Automated Battery Control",
+            "text": "<p>Charges during cheap daytime rates,   use and sells during price spikes automatically.</p>",
+            "card_link": "",
+            "text_alignment": "center",
+            "text_size": "medium",
+            "title_color": "#121212",
+            "subtitle_color": "#888888",
+            "description_color": "#666666",
+            "card_bg_color": "#f7f7f5",
+            "card_radius": 12,
+            "card_box_shadow": "0 2px 10px rgba(0,0,0,0.0)"
+          }
+        },
+        "card_bG3EMx": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/D4.svg",
+            "icon_alignment": "center",
+            "title": "Automated Battery Control",
+            "text": "<p>Charges during cheap daytime rates,   use and sells during price spikes automatically.</p>",
+            "card_link": "",
+            "text_alignment": "center",
+            "text_size": "medium",
+            "title_color": "#121212",
+            "subtitle_color": "#888888",
+            "description_color": "#666666",
+            "card_bg_color": "#f7f7f5",
+            "card_radius": 12,
+            "card_box_shadow": "0 2px 10px rgba(0,0,0,0.0)"
+          }
+        },
+        "card_34ardz": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/B3.svg",
+            "icon_alignment": "center",
+            "title": "Automated Battery Control",
+            "text": "<p>Charges during cheap daytime rates,   use and sells during price spikes automatically.</p>",
+            "card_link": "",
+            "text_alignment": "center",
+            "text_size": "medium",
+            "title_color": "#121212",
+            "subtitle_color": "#888888",
+            "description_color": "#666666",
+            "card_bg_color": "#f7f7f5",
+            "card_radius": 12,
+            "card_box_shadow": "0 2px 10px rgba(0,0,0,0.0)"
+          }
+        }
+      },
+      "block_order": [
+        "card_FbbpDb",
+        "card_BGBMz4",
+        "card_bG3EMx",
+        "card_34ardz"
+      ],
+      "name": "mt-offer-card",
+      "settings": {
+        "main_title": "We are pleased to offer you",
+        "subtitle": "<p>Our system automatically optimises your solar and battery usage to maximise savings and profits from wholesale electricity markets.</p>",
+        "subtitle_color": "#666666",
+        "title_alignment": "center",
+        "card_per_row": 4,
+        "mobile_card_per_row": "1",
+        "section_bg_color": "#ffffff",
+        "section_padding_top": 50,
+        "section_padding_bottom": 50,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 30,
+        "customer_css": ""
+      }
+    },
+    "mt_video_text_gDVNe8": {
+      "type": "mt-video-text",
+      "name": "Video + Text",
+      "settings": {
+        "layout": "overlay",
+        "overlay_position": "top",
+        "overlay_align": "left",
+        "video": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+        "video_external": "",
+        "mobile_video_external": "",
+        "subtitle": "",
+        "title": "打造沉浸式品牌故事",
+        "description": "<p>使用视频展示品牌理念，让访客快速了解产品价值。</p>",
+        "button_label": "了解更多",
+        "button_link": "",
+        "split_title": "",
+        "split_description": "",
+        "subtitle_color": "#ffffff",
+        "title_color": "#ffffff",
+        "description_color": "#f5f5f5",
+        "button_bg_color": "#ffffff",
+        "button_text_color": "#111111",
+        "split_title_color": "#111111",
+        "split_description_color": "#555555",
+        "section_padding_top": 40,
+        "section_padding_bottom": 40
+      }
+    },
+    "mt_image_email_VHQW4y": {
+      "type": "mt-image-email",
+      "name": "Image + Email",
+      "settings": {
+        "layout": "overlay",
+        "overlay_alignment": "left",
+        "title": "Stay Updated",
+        "description": "<p>Subscribe to our newsletter and get the latest updates.</p>",
+        "placeholder": "Enter your email address",
+        "button_label": "Subscribe",
+        "success_message": "Thank you for subscribing!",
+        "error_message": "Please enter a valid email address.",
+        "image": "shopify://shop_images/20251125111743_72_1.jpg",
+        "title_color": "#333333",
+        "description_color": "#666666",
+        "input_text_color": "#333333",
+        "input_border_color": "#dddddd",
+        "button_bg_color": "#333333",
+        "button_text_color": "#ffffff",
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "custom_css": ""
+      }
+    },
+    "mt_image_content_ChpbeU": {
+      "type": "mt-image-content",
+      "blocks": {
+        "item_DWVXb8": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/B1.svg",
+            "icon_placeholder": "*",
+            "icon_bg_color": "#ffffff",
+            "text_color": "#121212",
+            "content": "<p>Describe your key feature here.</p>"
+          }
+        },
+        "item_DcNtit": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/C1.svg",
+            "icon_placeholder": "*",
+            "icon_bg_color": "",
+            "text_color": "",
+            "content": "<p>Describe your key feature <a href=\"/pages/image-and-text\" title=\"image and text\">here.</a></p>"
+          }
+        },
+        "item_HnmLXE": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/B4.svg",
+            "icon_placeholder": "*",
+            "icon_bg_color": "",
+            "text_color": "",
+            "content": "<p>Describe your key feature here.</p>"
+          }
+        },
+        "item_KBdapH": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/D3.svg",
+            "icon_placeholder": "*",
+            "icon_bg_color": "",
+            "text_color": "",
+            "content": "<p>Describe your key feature here.</p>"
+          }
+        },
+        "item_CRC34Y": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/WIFI.svg",
+            "icon_placeholder": "*",
+            "icon_bg_color": "",
+            "text_color": "",
+            "content": "<p>Describe your key feature here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_DWVXb8",
+        "item_DcNtit",
+        "item_HnmLXE",
+        "item_KBdapH",
+        "item_CRC34Y"
+      ],
+      "name": "Image + Content",
+      "settings": {
+        "background_color": "#f3f3f3",
+        "items_layout": "horizontal",
+        "text1": "",
+        "title": "Why choose us?",
+        "title_color": "#111111",
+        "text2": "",
+        "text_color": "#444444",
+        "icon_bg_color": "#ffffff",
+        "image": "shopify://shop_images/ForestBlueStripeTee-3.webp",
+        "section_padding_top": 60,
+        "section_padding_bottom": 60
+      }
+    },
+    "mt_split_media_t648Hm": {
+      "type": "mt-split-media",
+      "name": "mt-split-media",
+      "settings": {
+        "layout": "image_left",
+        "image": "shopify://shop_images/Rectangle_41.png",
+        "eyebrow": "",
+        "heading": "Headline goes here",
+        "text": "<p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p><p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p><p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p><p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p><p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p>",
+        "button_label": "learn more",
+        "button_link": "shopify://products/aquaglide-chinook-120-inflatable-kayak",
+        "button_bg_color": "#111111",
+        "button_text_color": "#ffffff",
+        "button_border_color": "rgba(0,0,0,0)",
+        "button_shadow_color": "#0000002e",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 64,
+        "desktop_padding_bottom": 64,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "initial_letter_color": "#9a9a9a",
+        "active_letter_color": "#111111",
+        "effect_start": 10,
+        "effect_end": 90
+      }
+    },
+    "mt_split_media_6Dd73W": {
+      "type": "mt-split-media",
+      "disabled": true,
+      "name": "mt-split-media",
+      "settings": {
+        "layout": "image_right",
+        "image": "shopify://shop_images/Rectangle_41.png",
+        "eyebrow": "",
+        "heading": "Headline goes here",
+        "text": "<p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p><p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p><p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p><p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p><p>This is a descriptive paragraph that will animate letter by letter as the user scrolls.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_bg_color": "#111111",
+        "button_text_color": "#ffffff",
+        "button_border_color": "rgba(0,0,0,0)",
+        "button_shadow_color": "#0000002e",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 60,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 40,
+        "initial_letter_color": "#9a9a9a",
+        "active_letter_color": "#00ff00",
+        "effect_start": 10,
+        "effect_end": 70
+      }
+    },
+    "mt_animation_slideshow_qhUVYq": {
+      "type": "mt-animation-slideshow",
+      "blocks": {
+        "slide_CEcgJe": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/14.webp",
+            "subheading": "",
+            "heading": "轮播图标题",
+            "body": "<p>为此幻灯片添加描述性文本。</p>",
+            "text_color": "",
+            "content_display": "inherit",
+            "text_align": "inherit",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "按钮文本",
+            "button_link": "shopify://collections",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_color": "#201f1f",
+            "button_border_radius": 99
+          }
+        },
+        "slide_hQWYhT": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_41.png",
+            "subheading": "",
+            "heading": "轮播图标题",
+            "body": "<p>为此幻灯片添加描述性文本。</p>",
+            "text_color": "",
+            "content_display": "inherit",
+            "text_align": "inherit",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_color": "#201f1f",
+            "button_border_radius": 99
+          }
+        },
+        "slide_TjpgH3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Rectangle_41.png",
+            "subheading": "",
+            "heading": "轮播图标题",
+            "body": "<p>为此幻灯片添加描述性文本。</p>",
+            "text_color": "",
+            "content_display": "inherit",
+            "text_align": "inherit",
+            "content_width": 520,
+            "content_horizontal_position": 50,
+            "content_vertical_position": 50,
+            "button_label": "",
+            "button_link": "",
+            "button_text_color": "#ffffff",
+            "button_background_color": "#111111",
+            "button_hover_color": "#333333",
+            "button_border_color": "#201f1f",
+            "button_border_radius": 99
+          }
+        }
+      },
+      "block_order": [
+        "slide_CEcgJe",
+        "slide_hQWYhT",
+        "slide_TjpgH3"
+      ],
+      "name": "mt-animation-slideshow",
+      "settings": {
+        "custom_class": "",
+        "content_display": "overlay",
+        "content_effect": "fade-left",
+        "dot_position": "bottom",
+        "dot_style": "dot",
+        "show_arrows": true,
+        "show_dots": false,
+        "show_global_button": false,
+        "global_button_label": "立即购买",
+        "global_button_link": "",
+        "global_button_text_color": "#ffffff",
+        "global_button_bg_color": "#111111",
+        "global_button_border_radius": 4,
+        "content_width": 520,
+        "content_horizontal_position": 50,
+        "content_vertical_position": 50,
+        "desktop_padding_top": 52,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 52,
+        "mobile_padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_see_convenience_9XR8R4",
+    "mt_compare2_VHyF4W",
+    "mt_click_image_text_dL7VYR",
+    "mt_shopify_fixed_image_accordion_tLzi9A",
+    "mt_hero_split_slider_GNrU3R",
+    "mt_product_introduction_JPy3be",
+    "mt_text_scroll_image_xTtjkU",
+    "mt_faq_image_MjVF39",
+    "mt_pic_zNRrkL",
+    "mt_image_text_grid_DbYFbw",
+    "mt_offer_card_XUYJtz",
+    "mt_video_text_gDVNe8",
+    "mt_image_email_VHQW4y",
+    "mt_image_content_ChpbeU",
+    "mt_split_media_t648Hm",
+    "mt_split_media_6Dd73W",
+    "mt_animation_slideshow_qhUVYq"
+  ]
+}

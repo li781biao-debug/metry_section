@@ -1,0 +1,384 @@
+{% liquid
+  assign slide_count = section.blocks | size
+%}
+
+{{ 'mt-scroll-gallery.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-scroll-gallery.js' | asset_url }}" defer></script>
+
+<section id="MtScrollGallery-{{ section.id }}" class="mt-scroll-gallery">
+  {% if slide_count > 0 %}
+    <div class="mt-scroll-gallery__wrapper" data-scroll-gallery data-gallery-id="{{ section.id }}" data-cover-distance="{{ section.settings.cover_distance | default: 500 }}">
+      <div class="mt-scroll-gallery__sticky" data-scroll-gallery-sticky>
+        <div class="mt-scroll-gallery__media" data-scroll-gallery-desktop>
+          {% for block in section.blocks %}
+            <div class="mt-scroll-gallery__media-item{% if forloop.first %} is-active{% endif %}" data-scroll-gallery-media data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              {% assign desktop_image = block.settings.image %}
+              {% assign desktop_video = block.settings.desktop_video %}
+              {% if desktop_video %}
+                {{ desktop_video | video_tag: class: 'mt-scroll-gallery__media-video', autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'auto', data-scroll-gallery-video: '' }}
+              {% elsif desktop_image %}
+                {{ desktop_image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '(min-width: 1200px) 100vw, 100vw', alt: block.settings.image_alt | default: block.settings.heading | escape }}
+              {% else %}
+                <div class="mt-scroll-gallery__media-placeholder"></div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="mt-scroll-gallery__content">
+          <div class="mt-scroll-gallery__content-inner">
+            {% for block in section.blocks %}
+              {% liquid
+                assign bg_start = block.settings.content_bg_start
+                assign bg_end = block.settings.content_bg_end
+                assign gradient = ''
+                if bg_start != blank or bg_end != blank
+                  assign start_color = bg_start | default: '#000000'
+                  assign end_color = bg_end | default: start_color
+                  assign angle = block.settings.content_bg_angle | default: 135
+                  assign gradient = 'linear-gradient(' | append: angle | append: 'deg, ' | append: start_color | append: ', ' | append: end_color | append: ')'
+                endif
+              %}
+              {% capture content_styles %}
+                {% if gradient != '' %}--mt-scroll-content-bg: {{ gradient }};{% endif %}
+                {% if block.settings.heading_color != blank %}--mt-scroll-heading-color: {{ block.settings.heading_color }};{% endif %}
+                {% if block.settings.body_color != blank %}--mt-scroll-body-color: {{ block.settings.body_color }};{% endif %}
+                {% if block.settings.eyebrow_color != blank %}--mt-scroll-eyebrow-color: {{ block.settings.eyebrow_color }};{% endif %}
+                {% if block.settings.link_color != blank %}--mt-scroll-link-color: {{ block.settings.link_color }};{% endif %}
+                {% if block.settings.link_hover_color != blank %}--mt-scroll-link-hover-color: {{ block.settings.link_hover_color }};{% endif %}
+              {% endcapture %}
+              {% assign content_styles = content_styles | strip | strip_newlines %}
+              <div class="mt-scroll-gallery__content-item{% if forloop.first %} is-active{% endif %}" data-scroll-gallery-content data-index="{{ forloop.index0 }}" {% if content_styles != '' %}style="{{ content_styles }}"{% endif %}>
+                {% if block.settings.eyebrow != blank %}
+                  <p class="mt-scroll-gallery__eyebrow">{{ block.settings.eyebrow }}</p>
+                {% endif %}
+                {% if block.settings.heading != blank %}
+                  <h2 class="mt-scroll-gallery__heading">{{ block.settings.heading }}</h2>
+                {% endif %}
+                {% if block.settings.body != blank %}
+                  <div class="mt-scroll-gallery__body">{{ block.settings.body }}</div>
+                {% endif %}
+                {% if block.settings.link_label != blank and block.settings.link_url != blank %}
+                  <a class="mt-scroll-gallery__link" href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>
+                {% endif %}
+              </div>
+            {% endfor %}
+            <div class="mt-scroll-gallery__progress">
+              {% for block in section.blocks %}
+                <span class="mt-scroll-gallery__dot{% if forloop.first %} is-active{% endif %}" data-scroll-gallery-dot data-index="{{ forloop.index0 }}"></span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-scroll-gallery__mobile-list">
+      {% for block in section.blocks %}
+        {% liquid
+          assign bg_start = block.settings.content_bg_start
+          assign bg_end = block.settings.content_bg_end
+          assign gradient = ''
+          if bg_start != blank or bg_end != blank
+            assign start_color = bg_start | default: '#000000'
+            assign end_color = bg_end | default: start_color
+            assign angle = block.settings.content_bg_angle | default: 135
+            assign gradient = 'linear-gradient(' | append: angle | append: 'deg, ' | append: start_color | append: ', ' | append: end_color | append: ')'
+          endif
+
+          assign mobile_bg_start = block.settings.mobile_content_bg_start
+          assign mobile_bg_end = block.settings.mobile_content_bg_end
+          assign mobile_gradient = ''
+          if mobile_bg_start == blank and mobile_bg_end == blank
+            assign mobile_bg_start = bg_start
+            assign mobile_bg_end = bg_end
+          endif
+          if mobile_bg_start != blank or mobile_bg_end != blank
+            assign mobile_start_color = mobile_bg_start | default: '#000000'
+            assign mobile_end_color = mobile_bg_end | default: mobile_start_color
+            assign mobile_angle = block.settings.mobile_content_bg_angle
+            if mobile_angle == blank
+              assign mobile_angle = block.settings.content_bg_angle | default: 135
+            endif
+            assign mobile_gradient = 'linear-gradient(' | append: mobile_angle | append: 'deg, ' | append: mobile_start_color | append: ', ' | append: mobile_end_color | append: ')'
+          endif
+
+          assign mobile_heading_color = block.settings.mobile_heading_color | default: block.settings.heading_color
+          assign mobile_body_color = block.settings.mobile_body_color | default: block.settings.body_color
+          assign mobile_eyebrow_color = block.settings.mobile_eyebrow_color | default: block.settings.eyebrow_color
+          assign mobile_link_color = block.settings.mobile_link_color | default: block.settings.link_color
+          assign mobile_link_hover_color = block.settings.mobile_link_hover_color | default: block.settings.link_hover_color
+        %}
+        {% capture content_styles %}
+          {% if gradient != '' %}--mt-scroll-content-bg: {{ gradient }};{% endif %}
+          {% if block.settings.heading_color != blank %}--mt-scroll-heading-color: {{ block.settings.heading_color }};{% endif %}
+          {% if block.settings.body_color != blank %}--mt-scroll-body-color: {{ block.settings.body_color }};{% endif %}
+          {% if block.settings.eyebrow_color != blank %}--mt-scroll-eyebrow-color: {{ block.settings.eyebrow_color }};{% endif %}
+          {% if block.settings.link_color != blank %}--mt-scroll-link-color: {{ block.settings.link_color }};{% endif %}
+          {% if block.settings.link_hover_color != blank %}--mt-scroll-link-hover-color: {{ block.settings.link_hover_color }};{% endif %}
+        {% endcapture %}
+        {% assign content_styles = content_styles | strip | strip_newlines %}
+
+        {% capture mobile_content_styles %}
+          {% if mobile_gradient != '' %}
+            --mt-scroll-content-bg: {{ mobile_gradient }};
+          {% elsif gradient != '' %}
+            --mt-scroll-content-bg: {{ gradient }};
+          {% endif %}
+          {% if mobile_heading_color != blank %}--mt-scroll-heading-color: {{ mobile_heading_color }};{% endif %}
+          {% if mobile_body_color != blank %}--mt-scroll-body-color: {{ mobile_body_color }};{% endif %}
+          {% if mobile_eyebrow_color != blank %}--mt-scroll-eyebrow-color: {{ mobile_eyebrow_color }};{% endif %}
+          {% if mobile_link_color != blank %}--mt-scroll-link-color: {{ mobile_link_color }};{% endif %}
+          {% if mobile_link_hover_color != blank %}--mt-scroll-link-hover-color: {{ mobile_link_hover_color }};{% endif %}
+        {% endcapture %}
+        {% assign mobile_content_styles = mobile_content_styles | strip | strip_newlines %}
+
+        <div class="mt-scroll-gallery__mobile-item" {{ block.shopify_attributes }}>
+          <div class="mt-scroll-gallery__mobile-media">
+            {% assign mobile_video = block.settings.mobile_video | default: block.settings.desktop_video %}
+            {% assign mobile_image = block.settings.mobile_image | default: block.settings.image %}
+            {% if mobile_video %}
+              {{ mobile_video | video_tag: class: 'mt-scroll-gallery__media-video', autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'auto', data-scroll-gallery-video: '' }}
+            {% elsif mobile_image %}
+              {{ mobile_image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '100vw', alt: block.settings.image_alt | default: block.settings.heading | escape }}
+            {% else %}
+              <div class="mt-scroll-gallery__media-placeholder"></div>
+            {% endif %}
+          </div>
+          <div class="mt-scroll-gallery__mobile-content"
+            {% if mobile_content_styles != '' %}
+              style="{{ mobile_content_styles }}"
+            {% elsif content_styles != '' %}
+              style="{{ content_styles }}"
+            {% endif %}
+          >
+            {% if block.settings.eyebrow != blank %}
+              <p class="mt-scroll-gallery__eyebrow">{{ block.settings.eyebrow }}</p>
+            {% endif %}
+            {% if block.settings.heading != blank %}
+              <h2 class="mt-scroll-gallery__heading">{{ block.settings.heading }}</h2>
+            {% endif %}
+            {% if block.settings.body != blank %}
+              <div class="mt-scroll-gallery__body">{{ block.settings.body }}</div>
+            {% endif %}
+            {% if block.settings.link_label != blank and block.settings.link_url != blank %}
+              <a class="mt-scroll-gallery__link" href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="page-width">
+      <p>Add slides to display the scroll gallery.</p>
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "MT Scroll Gallery",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Scroll Settings"
+    },
+    {
+      "type": "range",
+      "id": "cover_distance",
+      "label": "Cover distance (px)",
+      "info": "The scroll distance in pixels required to fully cover one image with the next",
+      "min": 200,
+      "max": 1000,
+      "step": 50,
+      "default": 500,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Recommended size: 2400 × 1080 px (approx. 2.2:1 aspect ratio) to minimize cropping in the full-width sticky layout."
+        },
+        {
+          "type": "video",
+          "id": "desktop_video",
+          "label": "Desktop video",
+          "info": "Optional video for desktop slides. Automatically plays muted and loops."
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image",
+          "info": "Optional mobile-specific image (suggested 1080 × 1440 px). Falls back to desktop image if empty."
+        },
+        {
+          "type": "video",
+          "id": "mobile_video",
+          "label": "Mobile video",
+          "info": "Optional mobile-specific video. Falls back to desktop video if empty."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow text"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Headline text"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body text",
+          "default": "<p>Add supporting copy for this slide.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Learn more"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "header",
+          "content": "Styling"
+        },
+        {
+          "type": "color",
+          "id": "content_bg_start",
+          "label": "Background gradient start"
+        },
+        {
+          "type": "color",
+          "id": "content_bg_end",
+          "label": "Background gradient end"
+        },
+        {
+          "type": "range",
+          "id": "content_bg_angle",
+          "label": "Background gradient angle",
+          "min": 0,
+          "max": 360,
+          "step": 5,
+          "default": 135
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading color"
+        },
+        {
+          "type": "color",
+          "id": "body_color",
+          "label": "Body text color"
+        },
+        {
+          "type": "color",
+          "id": "eyebrow_color",
+          "label": "Eyebrow color"
+        },
+        {
+          "type": "color",
+          "id": "link_color",
+          "label": "Link color"
+        },
+        {
+          "type": "color",
+          "id": "link_hover_color",
+          "label": "Link hover color"
+        },
+        {
+          "type": "header",
+          "content": "Mobile styling"
+        },
+        {
+          "type": "color",
+          "id": "mobile_content_bg_start",
+          "label": "Mobile background gradient start"
+        },
+        {
+          "type": "color",
+          "id": "mobile_content_bg_end",
+          "label": "Mobile background gradient end"
+        },
+        {
+          "type": "range",
+          "id": "mobile_content_bg_angle",
+          "label": "Mobile background gradient angle",
+          "min": 0,
+          "max": 360,
+          "step": 5,
+          "default": 135
+        },
+        {
+          "type": "color",
+          "id": "mobile_heading_color",
+          "label": "Mobile heading color"
+        },
+        {
+          "type": "color",
+          "id": "mobile_body_color",
+          "label": "Mobile body text color"
+        },
+        {
+          "type": "color",
+          "id": "mobile_eyebrow_color",
+          "label": "Mobile eyebrow color"
+        },
+        {
+          "type": "color",
+          "id": "mobile_link_color",
+          "label": "Mobile link color"
+        },
+        {
+          "type": "color",
+          "id": "mobile_link_hover_color",
+          "label": "Mobile link hover color"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MT Scroll Gallery",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "Define your adventure",
+            "body": "<p>Highlight the hero story or product combination with immersive imagery and descriptive copy.</p>",
+            "link_label": "Discover"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "heading": "Equip for every step",
+            "body": "<p>Present key details or benefits while keeping the audience engaged with scroll-driven transitions.</p>",
+            "link_label": "Shop now"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

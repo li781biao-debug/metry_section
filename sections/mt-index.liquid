@@ -1,0 +1,1529 @@
+{{ 'mt-index.css' | asset_url | stylesheet_tag }}
+ <script src="{{ 'mt-index.js' | asset_url }}" defer="defer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+<div>
+    <!-- Canvas粒子背景 -->
+    <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+    <canvas id="waveCanvas" class="wave-canvas"></canvas>
+
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <div class="logo">
+                    <span class="logo-text">METRY</span>
+                    <div class="logo-glow"></div>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#home" class="nav-link">首页</a>
+                <a href="#about" class="nav-link">关于我们</a>
+                <a href="#services" class="nav-link">服务</a>
+                <a href="#tech" class="nav-link">技术</a>
+                <a href="#cases" class="nav-link">案例</a>
+                <a href="#contact" class="nav-link">联系</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="nav-cta">
+                    <span>开始合作</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== Hero 炫技开场（保持不变） ========== -->
+    <section class="hero-tech-section" id="home">
+        <div class="hero-tech-content">
+            <div class="hero-text-stage">
+                <div class="hero-label">
+                    <span class="label-icon">🚀</span>
+                    <span class="label-text">全球化品牌增长专家</span>
+                </div>
+                
+                <h1 class="hero-mega-title">
+                    <span class="title-word" data-text="赋能中国品牌">赋能中国品牌</span>
+                    <span class="title-word gradient-flow" data-text="全球化增长">全球化增长</span>
+                </h1>
+                
+                <p class="hero-tech-desc">
+                    专注于DTC（Direct-to-Consumer）海外独立站代运营<br/>
+                    从孵化到增长的一站式服务，用科技驱动品牌全球化
+                </p>
+                
+                <div class="hero-stats-inline">
+                    <div class="stat-inline-item">
+                        <span class="stat-number">8+</span>
+                        <span class="stat-label">官方合作伙伴</span>
+                    </div>
+                    <div class="stat-inline-item">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">成功案例</span>
+                    </div>
+                    <div class="stat-inline-item">
+                        <span class="stat-number">5年+</span>
+                        <span class="stat-label">行业经验</span>
+                    </div>
+                </div>
+                
+                <div class="hero-cta-buttons">
+                    <button class="hero-btn-primary magnetic-btn">
+                        <span>免费咨询</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14m-7-7l7 7-7 7"/>
+                        </svg>
+                    </button>
+                    <button class="hero-btn-secondary">
+                        <span>查看案例</span>
+                        <div class="btn-border-anim"></div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Canvas 3D可视化 -->
+            <div class="hero-canvas-wrapper">
+                <canvas id="hero3DCanvas" class="hero-3d-canvas"></canvas>
+                <div class="canvas-glow"></div>
+            </div>
+        </div>
+        
+        <!-- 滚动提示 -->
+        <div class="scroll-hint-tech">
+            <div class="scroll-line"></div>
+            <span>向下探索</span>
+        </div>
+    </section>
+
+    <!-- ========== 品牌数据流过渡区 ========== -->
+    <div class="brand-data-transition" id="brandDataTransition">
+        <!-- 数据流Canvas背景 -->
+        <canvas id="dataFlowCanvas" class="data-flow-canvas"></canvas>
+        
+        <!-- 中央品牌核心 -->
+        <div class="brand-core">
+            <div class="brand-logo-large">METRY</div>
+            <div class="brand-tagline">全球化品牌增长专家</div>
+        </div>
+        
+        <!-- 环绕的关键数据 -->
+        <div class="key-metrics-orbit">
+            <div class="metric-card" data-delay="0">
+                <div class="metric-icon">👥</div>
+                <div class="metric-value" data-target="100">0</div>
+                <div class="metric-label">服务客户</div>
+            </div>
+            <div class="metric-card" data-delay="0.1">
+                <div class="metric-icon">🌍</div>
+                <div class="metric-value" data-target="50">0</div>
+                <div class="metric-label">覆盖国家</div>
+            </div>
+            <div class="metric-card" data-delay="0.2">
+                <div class="metric-icon">📈</div>
+                <div class="metric-value" data-target="200">0</div>
+                <div class="metric-label">GMV增长%</div>
+            </div>
+            <div class="metric-card" data-delay="0.3">
+                <div class="metric-icon">⭐</div>
+                <div class="metric-value" data-target="8">0</div>
+                <div class="metric-label">官方合作伙伴</div>
+            </div>
+        </div>
+        
+        <!-- 服务图标流 -->
+        <div class="service-icons-flow">
+            <div class="service-icon-item">🎨<span>网站搭建</span></div>
+            <div class="service-icon-item">📊<span>广告投放</span></div>
+            <div class="service-icon-item">📱<span>社媒运营</span></div>
+            <div class="service-icon-item">🔍<span>SEO优化</span></div>
+            <div class="service-icon-item">💰<span>转化优化</span></div>
+            <div class="service-icon-item">📧<span>邮件营销</span></div>
+        </div>
+        
+        <!-- 品牌关键词云 - 霓虹灯管网络 -->
+        <div class="brand-keywords-cloud">
+            <svg class="keywords-connections" width="100%" height="100%">
+                <defs>
+                    <filter id="keyword-glow">
+                        <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+            </svg>
+            
+            <div class="keyword-tag neon-tube" data-keyword="专业">
+                <div class="tube-fill"></div>
+                <span class="tube-text">专业</span>
+                <div class="tube-glow"></div>
+            </div>
+            <div class="keyword-tag neon-tube" data-keyword="创新">
+                <div class="tube-fill"></div>
+                <span class="tube-text">创新</span>
+                <div class="tube-glow"></div>
+            </div>
+            <div class="keyword-tag neon-tube" data-keyword="增长">
+                <div class="tube-fill"></div>
+                <span class="tube-text">增长</span>
+                <div class="tube-glow"></div>
+            </div>
+            <div class="keyword-tag neon-tube" data-keyword="数据驱动">
+                <div class="tube-fill"></div>
+                <span class="tube-text">数据驱动</span>
+                <div class="tube-glow"></div>
+            </div>
+            <div class="keyword-tag neon-tube" data-keyword="全球化">
+                <div class="tube-fill"></div>
+                <span class="tube-text">全球化</span>
+                <div class="tube-glow"></div>
+            </div>
+            <div class="keyword-tag neon-tube" data-keyword="DTC">
+                <div class="tube-fill"></div>
+                <span class="tube-text">DTC</span>
+                <div class="tube-glow"></div>
+            </div>
+            <div class="keyword-tag neon-tube" data-keyword="出海">
+                <div class="tube-fill"></div>
+                <span class="tube-text">出海</span>
+                <div class="tube-glow"></div>
+            </div>
+            <div class="keyword-tag neon-tube" data-keyword="技术赋能">
+                <div class="tube-fill"></div>
+                <span class="tube-text">技术赋能</span>
+                <div class="tube-glow"></div>
+            </div>
+        </div>
+        
+        <!-- 合作伙伴logo流动 -->
+        <div class="partners-flow">
+            <div class="partner-logo">Google</div>
+            <div class="partner-logo">Facebook</div>
+            <div class="partner-logo">Shopify</div>
+            <div class="partner-logo">TikTok</div>
+        </div>
+    </div>
+
+    <!-- ========== 公司介绍 - 升级版（粒子跟随+文字分裂） ========== -->
+    <section class="about-section" id="about">
+        <canvas id="aboutParticlesCanvas" class="about-particles-canvas"></canvas>
+        <div class="about-container">
+            <div class="about-content">
+                <h2 class="section-title-split" data-text="WHY METRY?">
+                    <span class="split-char">W</span><span class="split-char">H</span><span class="split-char">Y</span>
+                    <span class="split-char"> </span>
+                    <span class="split-char">M</span><span class="split-char">E</span><span class="split-char">T</span>
+                    <span class="split-char">R</span><span class="split-char">Y</span><span class="split-char">?</span>
+                </h2>
+                
+                <div class="about-text-reveal">
+                    <p class="reveal-line">METRY专注于为中国品牌提供专业的海外独立站代运营服务。</p>
+                    <p class="reveal-line">我们拥有丰富的跨境电商经验，深谙国际市场规律，</p>
+                    <p class="reveal-line">致力于帮助品牌实现从0到1的突破，从1到100的增长。</p>
+                </div>
+                
+                <div class="about-features">
+                    <div class="feature-box feature-3d" data-tilt>
+                        <div class="feature-icon-animated">🎯</div>
+                        <h3>精准定位</h3>
+                        <p>深度洞察品牌特质与市场格局</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-box feature-3d" data-tilt>
+                        <div class="feature-icon-animated">🚀</div>
+                        <h3>全链路服务</h3>
+                        <p>从建站到增长的一站式解决方案</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                    <div class="feature-box feature-3d" data-tilt>
+                        <div class="feature-icon-animated">💎</div>
+                        <h3>技术驱动</h3>
+                        <p>用数据和科技驱动品牌增长</p>
+                        <div class="feature-glow"></div>
+                    </div>
+                </div>
+                
+                <!-- 新增：动态数据流 -->
+                <div class="data-stream-container">
+                    <canvas id="dataStreamCanvas" class="data-stream-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 核心服务 - 升级版（磁性效果+光影追踪） ========== -->
+    <section class="services-section" id="services">
+        <div class="section-header-center">
+            <h2 class="section-title-glitch" data-text="核心服务">核心服务</h2>
+            <p class="section-subtitle">专业服务矩阵，全方位助力品牌出海</p>
+        </div>
+        
+        <div class="services-grid-3d">
+            <!-- 服务1 -->
+            <div class="service-card-3d magnetic-card" data-service="website">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <div class="service-icon-large">🎨</div>
+                        <h3>网站搭建及优化</h3>
+                        <p>WEBSITE CRAFTING</p>
+                        <div class="card-light-trail"></div>
+                    </div>
+                    <div class="service-card-back">
+                        <h4>网站搭建及优化</h4>
+                        <ul class="service-list">
+                            <li>✓ UI和UX设计开发</li>
+                            <li>✓ 定制活动页面</li>
+                            <li>✓ 动效策划布局</li>
+                            <li>✓ 性能优化提升</li>
+                        </ul>
+                        <button class="service-btn pulse-btn">了解更多 →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 服务2 -->
+            <div class="service-card-3d magnetic-card" data-service="ads">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <div class="service-icon-large">📊</div>
+                        <h3>广告策略与投放</h3>
+                        <p>ADVERTISING</p>
+                        <div class="card-light-trail"></div>
+                    </div>
+                    <div class="service-card-back">
+                        <h4>广告策略与投放</h4>
+                        <ul class="service-list">
+                            <li>✓ 多媒介渠道规划和投放</li>
+                            <li>✓ 持续广告优化和网站升级</li>
+                            <li>✓ 深度生意洞察和建议</li>
+                            <li>✓ ROI最大化策略</li>
+                        </ul>
+                        <button class="service-btn pulse-btn">了解更多 →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 服务3 -->
+            <div class="service-card-3d magnetic-card" data-service="social">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <div class="service-icon-large">📱</div>
+                        <h3>社媒运营和红人营销</h3>
+                        <p>SNS MANAGEMENT</p>
+                        <div class="card-light-trail"></div>
+                    </div>
+                    <div class="service-card-back">
+                        <h4>社媒运营和红人营销</h4>
+                        <ul class="service-list">
+                            <li>✓ 垂直红人开发</li>
+                            <li>✓ 内容策划与执行</li>
+                            <li>✓ 社区运营管理</li>
+                            <li>✓ KOL合作对接</li>
+                        </ul>
+                        <button class="service-btn pulse-btn">了解更多 →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 服务4 -->
+            <div class="service-card-3d magnetic-card" data-service="seo">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <div class="service-icon-large">🔍</div>
+                        <h3>全站SEO优化</h3>
+                        <p>SEO ENHANCEMENT</p>
+                        <div class="card-light-trail"></div>
+                    </div>
+                    <div class="service-card-back">
+                        <h4>全站SEO优化</h4>
+                        <ul class="service-list">
+                            <li>✓ 品牌白帽SEO做法</li>
+                            <li>✓ 站内站外，双管齐下</li>
+                            <li>✓ 专注质量，稳定提升</li>
+                            <li>✓ 关键词策略优化</li>
+                        </ul>
+                        <button class="service-btn pulse-btn">了解更多 →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 服务5 -->
+            <div class="service-card-3d magnetic-card" data-service="growth">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <div class="service-icon-large">📈</div>
+                        <h3>1-100品牌增长全托管</h3>
+                        <p>GROWTH MANAGEMENT</p>
+                        <div class="card-light-trail"></div>
+                    </div>
+                    <div class="service-card-back">
+                        <h4>1-100品牌增长</h4>
+                        <ul class="service-list">
+                            <li>✓ 月GMV >5W$ 客户</li>
+                            <li>✓ 全托管运营服务</li>
+                            <li>✓ GMV比例分成模式</li>
+                            <li>✓ 深度合作共赢</li>
+                        </ul>
+                        <button class="service-btn pulse-btn">了解更多 →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 服务6 -->
+            <div class="service-card-3d magnetic-card" data-service="incubation">
+                <div class="service-card-inner">
+                    <div class="service-card-front">
+                        <div class="service-icon-large">🌱</div>
+                        <h3>0-1品牌孵化</h3>
+                        <p>BRAND INCUBATION</p>
+                        <div class="card-light-trail"></div>
+                    </div>
+                    <div class="service-card-back">
+                        <h4>0-1品牌孵化</h4>
+                        <ul class="service-list">
+                            <li>✓ 零基础客户孵化</li>
+                            <li>✓ 品牌调研到建站</li>
+                            <li>✓ 投流运营全链路</li>
+                            <li>✓ 一站式服务支持</li>
+                        </ul>
+                        <button class="service-btn pulse-btn">了解更多 →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 数据大屏 - 超震撼科技版 ========== -->
+    <section class="data-dashboard-section" id="data-dashboard">
+        <!-- 背景Canvas粒子网络 -->
+        <canvas id="dashboardParticlesCanvas" class="dashboard-particles-canvas"></canvas>
+        
+        <!-- 雷达扫描背景 -->
+        <div class="radar-scanner">
+            <div class="radar-ring radar-ring-1"></div>
+            <div class="radar-ring radar-ring-2"></div>
+            <div class="radar-ring radar-ring-3"></div>
+            <div class="radar-sweep"></div>
+        </div>
+        
+        <div class="dashboard-container">
+            <h2 class="section-title-neon glitch-title" data-text="实时数据监控">实时数据监控</h2>
+            <p class="section-subtitle typing-text">数据驱动决策，科技赋能增长</p>
+            
+            <div class="dashboard-grid">
+                <!-- GMV大卡片 - 增强版 -->
+                <div class="dashboard-card large-card card-3d" data-tilt>
+                    <div class="card-hologram-border">
+                        <span class="corner-light top-left"></span>
+                        <span class="corner-light top-right"></span>
+                        <span class="corner-light bottom-left"></span>
+                        <span class="corner-light bottom-right"></span>
+                    </div>
+                    <div class="scan-line"></div>
+                    <h3>实时GMV <span class="pulse-dot"></span></h3>
+                    <div class="dashboard-value">
+                        <span class="value-number glowing-number" data-target="125680">0</span>
+                        <span class="value-unit">USD</span>
+                    </div>
+                    <canvas id="gmvChart" class="dashboard-chart"></canvas>
+                    <div class="card-glow-effect"></div>
+                </div>
+                
+                <!-- 今日订单 -->
+                <div class="dashboard-card card-3d" data-tilt>
+                    <div class="card-hologram-border">
+                        <span class="corner-light top-left"></span>
+                        <span class="corner-light top-right"></span>
+                        <span class="corner-light bottom-left"></span>
+                        <span class="corner-light bottom-right"></span>
+                    </div>
+                    <div class="scan-line"></div>
+                    <h3>今日订单 <span class="pulse-dot"></span></h3>
+                    <div class="dashboard-value">
+                        <span class="value-number glowing-number" data-target="3456">0</span>
+                    </div>
+                    <div class="value-trend up">
+                        <span class="trend-arrow">↗</span>
+                        <span class="trend-value">+28.5%</span>
+                    </div>
+                    <div class="progress-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="ring-bg"></circle>
+                            <circle cx="50" cy="50" r="45" class="ring-progress" data-progress="75"></circle>
+                        </svg>
+                    </div>
+                    <div class="card-glow-effect"></div>
+                </div>
+                
+                <!-- 转化率 -->
+                <div class="dashboard-card card-3d" data-tilt>
+                    <div class="card-hologram-border">
+                        <span class="corner-light top-left"></span>
+                        <span class="corner-light top-right"></span>
+                        <span class="corner-light bottom-left"></span>
+                        <span class="corner-light bottom-right"></span>
+                    </div>
+                    <div class="scan-line"></div>
+                    <h3>转化率 <span class="pulse-dot"></span></h3>
+                    <div class="dashboard-value">
+                        <span class="value-number glowing-number" data-target="4.82">0</span>
+                        <span class="value-unit">%</span>
+                    </div>
+                    <div class="value-trend up">
+                        <span class="trend-arrow">↗</span>
+                        <span class="trend-value">+12.3%</span>
+                    </div>
+                    <div class="progress-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="ring-bg"></circle>
+                            <circle cx="50" cy="50" r="45" class="ring-progress" data-progress="85"></circle>
+                        </svg>
+                    </div>
+                    <div class="card-glow-effect"></div>
+                </div>
+                
+                <!-- 活跃用户 -->
+                <div class="dashboard-card card-3d" data-tilt>
+                    <div class="card-hologram-border">
+                        <span class="corner-light top-left"></span>
+                        <span class="corner-light top-right"></span>
+                        <span class="corner-light bottom-left"></span>
+                        <span class="corner-light bottom-right"></span>
+                    </div>
+                    <div class="scan-line"></div>
+                    <h3>活跃用户 <span class="pulse-dot"></span></h3>
+                    <div class="dashboard-value">
+                        <span class="value-number glowing-number" data-target="15678">0</span>
+                    </div>
+                    <canvas id="userChart" class="dashboard-mini-chart"></canvas>
+                    <div class="card-glow-effect"></div>
+                </div>
+                
+                <!-- ROI -->
+                <div class="dashboard-card card-3d" data-tilt>
+                    <div class="card-hologram-border">
+                        <span class="corner-light top-left"></span>
+                        <span class="corner-light top-right"></span>
+                        <span class="corner-light bottom-left"></span>
+                        <span class="corner-light bottom-right"></span>
+                    </div>
+                    <div class="scan-line"></div>
+                    <h3>ROI <span class="pulse-dot"></span></h3>
+                    <div class="dashboard-value">
+                        <span class="value-number glowing-number" data-target="5.8">0</span>
+                        <span class="value-unit">x</span>
+                    </div>
+                    <div class="value-trend up">
+                        <span class="trend-arrow">↗</span>
+                        <span class="trend-value">+35.2%</span>
+                    </div>
+                    <div class="progress-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="ring-bg"></circle>
+                            <circle cx="50" cy="50" r="45" class="ring-progress" data-progress="92"></circle>
+                        </svg>
+                    </div>
+                    <div class="card-glow-effect"></div>
+                </div>
+                
+                <!-- 广告渠道分布 -->
+                <div class="dashboard-card wide-card card-3d" data-tilt>
+                    <div class="card-hologram-border">
+                        <span class="corner-light top-left"></span>
+                        <span class="corner-light top-right"></span>
+                        <span class="corner-light bottom-left"></span>
+                        <span class="corner-light bottom-right"></span>
+                    </div>
+                    <div class="scan-line"></div>
+                    <h3>广告投放渠道分布 <span class="pulse-dot"></span></h3>
+                    <canvas id="channelChart" class="dashboard-chart"></canvas>
+                    <div class="card-glow-effect"></div>
+                </div>
+            </div>
+            
+            <!-- 数据流动效果 -->
+            <div class="data-stream-overlay">
+                <div class="stream-line stream-1"></div>
+                <div class="stream-line stream-2"></div>
+                <div class="stream-line stream-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 技术栈3D展示 - 超级炫技版 ========== -->
+    <section class="tech-stack-section" id="tech">
+        <div class="tech-stack-container">
+            <h2 class="section-title-glitch" data-text="技术栈">技术栈</h2>
+            <p class="section-subtitle">前沿技术驱动，构建卓越体验</p>
+            
+            <!-- 主要展示区 -->
+            <div class="tech-display-stage">
+                <!-- 粒子星系背景 -->
+                <canvas id="techGalaxyCanvas" class="tech-galaxy-canvas"></canvas>
+                
+                <!-- 中央核心 -->
+                <div class="tech-core">
+                    <div class="core-ring ring-1"></div>
+                    <div class="core-ring ring-2"></div>
+                    <div class="core-ring ring-3"></div>
+                    <div class="core-center">
+                        <span class="core-icon">⚡</span>
+                        <span class="core-text">TECH STACK</span>
+                    </div>
+                </div>
+                
+                <!-- 悬浮技术卡片 -->
+                <div class="floating-tech-cards">
+                    <div class="tech-card-float" data-orbit="1" data-angle="0">
+                        <div class="tech-card-content">
+                            <div class="tech-card-icon">🛒</div>
+                            <h3>Shopify Plus</h3>
+                            <div class="tech-progress">
+                                <div class="progress-bar" data-progress="95"></div>
+                            </div>
+                            <span class="tech-level">Expert 95%</span>
+                        </div>
+                        <div class="tech-card-glow"></div>
+                    </div>
+                    
+                    <div class="tech-card-float" data-orbit="1" data-angle="60">
+                        <div class="tech-card-content">
+                            <div class="tech-card-icon">⚛️</div>
+                            <h3>React</h3>
+                            <div class="tech-progress">
+                                <div class="progress-bar" data-progress="92"></div>
+                            </div>
+                            <span class="tech-level">Expert 92%</span>
+                        </div>
+                        <div class="tech-card-glow"></div>
+                    </div>
+                    
+                    <div class="tech-card-float" data-orbit="1" data-angle="120">
+                        <div class="tech-card-content">
+                            <div class="tech-card-icon">🟢</div>
+                            <h3>Node.js</h3>
+                            <div class="tech-progress">
+                                <div class="progress-bar" data-progress="90"></div>
+                            </div>
+                            <span class="tech-level">Expert 90%</span>
+                        </div>
+                        <div class="tech-card-glow"></div>
+                    </div>
+                    
+                    <div class="tech-card-float" data-orbit="1" data-angle="180">
+                        <div class="tech-card-content">
+                            <div class="tech-card-icon">🤖</div>
+                            <h3>AI/ML</h3>
+                            <div class="tech-progress">
+                                <div class="progress-bar" data-progress="88"></div>
+                            </div>
+                            <span class="tech-level">Advanced 88%</span>
+                        </div>
+                        <div class="tech-card-glow"></div>
+                    </div>
+                    
+                    <div class="tech-card-float" data-orbit="1" data-angle="240">
+                        <div class="tech-card-content">
+                            <div class="tech-card-icon">☁️</div>
+                            <h3>Cloud Services</h3>
+                            <div class="tech-progress">
+                                <div class="progress-bar" data-progress="93"></div>
+                            </div>
+                            <span class="tech-level">Expert 93%</span>
+                        </div>
+                        <div class="tech-card-glow"></div>
+                    </div>
+                    
+                    <div class="tech-card-float" data-orbit="1" data-angle="300">
+                        <div class="tech-card-content">
+                            <div class="tech-card-icon">📊</div>
+                            <h3>Analytics</h3>
+                            <div class="tech-progress">
+                                <div class="progress-bar" data-progress="91"></div>
+                            </div>
+                            <span class="tech-level">Expert 91%</span>
+                        </div>
+                        <div class="tech-card-glow"></div>
+                    </div>
+                </div>
+                
+                <!-- 光束连接效果 -->
+                <svg class="tech-connections" viewBox="0 0 1600 900" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="beamGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00f3ff;stop-opacity:0" />
+                            <stop offset="50%" style="stop-color:#00f3ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#9d4edd;stop-opacity:0" />
+                        </linearGradient>
+                        <filter id="beamGlow">
+                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                </svg>
+            </div>
+            
+            <!-- 技术标签云 -->
+            <div class="tech-tags-cloud">
+                <div class="tech-tag" data-color="cyan">HTML5</div>
+                <div class="tech-tag" data-color="purple">CSS3</div>
+                <div class="tech-tag" data-color="pink">JavaScript</div>
+                <div class="tech-tag" data-color="green">TypeScript</div>
+                <div class="tech-tag" data-color="cyan">Vue.js</div>
+                <div class="tech-tag" data-color="purple">Angular</div>
+                <div class="tech-tag" data-color="pink">Python</div>
+                <div class="tech-tag" data-color="green">Docker</div>
+                <div class="tech-tag" data-color="cyan">Kubernetes</div>
+                <div class="tech-tag" data-color="purple">GraphQL</div>
+                <div class="tech-tag" data-color="pink">MongoDB</div>
+                <div class="tech-tag" data-color="green">PostgreSQL</div>
+                <div class="tech-tag" data-color="cyan">Redis</div>
+                <div class="tech-tag" data-color="purple">WebGL</div>
+                <div class="tech-tag" data-color="pink">Three.js</div>
+                <div class="tech-tag" data-color="green">GSAP</div>
+                <div class="tech-tag" data-color="cyan">TensorFlow</div>
+                <div class="tech-tag" data-color="purple">PyTorch</div>
+            </div>
+            
+            <!-- 技能能力环 -->
+            <div class="skills-rings-wrapper">
+                <h3 class="skills-title">核心能力矩阵</h3>
+                <div class="skills-rings">
+                    <div class="skill-ring-item">
+                        <svg class="skill-ring-svg" viewBox="0 0 200 200">
+                            <circle class="ring-bg" cx="100" cy="100" r="80"></circle>
+                            <circle class="ring-progress" cx="100" cy="100" r="80" data-progress="95"></circle>
+                        </svg>
+                        <div class="skill-ring-center">
+                            <span class="skill-value">95%</span>
+                            <span class="skill-name">电商平台</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-ring-item">
+                        <svg class="skill-ring-svg" viewBox="0 0 200 200">
+                            <circle class="ring-bg" cx="100" cy="100" r="80"></circle>
+                            <circle class="ring-progress" cx="100" cy="100" r="80" data-progress="92"></circle>
+                        </svg>
+                        <div class="skill-ring-center">
+                            <span class="skill-value">92%</span>
+                            <span class="skill-name">前端开发</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-ring-item">
+                        <svg class="skill-ring-svg" viewBox="0 0 200 200">
+                            <circle class="ring-bg" cx="100" cy="100" r="80"></circle>
+                            <circle class="ring-progress" cx="100" cy="100" r="80" data-progress="90"></circle>
+                        </svg>
+                        <div class="skill-ring-center">
+                            <span class="skill-value">90%</span>
+                            <span class="skill-name">后端架构</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-ring-item">
+                        <svg class="skill-ring-svg" viewBox="0 0 200 200">
+                            <circle class="ring-bg" cx="100" cy="100" r="80"></circle>
+                            <circle class="ring-progress" cx="100" cy="100" r="80" data-progress="88"></circle>
+                        </svg>
+                        <div class="skill-ring-center">
+                            <span class="skill-value">88%</span>
+                            <span class="skill-name">AI应用</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 成长历程时间线 - 滚动联动版 ========== -->
+    <section class="timeline-section" id="timeline">
+        <div class="timeline-container">
+            <h2 class="section-title-glitch" data-text="成长历程">成长历程</h2>
+            <p class="section-subtitle">砥砺前行，创造辉煌</p>
+            
+            <!-- 垂直时间线主轴 -->
+            <div class="timeline-main">
+                <!-- 中央垂直线 -->
+                <div class="timeline-line-wrapper">
+                    <div class="timeline-line" id="timelineProgressLine"></div>
+                    <div class="timeline-line-bg"></div>
+                </div>
+                
+                <!-- 时间线事件（交错排列） -->
+                <div class="timeline-events-vertical">
+                    <!-- 事件1: 左侧 -->
+                    <div class="timeline-item left" data-index="0">
+                        <div class="timeline-content-wrapper">
+                            <div class="timeline-card">
+                                <div class="card-year">2019</div>
+                                <div class="card-icon">🚀</div>
+                                <h3>公司成立</h3>
+                                <p>METRY正式成立，怀揣梦想开启DTC品牌服务之旅，致力于帮助中国品牌走向世界</p>
+                                <div class="card-glow"></div>
+                            </div>
+                            <div class="timeline-connector left-connector"></div>
+                        </div>
+                        <div class="timeline-dot">
+                            <div class="dot-inner"></div>
+                            <div class="dot-ring"></div>
+                            <div class="dot-pulse"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 事件2: 右侧 -->
+                    <div class="timeline-item right" data-index="1">
+                        <div class="timeline-dot">
+                            <div class="dot-inner"></div>
+                            <div class="dot-ring"></div>
+                            <div class="dot-pulse"></div>
+                        </div>
+                        <div class="timeline-content-wrapper">
+                            <div class="timeline-connector right-connector"></div>
+                            <div class="timeline-card">
+                                <div class="card-year">2020</div>
+                                <div class="card-icon">🤝</div>
+                                <h3>首批合作伙伴</h3>
+                                <p>与Google、Facebook建立官方合作关系，成为认证优质服务商，开启合作新篇章</p>
+                                <div class="card-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 事件3: 左侧 -->
+                    <div class="timeline-item left" data-index="2">
+                        <div class="timeline-content-wrapper">
+                            <div class="timeline-card">
+                                <div class="card-year">2021</div>
+                                <div class="card-icon">💰</div>
+                                <h3>业务突破</h3>
+                                <p>服务客户GMV突破1000万美元，实现质的飞跃，多个品牌成功登陆海外市场</p>
+                                <div class="card-glow"></div>
+                            </div>
+                            <div class="timeline-connector left-connector"></div>
+                        </div>
+                        <div class="timeline-dot">
+                            <div class="dot-inner"></div>
+                            <div class="dot-ring"></div>
+                            <div class="dot-pulse"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 事件4: 右侧 -->
+                    <div class="timeline-item right" data-index="3">
+                        <div class="timeline-dot">
+                            <div class="dot-inner"></div>
+                            <div class="dot-ring"></div>
+                            <div class="dot-pulse"></div>
+                        </div>
+                        <div class="timeline-content-wrapper">
+                            <div class="timeline-connector right-connector"></div>
+                            <div class="timeline-card">
+                                <div class="card-year">2022</div>
+                                <div class="card-icon">👥</div>
+                                <h3>团队扩张</h3>
+                                <p>团队规模达到50+人，服务客户超过100家，建立完善的服务体系和专业团队</p>
+                                <div class="card-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 事件5: 左侧 -->
+                    <div class="timeline-item left" data-index="4">
+                        <div class="timeline-content-wrapper">
+                            <div class="timeline-card">
+                                <div class="card-year">2023</div>
+                                <div class="card-icon">🤖</div>
+                                <h3>技术升级</h3>
+                                <p>引入AI智能投放系统，ROI提升200%，技术创新驱动业务发展，开启智能化新时代</p>
+                                <div class="card-glow"></div>
+                            </div>
+                            <div class="timeline-connector left-connector"></div>
+                        </div>
+                        <div class="timeline-dot">
+                            <div class="dot-inner"></div>
+                            <div class="dot-ring"></div>
+                            <div class="dot-pulse"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 事件6: 右侧 -->
+                    <div class="timeline-item right" data-index="5">
+                        <div class="timeline-dot">
+                            <div class="dot-inner"></div>
+                            <div class="dot-ring"></div>
+                            <div class="dot-pulse"></div>
+                        </div>
+                        <div class="timeline-content-wrapper">
+                            <div class="timeline-connector right-connector"></div>
+                            <div class="timeline-card">
+                                <div class="card-year">2024</div>
+                                <div class="card-icon">🌍</div>
+                                <h3>全球布局</h3>
+                                <p>服务网络覆盖全球50+国家和地区，成为中国品牌出海的优选合作伙伴</p>
+                                <div class="card-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 未来展望 -->
+                    <div class="timeline-item right" data-index="6">
+                        <div class="timeline-dot future-dot">
+                            <div class="dot-inner"></div>
+                            <div class="dot-ring"></div>
+                            <div class="dot-pulse"></div>
+                        </div>
+                        <div class="timeline-content-wrapper">
+                            <div class="timeline-connector right-connector"></div>
+                            <div class="timeline-card future-card">
+                                <div class="card-year">2025+</div>
+                                <div class="card-icon">✨</div>
+                                <h3>未来可期</h3>
+                                <p>持续创新，携手更多品牌，共创全球化增长新未来</p>
+                                <div class="card-glow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 客户案例 - 升级版（视差+扭曲） ========== -->
+    <section class="cases-section" id="cases">
+        <div class="section-header-center">
+            <h2 class="section-title-glitch" data-text="成功案例">成功案例</h2>
+            <p class="section-subtitle">助力品牌全球化增长的实战案例</p>
+        </div>
+        
+        <div class="cases-parallax-wrapper">
+            <div class="cases-horizontal-scroll" id="casesScrollContainer">
+                <div class="cases-track" id="casesTrack">
+                    <!-- 案例1: GIRAFFE TOOLS -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&auto=format&fit=crop" alt="GIRAFFE TOOLS"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">清洗机</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>GIRAFFE TOOLS</h3>
+                            <p>深度洞察品牌特质与市场格局，打造差异化竞争优势并构建完善服务体系，从而实现独立站从流量到销量的全面突破与长效发展。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+285%</span>
+                                    <span class="metric-label">GMV增长</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">3.2x</span>
+                                    <span class="metric-label">ROI提升</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例2: KBDcraft -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop" alt="KBDcraft"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">客制化键盘</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>KBDcraft</h3>
+                            <p>从创意策划到执行落地，全链路优化广告投放，提高ROI，最大化提升品牌盈利能力。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+320%</span>
+                                    <span class="metric-label">转化率</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">4.8x</span>
+                                    <span class="metric-label">ROI提升</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例3: AMIRO -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=800&auto=format&fit=crop" alt="AMIRO"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">美容仪</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>AMIRO</h3>
+                            <p>精准定位品牌价值，深度挖掘市场机遇，构建从品牌塑造到用户转化的全链路增长体系。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+450%</span>
+                                    <span class="metric-label">销售增长</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">5.2x</span>
+                                    <span class="metric-label">品牌曝光</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例4: WOMO -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&auto=format&fit=crop" alt="WOMO"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">灯具</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>WOMO</h3>
+                            <p>以数据驱动营销决策，通过精细化运营策略，实现品牌独立站的高效增长与持续复购。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+380%</span>
+                                    <span class="metric-label">复购率</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">3.8x</span>
+                                    <span class="metric-label">客单价</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例5: LINSYHOME -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format&fit=crop" alt="LINSYHOME"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">家具</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>LINSYHOME</h3>
+                            <p>专注品牌长期发展，构建全球化运营体系，助力中国品牌迈向世界舞台，实现品效合一。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+520%</span>
+                                    <span class="metric-label">市场份额</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">6.5x</span>
+                                    <span class="metric-label">品牌价值</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例6: NUWAVE -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=800&auto=format&fit=crop" alt="NUWAVE"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">小型家电</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>NUWAVE</h3>
+                            <p>整合跨境数字营销资源，定制差异化竞争策略，让品牌在全球市场中脱颖而出。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+410%</span>
+                                    <span class="metric-label">订单量</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">4.2x</span>
+                                    <span class="metric-label">利润率</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例7: PETKIT -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=800&auto=format&fit=crop" alt="PETKIT"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">智能宠物用品</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>PETKIT</h3>
+                            <p>深度理解宠物经济市场，打造情感化品牌营销策略，实现从产品到生活方式的品牌升级。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+410%</span>
+                                    <span class="metric-label">用户增长</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">4.5x</span>
+                                    <span class="metric-label">社媒互动</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例8: BLUETTI -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&auto=format&fit=crop" alt="BLUETTI"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">户外电源</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>BLUETTI</h3>
+                            <p>精准把握户外场景需求，构建多渠道营销矩阵，实现品牌在欧美市场的快速渗透与增长。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+650%</span>
+                                    <span class="metric-label">销售额</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">7.2x</span>
+                                    <span class="metric-label">ROI提升</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例9: TIMEKETTLE -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&auto=format&fit=crop" alt="TIMEKETTLE"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">翻译耳机</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>TIMEKETTLE</h3>
+                            <p>聚焦科技产品差异化价值，打造跨语言沟通场景营销，推动品牌在全球市场的认知度提升。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+380%</span>
+                                    <span class="metric-label">品牌曝光</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">5.8x</span>
+                                    <span class="metric-label">转化率</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例10: ANKER -->
+                    <div class="case-card case-parallax">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1611532736579-6b16e2b50449?w=800&auto=format&fit=crop" alt="ANKER"/>
+                            <div class="case-overlay">
+                                <span class="case-tag">充电配件</span>
+                            </div>
+                            <div class="case-distortion"></div>
+                        </div>
+                        <div class="case-content">
+                            <h3>ANKER</h3>
+                            <p>整合线上线下资源，构建全渠道品牌营销体系，助力品牌在全球消费电子市场的领先地位。</p>
+                            <div class="case-metrics">
+                                <div class="metric-item">
+                                    <span class="metric-value">+720%</span>
+                                    <span class="metric-label">市场份额</span>
+                                </div>
+                                <div class="metric-item">
+                                    <span class="metric-value">8.5x</span>
+                                    <span class="metric-label">品牌价值</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-drag-hint">↓ 滚动浏览更多案例 →</div>
+    </section>
+
+    <!-- ========== 客户评价墙 - 全新区域（3D透视） ========== -->
+    <section class="testimonials-3d-section" id="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title-glitch" data-text="客户评价">客户评价</h2>
+            <p class="section-subtitle">听听客户怎么说</p>
+            
+            <div class="testimonials-3d-stage">
+                <div class="testimonial-card-3d">
+                    <div class="testimonial-avatar">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="客户1"/>
+                    </div>
+                    <p class="testimonial-text">"METRY团队专业高效，帮助我们在6个月内实现了GMV 300%的增长，真正做到了品效合一！"</p>
+                    <div class="testimonial-author">
+                        <h4>张总</h4>
+                        <span>GIRAFFE TOOLS CEO</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card-3d">
+                    <div class="testimonial-avatar">
+                        <img src="https://i.pravatar.cc/150?img=32" alt="客户2"/>
+                    </div>
+                    <p class="testimonial-text">"从品牌定位到广告投放，METRY提供了全方位的支持，ROI提升显著，非常推荐！"</p>
+                    <div class="testimonial-author">
+                        <h4>李总</h4>
+                        <span>KBDcraft 创始人</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card-3d">
+                    <div class="testimonial-avatar">
+                        <img src="https://i.pravatar.cc/150?img=45" alt="客户3"/>
+                    </div>
+                    <p class="testimonial-text">"合作一年多，METRY不仅帮我们建立了完善的独立站体系，还持续优化提升，值得信赖！"</p>
+                    <div class="testimonial-author">
+                        <h4>王总</h4>
+                        <span>AMIRO 运营总监</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 团队介绍 - 全新区域 ========== -->
+    <section class="team-section" id="team">
+        <div class="team-container">
+            <h2 class="section-title-glitch" data-text="核心团队">核心团队</h2>
+            <p class="section-subtitle">经验丰富的专业团队，为您的品牌保驾护航</p>
+            
+            <div class="team-grid">
+                <div class="team-member" data-member="1">
+                    <div class="member-avatar-wrapper">
+                        <canvas class="member-particle-bg"></canvas>
+                        <div class="member-avatar">
+                            <img src="https://i.pravatar.cc/200?img=33" alt="团队成员"/>
+                        </div>
+                    </div>
+                    <h3>Alex Chen</h3>
+                    <p class="member-role">创始人 & CEO</p>
+                    <p class="member-desc">10年跨境电商经验，操盘过多个千万级品牌</p>
+                </div>
+                
+                <div class="team-member" data-member="2">
+                    <div class="member-avatar-wrapper">
+                        <canvas class="member-particle-bg"></canvas>
+                        <div class="member-avatar">
+                            <img src="https://i.pravatar.cc/200?img=28" alt="团队成员"/>
+                        </div>
+                    </div>
+                    <h3>Sarah Wang</h3>
+                    <p class="member-role">技术总监</p>
+                    <p class="member-desc">前Google工程师，AI算法专家</p>
+                </div>
+                
+                <div class="team-member" data-member="3">
+                    <div class="member-avatar-wrapper">
+                        <canvas class="member-particle-bg"></canvas>
+                        <div class="member-avatar">
+                            <img src="https://i.pravatar.cc/200?img=14" alt="团队成员"/>
+                        </div>
+                    </div>
+                    <h3>Mike Liu</h3>
+                    <p class="member-role">营销总监</p>
+                    <p class="member-desc">Facebook官方认证营销专家</p>
+                </div>
+                
+                <div class="team-member" data-member="4">
+                    <div class="member-avatar-wrapper">
+                        <canvas class="member-particle-bg"></canvas>
+                        <div class="member-avatar">
+                            <img src="https://i.pravatar.cc/200?img=47" alt="团队成员"/>
+                        </div>
+                    </div>
+                    <h3>Emma Zhang</h3>
+                    <p class="member-role">创意总监</p>
+                    <p class="member-desc">国际4A广告公司背景，创意获奖无数</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 全球布局地图 - 全新区域 ========== -->
+    <section class="global-map-section" id="global">
+        <div class="global-map-container">
+            <h2 class="section-title-glitch" data-text="全球布局">全球布局</h2>
+            <p class="section-subtitle">服务网络覆盖全球50+国家和地区</p>
+            
+            <div class="map-canvas-wrapper">
+                <canvas id="globalMapCanvas" class="global-map-canvas"></canvas>
+                <div class="map-stats">
+                    <div class="map-stat-item">
+                        <span class="stat-number-large" data-target="50">0</span>
+                        <span class="stat-label-large">国家覆盖</span>
+                    </div>
+                    <div class="map-stat-item">
+                        <span class="stat-number-large" data-target="100">0</span>
+                        <span class="stat-label-large">客户品牌</span>
+                    </div>
+                    <div class="map-stat-item">
+                        <span class="stat-number-large" data-target="500">0</span>
+                        <span class="stat-label-large">成功案例</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 行业洞察 - 全新区域（破碎重组） ========== -->
+    <section class="insights-section" id="insights">
+        <div class="insights-container">
+            <h2 class="section-title-glitch" data-text="行业洞察">行业洞察</h2>
+            
+            <div class="insights-grid shatter-container">
+                <div class="insight-card shatter-item">
+                    <div class="insight-icon">🔥</div>
+                    <h3>DTC品牌趋势</h3>
+                    <p>2024年，DTC品牌市场规模预计达到5000亿美元，消费者更倾向于直接与品牌建立联系。</p>
+                    <a href="#" class="insight-link">了解更多 →</a>
+                </div>
+                
+                <div class="insight-card shatter-item">
+                    <div class="insight-icon">🌐</div>
+                    <h3>跨境电商新机遇</h3>
+                    <p>东南亚、中东等新兴市场增长迅猛，为中国品牌出海提供了新的增长空间。</p>
+                    <a href="#" class="insight-link">了解更多 →</a>
+                </div>
+                
+                <div class="insight-card shatter-item">
+                    <div class="insight-icon">🤖</div>
+                    <h3>AI赋能营销</h3>
+                    <p>AI技术在广告投放、用户画像、个性化推荐等领域的应用，正在改变营销格局。</p>
+                    <a href="#" class="insight-link">了解更多 →</a>
+                </div>
+                
+                <div class="insight-card shatter-item">
+                    <div class="insight-icon">📱</div>
+                    <h3>社交电商崛起</h3>
+                    <p>TikTok、Instagram等社交平台成为品牌营销新阵地，短视频带货成为主流。</p>
+                    <a href="#" class="insight-link">了解更多 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 资质荣誉 - 全新区域 ========== -->
+    <section class="honors-section" id="honors">
+        <div class="honors-container">
+            <h2 class="section-title-glitch" data-text="资质荣誉">资质荣誉</h2>
+            <p class="section-subtitle">权威认证，实力见证</p>
+            
+            <div class="honors-grid">
+                <div class="honor-badge" data-badge="1">
+                    <div class="badge-icon">🏆</div>
+                    <h3>Google官方合作伙伴</h3>
+                    <p>Premier Partner</p>
+                </div>
+                
+                <div class="honor-badge" data-badge="2">
+                    <div class="badge-icon">⭐</div>
+                    <h3>Shopify Plus认证</h3>
+                    <p>Official Partner</p>
+                </div>
+                
+                <div class="honor-badge" data-badge="3">
+                    <div class="badge-icon">🎖️</div>
+                    <h3>Facebook蓝标代理</h3>
+                    <p>Business Partner</p>
+                </div>
+                
+                <div class="honor-badge" data-badge="4">
+                    <div class="badge-icon">💎</div>
+                    <h3>年度最佳服务商</h3>
+                    <p>2023 Award</p>
+                </div>
+                
+                <div class="honor-badge" data-badge="5">
+                    <div class="badge-icon">🌟</div>
+                    <h3>ISO9001认证</h3>
+                    <p>Quality Management</p>
+                </div>
+                
+                <div class="honor-badge" data-badge="6">
+                    <div class="badge-icon">🔒</div>
+                    <h3>ISO27001认证</h3>
+                    <p>Information Security</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 合作伙伴 - 原有（增强动画） ========== -->
+    <section class="partners-section" id="partners">
+        <div class="section-header-center">
+            <h2 class="section-title-glitch" data-text="合作平台">合作平台</h2>
+            <p class="section-subtitle">与全球顶级平台深度合作</p>
+        </div>
+        
+        <div class="partners-showcase">
+            <div class="partner-card mega magnetic-card">
+                <div class="partner-icon">G</div>
+                <h3>GOOGLE</h3>
+                <p>官方一级合作伙伴</p>
+                <div class="partner-badge">OFFICIAL PARTNER</div>
+            </div>
+            
+            <div class="partner-card mega magnetic-card">
+                <div class="partner-icon">S</div>
+                <h3>Shopify</h3>
+                <p>官方优质合作伙伴</p>
+                <div class="partner-badge">OFFICIAL PARTNER</div>
+            </div>
+            
+            <div class="partner-card magnetic-card">
+                <div class="partner-icon">F</div>
+                <h3>Facebook</h3>
+                <p>官方优质合作伙伴</p>
+            </div>
+            
+            <div class="partner-card magnetic-card">
+                <div class="partner-icon">T</div>
+                <h3>TikTok</h3>
+                <p>官方优质合作伙伴</p>
+            </div>
+            
+            <div class="partner-card magnetic-card">
+                <div class="partner-icon">C</div>
+                <h3>Criteo</h3>
+                <p>官方优质合作伙伴</p>
+            </div>
+            
+            <div class="partner-card magnetic-card">
+                <div class="partner-icon">B</div>
+                <h3>Bing</h3>
+                <p>官方优质合作伙伴</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 联系我们 ========== -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-content">
+                <h2 class="section-title-gradient">开启全球化增长之旅</h2>
+                <p class="contact-desc">立即联系我们，获取专业的出海解决方案</p>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <input type="text" placeholder="您的姓名" class="form-input" required/>
+                        <input type="email" placeholder="您的邮箱" class="form-input" required/>
+                    </div>
+                    <div class="form-row">
+                        <input type="tel" placeholder="您的电话" class="form-input" required/>
+                        <input type="text" placeholder="公司名称" class="form-input"/>
+                    </div>
+                    <textarea placeholder="请描述您的需求" class="form-textarea" rows="5" required></textarea>
+                    <button type="submit" class="form-submit magnetic-btn">
+                        <span>提交咨询</span>
+                        <div class="submit-particles"></div>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="contact-visual">
+                <canvas id="contactCanvas" class="contact-canvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="footer-tech">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>METRY</h3>
+                <p>赋能中国品牌全球化增长</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">LinkedIn</a>
+                    <a href="#" class="social-link">Twitter</a>
+                    <a href="#" class="social-link">WeChat</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>服务</h4>
+                    <a href="#">网站搭建</a>
+                    <a href="#">广告投放</a>
+                    <a href="#">社媒运营</a>
+                    <a href="#">SEO优化</a>
+                </div>
+                <div class="footer-col">
+                    <h4>案例</h4>
+                    <a href="#">GIRAFFE TOOLS</a>
+                    <a href="#">KBDcraft</a>
+                    <a href="#">AMIRO</a>
+                    <a href="#">WOMO</a>
+                </div>
+                <div class="footer-col">
+                    <h4>公司</h4>
+                    <a href="#">关于我们</a>
+                    <a href="#">联系我们</a>
+                    <a href="#">加入我们</a>
+                    <a href="#">隐私政策</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2026 Metry. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 加载动画 -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <span class="loading-text">METRY</span>
+            <div class="loading-bar"></div>
+            <p class="loading-status">加载中...</p>
+        </div>
+    </div> 
+</div>
+
+
+{% schema %}
+{
+  "name": "mt-index",
+  "class": "shopify-section--index",
+  "tag": "section",
+  "settings": [
+
+  ],
+  "blocks": [
+
+  ],
+  "presets": [
+    {
+      "name": "index",
+      "blocks": [
+
+      ]
+    }
+  ]
+}
+{% endschema %}

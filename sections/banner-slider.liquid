@@ -1,0 +1,422 @@
+{% comment %}
+  Banner Slider - PC & Mobile Different Images
+{% endcomment %}
+
+<section class="bs-banner" id="bs-banner-{{ section.id }}">
+  <div class="bs-slider">
+    <div class="bs-track">
+      {% for block in section.blocks %}
+        <div class="bs-slide" {{ block.shopify_attributes }}>
+          <picture>
+            {% if block.settings.mobile_image %}
+              <source media="(max-width: 768px)" srcset="{{ block.settings.mobile_image | img_url: '900x' }}">
+            {% endif %}
+            <img
+              class="bs-bg"
+              src="{{ block.settings.desktop_image | img_url: '2000x' }}"
+              alt=""
+            >
+          </picture>
+
+          <div class="bs-content bs-align-{{ block.settings.text_position }}">
+            <div class="bs-text">
+              {% if block.settings.kicker != blank %}
+                <div class="bs-kicker">{{ block.settings.kicker }}</div>
+              {% endif %}
+
+              {% if block.settings.title != blank %}
+                <h2 class="bs-title">{{ block.settings.title }}</h2>
+              {% endif %}
+
+              {% if block.settings.subtitle != blank %}
+                <p class="bs-subtitle">{{ block.settings.subtitle }}</p>
+              {% endif %}
+
+              {% if block.settings.button_text != blank %}
+                <a
+                  href="{{ block.settings.button_link }}"
+                  class="bs-btn"
+                  style="
+                    --btn-bg: {{ block.settings.button_bg }};
+                    --btn-color: {{ block.settings.button_color }};
+                  "
+                >
+                  {{ block.settings.button_text }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="bs-arrow bs-prev" aria-label="Previous"></button>
+    <button class="bs-arrow bs-next" aria-label="Next"></button>
+
+    <div class="bs-dots" aria-hidden="false"></div>
+  </div>
+</section>
+
+<style>
+/* ===== Base ===== */
+.bs-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.bs-slider {
+  position: relative;
+}
+
+.bs-track {
+  display: flex;
+  transition: transform 0.6s ease;
+  will-change: transform;
+}
+
+.bs-slide {
+  min-width: 100%;
+  position: relative;
+}
+
+.bs-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== Content ===== */
+.bs-content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 6%;
+}
+
+.bs-align-left {
+  justify-content: flex-start;
+}
+
+.bs-align-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.bs-align-right {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.bs-text {
+  max-width: 520px;
+  color: #fff;
+}
+
+.bs-kicker {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #4da3ff;
+  margin-bottom: 12px;
+}
+
+.bs-title {
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 0;
+    font-family: Lato;
+    color:#383f42;
+}
+
+.bs-subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 28px;
+}
+
+.bs-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 6px;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ===== Arrows ===== */
+.bs-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  cursor: pointer;
+}
+
+.bs-prev {
+  left: 20px;
+}
+
+.bs-next {
+  right: 20px;
+}
+
+.bs-arrow::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  display: block;
+  margin: auto;
+}
+
+.bs-prev::before {
+  transform: rotate(-135deg);
+}
+
+.bs-next::before {
+  transform: rotate(45deg);
+}
+
+/* dots */
+.bs-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 20;
+}
+
+.bs-dot {
+  width: 40px;
+  height: 3px;
+  border-radius: 11px;
+  background: rgba(255,255,255,0.5);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.bs-dot.is-active {
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  .bs-content {
+    padding: 0 20px;
+    align-items: flex-start;
+    padding-top: 80px;
+  }
+
+  .bs-title {
+    font-size: 32px;
+  }
+
+  .bs-subtitle {
+    font-size: 16px;
+  }
+
+  .bs-dots { bottom: 10px; }
+}
+</style>
+
+<script>
+(() => {
+  const root = document.querySelector('#bs-banner-{{ section.id }}');
+  if (!root) return;
+
+  const track = root.querySelector('.bs-track');
+  const slides = root.querySelectorAll('.bs-slide');
+  const prev = root.querySelector('.bs-prev');
+  const next = root.querySelector('.bs-next');
+  const dotsWrap = root.querySelector('.bs-dots');
+
+  let index = 0;
+  // 使用 json filter 保证在 JS 中正确解析
+  const autoplayEnabled = {{ section.settings.autoplay | json }};
+  const autoplaySpeed = ({{ section.settings.autoplay_speed | json }} || 5000);
+  let autoplayTimer = null;
+
+  function update() {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    updateDots();
+  }
+
+  function createDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = '';
+    slides.forEach((_, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'bs-dot';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      btn.addEventListener('click', () => {
+        index = i;
+        update();
+        resetAutoplay();
+      });
+      dotsWrap.appendChild(btn);
+    });
+    updateDots();
+  }
+
+  function updateDots() {
+    if (!dotsWrap) return;
+    const dots = dotsWrap.querySelectorAll('.bs-dot');
+    dots.forEach((d, i) => {
+      d.classList.toggle('is-active', i === index);
+    });
+  }
+
+  function prevSlide() {
+    index = index === 0 ? slides.length - 1 : index - 1;
+    update();
+  }
+
+  function nextSlide() {
+    index = index === slides.length - 1 ? 0 : index + 1;
+    update();
+  }
+
+  prev.addEventListener('click', () => { prevSlide(); resetAutoplay(); });
+  next.addEventListener('click', () => { nextSlide(); resetAutoplay(); });
+
+  function startAutoplay() {
+    if (!autoplayEnabled || slides.length <= 1) return;
+    stopAutoplay();
+    autoplayTimer = setInterval(() => {
+      nextSlide();
+    }, autoplaySpeed);
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function resetAutoplay() {
+    stopAutoplay();
+    startAutoplay();
+  }
+
+  // 鼠标悬停暂停
+  root.addEventListener('mouseenter', () => { stopAutoplay(); });
+  root.addEventListener('mouseleave', () => { startAutoplay(); });
+
+  // init
+  createDots();
+  update();
+
+  // 启动自动轮播
+  startAutoplay();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Banner Slider (PC/Mobile)",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "autoplay_speed",
+      "label": "Autoplay Interval (ms)",
+      "default": 5000
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Banner Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "desktop_image",
+          "label": "Desktop Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile Image"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Kicker"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text Position",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "color",
+          "id": "button_bg",
+          "label": "Button Background",
+          "default": "#3b82f6"
+        },
+        {
+          "type": "color",
+          "id": "button_color",
+          "label": "Button Text Color",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Slider (PC/Mobile)",
+      "blocks": [
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,341 @@
+{{ 'mt-image-product-anchor.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-image-product-anchor.js' | asset_url }}" defer="defer"></script>
+
+<!-- 购物车通知组件 -->
+{% comment %} {%- render 'cart-notification' -%}
+<script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+{%- if section.settings.cart_type == 'notification' -%}
+  {%- render 'cart-notification',
+    color_scheme: section.settings.color_scheme,
+    desktop_menu_type: section.settings.menu_type_desktop
+  -%}
+{%- endif -%} {% endcomment %}
+
+{%- style -%}
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding.mt-image-product-anchor {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width:749px){
+    .section-{{ section.id }}-padding.mt-image-product-anchor {
+      padding-top: {{ section.settings.mb_padding_top }}px;
+      padding-bottom: {{ section.settings.mb_padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="mt-image-product-anchor section-{{ section.id }}-padding" {{ section.settings.customer_css }}>
+  <div class="mt-image-product-anchor__container">
+    {%- assign valid_product_count = 0 -%}
+    {%- for b in section.blocks -%}
+      {%- if b.type == 'product' -%}
+        {%- assign p = all_products[b.settings.product] -%}
+        {%- if p -%}
+          {%- assign valid_product_count = valid_product_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <!-- 左侧图片区域 -->
+    <div class="mt-image-product-anchor__image-section">
+      <div class="mt-image-product-anchor__image-wrapper">
+        {%- if section.settings.image -%}
+          <img
+            src="{{ section.settings.image | image_url: width: '800x' }}"
+            alt="{{ section.settings.image.alt | default: section.settings.title }}"
+            class="mt-image-product-anchor__image"
+            width="800"
+            height="800"
+            loading="lazy"
+          >
+          
+          <!-- 锚点区域（仅当已选择至少一个商品时显示） -->
+          {%- if valid_product_count > 0 -%}
+          <div class="mt-image-product-anchor__anchors">
+            {%- assign anchor_count = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- assign anchor_product = all_products[block.settings.product] -%}
+              {%- if block.type == 'anchor' and anchor_count < 3 and anchor_product -%}
+                {%- assign anchor_count = anchor_count | plus: 1 -%}
+                <div 
+                  class="mt-image-product-anchor__anchor"
+                  data-anchor-id="{{ anchor_count }}"
+                  data-product-handle="{{ anchor_product.handle | default: '' }}"
+                  style="left: {{ block.settings.position_x | default: 25 }}%; top: {{ block.settings.position_y | default: 25 }}%;"
+                >
+                  <div class="mt-image-product-anchor__anchor-dot">{{ anchor_count }}</div>
+                  <div class="mt-image-product-anchor__anchor-pulse"></div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- 右侧产品区域 -->
+    <div class="mt-image-product-anchor__products-section">
+      <!-- 标题区域 -->
+      <div class="mt-image-product-anchor__header">
+        <div class="mt-image-product-anchor__subtitle">
+          {{ section.settings.subTitle }}
+        </div>
+        <div class="mt-image-product-anchor__title">
+          {%- if section.settings.title -%}
+            {{ section.settings.title }}
+          {%- else -%}
+            Product Bundle
+          {%- endif -%}
+        </div>
+      </div>
+      
+      {%- if valid_product_count > 0 -%}
+      <div class="mt-image-product-anchor__products-wrapper">
+        {%- assign product_count = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign product_handle = block.settings.product -%}
+          {%- assign product = all_products[product_handle] -%}
+          {%- if block.type == 'product' and product_handle != blank and product and product_count < 3 -%}
+            {%- assign product_count = product_count | plus: 1 -%}
+              <div 
+                class="mt-image-product-anchor__product"
+                data-product-id="{{ product.selected_or_first_available_variant.id }}"
+                data-product-handle="{{ product.handle }}"
+                data-product-title="{{ product.title | escape }}"
+                data-anchor-id="{{ product_count }}"
+              >
+                <!-- 产品数字标签 -->
+                <div class="mt-image-product-anchor__product-number">{{ product_count }}</div>
+                {%- if product.featured_image -%}
+                <div class="mt-image-product-anchor__product-image">
+                  <img
+                    src="{{ product.featured_image | image_url: width: 300 }}"
+                    alt="{{ product.title }}"
+                    class="mt-image-product-anchor__product-img"
+                    width="300"
+                    height="300"
+                    loading="lazy"
+                  >
+                </div>
+                {%- endif -%}
+                
+                <div class="mt-image-product-anchor__product-info">
+                    <div class="mt-image-product-anchor__product-info-content">
+                        <div class="mt-image-product-anchor__product-title">
+                            {{ product.title }}
+                        </div>
+                        <!-- 变体选择器 -->
+                        {%- if product.has_only_default_variant == false -%}
+                            <div class="mt-image-product-anchor__variant-selector">
+                            <select 
+                                class="mt-image-product-anchor__variant-select"
+                                data-product-handle="{{ product.handle }}"
+                                data-anchor-id="{{ product_count }}"
+                            >
+                                {%- for variant in product.variants -%}
+                                <option 
+                                    value="{{ variant.id }}"
+                                    {%- if variant == product.selected_or_first_available_variant -%}selected{%- endif -%}
+                                    {%- unless variant.available -%}disabled{%- endunless -%}
+                                >
+                                    {{ variant.title }}
+                                    {%- unless variant.available -%} - 缺货{%- endunless -%}
+                                </option>
+                                {%- endfor -%}
+                            </select>
+                            </div>
+                        {%- endif -%}
+                    </div>
+                  <div class="mt-image-product-anchor__product-price">
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="mt-image-product-anchor__product-price--sale">
+                        {{ product.price | money }}
+                      </span>
+                      <span class="mt-image-product-anchor__product-price--compare">
+                        {{ product.compare_at_price | money }}
+                      </span>
+                    {%- else -%}
+                      <span class="mt-image-product-anchor__product-price--regular">
+                        {{ product.price | money }}
+                      </span>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- endif -%}
+
+      <!-- Add All To Cart 按钮（仅当已选择至少一个商品时显示） -->
+      {%- if valid_product_count > 0 -%}
+        <div class="mt-image-product-anchor__cart-section">
+          <button 
+            class="mt-image-product-anchor__add-all-btn"
+            data-products="{{ valid_product_count }}"
+            {%- if valid_product_count == 0 -%}disabled{%- endif -%}
+          >
+            <span class="mt-image-product-anchor__add-all-text">
+              Add All To Cart
+            </span>
+            {% comment %} <span class="mt-image-product-anchor__add-all-count">
+              ({{ valid_product_count }} items)
+            </span> {% endcomment %}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "mt-image-product-anchor",
+  "tag": "section",
+  "class": "mt-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "布局设置"
+    },
+    {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 200,
+        "step": 2,
+        "unit": "px",
+        "label": "顶部内边距",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 200,
+        "step": 2,
+        "unit": "px",
+        "label": "底部内边距",
+        "default": 0
+      },
+    {
+      "type": "range",
+      "id": "mb_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端顶部内边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端底部内边距",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "图片设置"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "背景图片",
+      "info": "上传左侧区域的主图片"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "产品展示"
+    },
+    {
+      "type": "text",
+      "id": "subTitle",
+      "label": "副标题",
+      "default": "产品展示"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "anchor",
+      "name": "Anchor Point",
+      "settings": [
+        {
+          "type": "header",
+          "content": "锚点位置"
+        },
+        {
+          "type": "range",
+          "id": "position_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "水平位置",
+          "default": 50,
+          "info": "距离左侧边缘的百分比位置（0-100%）"
+        },
+        {
+          "type": "range",
+          "id": "position_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "垂直位置",
+          "default": 50,
+          "info": "距离顶部边缘的百分比位置（0-100%）"
+        },
+        {
+          "type": "header",
+          "content": "产品链接"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "链接产品",
+          "info": "选择一个产品链接到这个锚点"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "header",
+          "content": "产品选择"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "选择产品",
+          "info": "选择一个产品显示（最多3个产品）"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-image-product-anchor",
+      "category": "Product",
+      "blocks": [
+        {
+          "type": "anchor"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %} 

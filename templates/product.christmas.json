@@ -1,0 +1,266 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mt_product_info_fhYXWC": {
+      "type": "mt-product-info",
+      "blocks": {
+        "product_title_86GrQT": {
+          "type": "product_title",
+          "settings": {}
+        },
+        "product_price_yJFrzN": {
+          "type": "product_price",
+          "settings": {
+            "show_compare_price": true
+          }
+        },
+        "product_reviews_bAWWQ6": {
+          "type": "product_reviews",
+          "settings": {
+            "star_rating": 5,
+            "review_count": 201
+          }
+        },
+        "product_highlights_9wmhdH": {
+          "type": "product_highlights",
+          "settings": {
+            "title": "Highlights",
+            "content": ""
+          }
+        },
+        "add_to_cart_UTnxh6": {
+          "type": "add_to_cart",
+          "settings": {
+            "button_text": "ADD TO CART",
+            "show_discount_info": true,
+            "discount_text": "4 interest-free installments, or from $36.10/mo with shop pay",
+            "show_buy_now": true,
+            "buy_now_text": "BUY IT NOW"
+          }
+        },
+        "care_product_b8XL3k": {
+          "type": "care_product",
+          "settings": {
+            "title": "Would you like to add GT Care?",
+            "care_product": "",
+            "show_addon_compare_price": true
+          }
+        },
+        "addon_products_jb3WHX": {
+          "type": "addon_products",
+          "settings": {
+            "title": "Essential Add-ons You May Need",
+            "addon_products": [],
+            "show_addon_compare_price": true
+          }
+        },
+        "accordion_product_detail_jiBLHT": {
+          "type": "accordion_product_detail",
+          "settings": {
+            "title": "Product Detail",
+            "content": ""
+          }
+        },
+        "accordion_whats_in_box_gTEPbr": {
+          "type": "accordion_whats_in_box",
+          "settings": {
+            "title": "What's in the Box?",
+            "box_products": [],
+            "fallback_content": ""
+          }
+        },
+        "accordion_specifications_6WfQEn": {
+          "type": "accordion_specifications",
+          "settings": {
+            "title": "Specifications"
+          }
+        },
+        "accordion_detail_video_fmJxzJ": {
+          "type": "accordion_detail_video",
+          "settings": {
+            "title": "Detail Video",
+            "custom_video_url": "",
+            "fallback_content": ""
+          }
+        },
+        "icon_text_group_CQhQTf": {
+          "type": "icon_text_group",
+          "disabled": true,
+          "settings": {
+            "layout": "row",
+            "columns_desktop": 3,
+            "columns_mobile": "1",
+            "gap": 8,
+            "icon_text_gap": 4,
+            "icon_size": 40,
+            "text_size": 13,
+            "text_color": "#333333",
+            "background_color": "#f5f5f5",
+            "border_radius": 9,
+            "padding_top": 16,
+            "padding_bottom": 16,
+            "padding_horizontal": 20,
+            "margin_top": 10,
+            "margin_bottom": 10,
+            "icon_1": "shopify://shop_images/c34b8c02bc790c4d89bc0a2978df4050.svg",
+            "text_1": "Free Shipping & Fast Express",
+            "icon_2": "shopify://shop_images/WIFI.svg",
+            "text_2": "2-Year Satisfaction Warranty",
+            "icon_3": "shopify://shop_images/AC_89e0dc9f-fd45-455b-b2e8-e6e3bd2f57aa.svg",
+            "text_3": "30-Day Returns Guarantee",
+            "text_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_title_86GrQT",
+        "product_price_yJFrzN",
+        "product_reviews_bAWWQ6",
+        "product_highlights_9wmhdH",
+        "add_to_cart_UTnxh6",
+        "care_product_b8XL3k",
+        "addon_products_jb3WHX",
+        "accordion_product_detail_jiBLHT",
+        "accordion_whats_in_box_gTEPbr",
+        "accordion_specifications_6WfQEn",
+        "accordion_detail_video_fmJxzJ",
+        "icon_text_group_CQhQTf"
+      ],
+      "custom_css": [
+        ".community-product-showcase {background: #222222; color: #ffffff;}",
+        ".community-btn-container {display: none;}",
+        ".community-title {color: #ffffff;}"
+      ],
+      "name": "mt-product-info",
+      "settings": {
+        "accent_color": "#ff9a10",
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_left_desktop": 16,
+        "padding_right_desktop": 16,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "padding_left_mobile": 12,
+        "padding_right_mobile": 12,
+        "gallery_width": 1.1,
+        "gallery_alignment": "center",
+        "show_thumbnails": true,
+        "show_thumbnail_dots": true,
+        "show_videos_button": true,
+        "sticky_first_block": false,
+        "fallback_video_url": ""
+      }
+    },
+    "mt_banner_switch_jA4xzH": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_gWrgH9": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/20251217134132_79_1_405456ee-6987-4251-b342-369c73280091.png",
+            "image_mobile": "shopify://shop_images/20251217134132_79_1.png",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_gWrgH9"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "center",
+        "autoplay_speed": 5000,
+        "dot_style_desktop": "bar",
+        "dot_style_mobile": "dot",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "dot-sides",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0
+      }
+    },
+    "mt_product_list_GDhwJF": {
+      "type": "mt-product-list",
+      "custom_css": [
+        ".mt-swiper-title {color: #ffffff; font-family: Londrina Solid;}",
+        ".mt-swiper-header {padding: 0 40px;}",
+        ".mt-swiper-slide-content {background: transparent;}",
+        ".mt-product-price {color: red;}",
+        ".mt-product-compare {color: #999999;}"
+      ],
+      "name": "mt-product-list",
+      "settings": {
+        "bg": "#222222",
+        "dot_bg": "#dbdde1",
+        "is_show_discount": "block",
+        "title": "You may also like",
+        "title_position": "left",
+        "title_spacing_pc": 50,
+        "title_spacing_m": 50,
+        "container_width_mode": "fullscreen",
+        "enable_loop": false,
+        "center_slide": false,
+        "interval": 0,
+        "products": [
+          "halloween-cake-cupcake-topper",
+          "hat-outfit-cosplay-halloweencostume",
+          "leather-handbag-with-handle",
+          "personalized-halloween-candybaskets"
+        ],
+        "mt_pc_progress_bar": false,
+        "progress_bar_color": "#ffffff",
+        "show_dots": false,
+        "dot_style": "countdown",
+        "dot_color_default": "#dbdde1",
+        "dot_color": "#ffffff",
+        "pc_right_gap_mode": "equal_left_gap",
+        "control_position": "top",
+        "control_position_style": "circle",
+        "discount_bg": "#64cc44",
+        "desktop_card_width": 283,
+        "mobile_card_width": 80,
+        "spacing_pc": 20,
+        "spacing_m": 20,
+        "border_pc": 20,
+        "border_m": 20,
+        "product_text_color": "#ffffff",
+        "product_text_align": "center",
+        "padding_top": 50,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "mt_product_info_fhYXWC",
+    "mt_banner_switch_jA4xzH",
+    "mt_product_list_GDhwJF"
+  ]
+}

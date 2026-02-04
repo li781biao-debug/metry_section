@@ -1,0 +1,653 @@
+.mt-click-image-text-section {
+  padding: 80px 40px;
+  max-width: 1280px;
+  background-color: #f5f5f0;
+ margin:0 auto;
+}
+
+.mt-click-image-text-section .container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Section Heading */
+.section-heading {
+  margin-bottom: 60px;
+}
+
+.section-heading .main-title {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 16px 0;
+  color: #1a1a1a;
+}
+
+.section-heading .subtitle {
+  font-size: 20px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Content Wrapper - 使用 flex 以支持动态排序 */
+.content-wrapper {
+  display: flex;
+  align-items: flex-start;
+  background: #f1efe5;
+}
+
+/* Options List */
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: #F1EFE5;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    padding: 50px;
+    flex: 1 1 50%;
+    margin: auto;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  padding:20px 20px 20px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.option-item:first-child {
+  border-top: 1px solid #e0e0e0;
+}
+
+.option-item .option-icon {
+  font-size: 20px;
+  min-width: 24px;
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.option-item .option-text {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 600;
+  color: #999;
+  transition: all 0.3s ease;
+}
+
+.option-item .arrow-icon {
+  width: 24px;
+  height: 24px;
+  color: #999;
+  opacity: 1;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.option-item:hover .option-text {
+  color: #333;
+}
+
+.option-item:hover .arrow-icon {
+  opacity: 0.5;
+  transform: translateX(0);
+}
+
+/* Active State */
+.option-item.active {
+  background-color: transparent;
+}
+
+.option-item.active .option-icon {
+  color: #ff9500;
+}
+
+.option-item.active .option-text {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.option-item.active .arrow-icon {
+  opacity: 1;
+  transform: translateX(0);
+  color: #1a1a1a;
+}
+
+/* Content Display */
+.content-display {
+  position: relative;
+  min-height: 600px;
+  flex: 1 1 50%;
+}
+
+.content-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.content-item.active {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+}
+
+.image-wrapper {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #1a2332;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text Content with Slide Up Animation */
+.text-content {
+  overflow: hidden;
+}
+
+.content-title {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 20px 0;
+  color: #1a1a1a;
+  transform: translateY(30px);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-item.active .content-title {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+
+.content-description {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #4a4a4a;
+  transform: translateY(30px);
+  opacity: 0;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-item.active .content-description {
+  transform: translateY(0);
+  opacity: 1;
+  transition-delay: 0.35s;
+}
+
+.content-description p {
+  margin: 0 0 16px 0;
+}
+
+.content-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* Image with Overlay */
+.image-with-overlay {
+  position: relative;
+}
+
+.image-with-overlay .text-content.overlay {
+    position: absolute;
+    top: var(--mt-overlay-top-desktop, 50%);
+    left: var(--mt-overlay-left-desktop, 50%);
+    transform: translate(-50%, -50%);
+    color: var(--mt-overlay-text-color);
+    z-index: 2;
+    pointer-events: none; /* prevents overlay text from blocking clicks on image */
+}
+
+.image-with-overlay .content-title {
+  color: inherit;
+}
+
+.image-with-overlay .content-description {
+  color: inherit;
+}
+
+/* smaller screens - overlay full width */
+@media screen and (max-width: 749px) {
+  .image-with-overlay .text-content.overlay {
+    bottom: 16px;
+    max-width: 100%;
+    width:80%;
+    padding: 16px;
+    border-radius: 8px;
+  }
+}
+
+/* Mobile override */
+@media (max-width: 767px) {
+  .mt-click-image-text-section .image-wrapper .text-content.overlay {
+    top: var(--mt-overlay-top-mobile, 50%);
+    left: var(--mt-overlay-left-mobile, 50%);
+  }
+}
+
+/* Tablet Styles */
+@media screen and (max-width: 989px) {
+  .mt-click-image-text-section {
+    padding: 40px 0;
+  }
+
+  .section-heading .main-title {
+    font-size: 36px;
+  }
+
+  .section-heading .subtitle {
+    font-size: 16px;
+  }
+
+  .content-wrapper {
+    flex-direction: column !important;
+    gap: 2rem;
+  }
+
+  .options-list {
+    position: static;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .content-display {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 移动端堆叠顺序控制 */
+  .mt-click-image-text-section.mobile-options-top .content-wrapper {
+    flex-direction: column !important;
+  }
+
+  .mt-click-image-text-section.mobile-content-top .content-wrapper {
+    flex-direction: column-reverse !important;
+  }
+
+  .mt-click-image-text-section.mobile-options-top .options-list { order: 0 !important; }
+  .mt-click-image-text-section.mobile-options-top .content-display { order: 1 !important; }
+
+  .mt-click-image-text-section.mobile-content-top .options-list { order: 1 !important; }
+  .mt-click-image-text-section.mobile-content-top .content-display { order: 0 !important; }
+
+  .option-item .option-text {
+    font-size: 18px;
+  }
+
+  .content-title {
+    font-size: 28px;
+  }
+
+  .content-description {
+    font-size: 16px;
+  }
+
+}
+
+/* Mobile Styles */
+@media screen and (max-width: 749px) {
+  .mt-click-image-text-section {
+    padding: 30px 0;
+    background-color:#f1efe5
+  }
+
+  .mt-click-image-text-section .container {
+    padding: 0 15px;
+  }
+  
+  .options-list {
+    padding: 0;
+  }
+
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  .section-heading .main-title {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .section-heading .subtitle {
+    font-size: 14px;
+  }
+
+  .content-wrapper {
+    gap: 30px;
+  }
+
+  .option-item {
+    padding: 12px 0;
+  }
+
+  .option-item .option-icon {
+    font-size: 16px;
+    min-width: 20px;
+  }
+
+  .option-item .option-text {
+    font-size: 16px;
+  }
+
+  .option-item .arrow-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .content-display {
+    min-height: 400px;
+  }
+
+  .image-wrapper {
+    border-radius: 12px;
+    aspect-ratio: auto;
+  }
+
+  .content-title {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  .content-description {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+}
+
+/* Animation for initial load */
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Ensure smooth transitions */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide option-icon for non-active option items */
+.options-list .option-item .option-icon {
+  transition: opacity .18s ease, width .18s ease, margin .18s ease;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.options-list .option-item:not(.active) .option-icon {
+  opacity: 0;
+  visibility: hidden;
+  width: 0;
+  margin-right: 0;
+  pointer-events: none;
+  display:none;
+}
+
+.options-list .option-item.active .option-icon {
+  opacity: 1;
+  visibility: visible;
+  width: auto;
+  margin-right: .5rem;
+}
+
+/* allow interactive elements inside overlay if needed */
+.mt-click-image-text-section .image-wrapper .text-content.overlay * {
+  pointer-events: auto;
+}
+
+/* Desktop layout: two columns (options and content) */
+.mt-click-image-text-section .mt-click-image-text-wrapper .content-wrapper {
+  display: flex;
+  align-items: flex-start;
+  background: #f1efe5;
+}
+
+.mt-click-image-text-section .options-list {
+  flex: 0 0 50%;
+  max-width: 50%;
+  margin: auto;
+}
+
+.mt-click-image-text-section .content-display {
+  flex: 1 1 50%;
+  max-width: 50%;
+}
+
+/* Allow switching left/right on desktop via root class */
+.mt-click-image-text-section.desktop-options-left .content-wrapper {
+  flex-direction: row;
+}
+
+.mt-click-image-text-section.desktop-options-right .content-wrapper {
+  flex-direction: row-reverse;
+}
+
+/* Mobile: stack vertically, allow switching order via mobile class */
+@media (max-width: 767px) {
+  .mt-click-image-text-section .mt-click-image-text-wrapper .content-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .mt-click-image-text-section .options-list,
+  .mt-click-image-text-section .content-display {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 默认：options 在上，content 在下 */
+  .mt-click-image-text-section.mobile-options-top .content-wrapper {
+    flex-direction: column !important;
+  }
+
+  /* content 在上，options 在下 */
+  .mt-click-image-text-section.mobile-content-top .content-wrapper {
+    flex-direction: column !important;
+  }
+
+  /* 更可靠地控制顺序：使用 order */
+  .mt-click-image-text-section.mobile-options-top .options-list { order: 0 !important; }
+  .mt-click-image-text-section.mobile-options-top .content-display { order: 1 !important; }
+
+  .mt-click-image-text-section.mobile-content-top .options-list { order: 1 !important; }
+  .mt-click-image-text-section.mobile-content-top .content-display { order: 0 !important; }
+}
+
+/* Mobile Text Drawer - 移动端文本抽屉 */
+.mobile-text-drawer {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  max-height: 70vh;
+  overflow: hidden;
+}
+
+.mobile-text-drawer.active {
+  transform: translateY(0);
+}
+
+.drawer-handle {
+  padding: 12px 0 8px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  z-index: 1;
+}
+
+.drawer-line {
+  width: 40px;
+  height: 4px;
+  background: #d1d1d1;
+  border-radius: 2px;
+  transition: background 0.2s ease;
+}
+
+.drawer-handle:hover .drawer-line,
+.drawer-handle:active .drawer-line {
+  background: #999;
+}
+
+.drawer-content {
+  padding: 20px 24px 40px;
+  overflow-y: auto;
+  max-height: calc(70vh - 40px);
+}
+
+.drawer-text-item {
+  display: none;
+  animation: drawerFadeIn 0.3s ease;
+}
+
+.drawer-text-item.active {
+  display: block;
+}
+
+.drawer-title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 16px 0;
+  color: #1a1a1a;
+}
+
+.drawer-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4a4a4a;
+}
+
+.drawer-description p {
+  margin: 0 0 12px 0;
+}
+
+.drawer-description p:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes drawerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 当选择抽屉模式时，在移动端显示抽屉并隐藏覆盖文本 */
+@media screen and (max-width: 767px) {
+  /* 抽屉模式 */
+  [data-mobile-text-display="drawer"] .mobile-text-drawer {
+    display: block;
+  }
+  
+  [data-mobile-text-display="drawer"] .image-with-overlay .text-content.overlay {
+    display: none !important;
+  }
+  
+  /* 覆盖模式（默认）- 隐藏抽屉 */
+  [data-mobile-text-display="overlay"] .mobile-text-drawer {
+    display: none !important;
+  }
+  
+  [data-mobile-text-display="overlay"] .image-with-overlay .text-content.overlay {
+    display: block;
+  }
+}
+
+/* 桌面端始终隐藏抽屉 */
+@media screen and (min-width: 768px) {
+  .mobile-text-drawer { display: none !important; }
+}
+
+/* Option inline drawer - 每个选项下方的内联抽屉（移动端） */
+.option-drawer {
+  display: none; /* 默认在桌面或覆盖模式下隐藏 */
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1), padding 0.32s ease;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.option-drawer .drawer-content {
+  padding: 12px 16px 16px;
+}
+
+.option-drawer .drawer-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
+}
+
+.option-drawer .drawer-description {
+  font-size: 14px;
+  color: #4a4a4a;
+  line-height: 1.6;
+}
+
+/* 仅在移动端并且选择 drawer 模式时显示内联抽屉 */
+@media screen and (max-width: 767px) {
+  [data-mobile-text-display="drawer"] .option-drawer {
+    display: block;
+    background:#f1efe5;
+  }
+
+  [data-mobile-text-display="drawer"] .image-with-overlay .text-content.overlay {
+    display: none !important;
+  }
+
+  [data-mobile-text-display="overlay"] .option-drawer {
+    display: none !important;
+  }
+}
+
+/* 在桌面端始终隐藏内联抽屉（避免影响两栏布局） */
+@media screen and (min-width: 768px) {
+  .option-drawer { display: none !important; }
+}

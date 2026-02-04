@@ -1,0 +1,367 @@
+{{ 'mt-blog-multi-layout.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #MtBlogMultiLayout-{{ section.id }} {
+    padding-top: {{ section.settings.desktop_padding_top }}px;
+    padding-bottom: {{ section.settings.desktop_padding_bottom }}px;
+    background-color: {{ section.settings.background_color }};
+  }
+
+  /* 按钮颜色 */
+  {%- if section.settings.button_bg_color != blank -%}
+    #MtBlogMultiLayout-{{ section.id }} .mt-blog-multi-layout__arrow .arrow-bg {
+      fill: {{ section.settings.button_bg_color }};
+      fill-opacity: 0.3;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.button_hover_color != blank -%}
+    #MtBlogMultiLayout-{{ section.id }} .mt-blog-multi-layout__arrow:hover .arrow-bg {
+      fill: {{ section.settings.button_hover_color }};
+      fill-opacity: 1;
+    }
+  {%- endif -%}
+
+  /* 按钮圆角 */
+  {%- assign button_radius = section.settings.button_border_radius | default: 22 -%}
+  #MtBlogMultiLayout-{{ section.id }} .mt-blog-multi-layout__arrow svg rect {
+    rx: {{ button_radius }}px;
+  }
+
+  /* Reveal Layout Item Width */
+  {%- assign desktop_width = section.settings.desktop_item_width | default: 67 -%}
+  #MtBlogMultiLayout-{{ section.id }}  .mt-blog-multi-layout__item {
+    flex: 0 0 {{ desktop_width }}%;
+    width: {{ desktop_width }}%;
+    margin-right: 12px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #MtBlogMultiLayout-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    }
+    
+    {%- assign mobile_width = section.settings.mobile_item_width | default: 85 -%}
+    #MtBlogMultiLayout-{{ section.id }}  .mt-blog-multi-layout__item {
+      flex: 0 0 {{ mobile_width }}%;
+      width: {{ mobile_width }}%;
+      margin-right: 16px;
+
+    }
+  }
+  {{ section.settings.customer_css }}
+{%- endstyle -%}
+
+<div
+  id="MtBlogMultiLayout-{{ section.id }}"
+  class="mt-blog-multi-layout mt-blog-multi-layout--reveal mt-blog-multi-layout--content-{{ section.settings.content_position | default: 'below' }}"
+  data-layout-mode="reveal"
+  data-max-items="{{ section.settings.max_items | default: 10 }}"
+>
+  <div class="mt-blog-multi-layout__container">
+    {%- liquid
+      
+      # 获取指定博客的文章
+      if section.settings.blog != blank
+        assign blog_articles = section.settings.blog.articles
+      else
+        assign blog_articles = blogs['news'].articles
+      endif
+      
+      # 按发布时间排序（最新的在前）
+      assign sorted_articles = blog_articles | sort: 'published_at' | reverse
+      
+      # 限制文章数量
+      assign article_limit = section.settings.max_items | default: 10
+      assign limited_articles = sorted_articles | slice: 0, article_limit
+    -%}
+    
+    {%- if section.settings.title != blank -%}
+      <div class="mt-blog-multi-layout__header">
+        <h2 class="mt-blog-multi-layout__heading">{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="mt-blog-multi-layout__viewport">
+      <button type="button" class="mt-blog-multi-layout__arrow mt-blog-multi-layout__arrow--prev" aria-label="Previous">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" rx="{{ section.settings.button_border_radius | default: 22 }}" transform="matrix(-1 0 0 1 44 0)" fill="#B3B3B3" fill-opacity="0.3" class="arrow-bg"/>
+          <path d="M25.5 15L18.5 22L25.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="mt-blog-multi-layout__track">
+        <div class="mt-blog-multi-layout__wrapper">
+          {%- for article in limited_articles -%}
+            <div class="mt-blog-multi-layout__item">
+              <a href="{{ article.url }}" class="mt-blog-multi-layout__link">
+                {%- if article.image != blank -%}
+                  <div class="mt-blog-multi-layout__image-container">
+                    <img
+                      src="{{ article.image | image_url: width: 600 }}"
+                      srcset="{% if article.image.width >= 375 %}{{ article.image | image_url: width: 375 }} 375w,{% endif %}
+                              {% if article.image.width >= 550 %}{{ article.image | image_url: width: 550 }} 550w,{% endif %}
+                              {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
+                              {{ article.image | image_url }} {{ article.image.width }}w"
+                      sizes="(min-width: 990px) 600px, (min-width: 750px) 375px, 100vw"
+                      alt="{{ article.image.alt | default: article.title | escape }}"
+                      loading="lazy"
+                      width="{{ article.image.width }}"
+                      height="{{ article.image.height }}"
+                      class="mt-blog-multi-layout__image"
+                    >
+                  </div>
+                {%- endif -%}
+                
+                <div class="mt-blog-multi-layout__content">
+                  {%- if section.settings.show_author_date -%}
+                    <div class="mt-blog-multi-layout__meta">
+                      {%- if section.settings.show_author and article.author != blank -%}
+                        <span class="mt-blog-multi-layout__author">{{ article.author }}</span>
+                      {%- endif -%}
+                      {%- if section.settings.show_date and article.published_at != blank -%}
+                        <span class="mt-blog-multi-layout__date">{{ article.published_at | date: '%B %d, %Y' }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  
+                  <h3 class="mt-blog-multi-layout__title">{{ article.title }}</h3>
+                  
+                  {%- if section.settings.show_description -%}
+                    {%- liquid
+                      assign excerpt_content = ''
+                      if article.excerpt != blank
+                        assign excerpt_content = article.excerpt
+                      elsif article.content != blank
+                        assign excerpt_content = article.content | strip_html | truncatewords: 30
+                      endif
+                    -%}
+                    {%- if excerpt_content != blank -%}
+                      <div class="mt-blog-multi-layout__excerpt">{{ excerpt_content }}</div>
+                    {%- endif -%}
+                  {%- endif -%}
+                </div>
+              </a>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <button type="button" class="mt-blog-multi-layout__arrow mt-blog-multi-layout__arrow--next" aria-label="Next">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="clip{{ section.id }}">
+              <rect width="44" height="44" rx="{{ section.settings.button_border_radius | default: 22 }}"/>
+            </clipPath>
+          </defs>
+          <rect width="44" height="44" rx="{{ section.settings.button_border_radius | default: 22 }}" fill="#B3B3B3" fill-opacity="0.3" class="arrow-bg"/>
+          <path d="M18.5 15L25.5 22L18.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    {%- if section.settings.show_progress and layout_mode != 'focus' -%}
+      <div class="mt-blog-multi-layout__progress" aria-hidden="true">
+        <div class="mt-blog-multi-layout__progress-bar"></div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script src="{{ 'mt-blog-multi-layout.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "mt-blog-multi-layout",
+  "tag": "section",
+  "class": "section mt-blog-multi-layout-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "最新文章"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "博客"
+    },
+    {
+      "type": "range",
+      "id": "max_items",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "label": "最大显示数量",
+      "default": 10
+    },
+
+    {
+      "type": "checkbox",
+      "id": "show_author_date",
+      "label": "显示作者和日期",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "显示作者",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "显示日期",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "显示描述",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_progress",
+      "label": "显示进度条",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "内容位置",
+      "options": [
+        {
+          "value": "below",
+          "label": "图片下方"
+        },
+        {
+          "value": "overlay",
+          "label": "图片底部叠加"
+        }
+      ],
+      "default": "below"
+    },
+    {
+      "type": "header",
+      "content": "展开布局设置"
+    },
+    {
+      "type": "range",
+      "id": "desktop_item_width",
+      "min": 20,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "桌面端项目宽度",
+      "default": 67,
+      "info": "桌面端每个博客项目的宽度（百分比）"
+    },
+    {
+      "type": "range",
+      "id": "mobile_item_width",
+      "min": 50,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "移动端项目宽度",
+      "default": 85,
+      "info": "移动端每个博客项目的宽度（百分比）"
+    },
+    {
+      "type": "header",
+      "content": "内边距设置"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "桌面端顶部内边距",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "桌面端底部内边距",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "移动端顶部内边距",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "移动端底部内边距",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "颜色设置"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "按钮背景颜色",
+      "default": "#B3B3B3"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "按钮悬停颜色",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "按钮圆角（px）",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 22,
+      "info": "滑动切换按钮的圆角大小"
+    },
+    {
+      "type": "header",
+      "content": "自定义 CSS"
+    },
+    {
+      "type": "textarea",
+      "id": "customer_css",
+      "label": "自定义 CSS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-blog-multi-layout"
+    }
+  ]
+}
+{% endschema %}
+

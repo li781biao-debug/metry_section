@@ -1,0 +1,137 @@
+@media screen and (min-width: 750px){
+    .mt-dropdown-menu-wrapper{
+        display:flex;
+        gap:20px;
+    }
+    .mt-dropdown-menu-wrapper *{
+         -webkit-tap-highlight-color: transparent;
+    }
+    
+    .mt-dropdown-menu-item{
+
+    }
+    .mt-dropdown-menu-dropdown{
+        display:none;
+        background-color:#FFF;
+        position:absolute;
+        width:100%;
+        left:0;
+        right:0;
+        top:100px;
+
+    }
+    .mt-dropdown-menu-name .menu-name{
+        font-family: Montserrat;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: 14px;
+        color:#000;
+        line-height: 22px;
+        letter-spacing: 0%;
+        text-align: center;
+        text-decoration:none;
+         -webkit-tap-highlight-color: transparent;
+
+          user-select: none;
+  
+  /* 为了兼容旧版浏览器，最好带上厂商前缀 */
+  -webkit-user-select: none; /* Safari, Chrome */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE/Edge */
+    }
+    .mt-dropdown-menu-dropdown.active {
+        display: block;
+    }
+    .mt-dropdown-menu-name span svg.rotate {
+            transform: rotate(180deg);
+            transition: transform 0.3s ease; 
+        }
+        .mt-dropdown-menu-name span svg {
+            transition: transform 0.3s ease; 
+        }
+    .mt-dropdown-menu-content{
+            display:flex;
+            gap:16px;
+            padding:20px 20px;
+                    flex-wrap: wrap;
+                            overflow-y: scroll;
+        max-height: 480px;
+                max-width: 1280px;
+        margin: 0 auto;
+        width: 100%;
+    }
+    .mt-dropdown-menu-content::-webkit-scrollbar{
+        display:none;
+    }
+    .mt-childrenLink-product-card{
+        background-color:#F9FAFA;
+        border-radius:10px;
+        max-width:224px;
+        padding:18px 18px 25px;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        gap:10px;
+    }
+    .mt-childrenLink-product-card img{
+        width:100%;
+        height:auto;
+    }
+    .product-card-img{
+             /* max-height:116px; */
+    }
+    .product-card-title{
+        font-family: Montserrat;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: 12px;
+        color:#222222;
+        line-height: 18px;
+        letter-spacing: 0%;
+        text-align: center;
+
+  display: -webkit-box;-webkit-line-clamp: 2;-webkit-box-orient: vertical;overflow: hidden;text-overflow: ellipsis;
+
+    }
+    .product-card-Learn-More{
+        font-family: Montserrat;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: 12px;
+        color:rgb(80, 163, 54);
+        line-height: 22px;
+        letter-spacing: 0%;
+        text-align: center;
+                text-decoration: underline;
+        text-underline-offset: 4px;
+
+    }
+   
+    .mt-dropdown-menu-Tab{
+        display:block;
+    }
+    .mt-dropdown-menu-page{
+        padding:20px;
+            width: max-content;
+         margin: 0 auto;
+                 display: flex;
+        flex-direction: column;
+        gap: 38px;
+    }
+    .mt-dropdown-menu-page .mt-dropdown-menu-Tab{
+        font-family: Montserrat;
+        font-weight: 600;
+        font-style: SemiBold;
+        font-size: 20px;
+         color:#222222;
+        line-height: 30px;
+        letter-spacing: 0%;
+        text-decoration:none;
+
+    }
+
+}
+
+@media screen and (max-width:749px){
+
+}

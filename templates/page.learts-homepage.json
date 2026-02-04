@@ -1,0 +1,257 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_banner_switch_BA6xqK": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_7yizwL": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/20251224145551_81_1.png",
+            "image_mobile": "shopify://shop_images/20251224145551_81_1.png",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_C4xUet": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/20251224145623_82_1.png",
+            "image_mobile": "shopify://shop_images/20251224145623_82_1.png",
+            "title": "",
+            "subtitle": "",
+            "button_text": "",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_7yizwL",
+        "slide_C4xUet"
+      ],
+      "custom_css": [
+        "@media (max-width: 768px) {.mt-banner-slide-image {min-height: 400px; } .mt-banner-image-mobile {width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }}"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "center",
+        "font_color": "#ffffff",
+        "btn-bg": "#ff6900",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 6,
+        "autoplay_speed": 5000,
+        "dot_style_desktop": "bar",
+        "dot_style_mobile": "dot",
+        "dot_active_color": "#64cc44",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "hidden",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": ""
+      }
+    },
+    "just_for_you_split_a9yKK7": {
+      "type": "mt-sale-picture",
+      "custom_css": [
+        ".jfy-left {background-size: 110%;}",
+        ".jfy-badge {top: 57%;}",
+        "@media (max-width: 768px) {.jfy-left {background-size: 126%; }}"
+      ],
+      "name": "Just for you split",
+      "settings": {
+        "sub_title": "Just for you",
+        "main_title": "Making & crafting",
+        "left_bg": "shopify://shop_images/20251224152211_83_1.png",
+        "badge_title": "Spring sale",
+        "discount_number": "40",
+        "left_btn_text": "SHOP NOW",
+        "left_btn_link": "",
+        "right_image": "shopify://shop_images/sale-banner2-1_1024x1024_c177674e-0c06-4ec7-b803-9f5c574d17b8.webp",
+        "right_title": "10% off",
+        "right_text": "Your next purchase",
+        "right_btn_text": "SHOP NOW",
+        "right_btn_link": ""
+      }
+    },
+    "mt_image_list1_wptERk": {
+      "type": "mt-image-list1",
+      "blocks": {
+        "card_FEQQ6n": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/1_800x515_69452da2-8fe4-499f-ace5-e81b10a8f005.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Toys",
+            "description": "——(8）",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_J6ebpn": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/3_800x515_d986e8fe-e4f3-48e9-baeb-972cc3a473bd.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Spring sale",
+            "description": "———（21）",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_6A3UFk": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/2_800x515_4f18fa1a-806f-44e3-b4d7-db2fbba4aefa.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Gift",
+            "description": "———（8）",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_6VTKm4": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/1_800x515_69452da2-8fe4-499f-ace5-e81b10a8f005.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Toys",
+            "description": "——(8）",
+            "link": "",
+            "button_text": ""
+          }
+        },
+        "card_K63Pbq": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/3_800x515_d986e8fe-e4f3-48e9-baeb-972cc3a473bd.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "title": "Spring sale",
+            "description": "———（21）",
+            "link": "",
+            "button_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_FEQQ6n",
+        "card_J6ebpn",
+        "card_6A3UFk",
+        "card_6VTKm4",
+        "card_K63Pbq"
+      ],
+      "custom_css": [
+        ".mt-image-list1__card-description {letter-spacing: 0; font-family: \"PingFang SC\", \"Microsoft YaHei\", sans-serif; color: #000000; font-size: 16px; font-weight: 600;}",
+        ".mt-image-list1__content {display: flex; justify-content: space-between;}",
+        ".mt-image-list1__overlay {padding: 10px 0 0;}",
+        ".mt-image-list1__video-container-img {}",
+        ".mt-image-list1__card-title {font-size: 24px; font-weight: 600; color: #333333; font-family: cursive;}"
+      ],
+      "name": "mt-image-list1",
+      "settings": {
+        "title": "",
+        "title_align": "left",
+        "title_padding_left": 0,
+        "title_padding_left_mobile": 0,
+        "card_width": 380,
+        "card_border_radius": 16,
+        "overlay_align": "flex-out",
+        "show_overlay": true,
+        "zzz": 0,
+        "card_width_mobile": 350,
+        "grid_spacing": 20,
+        "padding_top_desktop": 60,
+        "padding_bottom_desktop": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "custom_css": ""
+      }
+    },
+    "mt_universal_product_grid_RrXNxW": {
+      "type": "mt-universal-product-grid",
+      "custom_css": [
+        ".mt-upg__title {font-family: Rouge Script; font-size: 80px; color: #72a499; line-height: 100%;}",
+        ".mt-upg__subtitle {font-size: 48px; color: #333; text-align: center; font-family: cursive; font-weight: 400; font-style: normal; margin: 0 0 30px;}",
+        ".mt-upg-badge {position: absolute; left: 12px; top: 12px; background: #98d8ca; padding: 10px; width: 50px; font-size: 16px; font-weight: 600; z-index: 1; border-radius: 99px; clip-path: none; writing-mode: horizontal-tb;}",
+        ".price {color: #f8796c;}"
+      ],
+      "name": "mt-universal-product-grid",
+      "settings": {
+        "title": "Shop now",
+        "subtitle": "Shop our best sellers",
+        "collection": "furnitures",
+        "limit": 10,
+        "title_price_alignment": "center",
+        "show_load_more": true,
+        "load_more_text": "LOAD MORE",
+        "load_more_rows": "1",
+        "show_swatches": true,
+        "spacing_pt_desktop": 40,
+        "spacing_pb_desktop": 40,
+        "spacing_pt_mobile": 20,
+        "spacing_pb_mobile": 20,
+        "custom_css": "@media screen and (min-width: 768px) {\n.mt-upg__grid {\n  grid-template-columns: repeat(5, 1fr);\n}\n}"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_banner_switch_BA6xqK",
+    "just_for_you_split_a9yKK7",
+    "mt_image_list1_wptERk",
+    "mt_universal_product_grid_RrXNxW"
+  ]
+}

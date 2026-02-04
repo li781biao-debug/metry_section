@@ -1,0 +1,135 @@
+.mt-show-product {
+    max-width:1440px;
+    margin:auto;
+    padding:0 80px;
+    display:flex;
+    align-items: center;
+    gap:20px;
+}
+.mt-show-product-img {
+    width:630px;
+}
+.mt-show-product-img img {
+    width:100%;
+    height:auto;
+    display:block;
+}
+.mt-show-product-info {
+    flex:1;
+}
+.mt-show-product-section-title {
+    font-family:"DM Sans", sans-serif;
+font-size:13px;
+font-weight:600;
+height:26px;
+letter-spacing:3.9px;
+line-height:26px;
+margin:0;
+}
+
+.mt-show-product-title {
+    color:rgb(116, 102, 97);
+font-family:Petrona, serif;
+font-size:40px;
+font-weight:500;
+line-height:48px;
+margin:0 0 16px;
+}
+.mt-show-product-des {
+    color:rgb(171, 164, 157);
+font-family:"DM Sans", sans-serif;
+font-size:15px;
+font-weight:500;
+line-height:27px;
+margin:0 0 24px;
+max-width:355px;
+
+}
+.mt-show-product-price {
+    display:flex;
+    align-items: center;
+
+}
+.mt-show-product-price-current{
+    font-family:"DM Sans", sans-serif;
+font-size:24px;
+font-weight:500;
+line-height:28.8px;
+margin:0 0 48px
+}
+.mt-show-product-btn {
+    width:185px;
+    height:50px;
+    display:flex;
+    align-items: center;
+    justify-content:center;
+    color:#fff;
+    font-family:"DM Sans", sans-serif;
+    font-size:14px;
+    font-weight:600;
+    z-index:1;
+    text-decoration: none;
+    position: relative;
+
+}
+.mt-show-product-btn:before {
+    content: "";
+    background: #df8140;
+    height: 100%;
+    width: 0;
+    position: absolute;
+    transition: .3s cubic-bezier(.785, .135, .15, .86);
+    top: 0;
+    left: auto;
+    right: 0;
+    z-index: -1;
+}
+
+.mt-show-product-btn:hover:before {
+    width:100%;
+    left:0;
+    right:auto
+}
+.mt-preview {
+    display:flex;
+    gap:24px;
+    align-items: center;
+    margin-bottom:24px
+}
+
+.mt-start {
+    display:flex;
+    gap:8px;
+
+}
+.mt-start svg{
+    width:16px;
+    height:16px;
+}
+.mt-preview  p {
+    margin:0;
+    color:rgb(171, 164, 157);
+font-family:"DM Sans", sans-serif;
+font-size:15px;
+font-weight:500;
+line-height:27px;
+}
+@media screen and (min-width: 768px) and (max-width: 1200px) {
+    .mt-show-product-img {
+    width:48%;
+}
+}
+@media screen and (max-width: 767px) {
+    .mt-show-product {
+        padding:0 15px;
+        flex-direction: column-reverse !important;
+        gap:0;
+    }
+    .mt-show-product-img {
+        width:100%;
+    }
+    .mt-show-product-title {
+        font-size:30px;
+        line-height:36px;
+    }
+}

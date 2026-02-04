@@ -1,0 +1,118 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_banner_switch_hXpRmE": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_XdXJQt": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slideshow1_55d669b9-68f6-4610-93ee-8e4330aa315a.webp",
+            "title": "<p>UBHOME MIOSmart 智能割草机器人</p>",
+            "subtitle": "智能割草，乐享生活",
+            "button_text": "立即购买",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_gXQ3N8": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slideshow2_fd173661-82a1-4023-a923-f68d02a3d627.webp",
+            "title": "<p>UBHOME MIOSmart 智能割草机器人</p>",
+            "subtitle": "智能割草，乐享生活",
+            "button_text": "立即购买",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_EDADaP": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slideshow3_4bb32e4e-32ac-47f4-aabe-0f5ed27160ce.webp",
+            "title": "<p>UBHOME MIOSmart 智能割草机器人</p>",
+            "subtitle": "智能割草，乐享生活",
+            "button_text": "立即购买",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_XdXJQt",
+        "slide_gXQ3N8",
+        "slide_EDADaP"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "1280px",
+        "text_position": "on-image",
+        "text_align": "left",
+        "font_color": "#ffffff",
+        "btn-bg": "rgba(0,0,0,0)",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 6,
+        "autoplay_speed": 9500,
+        "dot_style_desktop": "dot",
+        "dot_style_mobile": "dot",
+        "dot_active_color": "#ffffff",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "dot-sides",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": ""
+      }
+    },
+    "zdy_LVGFPR": {
+      "type": "zdy",
+      "name": "自定义liquid",
+      "settings": {
+        "liquid": "<style>\n.mt-banner-switch[data-text-position=on-image] .mt-banner-slide-content {\nwidth: 550px;\n    background: black;\n    padding: 40px;\nborder-radius:10px\n}\n.mt-banner-slide-button {\nborder:1px solid #fff !important\n}\n.mt-banner-slide-button:hover {\ncolor:#222\n}\n</style>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_banner_switch_hXpRmE",
+    "zdy_LVGFPR"
+  ]
+}

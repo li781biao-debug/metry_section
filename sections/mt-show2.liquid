@@ -1,0 +1,173 @@
+{{ 'mt-show2.css' | asset_url | stylesheet_tag }}
+<style>
+ 
+    .mt-show2-text1 {
+        color:{{ section.settings.color }}
+    }
+    .mt-show2-info>a {
+        background:{{ section.settings.color }}
+    }
+  
+    .section-{{ section.id }}-padding {
+        font-family:Petrona, serif;
+        {% if section.settings.bg %}
+        background-image: url('{{ section.settings.bg | image_url: width: 2400 }}');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        {% endif %}
+    }
+  @media screen and (min-width: 750px) {
+       .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+      width:100%;
+      overflow-x:hidden
+    }
+      .mt-show2-info-box {
+      align-items:{{ section.settings.position }}  
+    }
+    .mt-show2-info {
+        width:{{ section.settings.width_pc }}px;
+        align-items:{{ section.settings.text_position }}
+    }
+
+   }
+  @media screen and (max-width:749px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+      {% if section.settings.bg_m %}
+      background-image: url('{{ section.settings.bg_m | image_url: width: 750 }}');
+      background-size: cover;
+      {% endif %}
+    }
+
+  }
+</style>
+<div class="section-{{ section.id }}-padding">
+    <div class="mt-show2-box">
+        <div class="mt-show2-info-box">
+            <div class="mt-show2-info">
+        <p class="mt-show2-text1">{{ section.settings.text1 }}</p>
+        <h2 class="mt-show2-text2">{{ section.settings.text2 }}</h2>
+        <p class="mt-show2-text3">{{ section.settings.text3 }}</p>
+        {% if section.settings.url!=blank and section.settings.btn_text!=blank %}
+            <a href="{{ section.settings.url }}">{{ section.settings.btn_text }}</a>
+        {% endif %}
+        </div>
+        </div>
+    </div>
+</div>
+{% schema %}
+{
+  "name": "mt-show2",
+  "settings": [
+    {
+        "type": "image_picker",
+        "id": "bg",
+        "label": "背景图片 pc端"
+    },
+    {
+        "type": "image_picker",
+        "id": "bg_m",
+        "label": "背景图片 m端"
+    },
+    {
+        "type": "font_picker",
+        "id": "font",
+        "label": "字体",
+        "default":"sans-serif"
+    },
+    {
+        "type": "color",
+        "id": "color",
+        "label": "活动色",
+        "default":"#e69e6c"
+    },
+    {
+        "type": "number",
+        "id": "width_pc",
+        "label": "文本框pc端宽度",
+        "default":578
+    },
+    {
+        "type": "select",
+        "id": "position",
+        "label": "文本框位置",
+        "options": [
+            {"value": "flex-start","label": "left"},
+            {"value": "flex-end","label": "right"}
+        ],
+        "default":"flex-end"
+    },
+    {
+        "type": "select",
+        "id": "text_position",
+        "label": "内容对齐方式",
+        "options": [
+            {"value": "left","label": "left"},
+            {"value": "center","label": "center"},
+            {"value": "right","label": "right"}
+        ],
+        "default":"center"
+    },
+    {
+        "type": "text",
+        "id": "text1",
+        "label": "text1"
+    },
+    {
+        "type": "text",
+        "id": "text2",
+        "label": "text2"
+    },
+    {
+        "type": "text",
+        "id": "text3",
+        "label": "text3"
+    },
+    {
+        "type": "url",
+        "id": "url",
+        "label": "url"
+    },
+    {
+        "type": "text",
+        "id": "btn_text",
+        "label": "按钮文本",
+        "default":"LEARN MORE"
+    },
+    {
+        "type":"number",
+        "id":"padding_top",
+        "label":"PC端内边距",
+        "default":0
+    },
+    {
+        "type":"number",
+        "id":"padding_bottom",
+        "label":"PC端内边距",   
+    },
+    {
+        "type":"number",
+        "id":"mb-padding_top",
+        "label":"移动端内边距",
+        "default":0
+    },
+    {
+        "type":"number",
+        "id":"mb-padding_bottom",
+        "label":"移动端内边距",
+        "default":0
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-show2",
+      "category": "Mandy"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,249 @@
+
+{{ 'mt-faq-como.css' | asset_url | stylesheet_tag }}
+
+
+{% style %}
+  .faq-como{
+    background-color:{{ section.settings.bgcolor }};
+  }
+  @media (min-width:769px){
+        #faq-como-{{ section.id }}-padding{
+            padding-top:{{ section.settings.como-padding-top-pc }}px;
+            padding-bottom:{{section.settings.como-padding-bottom-pc  }}px;
+        }
+  }
+  @media (max-width:768px){
+        #faq-como-{{ section.id }}-padding{
+            padding-top:{{  section.settings.como-padding-top-mb}}px;
+           padding-bottom:{{section.settings.como-padding-bottom-mb}}px;
+            padding-left:{{  section.settings.como-padding-left-mb}}px;
+            padding-right:{{  section.settings.como-padding-right-mb}}px;
+       }
+  }
+
+
+{% endstyle %}
+
+<div class='faq-como  {{ section.settings.como-customer-css }}'>
+
+    <div class='faq-como-mainContent' id='faq-como-{{ section.id }}-padding'>
+        <div class="faq-como-mainContent-title">{{ section.settings.title }}</div>
+        <div class=" faq-como-box " >
+         
+                {% for block in section.blocks %} 
+                    <div class=" faq-como-card{% if forloop.index > 5 %} faq-como-hidden{% endif %}" data-index="{{ forloop.index }}">
+                        {% for i in (1..1) %}
+                            {% assign text = "text-" |append:i %}
+                            {% assign  vicetext="viceText-" |append:i %}
+                            {% if  block.settings[text]!=blank or block.settings[vicetext]!=blank %}
+                            <div class="faq-como-card-item" data-for-i="{{ i }}">
+                                <div class="faq-como-card-item-top">
+                                    <span>{{ block.settings[text] }}</span>
+                                    <span class="faq-como-card-icon">
+                                        <span class="faq-como-card-plus">
+                                            <svg width="24" height="23" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                              <path d="M23.0214 10.3348V12.6388H13.1814V22.4788H10.8294V12.6388H0.989438V10.3348H10.8294V0.446798H13.1814V10.3348H23.0214Z" fill="#313235"/>
+                                            </svg>
+                                        </span>
+                                         <span class="faq-como-card-decrease">
+                                            <svg width="14" height="3" viewBox="0 0 14 3" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                               <path d="M0.78175 2.61455V0.310555H13.2138V2.61455H0.78175Z" fill="#313235"/>
+                                             </svg>
+                                         </span>
+                                    </span>
+                                </div>
+                                <div class="faq-como-card-item-divider"></div>
+                                <div class="faq-como-card-item-bottom">
+                                    {{ block.settings[vicetext] }}
+                                </div>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                 {% endfor %}
+          
+           
+        </div>
+        
+        {% if section.blocks.size > 5 %}
+        <div class="faq-como-load-more-container">
+            <button class="faq-como-load-more-btn" type="button">
+                {{ section.settings.load_more_text }}
+            </button>
+        </div>
+        {% endif %}
+        
+       
+    </div>
+
+</div>
+
+<script>
+  // FAQ展开/收起功能 - 抽屉式顺滑展开
+  document.addEventListener('DOMContentLoaded', function() {
+    const faqItems = document.querySelectorAll('.faq-como-card-item');
+    const loadMoreBtn = document.querySelector('.faq-como-load-more-btn');
+    const hiddenCards = document.querySelectorAll('.faq-como-hidden');
+    
+    // FAQ展开/收起功能
+    faqItems.forEach(function(item) {
+      const icon = item.querySelector('.faq-como-card-icon');
+      
+      if (icon) {
+        icon.addEventListener('click', function() {
+          // 移除所有其他FAQ项的激活状态
+          faqItems.forEach(function(otherItem) {
+            if (otherItem !== item) {
+              otherItem.classList.remove('active');
+            }
+          });
+          
+          // 切换当前FAQ项的激活状态
+          item.classList.toggle('active');
+        });
+      }
+    });
+    
+    // Load More按钮功能
+    if (loadMoreBtn && hiddenCards.length > 0) {
+      loadMoreBtn.addEventListener('click', function() {
+        hiddenCards.forEach(function(card, index) {
+          setTimeout(function() {
+            card.classList.remove('faq-como-hidden');
+            card.style.animation = 'fadeInSlideDown 0.5s ease forwards';
+          }, index * 100); // 逐个显示动画
+        });
+        loadMoreBtn.parentElement.style.display = 'none';
+      });
+    }
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "mt-faq-como",
+  "disabled_on": {
+     "groups": ["header","footer"]
+   },  
+  "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "title",
+        "default":"FAQ"
+    },
+    {
+        "type": "text",
+        "id": "como-customer-css",
+        "label": "customet.css"
+    },
+    {
+        "type": "color",
+        "id": "bgcolor",
+        "label": "section background-color",
+        "default":"#FFF"
+    },
+    {
+        "type": "text",
+        "id": "load_more_text",
+        "label": "Load More Button Text",
+        "default": "LOAD MORE"
+    },
+    {
+        "type": "header",
+        "content": "PC Padding"
+    },
+    {
+        "type": "range",
+        "id": "como-padding-top-pc",
+        "label": "padding-top-pc",
+        "default":88,
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+    },
+     {
+        "type": "range",
+        "id": "como-padding-bottom-pc",
+        "label": "padding-bottom-pc",
+        "default":88,
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+    },
+    
+     {
+        "type": "header",
+        "content": "MB Padding"
+    },
+    {
+        "type": "range",
+        "id": "como-padding-top-mb",
+        "label": "padding-top-mb",
+        "default":88,
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+    },
+     {
+        "type": "range",
+        "id": "como-padding-bottom-mb",
+        "label": "padding-bottom-mb",
+        "default":88,
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+    },
+    {
+        "type": "range",
+        "id": "como-padding-left-mb",
+        "label": "padding-left-mb",
+        "default":15,
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+    },
+    {
+        "type": "range",
+        "id": "como-padding-right-mb",
+        "label": "padding-right-mb",
+        "default":15,
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "unit": "px"
+    },
+  ],
+   "blocks": [
+    {
+        "type": "six-text",
+        "name":"six-text",
+        "settings": [
+             {
+      "type": "text",
+      "id": "text-1",
+      "label": "text 1",
+      "default":"What is the recommended treatment plan?"
+    },
+    {
+      "type": "richtext",
+      "id": "viceText-1",
+      "label": "viceText 1"
+     
+    } 
+        ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "mt-faq-como"
+    }
+  ]
+}
+{% endschema %}

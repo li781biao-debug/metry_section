@@ -1,0 +1,125 @@
+.mt-show2-box {
+    position:relative;
+}
+.mt-show2-img {
+    width:100%;
+    height:auto;
+    display:block;
+}
+.mt-show2-info-box {
+    max-width:1440px;
+    padding:84px 60px;
+    height: 100%;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin:auto;
+    left:0;
+    right:0;
+    margin-right:10%;
+}
+.mt-show2-info {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.mt-show2-text1 {
+    font-size:13px;
+    margin:0;
+    letter-spacing:3.9px;
+    font-weight:600
+}
+.mt-show2-text2 {
+    font-size:40px;
+    margin:0 0 16px;
+    color:#746661;
+    font-weight:500
+}
+.mt-show2-text3 {
+    font-size:15px;
+    margin:0;
+    color:#aba49d;
+    text-align:center;
+}
+.mt-show2-info >a {
+    font-size:14px;
+    color:#fff;
+    width:185px;
+    height:50px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    position:relative;
+    margin-top:38px;
+    z-index:1
+}
+.mt-show2-info >a:before {
+        content: "";
+    background: #df8140;
+    height: 100%;
+    width: 0;
+    position: absolute;
+    transition: .3s cubic-bezier(.785, .135, .15, .86);
+    top: 0;
+    left: auto;
+    right: 0;
+    z-index: -1;
+}
+.mt-show2-info >a:hover:before {
+    width:100%;
+    left:0;
+    right:auto;
+}
+@media screen and (min-width:750px) {
+
+      .mt-show2-box {
+    width: 100vw;
+    overflow: hidden;
+  }
+  .mt-show2-img {
+    width: 134%;
+    transform: translateX(-17%);
+  }
+}
+
+@media screen and (max-width: 749px) {
+    .mt-show2-info-box {
+        padding:0 67px 0 30px;
+        margin:auto;
+    }
+    .mt-show2-text1 {
+        font-size:13px;
+    }
+    .mt-show2-text2 {
+        font-size:30px;
+        line-height:38px;
+    }
+    .mt-show2-text3 {
+        font-size:15px;
+        line-height:24px
+    }
+    .mt-show2-info {
+        align-items:center
+    }
+      .mt-show2-text3 {
+                width: 100%;
+        text-align: center;
+    }
+    
+
+}
+@media screen and (min-width: 750px) and (max-width: 1200px)  {
+    .mt-show2-info {
+        width:40% !important;
+    }
+  
+}
+@media screen and (min-width: 1471px)  {
+     .mt-show2-img {
+    width: 100%;
+    transform: translateX(0);
+  }
+}

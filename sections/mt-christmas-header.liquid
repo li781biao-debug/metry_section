@@ -1,0 +1,506 @@
+{{ 'mt-christmas-header.css' | asset_url | stylesheet_tag }}
+
+<div class="mt-christmas-header">
+  <div class="header-wrapper">
+    {%- comment -%} Desktop Header {%- endcomment -%}
+    <header class="header-desktop">
+      <div class="header-container">
+
+        {%- comment -%} Navigation Menu {%- endcomment -%}
+        <nav class="header-nav">
+          <ul class="nav-list">
+            {% for link in linklists[section.settings.menu].links %}
+              {%- assign has_mega_menu = false -%}
+              {%- assign link_identifier = link.title | handleize -%}
+              
+              {%- comment -%} Check if this menu item has a mega menu block {%- endcomment -%}
+              {% for block in section.blocks %}
+                {% if block.type == 'mega_menu' %}
+                  {% assign block_handle = block.settings.menu_handle | handleize %}
+                  {% if block_handle == link_identifier %}
+                    {%- assign has_mega_menu = true -%}
+                    {%- assign current_block = block -%}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+
+              <li class="nav-item {% if has_mega_menu %}has-mega-menu{% endif %}" data-menu-handle="{{ link_identifier }}">
+                <a href="{{ link.url }}" class="nav-link">
+                  {{ link.title }}
+                  {% if has_mega_menu %}
+                    <svg class="nav-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                      <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  {% endif %}
+                </a>
+
+                {%- comment -%} Mega Menu Dropdown with Images {%- endcomment -%}
+                {% if has_mega_menu %}
+                  <div class="mega-menu-dropdown" {{ current_block.shopify_attributes }}>
+                    <div class="mega-menu-container">
+                      <div class="mega-menu-grid">
+                        {%- comment -%} Display up to 10 images {%- endcomment -%}
+                        {% for i in (1..10) %}
+                          {%- assign image_key = 'image_' | append: i -%}
+                          {%- assign title_key = 'title_' | append: i -%}
+                          {%- assign url_key = 'url_' | append: i -%}
+                          {%- assign badge_key = 'badge_' | append: i -%}
+                          
+                          {%- assign item_image = current_block.settings[image_key] -%}
+                          {%- assign item_title = current_block.settings[title_key] -%}
+                          {%- assign item_url = current_block.settings[url_key] -%}
+                          {%- assign item_badge = current_block.settings[badge_key] -%}
+                          
+                          {% if item_image != blank or item_title != blank %}
+                            <div class="mega-menu-item">
+                              <a href="{{ item_url | default: '#' }}" class="mega-menu-item-link">
+                                {% if item_image %}
+                                  <div class="mega-menu-item-image">
+                                    <img
+                                      src="{{ item_image | image_url: width: 400 }}"
+                                      alt="{{ item_title | default: 'Demo' }}"
+                                      loading="lazy"
+                                      width="400"
+                                      height="300"
+                                    >
+                                    {% if item_badge != blank %}
+                                      <span class="mega-menu-badge badge-{{ item_badge | handleize }}">{{ item_badge }}</span>
+                                    {% endif %}
+                                  </div>
+                                {% endif %}
+                                {% if item_title != blank %}
+                                  <div class="mega-menu-item-title">{{ item_title }}</div>
+                                {% endif %}
+                              </a>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+
+                      {%- comment -%} View All Button {%- endcomment -%}
+                      {% if current_block.settings.view_all_text != blank and current_block.settings.view_all_url != blank %}
+                        <div class="mega-menu-footer">
+                          <a href="{{ current_block.settings.view_all_url }}" class="view-all-button">
+                            {{ current_block.settings.view_all_text }}
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                              <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                          </a>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+
+                {%- comment -%} Logo {%- endcomment -%}
+        <div class="header-logo">
+          <a href="{{ routes.root_url }}" class="logo-link">
+            {% if section.settings.logo %}
+              <img
+                src="{{ section.settings.logo | image_url: width: 200 }}"
+                alt="{{ shop.name }}"
+                width="200"
+                height="auto"
+                class="logo-image"
+              >
+            {% else %}
+              <span class="logo-text">{{ shop.name }}</span>
+            {% endif %}
+          </a>
+        </div>
+
+        {%- comment -%} Header Actions {%- endcomment -%}
+        <div class="header-actions">
+          <a href="{{ routes.search_url }}" class="header-icon" aria-label="Search">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M20 20L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </a>
+          <a href="{{ routes.account_url }}" class="header-icon" aria-label="Account">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5 20C5 16.134 8.134 13 12 13C15.866 13 19 16.134 19 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </a>
+          <a href="{{ routes.cart_url }}" class="header-icon header-cart" aria-label="Cart">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L5.4 17H18.6L17 13M9 21C9 21.5523 8.55228 22 8 22C7.44772 22 7 21.5523 7 21C7 20.4477 7.44772 20 8 20C8.55228 20 9 20.4477 9 21ZM18 21C18 21.5523 17.5523 22 17 22C16.4477 22 16 21.5523 16 21C16 20.4477 16.4477 20 17 20C17.5523 20 18 20.4477 18 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    {%- comment -%} Mobile Header {%- endcomment -%}
+    <header class="header-mobile">
+      <div class="mobile-header-container">
+        <button class="mobile-menu-toggle" aria-label="Toggle menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 6H21M3 12H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div class="header-logo">
+          <a href="{{ routes.root_url }}" class="logo-link">
+            {% if section.settings.logo %}
+              <img
+                src="{{ section.settings.logo | image_url: width: 150 }}"
+                alt="{{ shop.name }}"
+                width="150"
+                height="auto"
+                class="logo-image"
+              >
+            {% else %}
+              <span class="logo-text">{{ shop.name }}</span>
+            {% endif %}
+          </a>
+        </div>
+
+        <div class="mobile-header-actions">
+          <a href="{{ routes.cart_url }}" class="header-icon header-cart" aria-label="Cart">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L5.4 17H18.6L17 13M9 21C9 21.5523 8.55228 22 8 22C7.44772 22 7 21.5523 7 21C7 20.4477 7.44772 20 8 20C8.55228 20 9 20.4477 9 21ZM18 21C18 21.5523 17.5523 22 17 22C16.4477 22 16 21.5523 16 21C16 20.4477 16.4477 20 17 20C17.5523 20 18 20.4477 18 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+
+      {%- comment -%} Mobile Menu Drawer {%- endcomment -%}
+      <div class="mobile-menu-drawer">
+        <div class="mobile-menu-header">
+          <span class="mobile-menu-title">Menu</span>
+          <button class="mobile-menu-close" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <nav class="mobile-menu-nav">
+          <ul class="mobile-nav-list">
+            {% for link in linklists[section.settings.menu].links %}
+              <li class="mobile-nav-item">
+                <a href="{{ link.url }}" class="mobile-nav-link">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </div>
+      <div class="mobile-menu-overlay"></div>
+    </header>
+  </div>
+</div>
+
+<script src="{{ 'mt-christmas-header.js' | asset_url }}" defer></script>
+
+<style>
+  .mt-christmas-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Christmas Header Menu",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_menu",
+      "name": "Mega Menu with Images",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_handle",
+          "label": "Menu Item Handle",
+          "info": "Enter the menu item title (e.g., 'Home', 'Shop', 'Products')"
+        },
+        {
+          "type": "header",
+          "content": "Item 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Image 1"
+        },
+        {
+          "type": "text",
+          "id": "title_1",
+          "label": "Title 1",
+          "default": "Home Hiking"
+        },
+        {
+          "type": "url",
+          "id": "url_1",
+          "label": "URL 1"
+        },
+        {
+          "type": "text",
+          "id": "badge_1",
+          "label": "Badge 1",
+          "placeholder": "New, Hot, Coming, Sale"
+        },
+        {
+          "type": "header",
+          "content": "Item 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Image 2"
+        },
+        {
+          "type": "text",
+          "id": "title_2",
+          "label": "Title 2",
+          "default": "Home Digital"
+        },
+        {
+          "type": "url",
+          "id": "url_2",
+          "label": "URL 2"
+        },
+        {
+          "type": "text",
+          "id": "badge_2",
+          "label": "Badge 2"
+        },
+        {
+          "type": "header",
+          "content": "Item 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Image 3"
+        },
+        {
+          "type": "text",
+          "id": "title_3",
+          "label": "Title 3"
+        },
+        {
+          "type": "url",
+          "id": "url_3",
+          "label": "URL 3"
+        },
+        {
+          "type": "text",
+          "id": "badge_3",
+          "label": "Badge 3"
+        },
+        {
+          "type": "header",
+          "content": "Item 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_4",
+          "label": "Image 4"
+        },
+        {
+          "type": "text",
+          "id": "title_4",
+          "label": "Title 4"
+        },
+        {
+          "type": "url",
+          "id": "url_4",
+          "label": "URL 4"
+        },
+        {
+          "type": "text",
+          "id": "badge_4",
+          "label": "Badge 4"
+        },
+        {
+          "type": "header",
+          "content": "Item 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_5",
+          "label": "Image 5"
+        },
+        {
+          "type": "text",
+          "id": "title_5",
+          "label": "Title 5"
+        },
+        {
+          "type": "url",
+          "id": "url_5",
+          "label": "URL 5"
+        },
+        {
+          "type": "text",
+          "id": "badge_5",
+          "label": "Badge 5"
+        },
+        {
+          "type": "header",
+          "content": "Item 6"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_6",
+          "label": "Image 6"
+        },
+        {
+          "type": "text",
+          "id": "title_6",
+          "label": "Title 6"
+        },
+        {
+          "type": "url",
+          "id": "url_6",
+          "label": "URL 6"
+        },
+        {
+          "type": "text",
+          "id": "badge_6",
+          "label": "Badge 6"
+        },
+        {
+          "type": "header",
+          "content": "Item 7"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_7",
+          "label": "Image 7"
+        },
+        {
+          "type": "text",
+          "id": "title_7",
+          "label": "Title 7"
+        },
+        {
+          "type": "url",
+          "id": "url_7",
+          "label": "URL 7"
+        },
+        {
+          "type": "text",
+          "id": "badge_7",
+          "label": "Badge 7"
+        },
+        {
+          "type": "header",
+          "content": "Item 8"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_8",
+          "label": "Image 8"
+        },
+        {
+          "type": "text",
+          "id": "title_8",
+          "label": "Title 8"
+        },
+        {
+          "type": "url",
+          "id": "url_8",
+          "label": "URL 8"
+        },
+        {
+          "type": "text",
+          "id": "badge_8",
+          "label": "Badge 8"
+        },
+        {
+          "type": "header",
+          "content": "Item 9"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_9",
+          "label": "Image 9"
+        },
+        {
+          "type": "text",
+          "id": "title_9",
+          "label": "Title 9"
+        },
+        {
+          "type": "url",
+          "id": "url_9",
+          "label": "URL 9"
+        },
+        {
+          "type": "text",
+          "id": "badge_9",
+          "label": "Badge 9"
+        },
+        {
+          "type": "header",
+          "content": "Item 10"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_10",
+          "label": "Image 10"
+        },
+        {
+          "type": "text",
+          "id": "title_10",
+          "label": "Title 10"
+        },
+        {
+          "type": "url",
+          "id": "url_10",
+          "label": "URL 10"
+        },
+        {
+          "type": "text",
+          "id": "badge_10",
+          "label": "Badge 10"
+        },
+        {
+          "type": "header",
+          "content": "View All Button"
+        },
+        {
+          "type": "text",
+          "id": "view_all_text",
+          "label": "View All Text",
+          "default": "View all demos (47+)"
+        },
+        {
+          "type": "url",
+          "id": "view_all_url",
+          "label": "View All URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Christmas Header Menu"
+    }
+  ]
+}
+{% endschema %}

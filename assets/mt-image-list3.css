@@ -1,0 +1,370 @@
+.community-hero {
+  padding-top: var(--padding-top-desktop, 32px);
+  padding-bottom: var(--padding-bottom-desktop, 32px);
+  padding-left: var(--padding-left-desktop, 40px);
+  padding-right: var(--padding-right-desktop, 40px);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: #cdcdcd42;
+}
+.community-hero__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding:0 40px;
+}
+.community-hero__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: var(--header-alignment, flex-start);
+  margin-bottom: 16px;
+  gap: 16px;
+  flex-direction: column;
+}
+.community-hero__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  color: #2b2b2b;
+  font-family: Montserrat;
+}
+
+.community-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Tabs */
+.community-tabs {
+  display: flex;
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.community-tab {
+  background: none;
+  border: none;
+  padding: 8px 0;
+  font-size: 18px;
+  cursor: pointer;
+  color: #666;
+  border-bottom: 3px solid transparent;
+}
+.community-tab.is-active {
+  color: #111;
+  border-bottom-color: #ff6a00;
+  font-weight: 600;
+}
+.community-help {
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Carousel 布局 */
+.community-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.community-carousel__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+.community-carousel__track {
+  display: flex;
+  gap: 10px;
+  transition: transform 400ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  align-items: center;
+  padding: 8px 0;
+}
+.community-slide {
+  min-width: var(--slide-width, 78%);
+  max-width: var(--slide-width, 78%);
+  background: #fff;
+  border-radius: var(--image-border-radius, 10px);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+/* 使右侧露出下一张卡片看起来像示例 */
+.community-slide + .community-slide {
+  transform: scale(0.98);
+}
+
+.community-slide__media {
+  background-size: cover;
+  background-position: center;
+  height: 533px;
+  border-radius: var(--image-border-radius, 10px);
+  position: relative;
+  overflow: hidden;
+}
+.community-slide__image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+.community-slide__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.community-slide__video:hover {
+  transform: scale(1.02);
+}
+
+.community-slide__video-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  cursor: pointer;
+}
+
+.community-slide__video-wrapper::after {
+  content: "▶";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.community-slide__video-wrapper:hover::after {
+  opacity: 1;
+}
+
+.community-slide__iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.community-slide__instagram {
+  background: #fff;
+}
+.community-slide__instagram .community-slide__iframe {
+  min-height: 400px;
+}
+
+/* 自动播放提示 */
+.community-slide__autoplay-notice {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 5;
+  opacity: 0.8;
+}
+
+/* 调试样式 */
+.community-slide__debug {
+  padding: 20px;
+  background: #f8f8f8;
+  color: #333;
+  font-size: 12px;
+  border-radius: 8px;
+}
+.community-slide__debug p {
+  margin: 5px 0;
+}
+.community-slide__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: #fff;
+  padding: 8px;
+}
+.community-slide__content {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  color: #fff;
+  z-index: 3;
+  width: calc(100% - 48px);
+}
+.community-slide__heading {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+.community-slide__sub {
+  margin: 8px 0 0 0;
+  font-size: 16px;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* 渐变遮罩 */
+.community-slide__media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  pointer-events: none;
+  border-radius: var(--image-border-radius, 10px);
+}
+
+/* 箭头 */
+.community-arrow {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+}
+.community-arrow--left {
+  left: -27px;
+}
+.community-arrow--right {
+  right: -27px;
+}
+.community-arrow__inner {
+  font-size: 40px;
+  color: #333;
+  line-height: 1;
+  position: absolute;
+  top: 7px;
+}
+.community-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.community-arrow.is-hidden {
+  display: none !important;
+}
+
+/* 鼠标悬浮时显示箭头 */
+.community-carousel:hover .community-arrow {
+  opacity: 1;
+  visibility: visible;
+}
+.community-carousel:hover .community-arrow:disabled {
+  opacity: 0.3;
+}
+
+/* dots */
+.community-carousel__dots {
+  margin-top: 18px;
+  display: var(--show-dots, flex);
+  gap: 8px;
+  justify-content: flex-start;
+}
+
+.community-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ddd;
+  cursor: pointer;
+  border: none;
+}
+.community-dot.is-active {
+  background: #333;
+}
+
+/* 移动端 help 链接 */
+.community-help-mobile {
+  display: none;
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .community-hero {
+    padding-top: var(--padding-top-mobile, 18px) !important;
+    padding-bottom: var(--padding-bottom-mobile, 18px) !important;
+    padding-left: var(--padding-left-mobile, 18px) !important;
+    padding-right: var(--padding-right-mobile, 18px) !important;
+  }
+  .community-hero__title {
+    font-size: 22px;
+  }
+  .community-hero__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 移动端堆叠模式 */
+  .community-carousel__viewport {
+    overflow: visible;
+  }
+  .community-carousel__track {
+    flex-direction: column;
+    gap: 16px;
+    transform: none !important;
+  }
+  .community-slide {
+    min-width: 100%;
+    max-width: 100%;
+    transform: none !important;
+  }
+  .community-slide__media {
+    height: 320px;
+  }
+  .community-slide__video {
+    height: 320px;
+  }
+  .community-slide__video-wrapper {
+    height: 320px;
+  }
+
+  /* 隐藏箭头 */
+  .community-arrow {
+    display: none;
+  }
+
+  /* 移动端 dots 居中 */
+  .community-carousel__dots {
+    justify-content: center;
+  }
+
+  /* 隐藏桌面端的 help 链接，显示移动端的 */
+  .community-hero__meta .community-help {
+    display: none;
+  }
+  .community-help-mobile {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+  }
+}

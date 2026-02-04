@@ -1,0 +1,420 @@
+{{ 'font-and-text.css' | asset_url | stylesheet_tag }}
+<style>
+    .mt-block-row {
+
+        margin:0 auto {{section.settings.block_block}}px;
+      }
+      .mt-block-content {
+  text-align: {{ section.settings.pc_title_alignment }} ;
+
+      }
+      .mt-block-content-left {
+    padding:0 0 0 {{section.settings.img_text}}px;
+  }
+  .mt-block-content-right {
+    padding:0 {{section.settings.img_text}}px 0 0 ;
+  }
+  .mt-block-image img {
+    aspect-ratio: {{section.settings.pic_radio}};
+  }
+  .mt-font-and-text-a:hover {
+    color:{{ section.settings.btn_hover_font_color }};
+    background:{{section.settings.btn_hover_bg_color}};
+    border:1px solid {{ section.settings.btn_hover_border_color }};
+  }
+    @media screen and (min-width: 769px) {
+         .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+      .mt-block-content h3  {
+        margin:0 0 {{ section.settings.text_text_pc }}px;
+      }
+      .mt-font-and-text-a {
+        width:{{ section.settings.btn_width_pc}}px;
+        height:{{ section.settings.btn_height_pc }}px;
+        display:flex;
+        align-items:center;
+        justify-content: center;
+        background:{{ section.settings.btn_bg }};
+        border:1px solid {{ section.settings.btn_border }};
+        color:{{ section.settings.btn_font_color }};
+        border-radius:{{ section.settings.btn_radius }}px;
+                text-decoration: none;
+                margin-top:{{ section.settings.botton_text_pc }}px;
+      }
+      .mt-font-and-text-a-box {
+        justify-content: {{ section.settings.btn_alignment_pc }}
+      }
+     }
+    @media screen and (max-width:768px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.mb-padding_top }}px;
+        padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+      }
+       .mt-block-row {
+          margin-bottom:{{section.settings.block_block_m}}px;
+      }
+        .mt-block-content {
+  text-align: {{ section.settings.mb_title_alignment }} ;
+
+      }
+      .mt-block-content h3  {
+        margin:0 0 {{ section.settings.text_text_m }}px;
+      }
+      .mt-font-and-text-a {
+        width:{{ section.settings.btn_width_m}}px;
+        height:{{ section.settings.btn_height_m }}px;
+        display:flex;
+        align-items:center;
+        justify-content: center;
+        background:{{ section.settings.btn_bg }};
+        border:1px solid {{ section.settings.btn_border }};
+        color:{{ section.settings.btn_font_color }};
+        border-radius:{{ section.settings.btn_radius }}px;
+                text-decoration: none;
+                margin-top:{{ section.settings.botton_text_pc }}px;
+
+      }
+      .mt-font-and-text-a-box{
+        justify-content: {{ section.settings.btn_alignment_m }}
+      }
+    }
+</style>
+<div class="section-{{ section.id }}-padding">
+  <h2>{{ section.settings.title1 }}</h2>
+  <h2>{{ section.settings.title2 }}</h2>
+
+  {% for block in section.blocks %}
+    <div
+      class="mt-block-row mt-anim-box pc_alignment_box_{{ section.settings.pc_alignment_box }}"
+      style="flex-direction: {% if block.settings.left_right == 'left' %}row{% else %}row-reverse{% endif %};text-align:{% if block.settings.left_right == 'left' %}right{% else %}left{% endif %};"
+    >
+      {% if block.settings.image != blank %}
+        <div class="mt-block-image 11">
+          <img
+            src="{{ block.settings.image | img_url: '800x' }}"
+            alt="{{ block.settings.title }}"
+            width="400"
+            height="400"
+          >
+        </div>
+      {% endif %}
+      <div class="mt-block-content {% if block.settings.left_right == 'left' %}mt-block-content-left{% else %} mt-block-content-right {% endif %}">
+        {% if block.settings.sub_title %}
+          <p>{{ block.settings.sub_title }}</p>
+        {% endif %}
+        <h3>{{ block.settings.title }}</h3>
+        <div class="mt-block-content-des">{{ block.settings.des }}</div>
+        {% if block.settings.url!=blank and block.settings.button_text!=blank %}
+          <div class="mt-font-and-text-a-box">
+          <a href="{{ block.settings.url }}" class="mt-font-and-text-a">{{ block.settings.button_text }}</a>
+          </div>
+          {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% schema %}
+{
+  "name": "mt-font-and-pic",
+  "settings": [
+    {
+      "type": "select",
+      "id": "pic_radio",
+      "label": "图片比例",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "1/1"
+        },
+        {
+          "value": "4/3",
+          "label": "4/3"
+        },
+        {
+          "value": "16/9",
+          "label": " 16/9"
+        }
+      ],
+      "default": "4/3"
+    },
+    {
+      "type": "select",
+      "id": "pc_title_alignment",
+      "label": "pc端文字对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "pc_alignment_box",
+      "label": "pc端文字位置",
+      "options": [
+        {
+          "value": "up",
+          "label": "up"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "bottom",
+          "label": " bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "number",
+      "id": "img_text",
+      "label": "pc端图片与文字间的距离(px)"
+    },
+    {
+      "type": "number",
+      "id": "block_block",
+      "label": "pc端板块间的距离(px)"
+    },
+    {
+      "type": "select",
+      "id": "mb_title_alignment",
+      "label": "m端文字对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    
+    {
+      "type": "number",
+      "id": "block_block_m",
+      "label": "m端板块间的距离(px)"
+    },
+    {
+      "type": "text",
+      "id": "text_text_pc",
+      "label": "pc端标题与内容的距离"
+    },
+    {
+      "type": "text",
+      "id": "text_text_m",
+      "label": "m端标题与内容的距离"
+    },
+    {
+      "type": "text",
+      "id": "botton_text_pc",
+      "label": "pc端按钮与内容的距离"
+    },
+    {
+      "type": "text",
+      "id": "botton_text_m",
+      "label": "m端按钮与内容的距离"
+    },
+    {
+      "type": "number",
+      "id": "btn_width_pc",
+      "label": "pc端按钮宽度"
+    },
+    {
+      "type": "number",
+      "id": "btn_width_m",
+      "label": "m端按钮宽度"
+    },
+    {
+      "type": "number",
+      "id": "btn_height_pc",
+      "label": "pc端按钮高度"
+    },
+    {
+      "type": "number",
+      "id": "btn_height_m",
+      "label": "m端按钮高度"
+    },
+    {
+      "type": "color",
+      "id": "btn_font_color",
+      "label": "按钮字体颜色",
+      "default":"#fff"
+    },
+    {
+      "type": "color",
+      "id": "btn_border",
+      "label": "按钮边框颜色"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_border_color",
+      "label": "鼠标悬浮按钮边框颜色"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_font_color",
+      "label": "鼠标悬浮字体颜色"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg_color",
+      "label": "鼠标悬浮背景颜色"
+    },
+    {
+      "type": "number",
+      "id": "btn_radius",
+      "label": "按钮圆角",
+    },
+    {
+      "type": "color_background",
+      "id": "btn_bg",
+      "label": "按钮背景颜色"
+    },
+    {
+      "type": "select",
+      "id": "btn_alignment_pc",
+      "label": "pc端按钮对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "btn_alignment_m",
+      "label": "m端按钮对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "pc端上边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "pc端下边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "m端上边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "m端下边距",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "sub_title",
+          "label": "副标题"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题"
+        },
+        {
+          "type": "richtext",
+          "id": "des",
+          "label": "段落"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "select",
+          "id": "left_right",
+          "label": "图片位置",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "url",
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "button text",
+          "default":"learn more"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-font-and-pic",
+      "category": "mandy"
+    }
+  ]
+}
+{% endschema %}

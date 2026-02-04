@@ -1,0 +1,737 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_banner_switch_9DG8kg": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_N4iVRC": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slideshow-1.webp",
+            "image_mobile": "shopify://shop_images/img6_c_720x_fc7a4e9f-df3e-4837-98f0-bdcdbf39aebf.webp",
+            "title": "<p>Venice Haute <br/>Couture</p>",
+            "subtitle": "New Arrivals",
+            "button_text": "Shop Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_RhHTAa": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slideshow-3.webp",
+            "image_mobile": "shopify://shop_images/img2_c_720x_67259856-6c87-4e4e-afda-118f28308236.webp",
+            "title": "<p>Venice Haute <br/>Couture</p>",
+            "subtitle": "New Arrivals",
+            "button_text": "Shop Now",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_N4iVRC",
+        "slide_RhHTAa"
+      ],
+      "custom_css": [
+        ".mt-banner-slide-title {font-size: 60px; font-weight: 400; color: #000000;}",
+        ".mt-banner-slide-subtitle {font-size: 18px; color: #000000;}",
+        ".mt-banner-slide-button {border-radius: 4px; background: transparent; color: #000000; border: 1px solid #000000; font-weight: 400;}",
+        ".mt-banner-dot.active {background-color: transparent; border: 1px solid #000000; width: 15px; height: 15px;}",
+        ".mt-banner-dot {background-color: #000000;}"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "left",
+        "font_color": "#ffffff",
+        "btn-bg": "#ff6900",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 6,
+        "autoplay_speed": 4000,
+        "dot_style_desktop": "dot",
+        "dot_style_mobile": "dot",
+        "dot_active_color": "#121212",
+        "nav_position_desktop": "hidden",
+        "nav_position_mobile": "hidden",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": ".mt-banner-switch .mt-banner-dots {\n  opacity: 1;\n   visibility: visible;\n    top: 3%;\n    left: 97%;\n    display: flex;\n    flex-direction: column;\n}"
+      }
+    },
+    "shop_by_categories_Jxpmbk": {
+      "type": "mt-shop-by-categories",
+      "blocks": {
+        "category_DnByNM": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-9.webp",
+            "title": "Summer Bags",
+            "count": 7,
+            "link": ""
+          }
+        },
+        "category_cLxkqT": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Bitmap.webp",
+            "title": "Glasses",
+            "count": 11,
+            "link": ""
+          }
+        },
+        "category_dgNapC": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-shirt-long.webp",
+            "title": "Knit Wears",
+            "count": 4,
+            "link": ""
+          }
+        },
+        "category_KVrxja": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-11.webp",
+            "title": "Accessories",
+            "count": 5,
+            "link": ""
+          }
+        },
+        "category_8LRCbf": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-9.webp",
+            "title": "Summer Bags",
+            "count": 7,
+            "link": ""
+          }
+        },
+        "category_6eQrjc": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Bitmap.webp",
+            "title": "Glasses",
+            "count": 11,
+            "link": ""
+          }
+        },
+        "category_crgnca": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-11.webp",
+            "title": "Accessories",
+            "count": 5,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_DnByNM",
+        "category_cLxkqT",
+        "category_dgNapC",
+        "category_KVrxja",
+        "category_8LRCbf",
+        "category_6eQrjc",
+        "category_crgnca"
+      ],
+      "name": "mt-shop-by-categories",
+      "settings": {
+        "title": "Shop by Categories",
+        "card_radius": 0,
+        "desktop_padding_top": 80,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 60
+      }
+    },
+    "mt_universal_product_grid_f4inkE": {
+      "type": "mt-universal-product-grid",
+      "custom_css": [
+        "@media (min-width: 768px) {.mt-upg__grid {grid-template-columns: repeat(5, 1fr); }}",
+        ".mt-upg-load-more {border: 1px solid #222222; border-radius: 4px;}"
+      ],
+      "name": "mt-universal-product-grid",
+      "settings": {
+        "title": "Trending Products",
+        "subtitle": "",
+        "collection": "furnitures",
+        "limit": 10,
+        "title_price_alignment": "left",
+        "show_load_more": true,
+        "load_more_text": "Shop All Products",
+        "load_more_rows": "1",
+        "show_swatches": true,
+        "spacing_pt_desktop": 20,
+        "spacing_pb_desktop": 80,
+        "spacing_pt_mobile": 20,
+        "spacing_pb_mobile": 60,
+        "custom_css": ""
+      }
+    },
+    "releather_hero_CLNBT6": {
+      "type": "mt-reLeather-hero",
+      "name": "mt-reLeather-hero",
+      "settings": {
+        "left_image": "shopify://shop_images/image-card1_26dbdee9-e640-45db-835b-00d8c15522cc.webp",
+        "right_image": "shopify://shop_images/custom-content-mobile.webp",
+        "kicker": "New collection",
+        "title": "The ReLeather Beige Tennis Shoe",
+        "button_label": "Shop New Collection",
+        "button_link": "",
+        "desktop_margin_top": 0,
+        "desktop_margin_bottom": 0,
+        "mobile_margin_top": 40,
+        "mobile_margin_bottom": 40
+      }
+    },
+    "mt_match_yJrhwt": {
+      "type": "mt-match",
+      "blocks": {
+        "look_LaLnt7": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-2.webp",
+            "description": "Beautifully Functional. Purposefully Designed.",
+            "product_1": "faded-effect-jean-4",
+            "product_2": "faded-effect-jean-5"
+          }
+        },
+        "look_TezHiU": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-3_bc7bcae7-cb23-4629-a100-5952dd11fec5.webp",
+            "description": "Beautifully Functional. Purposefully Designed.",
+            "product_1": "faded-effect-jean-2",
+            "product_2": "faded-effect-jean-3"
+          }
+        },
+        "look_WUdFgX": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/lookbook-4.webp",
+            "description": "Beautifully Functional. Purposefully Designed.",
+            "product_1": "faded-effect-jean-1",
+            "product_2": "faded-effect-jean"
+          }
+        }
+      },
+      "block_order": [
+        "look_LaLnt7",
+        "look_TezHiU",
+        "look_WUdFgX"
+      ],
+      "name": "mt-match",
+      "settings": {
+        "title": "Check out mix & match",
+        "desktop_margin_top": 19,
+        "desktop_margin_bottom": 20,
+        "mobile_margin_top": 0,
+        "mobile_margin_bottom": 40
+      }
+    },
+    "mt_logo_list_d4DPYr": {
+      "type": "mt-logo-list",
+      "blocks": {
+        "image_group_97cet8": {
+          "type": "image_group",
+          "settings": {
+            "direction": "left",
+            "speed": 30,
+            "image_1": "shopify://shop_images/20260105140220_97_1.png",
+            "image_2": "shopify://shop_images/20260105140128_96_1.png",
+            "image_3": "shopify://shop_images/20260105140220_97_1.png",
+            "image_4": "shopify://shop_images/20260105140128_96_1.png",
+            "image_5": "shopify://shop_images/20260105140220_97_1.png",
+            "image_6": "shopify://shop_images/20260105140128_96_1.png",
+            "image_7": "shopify://shop_images/20260105140220_97_1.png",
+            "image_8": "shopify://shop_images/20260105140128_96_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_group_97cet8"
+      ],
+      "custom_css": [
+        ".mt-logo-list__item {flex: 0 0 35%;}",
+        ".mt-logo-list__viewport {margin: 0; padding: 20px 0; border-top: 1px solid #66666630; border-bottom: 1px solid #66666630;}",
+        ".mt-logo-list {max-width: none; padding-left: 0; padding-right: 0;}",
+        "@media screen and (max-width: 749px) {.mt-logo-list__item {flex: 0 0 60%; }}"
+      ],
+      "name": "mt-logo-list",
+      "settings": {
+        "max_width": "none",
+        "title": "",
+        "title_alignment": "center",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 40,
+        "customer_css": ""
+      }
+    },
+    "mt_click_image_text_jXEkBW": {
+      "type": "mt-click-image-text",
+      "blocks": {
+        "feature_GNyfRh": {
+          "type": "feature",
+          "settings": {
+            "icon": "●",
+            "title": "Safety Certified",
+            "content_title": "Industry Leading",
+            "description": "<p>Our products meet the highest safety standards.</p>",
+            "image": "shopify://shop_images/collap-tab-min.webp"
+          }
+        },
+        "feature_DRUBPN": {
+          "type": "feature",
+          "settings": {
+            "icon": "●",
+            "title": "Visibility",
+            "content_title": "All eyes on you",
+            "description": "<p>All 2024 models feature a bright 200 lumen headlight for safer night riding and dual turn signals that let cars, pedestrians, and fellow cyclists know your next move.</p>",
+            "image": "shopify://shop_images/collection-tab-2.webp"
+          }
+        },
+        "feature_Fi3bUY": {
+          "type": "feature",
+          "settings": {
+            "icon": "●",
+            "title": "All-Weather Support",
+            "content_title": "Rain or Shine",
+            "description": "<p>Built to withstand any weather conditions.</p>",
+            "image": "shopify://shop_images/collection-tab-1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "feature_GNyfRh",
+        "feature_DRUBPN",
+        "feature_Fi3bUY"
+      ],
+      "custom_css": [
+        ".mt-click-image-text-section,.options-list,.content-wrapper,.option-drawer {background-color: #fff;}",
+        ".option-item.active .option-icon {color: #000;}",
+        ".options-list {padding-left: 0;}",
+        ".main-title {font-weight: 400;}"
+      ],
+      "name": "mt-click-image-text",
+      "settings": {
+        "heading": "Engineered to Put Safety First",
+        "subheading": "Explore our first-class safety features for all rider types.",
+        "overlay_text_color": "#ffffff",
+        "image_border_radius": 0,
+        "desktop_columns_order": "options-left",
+        "mobile_stack_order": "content-top",
+        "overlay_top_desktop": 80,
+        "overlay_left_desktop": 40,
+        "overlay_top_mobile": 80,
+        "overlay_left_mobile": 50,
+        "mobile_text_display": "drawer"
+      }
+    },
+    "mt_logo_list_UrUXPt": {
+      "type": "mt-logo-list",
+      "blocks": {
+        "image_group_7LAcfz": {
+          "type": "image_group",
+          "settings": {
+            "direction": "left",
+            "speed": 0,
+            "image_1": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp",
+            "image_2": "shopify://shop_images/logo_image1_210x100_f5811da3-b6a9-4f26-8742-2288eda8c509.webp",
+            "image_3": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp",
+            "image_4": "shopify://shop_images/logo_image1_210x100_f5811da3-b6a9-4f26-8742-2288eda8c509.webp",
+            "image_5": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp",
+            "image_6": "shopify://shop_images/logo_image1_210x100_f5811da3-b6a9-4f26-8742-2288eda8c509.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_group_7LAcfz"
+      ],
+      "custom_css": [
+        ".mt-logo-list__track {padding-left: 0 !important;}",
+        ".mt-logo-list__item {flex: 0 0 14%;}",
+        ".mt-logo-list__title {color: #000; font-size: 32px; font-weight: 400;}"
+      ],
+      "name": "mt-logo-list",
+      "settings": {
+        "max_width": "none",
+        "title": "Featured in Press",
+        "title_alignment": "center",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "customer_css": ""
+      }
+    },
+    "mt_hotspot_LDhbDp": {
+      "type": "mt-hotspot",
+      "blocks": {
+        "hotspot_LPTa7X": {
+          "type": "hotspot",
+          "settings": {
+            "product": "faded-effect-jean-1",
+            "horizontal_position": 17,
+            "vertical_position": 37,
+            "mobile_horizontal_position": 17,
+            "mobile_vertical_position": 37,
+            "card_position": "auto"
+          }
+        },
+        "hotspot_bpTXnF": {
+          "type": "hotspot",
+          "settings": {
+            "product": "faded-effect-jean",
+            "horizontal_position": 65,
+            "vertical_position": 50,
+            "mobile_horizontal_position": 65,
+            "mobile_vertical_position": 50,
+            "card_position": "auto"
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_LPTa7X",
+        "hotspot_bpTXnF"
+      ],
+      "custom_css": [
+        ".mt-hotspot-btn {width: 20px; height: 20px; background: #fff;}"
+      ],
+      "name": "mt-hotspot",
+      "settings": {
+        "image": "shopify://shop_images/20260105144759_98_1.png",
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 60,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 60,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "button_position": "below",
+        "desktop_display_mode": "click",
+        "show_compare_price": true,
+        "mobile_button_position": "below",
+        "content_alignment": "left"
+      }
+    },
+    "minimog_category_hero_gLY4NX": {
+      "type": "mt-minimog-category-hero",
+      "blocks": {
+        "category_VjErd4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-1.webp",
+            "title": "Top",
+            "count": "11",
+            "link": "shopify://collections/furnitures"
+          }
+        },
+        "category_P4c7Uq": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-2.webp",
+            "title": "Shirts",
+            "count": "10",
+            "link": ""
+          }
+        },
+        "category_mxXhDd": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-3.webp",
+            "title": "Sunglasses",
+            "count": "5",
+            "link": ""
+          }
+        },
+        "category_aj8JRY": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-4.webp",
+            "title": "Shorts",
+            "count": "8",
+            "link": ""
+          }
+        },
+        "category_r4eKtF": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-5.webp",
+            "title": "Leather Bags",
+            "count": "7",
+            "link": ""
+          }
+        },
+        "category_XdexEC": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/collection-list-6.webp",
+            "title": "Sandals",
+            "count": "12",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_VjErd4",
+        "category_P4c7Uq",
+        "category_mxXhDd",
+        "category_aj8JRY",
+        "category_r4eKtF",
+        "category_XdexEC"
+      ],
+      "name": "Minimog Category Hero",
+      "settings": {
+        "padding_top_pc": 30,
+        "padding_bottom_pc": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 60,
+        "store_title": "Minimog Store",
+        "title": "Living out every single day and be brave to show off your own true colors",
+        "description": "Our new cozy collection is made with environmentally friendly materials and simple to care for so you can stay cozy wherever.",
+        "button_text": "Shop Collection",
+        "button_link": ""
+      }
+    },
+    "mt_side_by_side_AdiJaV": {
+      "type": "mt-side-by-side",
+      "name": "Side by Side Comparison",
+      "settings": {
+        "image_before": "shopify://shop_images/after-image-min.webp",
+        "image_after": "shopify://shop_images/before-image-min.webp",
+        "show_labels": true,
+        "before_label": "Before",
+        "after_label": "After",
+        "subtitle": "Mix & Match",
+        "title": "Layer up with pieces designed",
+        "description": "<p>Here is your chance to upgrade your wardrobe with a variation of styles and fits that are both.</p>",
+        "button_label": "Shop Mix & Match",
+        "button_link": "",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "content_alignment": "center"
+      }
+    },
+    "mt_testimonials_XxhxbY": {
+      "type": "mt-testimonials",
+      "blocks": {
+        "testimonial_G97Khg": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Super Effective !",
+            "content": "I've been using this machine inconsistently since I got it. There are many excuses to not work out, so it's nice to eliminate the convenience factor by having it in your house.",
+            "rating": 5,
+            "avatar": "shopify://shop_images/h11_b1_1920x_62af7f1d-b387-4a6a-b00b-42f554f06fba.webp",
+            "author_name": "HANK A.",
+            "author_role": ""
+          }
+        },
+        "testimonial_NLFaKA": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Super Effective !",
+            "content": "I've been using this machine inconsistently since I got it. There are many excuses to not work out, so it's nice to eliminate the convenience factor by having it in your house.",
+            "rating": 5,
+            "avatar": "shopify://shop_images/h11_b3_1920x_5e60025f-b85f-4892-8925-fa9adba81853.webp",
+            "author_name": "HANK A.",
+            "author_role": ""
+          }
+        },
+        "testimonial_ArBmGQ": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Super Effective !",
+            "content": "I've been using this machine inconsistently since I got it. There are many excuses to not work out, so it's nice to eliminate the convenience factor by having it in your house.",
+            "rating": 5,
+            "avatar": "shopify://shop_images/h11_b2_1920x_78d8db7a-11f3-4550-9901-ecb31177cc50.webp",
+            "author_name": "HANK A.",
+            "author_role": ""
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_G97Khg",
+        "testimonial_NLFaKA",
+        "testimonial_ArBmGQ"
+      ],
+      "custom_css": [
+        ".community-testimonials__viewmore {border: 1px solid #000000; background: transparent; color: #000; border-radius: 4px;}",
+        ".community-testimonials__title {font-weight: 400;}"
+      ],
+      "name": "mt-testimonials",
+      "settings": {
+        "eyebrow": "Evaluate",
+        "heading": "Comments From All Members",
+        "view_more_text": "View More",
+        "view_more_link": "",
+        "padding_top_pc": 40,
+        "padding_bottom_pc": 40,
+        "padding_top_mb": 80,
+        "padding_bottom_mb": 40
+      }
+    },
+    "mt_logo_list_JHCLam": {
+      "type": "mt-logo-list",
+      "blocks": {
+        "image_group_DKPpFQ": {
+          "type": "image_group",
+          "settings": {
+            "direction": "left",
+            "speed": 0,
+            "image_1": "shopify://shop_images/ins-main-1.webp",
+            "image_2": "shopify://shop_images/ins-main-4.webp",
+            "image_3": "shopify://shop_images/ins-main-7.webp",
+            "image_4": "shopify://shop_images/ins-main-6.webp",
+            "image_5": "shopify://shop_images/ins-main-4.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_group_DKPpFQ"
+      ],
+      "custom_css": [
+        ".mt-logo-list__track {padding-left: 0 !important; gap: 0 !important;}",
+        ".mt-logo-list {padding-left: 0; padding-right: 0; max-width: none;}",
+        ".mt-logo-list__title {font-weight: 400;}"
+      ],
+      "name": "mt-logo-list",
+      "settings": {
+        "max_width": "none",
+        "title": "Follow us Instagram",
+        "title_alignment": "center",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 0,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "customer_css": ""
+      }
+    },
+    "mt_icon_text_B38Pzn": {
+      "type": "mt-icon-text",
+      "blocks": {
+        "icon_text_item_9e6MLD": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/icon-collection-1.avif",
+            "text": "<p>Money Guarantee</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_XdQWg6": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/icon-collection-3.avif",
+            "text": "<p>Money Guarantee</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_Dx9PRL": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/icon-collection-2.avif",
+            "text": "<p>Money Guarantee</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        },
+        "icon_text_item_Agtqfh": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/icon-collection-3.avif",
+            "text": "<p>Money Guarantee</p>",
+            "icon_position_desktop": "left",
+            "icon_position_mobile": "left"
+          }
+        }
+      },
+      "block_order": [
+        "icon_text_item_9e6MLD",
+        "icon_text_item_XdQWg6",
+        "icon_text_item_Dx9PRL",
+        "icon_text_item_Agtqfh"
+      ],
+      "custom_css": [
+        ".mt-icon-image {height: 60px;}",
+        ".mt-text-wrapper {font-size: 22px;}"
+      ],
+      "name": "mt-icon-text",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#121212",
+        "desktop_columns": 4,
+        "mobile_columns": "1",
+        "padding_top_desktop": 30,
+        "padding_bottom_desktop": 30,
+        "padding_left_desktop": 50,
+        "padding_right_desktop": 50,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_banner_switch_9DG8kg",
+    "shop_by_categories_Jxpmbk",
+    "mt_universal_product_grid_f4inkE",
+    "releather_hero_CLNBT6",
+    "mt_match_yJrhwt",
+    "mt_logo_list_d4DPYr",
+    "mt_click_image_text_jXEkBW",
+    "mt_logo_list_UrUXPt",
+    "mt_hotspot_LDhbDp",
+    "minimog_category_hero_gLY4NX",
+    "mt_side_by_side_AdiJaV",
+    "mt_testimonials_XxhxbY",
+    "mt_logo_list_JHCLam",
+    "mt_icon_text_B38Pzn"
+  ]
+}

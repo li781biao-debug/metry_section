@@ -1,0 +1,748 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_banner_switch_BNYY6m": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_yjExtx": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/slide21.webp",
+            "image_mobile": "shopify://shop_images/1_2048x2048_a97a5049-19c9-40cc-b5b1-917689d784da.webp",
+            "title": "<p>UBHOME MIOSmart 智能割草机器人</p>",
+            "subtitle": "智能割草，乐享生活",
+            "button_text": "立即购买",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_3XVewQ": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/h1-slide1.webp",
+            "image_mobile": "shopify://shop_images/img6_c_720x_fc7a4e9f-df3e-4837-98f0-bdcdbf39aebf.webp",
+            "title": "<p>Handmade </p><p>Hand Carved Coffee</p>",
+            "subtitle": "As rich and unique as the coffee beans it is intended for, this little scoop will make your morning ritual a special occasion every day.",
+            "button_text": "DISCOVER NOW",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 50,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_yjExtx",
+        "slide_3XVewQ"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".mt-banner-slide-button {border: 2px solid #000; margin-top: 10px; padding: 12px 30px; transition: all 0.3s ease;}",
+        ".mt-banner-dot.active {background-color: transparent; border: 2px solid #bd8448; width: 15px; height: 15px;}",
+        ".mt-banner-switch[data-text-position=\"on-image\"] .mt-banner-slide-content {width: 500px; font-family: Poppins;}",
+        "@media (max-width: 749px) {.mt-banner-slide-subtitle, .mt-banner-slide-content {width: 250px !important; }}"
+      ],
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "left",
+        "font_color": "#121212",
+        "btn-bg": "rgba(0,0,0,0)",
+        "btn_font_color": "#121212",
+        "btn_radius": 0,
+        "autoplay_speed": 5000,
+        "dot_style_desktop": "dot",
+        "dot_style_mobile": "dot",
+        "dot_active_color": "#64cc44",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "image-sides",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": "@media (min-width: 768px) {\n    .mt-banner-switch:hover .mt-banner-nav {\n        background: #d1d1d1;\n        border-radius: 0;\n        width: 50px;\n        height: 50px;\ntransition:all 0.3s ease;\n    }\n    .mt-banner-switch:hover .mt-banner-nav:hover {\n        background: #000;\n    }\n.mt-banner-nav svg {\n    width: 30px;\n    height: 30px;\n}\n.mt-banner-nav svg path{\n      stroke: #fff;   \n    stroke-width: 1;\n}\n.mt-banner-nav-image-sides.mt-banner-nav-next {\n        right: 0px !important;\n    }\n.mt-banner-nav-image-sides.mt-banner-nav-prev {\n        left: 0px !important;\n    }\n.mt-banner-slide-title {\nfont-size:36px;\n color:#323232;\n}\n.mt-banner-slide-subtitle{\nfont-size:14px;\n}\n}\n@media (max-width: 768px) {\n.mt-banner-switch[data-nav-position-mobile=image-sides] .mt-banner-nav-image-sides.mt-banner-nav-next {\n        right: 0px;\n    }\n    .mt-banner-switch[data-nav-position-mobile=image-sides] .mt-banner-nav-image-sides.mt-banner-nav-prev {\n        left: 0px;\n    }\n.mt-banner-switch[data-nav-position-mobile=image-sides] .mt-banner-nav-image-sides {\n \n        border-radius: 0;\n    }\n}\n\n\n.mt-banner-slide-button:hover {\nbackground:#bd8448;\nborder: 2px solid #bd8448 !important;\ncolor:#fff;\ntransition:all 0.6s ease;\n}"
+      }
+    },
+    "mt_furnitures_header_gBMdFa": {
+      "type": "mt-furnitures-header",
+      "blocks": {
+        "menu_config_ygGwe4": {
+          "type": "menu_config",
+          "settings": {
+            "menu_handle": "Home",
+            "menu_type": "simple",
+            "featured_product": "",
+            "category_title": "Shop Home Espresso Machines",
+            "category_description": "",
+            "badge_items": "Home01:hot|Home11:new|Home12:new"
+          }
+        },
+        "menu_config_xnAkEF": {
+          "type": "menu_config",
+          "settings": {
+            "menu_handle": "Shop",
+            "menu_type": "product",
+            "featured_product": "outdoor-dining-table",
+            "category_title": "Shop Home Espresso Machines",
+            "category_description": "",
+            "badge_items": "Collection list 01:NEW|Collection list 04:HOT|Collection list 05:NEW|LAyout 06 -Full width v3:HOT"
+          }
+        },
+        "menu_config_DUgebY": {
+          "type": "menu_config",
+          "settings": {
+            "menu_handle": "Product",
+            "menu_type": "simple",
+            "featured_product": "",
+            "category_title": "Shop Home Espresso Machines",
+            "category_description": "",
+            "badge_items": "HOTMultiple variant image:HOT|Product gift box:HOT|Pre-Order:NEW|Ask a question:NEW|Guaranteed safe checkoutNEW:NEW"
+          }
+        },
+        "menu_config_NFkGLB": {
+          "type": "menu_config",
+          "settings": {
+            "menu_handle": "Collection",
+            "menu_type": "category",
+            "featured_product": "",
+            "category_title": "Shop Home Espresso Machines",
+            "category_description": "<p>Browse our comprehensive suite of home espresso machines. Youllquickly see we have something for all budget ranges. Need a itle help andnot sure which is right for you? Read our home espresso buyer's quide.</p>",
+            "badge_items": ""
+          }
+        },
+        "category_sidebar_DrPKx6": {
+          "type": "category_sidebar",
+          "settings": {
+            "parent_menu": "Collection",
+            "sidebar_product_1": "sacrificial-chair-design-1",
+            "sidebar_product_2": "sacrificial-chair-design-2",
+            "sidebar_product_3": "sacrificial-chair-design-3"
+          }
+        },
+        "category_card_8iNt8z": {
+          "type": "category_card",
+          "settings": {
+            "parent_menu": "Collection",
+            "category_title_1": "Furniture",
+            "category_image_1": "shopify://shop_images/9_5dbab4a9-103b-4707-b83a-eb0d4ea442e8.webp",
+            "category_link_1": "",
+            "category_title_2": "lllumination",
+            "category_image_2": "shopify://shop_images/product-41-600x800_540x_d6b2ab3d-a995-4e2a-8315-63d322419933.webp",
+            "category_link_2": "",
+            "category_title_3": "Decor Art",
+            "category_image_3": "shopify://shop_images/product-10-540x720_540x_646b89a6-f33f-4605-b5b4-4ca7e9ecda92.webp",
+            "category_link_3": "",
+            "category_title_4": "Kitchen Things",
+            "category_image_4": "shopify://shop_images/9_d9a89bd5-61ac-4547-b397-bcea7a9b4917.webp",
+            "category_link_4": ""
+          }
+        },
+        "menu_config_pRF4fE": {
+          "type": "menu_config",
+          "settings": {
+            "menu_handle": "Blog",
+            "menu_type": "simple",
+            "featured_product": "",
+            "category_title": "Shop Categories",
+            "category_description": "",
+            "badge_items": ""
+          }
+        },
+        "menu_config_h8jQrb": {
+          "type": "menu_config",
+          "settings": {
+            "menu_handle": "Pages",
+            "menu_type": "submenu-sidebar",
+            "featured_product": "",
+            "category_title": "Shop Categories",
+            "category_description": "",
+            "badge_items": ""
+          }
+        }
+      },
+      "block_order": [
+        "menu_config_ygGwe4",
+        "menu_config_xnAkEF",
+        "menu_config_DUgebY",
+        "menu_config_NFkGLB",
+        "category_sidebar_DrPKx6",
+        "category_card_8iNt8z",
+        "menu_config_pRF4fE",
+        "menu_config_h8jQrb"
+      ],
+      "name": "MT Furnitures Header",
+      "settings": {
+        "logo": "shopify://shop_images/logo_dark.svg",
+        "menu": "furnitures-menus"
+      }
+    },
+    "mt_animated_banner_GJBYqt": {
+      "type": "mt-animated-banner",
+      "blocks": {
+        "slide_NmhGbj": {
+          "type": "slide",
+          "settings": {
+            "image_pc": "shopify://shop_images/h1-slide1.webp",
+            "image_mobile": "shopify://shop_images/img2_c_720x_67259856-6c87-4e4e-afda-118f28308236.webp",
+            "title": "<h2>Think different &</h2><h2>Do otherwise</h2>",
+            "subtitle": "As rich and unique as the coffee beans it is intended for, this little scoop will make your morning ritual a special occasion every day.",
+            "button_text": "DISCOVER NOW",
+            "button_link": ""
+          }
+        },
+        "slide_pfzQ6t": {
+          "type": "slide",
+          "settings": {
+            "image_pc": "shopify://shop_images/h1-slide2.webp",
+            "image_mobile": "shopify://shop_images/img6_c_720x_fc7a4e9f-df3e-4837-98f0-bdcdbf39aebf.webp",
+            "title": "<h2>Drop Chair</h2><h2>The Black Leather Edition</h2>",
+            "subtitle": "As rich and unique as the coffee beans it is intended for, this little scoop will make your morning ritual a special occasion every day.",
+            "button_text": "DISCOVER NOW",
+            "button_link": ""
+          }
+        },
+        "slide_X9rHmA": {
+          "type": "slide",
+          "settings": {
+            "image_pc": "shopify://shop_images/h1-slide3.webp",
+            "image_mobile": "shopify://shop_images/img5_a_720x_7b4da58b-b69f-401c-a56b-b57c593e7ab9.webp",
+            "title": "<h2>Think different &</h2><h2>Do otherwise</h2>",
+            "subtitle": "As rich and unique as the coffee beans it is intended for, this little scoop will make your morning ritual a special occasion every day.",
+            "button_text": "DISCOVER NOW",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_NmhGbj",
+        "slide_pfzQ6t",
+        "slide_X9rHmA"
+      ],
+      "name": "mt-animated-banner.liquid",
+      "settings": {
+        "autoplay_enable": true,
+        "autoplay_interval": 3000,
+        "margin_top_pc": 0,
+        "margin_bottom_pc": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0
+      }
+    },
+    "mt_hot_week_slider_N367TC": {
+      "type": "mt-hot-week-slider",
+      "blocks": {
+        "card_JFY4tm": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/h1-banner3_420x231_4b0aaf3d-0ac7-4715-b303-eb30a019f969.avif",
+            "image_opacity": 100,
+            "kicker": "",
+            "kicker_size": 16,
+            "kicker_size_m": 14,
+            "title": "Care for Your Beauty Knife - Oak",
+            "card_title_size": 40,
+            "card_title_size_m": 24,
+            "text": "",
+            "card_text_size": 18,
+            "card_text_size_m": 16,
+            "btn_label": "<p>Discover Now</p>",
+            "btn_link": "shopify://products/aquaglide-chinook-120-inflatable-kayak",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        },
+        "card_qwF7mj": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/h1-banner1_420x231_676b4649-e6b5-49d0-a442-d2764bc5d120.avif",
+            "image_opacity": 100,
+            "kicker": "",
+            "kicker_size": 16,
+            "kicker_size_m": 14,
+            "title": "British Made Pocket Knife - Oak",
+            "card_title_size": 40,
+            "card_title_size_m": 24,
+            "text": "",
+            "card_text_size": 18,
+            "card_text_size_m": 16,
+            "btn_label": "<p>Discover Now</p>",
+            "btn_link": "shopify://collections/furnitures",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        },
+        "card_BMeDjU": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/h1-banner2_420x231_01b1ec23-59cb-4c94-8e99-bb390a53b69f.avif",
+            "image_opacity": 100,
+            "kicker": "",
+            "kicker_size": 16,
+            "kicker_size_m": 14,
+            "title": "Care for Your Beauty Knife",
+            "card_title_size": 40,
+            "card_title_size_m": 24,
+            "text": "",
+            "card_text_size": 18,
+            "card_text_size_m": 16,
+            "btn_label": "<p>Discover Now</p>",
+            "btn_link": "shopify://collections/all",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        }
+      },
+      "block_order": [
+        "card_JFY4tm",
+        "card_qwF7mj",
+        "card_BMeDjU"
+      ],
+      "custom_css": [
+        ".mt-community-hotweek__card-title {font-size: 16px; font-family: Poppins; font-weight: 600; max-width: 170px;}",
+        ".mt-community-hotweek__btn {padding: 0; background: transparent; color: #22222280; font-size: 12px; font-family: Poppins; border: none;}",
+        ".mt-community-hotweek__card {border-radius: 0;}",
+        "@media (min-width: 1340px) {.mt-community-hotweek {position: relative; bottom: 120px; z-index: 2; height: 140px; } .mt-community-hotweek__viewport {transform: translateX(4px); }}"
+      ],
+      "name": "mt-hot-week-slider",
+      "settings": {
+        "title_small_1": "",
+        "title1_size": 16,
+        "title1_size_m": 14,
+        "title_main": "",
+        "maintitle_size": 48,
+        "maintitle_size_m": 28,
+        "title_small_2": "",
+        "title2_size": 16,
+        "title2_size_m": 14,
+        "visible_desktop": "3",
+        "visible_mobile": "1.2",
+        "mobile_layout": "stack",
+        "card_gap_desktop": 24,
+        "card_gap_mobile": 12,
+        "pad_top": 0,
+        "pad_bottom": 0,
+        "pad_top_m": 0,
+        "pad_bottom_m": 0,
+        "custom_css": ".mt-community-hotweek__track {\n  gap: 21px;\n}\n.mt-community-hotweek__inner {\n  max-width: 1340px;\n  padding: 0 20px;\n}\n.mt-community-hotweek__btn:hover {color:#56cfe1 !important;}\n@media (max-width: 768px) {\n  .mt-community-hotweek__card-body {\n        padding: 60px 20px !important;\n    }\n}\n@media (min-width: 767px) and (max-width: 868px) {\n  .mt-community-hotweek__card {\n    min-height: 100px;\n    border-radius: 0;\n    max-width: 250px;\n  }\n.mt-community-hotweek__card {\n  height: 120px;\n}\n}\n@media (max-width: 768px) {\n  .mt-community-hotweek__card {\n    min-height: 135px;\n  }\n}"
+      }
+    },
+    "mt_universal_product_grid_Py9b3A": {
+      "type": "mt-universal-product-grid",
+      "custom_css": [
+        "@media (max-width: 768px) {.mt-upg__title {font-size: 26px; } .mt-upg__subtitle {line-height: 20px; font-size: 14px; } .mt-upg-load-more {width: 160px; font-weight: 400; font-size: 12px; }}",
+        ".mt-upg-card__image-wrapper {aspect-ratio: 1 / 1.25; background: #fff;}"
+      ],
+      "name": "mt-universal-product-grid",
+      "settings": {
+        "title": "Trending Products",
+        "subtitle": "Trending ProductsTrending ProductsTrending ProductsTrending Products",
+        "collection": "furnitures",
+        "grid_width": "1320px",
+        "custom_padding": 20,
+        "mobile_custom_padding": 20,
+        "limit": 8,
+        "icon_set": "default",
+        "title_price_alignment": "left",
+        "custom_button_text": "View all products",
+        "custom_button_link": "",
+        "show_load_more": true,
+        "load_more_text": "LOAD MORE",
+        "load_more_rows": "1",
+        "display_mode": "grid",
+        "slider_step": "1",
+        "show_swatches": true,
+        "enable_tooltips": true,
+        "show_addtext_form": true,
+        "actions_animation": "rotate",
+        "spacing_pt_desktop": 80,
+        "spacing_pb_desktop": 80,
+        "spacing_pt_mobile": 60,
+        "spacing_pb_mobile": 40,
+        "custom_css": ""
+      }
+    },
+    "mt_hot_week_slider_7xAkWJ": {
+      "type": "mt-hot-week-slider",
+      "blocks": {
+        "card_3eD9FR": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/h1-banner4_950x457_be0e9f3b-a060-453a-bdf1-c013784f983a.webp",
+            "image_opacity": 100,
+            "kicker": "Products Essentials",
+            "kicker_size": 14,
+            "kicker_size_m": 14,
+            "title": "Bottle With Wooden Cork",
+            "card_title_size": 17,
+            "card_title_size_m": 24,
+            "text": "The Newtown sofa range is the first product Jonas Wagell has designed for Zaozuo,",
+            "card_text_size": 18,
+            "card_text_size_m": 16,
+            "btn_label": "<p>BUY NEW / <strong>$190.00</strong></p>",
+            "btn_link": "",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        },
+        "card_b4aRw7": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/h1-banner4_950x457_be0e9f3b-a060-453a-bdf1-c013784f983a.webp",
+            "image_opacity": 100,
+            "kicker": "The Vacation Shop",
+            "kicker_size": 14,
+            "kicker_size_m": 14,
+            "title": "Care for Your Beauty",
+            "card_title_size": 18,
+            "card_title_size_m": 24,
+            "text": "We create safe products that really work and are designed to make you feel good",
+            "card_text_size": 12,
+            "card_text_size_m": 16,
+            "btn_label": "<p>BUY NEW / <strong>$190.00</strong></p>",
+            "btn_link": "",
+            "card_align_desktop": "left",
+            "card_align_mobile": "left"
+          }
+        }
+      },
+      "block_order": [
+        "card_3eD9FR",
+        "card_b4aRw7"
+      ],
+      "custom_css": [
+        ".mt-community-hotweek__mainrow {display: none;}",
+        ".mt-community-hotweek__card {border-radius: 0;}",
+        ".mt-community-hotweek__btn {background: transparent; color: #757575; border-radius: 0; border: 2px solid #000000;}",
+        ".mt-community-hotweek__kicker {color: #bd8448; font-family: Poppins;}",
+        ".mt-community-hotweek__card-title {font-size: 18px; font-weight: 600; font-family: Poppins;}",
+        ".mt-community-hotweek__card-text {font-size: 14px; max-width: 68%; font-family: Poppins;}",
+        ".mt-community-hotweek__card {min-height: 200px; border-radius: 0;}"
+      ],
+      "name": "mt-hot-week-slider",
+      "settings": {
+        "title_small_1": "",
+        "title1_size": 14,
+        "title1_size_m": 14,
+        "title_main": "",
+        "maintitle_size": 48,
+        "maintitle_size_m": 28,
+        "title_small_2": "",
+        "title2_size": 12,
+        "title2_size_m": 14,
+        "visible_desktop": "2",
+        "visible_mobile": "1.2",
+        "mobile_layout": "stack",
+        "card_gap_desktop": 24,
+        "card_gap_mobile": 12,
+        "pad_top": 0,
+        "pad_bottom": 0,
+        "pad_top_m": 0,
+        "pad_bottom_m": 0,
+        "custom_css": ".mt-community-hotweek__btn {\n  font-size: 12px;\n}\n.mt-community-hotweek__inner {\n  max-width: none;\n  padding: 0;\n}\n.mt-community-hotweek__btn {\n  font-weight: 600;\n  font-famliy：Poppins;\n}\n  .mt-community-hotweek__card:hover::after {\n    transform: scale(1);\n  }\n@media (max-width: 480px) {\n  .mt-community-hotweek__btn {\n    padding: 6px 20px;}\n.mt-community-hotweek__card-title{font-size:16px !important;}\n.mt-community-hotweek__kicker {font-size: 12px;font-weight: 400;}\n}\n.mt-community-hotweek__card-body {padding:80px 70px;}"
+      }
+    },
+    "mt_universal_product_grid_NeL46F": {
+      "type": "mt-universal-product-grid",
+      "custom_css": [
+        ".mt-upg__load-more-wrapper {display: none;}"
+      ],
+      "name": "mt-universal-product-grid",
+      "settings": {
+        "title": "Sale Off",
+        "subtitle": "Mirum est notare quam littera gothica quam nunc putamus parum claram!",
+        "collection": "furnitures",
+        "grid_width": "1320px",
+        "custom_padding": 20,
+        "mobile_custom_padding": 20,
+        "limit": 4,
+        "icon_set": "default",
+        "title_price_alignment": "left",
+        "custom_button_text": "View all products",
+        "custom_button_link": "",
+        "show_load_more": true,
+        "load_more_text": "LOAD MORE",
+        "load_more_rows": "1",
+        "display_mode": "slider",
+        "slider_step": "1",
+        "show_swatches": true,
+        "enable_tooltips": true,
+        "show_addtext_form": true,
+        "actions_animation": "rotate",
+        "spacing_pt_desktop": 80,
+        "spacing_pb_desktop": 20,
+        "spacing_pt_mobile": 60,
+        "spacing_pb_mobile": 0,
+        "custom_css": ""
+      }
+    },
+    "logo_slider_NGQqX3": {
+      "type": "logo-slider",
+      "blocks": {
+        "logo_kGXAEA": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp"
+          }
+        },
+        "logo_7TYmyJ": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/logo_image1_210x100_f5811da3-b6a9-4f26-8742-2288eda8c509.webp"
+          }
+        },
+        "logo_bWKkJ8": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp"
+          }
+        },
+        "logo_LqtyDJ": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/logo_image1_210x100_f5811da3-b6a9-4f26-8742-2288eda8c509.webp"
+          }
+        },
+        "logo_3z7MEG": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp"
+          }
+        },
+        "logo_YEgGKL": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/logo_image1_210x100_f5811da3-b6a9-4f26-8742-2288eda8c509.webp"
+          }
+        },
+        "logo_8UMYLp": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp"
+          }
+        }
+      },
+      "block_order": [
+        "logo_kGXAEA",
+        "logo_7TYmyJ",
+        "logo_bWKkJ8",
+        "logo_LqtyDJ",
+        "logo_3z7MEG",
+        "logo_YEgGKL",
+        "logo_8UMYLp"
+      ],
+      "name": "Logo Slider",
+      "settings": {}
+    },
+    "mt_blog_list_XTMadD": {
+      "type": "mt-blog-list",
+      "disabled": true,
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.mt-blog-list__item {min-width: calc(100% - 80px); }}",
+        ".mt-blog-list__item,.mt-blog-list__image,.mt-blog-list__image-wrapper {border-radius: 0;}",
+        ".mt-blog-list__title {font-size: 23px; padding: 0;}",
+        ".mt-blog-list__meta {padding: 0 0 5px; font-size: 14px;}",
+        ".mt-blog-list__author {color: #bd8448;}",
+        ".mt-blog-list__item {background: transparent;}",
+        ".mt-blog-list--middle .mt-blog-list__arrow--prev {left: 0;}",
+        ".mt-blog-list--middle .mt-blog-list__arrow--next {right: 0px;}"
+      ],
+      "name": "mt-blog-grid",
+      "settings": {
+        "title": "Latest News",
+        "description": "",
+        "grid_width": "default",
+        "custom_padding": 20,
+        "mobile_custom_padding": 20,
+        "layout_mode": "middle",
+        "show_author": false,
+        "author_prefix": "",
+        "show_date": false,
+        "show_description": true,
+        "button_text": "Read More",
+        "blog": "outstock",
+        "items_per_row": "3",
+        "mobile_items_per_row": "1",
+        "article_limit": 10,
+        "background_color": "#ffffff",
+        "button_bg_color": "#b3b3b3",
+        "button_hover_color": "#00bce5",
+        "desktop_padding_top": 60,
+        "desktop_padding_bottom": 0,
+        "mobile_padding_top": 20,
+        "mobile_padding_bottom": 40,
+        "custom_css": ".mt-blog-list__excerpt {\npadding: 0;\n    margin: 10px 0 0;\n    letter-spacing: 0.7px;\n}\n.mt-blog-list__heading {\nfont-weight:400;\nfont-family:Poppins;\n}\n@media (max-width: 768px) {\n.mt-blog-list__item {\n     min-width: calc(100%) !important;\n   }\n  .mt-blog-list__arrow--next {\n    right: 17px;\n}\n\n}\n.mt-blog-list__arrow {\nborder-radius:0;\n}\n.mt-blog-list__arrow .arrow-bg {\n    display: none;\n}\n.mt-blog-list__arrow svg {\nbackground:#00000026;\ntransition:all 0.3s ease;\n}\n.mt-blog-list__arrow svg:hover {\nbackground:#000000;\n}\n@media (min-width: 768px) {\n.mt-blog-list__track {gap:30px;}」"
+      }
+    },
+    "mt_our_blog_posts_T8Eha7": {
+      "type": "mt-our-blog-posts",
+      "name": "Our Blog Posts Slider",
+      "settings": {
+        "title": "Our Blog Posts",
+        "subtitle": "Mirum est notare quam littera gothica quam nunc putamus parum claram!",
+        "blog": "outstock",
+        "limit": 6,
+        "slide_step": "1",
+        "mt_desktop": 60,
+        "mb_desktop": 80,
+        "mt_mobile": 60,
+        "mb_mobile": 60
+      }
+    },
+    "mt_logo_list_h4kpR4": {
+      "type": "mt-logo-list",
+      "blocks": {
+        "image_group_Tck8NG": {
+          "type": "image_group",
+          "settings": {
+            "direction": "left",
+            "speed": 60,
+            "image_1": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp",
+            "image_2": "shopify://shop_images/logo_image1_210x100_f5811da3-b6a9-4f26-8742-2288eda8c509.webp",
+            "image_3": "shopify://shop_images/logo_image3_210x100_9f8c92db-0c3b-4751-a651-e7369df5990e.webp",
+            "image_4": "shopify://shop_images/logo_image1_210x100_f5811da3-b6a9-4f26-8742-2288eda8c509.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_group_Tck8NG"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".mt-logo-list__track {padding-left: 0; opacity: 0.4;}",
+        ".mt-logo-list {border-top: 1px solid #eee;}",
+        "@media (max-width: 767px) {.mt-logo-list {padding-left: 15px; padding-right: 15px; }}"
+      ],
+      "name": "mt-logo-list",
+      "settings": {
+        "max_width": "none",
+        "title": "",
+        "title_alignment": "center",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 64,
+        "desktop_padding_bottom": 80,
+        "mobile_padding_top": 0,
+        "mobile_padding_bottom": 0,
+        "customer_css": ""
+      }
+    },
+    "mt_image_email_VrFkB6": {
+      "type": "mt-image-email",
+      "custom_css": [
+        ".mt-image-email__inner:after {background: #fff;}",
+        ".mt-image-email--overlay .mt-image-email__title {color: #201f1f !important; font-weight: 400; font-size: 36px; font-family: Poppins;}",
+        ".mt-image-email__description {color: #6c6c6c !important;}",
+        ".mt-image-email__input {color: #1a1a1a !important; border-radius: 0;}",
+        ".mt-image-email__submit {background: transparent !important; border: 2px solid #000; border-radius: 0; max-width: 150px; font-weight: 400;}",
+        "input::placeholder {color: #666; font-size: 12px;}",
+        ".mt-image-email__form {width: 100%;}"
+      ],
+      "name": "Image + Email",
+      "settings": {
+        "layout": "overlay",
+        "overlay_alignment": "center",
+        "title": "Get Discount Info",
+        "description": "<p>Subscribe to the Outstock mailing list to receive updates on new arrivals, special offers and other discount information.</p>",
+        "placeholder": "Enter your email...",
+        "button_label": "SUBSCRIBE",
+        "success_message": "感谢您的订阅！",
+        "error_message": "请输入有效的邮箱地址。",
+        "title_color": "#121212",
+        "description_color": "#121212",
+        "input_text_color": "#333333",
+        "input_border_color": "#121212",
+        "button_bg_color": "#333333",
+        "button_text_color": "#121212",
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "custom_css": ".mt-image-email__form-group {\n    align-items: center;\n    flex-direction: column;\n}\n.mt-image-email__input {\n    width: 100%;\n    text-align: center;\n    border: none;\n    border-bottom: 1px solid #d9d9d966 !important;\n}\n.mt-image-email__description p{\nmargin:0 60px;\n}\n.mt-image-email__form-group {\n    gap: 40px;\n}\n@media screen and (max-width: 768px) {\n .mt-image-email--overlay .mt-image-email__title { font-size: 26px !important;}\n.mt-image-email__description {font-size:14px;margin-bottom: 30px;}\n. mt-image-email__title  {font-size:26px;}\n}\n.mt-image-email__submit:hover {color: #bd8448 !important;border: 2px solid #bd8448;}\n.mt-image-email__submit {\nfont-family:Poppins;\ncolor:#201f1f  !important;\nfont-size:12px;\n}"
+      }
+    },
+    "mt_furnitures_foot_NrykD7": {
+      "type": "mt-furnitures-foot",
+      "blocks": {
+        "menu_qUaR4e": {
+          "type": "menu",
+          "settings": {
+            "title": "INFORMATION",
+            "menu": "information"
+          }
+        },
+        "menu_AtbPhT": {
+          "type": "menu",
+          "settings": {
+            "title": "OUR SERVICES",
+            "menu": "our-services"
+          }
+        }
+      },
+      "block_order": [
+        "menu_qUaR4e",
+        "menu_AtbPhT"
+      ],
+      "name": "Furnitures Footer",
+      "settings": {
+        "logo": "shopify://shop_images/logo_color.svg",
+        "logo_text": "Outstock",
+        "description": "Outstock is a premium Templates theme with advanced admin module. It's extremely customizable, easy to use and fully responsive and retina ready.",
+        "address": "1234 Heaven Stress, Beverly Hill, Melbourne, USA.",
+        "phone": "(800) 123 456 789",
+        "email": "outstock@support.com",
+        "brand_name": "Outstock",
+        "social_facebook": "https://www.facebook.com",
+        "social_twitter": "https://x.com",
+        "social_pinterest": "https://pinterest.com",
+        "social_instagram": "https://www.instagram.com",
+        "social_tiktok": "https://www.tiktok.com"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_banner_switch_BNYY6m",
+    "mt_furnitures_header_gBMdFa",
+    "mt_animated_banner_GJBYqt",
+    "mt_hot_week_slider_N367TC",
+    "mt_universal_product_grid_Py9b3A",
+    "mt_hot_week_slider_7xAkWJ",
+    "mt_universal_product_grid_NeL46F",
+    "logo_slider_NGQqX3",
+    "mt_blog_list_XTMadD",
+    "mt_our_blog_posts_T8Eha7",
+    "mt_logo_list_h4kpR4",
+    "mt_image_email_VrFkB6",
+    "mt_furnitures_foot_NrykD7"
+  ]
+}

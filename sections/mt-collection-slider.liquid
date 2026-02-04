@@ -1,0 +1,618 @@
+{% style -%}
+  .mt-collection-slider-{{ section.id }} {
+    width: 100%;
+    padding: 2.5rem 0;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__header {
+    margin-bottom: 1.5rem;
+    text-align: {{ section.settings.title_align | default: 'center' }};
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__viewport {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__track-wrapper {
+    position: relative;
+    overflow: hidden;
+    flex: 1 1 auto;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__track {
+    display: flex;
+    transition: transform 0.4s ease;
+    will-change: transform;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__item {
+    flex: 0 0 calc(100% / 3);
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: {{ section.settings.card_bg | default: '#ffffff' }};
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card__media {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card__body {
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    color: {{ section.settings.item_title_color | default: '#111111' }};
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card--title-overlay .mt-collection-card__media {
+    position: relative;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card__title--overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.75rem 1rem;
+    color: {{ section.settings.item_title_color | default: '#ffffff' }};
+    font-size: 1.1rem;
+    font-weight: 600;
+    z-index: 2;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card--title-overlay .mt-collection-card__body {
+    padding-top: 0.75rem;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card__subtitle {
+    font-size: 0.9rem;
+    color: {{ section.settings.item_subtitle_color | default: '#666666' }};
+    margin: 0;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card__link {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: {{ section.settings.item_link_color | default: '#111111' }};
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-card__link:hover {
+    text-decoration: underline;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__cta {
+    flex: 0 0 260px;
+    max-width: 280px;
+    align-self: stretch;
+    border-radius: {{ section.settings.fixed_block_radius | default: 10 }}px;
+    background-color: {{ section.settings.fixed_block_bg | default: '#111111' }};
+    color: {{ section.settings.fixed_text_color | default: '#ffffff' }};
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);*/
+    border: 1px solid #000;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__cta-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__cta-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__cta-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__cta-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__nav {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    justify-content: flex-end;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__nav-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__nav-button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__nav-button[disabled] {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .mt-collection-slider-{{ section.id }} .mt-collection-slider__nav-button:not([disabled]):hover {
+    background-color: #f3f4f6;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+  }
+
+  @media screen and (max-width: 989px) {
+    .mt-collection-slider-{{ section.id }} .mt-collection-slider__viewport {
+      flex-direction: column;
+    }
+
+    .mt-collection-slider-{{ section.id }} .mt-collection-slider__cta {
+      max-width: none;
+      width: 100%;
+      margin-top: 1.5rem;
+      order: 2;
+    }
+
+    .mt-collection-slider-{{ section.id }} .mt-collection-slider__nav {
+      justify-content: center;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .mt-collection-slider-{{ section.id }} {
+      padding: 2rem 0;
+    }
+
+    .mt-collection-slider-{{ section.id }} .mt-collection-slider__title {
+      font-size: 1.6rem;
+    }
+
+    .mt-collection-slider-{{ section.id }} .mt-collection-slider__item {
+      flex: 0 0 100%;
+      padding: 0 0.25rem;
+    }
+
+    .mt-collection-slider-{{ section.id }} .mt-collection-slider__nav {
+      margin-top: 1.25rem;
+    }
+  }
+
+  {{ section.settings.custom_css }}
+{%- endstyle %}
+
+<section id="mt-collection-slider-{{ section.id }}" class="mt-collection-slider-{{ section.id }}">
+  <div class="mt-collection-slider__container">
+    {%- if section.settings.title != blank -%}
+      <div class="mt-collection-slider__header">
+        <h2 class="mt-collection-slider__title">
+          {{ section.settings.title }}
+        </h2>
+      </div>
+    {%- endif -%}
+
+    <div class="mt-collection-slider__viewport">
+      <div class="mt-collection-slider__track-wrapper">
+        <div
+          class="mt-collection-slider__track"
+          data-track
+          data-items-per-view="3"
+        >
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'collection_item' -%}
+              {%- assign collection = block.settings.collection -%}
+              {%- assign image_to_use = blank -%}
+              {%- if block.settings.custom_image != blank -%}
+                {%- assign image_to_use = block.settings.custom_image -%}
+              {%- elsif collection and collection.featured_image -%}
+                {%- assign image_to_use = collection.featured_image -%}
+              {%- endif -%}
+
+              {%- assign title_position = section.settings.title_position | default: 'below' -%}
+              {%- assign show_subtitle = section.settings.show_subtitle -%}
+
+              <div class="mt-collection-slider__item" data-slide-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                <a href="{{ collection.url | default: '#' }}" class="mt-collection-card{% if title_position == 'overlay' %} mt-collection-card--title-overlay{% endif %}">
+                  <div class="mt-collection-card__media">
+                    {%- if image_to_use != blank -%}
+                      {{
+                        image_to_use
+                        | image_url: width: 900
+                        | image_tag:
+                          loading: 'lazy',
+                          sizes: '(min-width: 750px) calc((100vw - 280px - 3rem) / 3), 100vw',
+                          widths: '400,600,800,900,1200',
+                          class: 'mt-collection-card__image',
+                          alt: collection.title | default: 'Collection' | escape
+                      }}
+                    {%- else -%}
+                      <div class="mt-collection-card__image" style="background-color:#f5f5f5;"></div>
+                    {%- endif -%}
+
+                    {%- if title_position == 'overlay' -%}
+                      <h3 class="mt-collection-card__title mt-collection-card__title--overlay">
+                        {{ block.settings.title | default: collection.title }}
+                      </h3>
+                    {%- endif -%}
+                  </div>
+                  {%- if title_position != 'overlay' or show_subtitle and block.settings.subtitle != blank or block.settings.link_label != blank -%}
+                    <div class="mt-collection-card__body">
+                      {%- if title_position != 'overlay' -%}
+                        <h3 class="mt-collection-card__title">
+                          {{ block.settings.title | default: collection.title }}
+                        </h3>
+                      {%- endif -%}
+
+                      {%- if show_subtitle and block.settings.subtitle != blank -%}
+                        <p class="mt-collection-card__subtitle">
+                          {{ block.settings.subtitle }}
+                        </p>
+                      {%- endif -%}
+
+                      {%- if block.settings.link_label != blank -%}
+                        <span class="mt-collection-card__link">
+                          {{ block.settings.link_label }}
+                        </span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </a>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="mt-collection-slider__cta">
+        {%- if section.settings.fixed_title != blank -%}
+          <div class="mt-collection-slider__cta-title">
+            {{ section.settings.fixed_title }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.fixed_text != blank -%}
+          <div class="mt-collection-slider__cta-text">
+            {{ section.settings.fixed_text }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.fixed_button_label != blank -%}
+          {%- if section.settings.fixed_button_link != blank -%}
+            <a href="{{ section.settings.fixed_button_link }}" class="mt-collection-slider__cta-button">
+              {{ section.settings.fixed_button_label }}
+            </a>
+          {%- else -%}
+            <span class="mt-collection-slider__cta-button">
+              {{ section.settings.fixed_button_label }}
+            </span>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 3 -%}
+      <div class="mt-collection-slider__nav">
+        <button
+          type="button"
+          class="mt-collection-slider__nav-button"
+          data-prev
+          aria-label="Previous collections"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="mt-collection-slider__nav-button"
+          data-next
+          aria-label="Next collections"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function() {
+    var section = document.getElementById('mt-collection-slider-{{ section.id }}');
+    if (!section) return;
+
+    var track = section.querySelector('[data-track]');
+    if (!track) return;
+
+    var items = track.querySelectorAll('[data-slide-index]');
+    if (!items.length) return;
+
+    var perView = window.matchMedia('(max-width: 749px)').matches ? 1 : 3;
+    var currentIndex = 0;
+    var maxIndex = Math.max(0, items.length - perView);
+
+    var prevBtn = section.querySelector('[data-prev]');
+    var nextBtn = section.querySelector('[data-next]');
+
+    function update() {
+      var offset = -(100 / perView) * currentIndex;
+      track.style.transform = 'translateX(' + offset + '%)';
+
+      if (prevBtn) {
+        prevBtn.disabled = currentIndex === 0;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = currentIndex >= maxIndex;
+      }
+    }
+
+    if (prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', function() {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          update();
+        }
+      });
+
+      nextBtn.addEventListener('click', function() {
+        if (currentIndex < maxIndex) {
+          currentIndex += 1;
+          update();
+        }
+      });
+    }
+
+    // Recalculate on resize for responsive perView
+    var resizeTimeout;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(function() {
+        var newPerView = window.innerWidth <= 749 ? 1 : 3;
+        if (newPerView !== perView) {
+          perView = newPerView;
+          maxIndex = Math.max(0, items.length - perView);
+          if (currentIndex > maxIndex) currentIndex = maxIndex;
+          update();
+        }
+      }, 150);
+    });
+
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "mt-collection-slider",
+  "tag": "section",
+  "class": "mt-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "组件标题",
+      "default": "精选产品系列"
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "标题对齐方式",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "左对齐" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右对齐" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "系列卡片样式"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "卡片背景色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "item_title_color",
+      "label": "系列标题颜色",
+      "default": "#111111"
+    },
+    {
+      "type": "select",
+      "id": "title_position",
+      "label": "系列标题位置",
+      "default": "below",
+      "options": [
+        { "value": "below", "label": "图片下方" },
+        { "value": "overlay", "label": "覆盖在图片上" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subtitle",
+      "label": "显示副标题和产品数量",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "item_subtitle_color",
+      "label": "副标题 / 数量颜色",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "item_link_color",
+      "label": "链接文字颜色",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "右侧固定区块"
+    },
+    {
+      "type": "text",
+      "id": "fixed_title",
+      "label": "固定区块标题",
+      "default": "探索更多系列"
+    },
+    {
+      "type": "textarea",
+      "id": "fixed_text",
+      "label": "固定区块文案",
+      "default": "为你的顾客展示更多精品系列，提升浏览与转化效果。"
+    },
+    {
+      "type": "text",
+      "id": "fixed_button_label",
+      "label": "固定区块按钮文案",
+      "default": "查看全部系列"
+    },
+    {
+      "type": "url",
+      "id": "fixed_button_link",
+      "label": "固定区块按钮链接"
+    },
+    {
+      "type": "color",
+      "id": "fixed_block_bg",
+      "label": "固定区块背景色",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "fixed_text_color",
+      "label": "固定区块文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "fixed_block_radius",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "固定区块圆角",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "自定义样式"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "自定义 CSS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_item",
+      "name": "产品系列",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "选择系列"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "自定义系列图片（可选）"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "副标题（可选）"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "自定义标题（可选，留空则使用系列名称）"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "链接文案",
+          "default": "立即选购"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-collection-slider",
+      "blocks": [
+        { "type": "collection_item" },
+        { "type": "collection_item" },
+        { "type": "collection_item" },
+        { "type": "collection_item" },
+        { "type": "collection_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+

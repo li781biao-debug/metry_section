@@ -1,0 +1,547 @@
+{{ 'mt-image-list2.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign section_id = section.id
+  assign desktop_peek = section.settings.desktop_peek_amount | default: 80
+  assign mobile_peek = section.settings.mobile_peek_amount | default: 60
+  assign card_gap = section.settings.card_gap | default: 20
+  assign autoplay = section.settings.autoplay
+  assign autoplay_speed = section.settings.autoplay_speed | default: 5000
+  assign slide_opacity = section.settings.slide_opacity | default: 0.6
+  assign title_align = section.settings.title_align | default: 'center'
+  assign card_border_radius = section.settings.card_border_radius | default: 20
+  assign show_pagination_desktop = section.settings.show_pagination_desktop
+  assign show_pagination_mobile = section.settings.show_pagination_mobile
+  assign text_position = section.settings.text_position | default: 'bottom'
+%}
+
+<div class="mt-image-swiper-section mt-image-swiper-section-{{ section_id }}" data-section-id="{{ section_id }}" style="--slide-opacity: {{ slide_opacity }}; --card-border-radius: {{ card_border_radius }}px;">
+  <div class="mt-image-swiper-container">
+    {% if section.settings.title != blank %}
+      <div class="mt-image-swiper-header" style="text-align: {{ title_align }};">
+        <h2 class="mt-image-swiper-title">{{ section.settings.title }}</h2>
+        {% if section.settings.subtitle != blank %}
+          <p class="mt-image-swiper-subtitle">{{ section.settings.subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="mt-image-swiper-wrapper" 
+         data-desktop-peek="{{ desktop_peek }}"
+         data-mobile-peek="{{ mobile_peek }}"
+         data-card-gap="{{ card_gap }}"
+         data-autoplay="{{ autoplay }}"
+         data-autoplay-speed="{{ autoplay_speed }}">
+      
+      <div class="mt-image-swiper-track">
+        {% for block in section.blocks %}
+          <div class="mt-image-swiper-slide" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+            <div class="mt-image-card mt-image-card-layout-{{ text_position }}">
+              {% liquid
+                assign media_type = block.settings.media_type | default: 'image'
+                assign has_video = false
+                if media_type == 'video' and block.settings.video_file != blank
+                  assign has_video = true
+                elsif media_type == 'youtube' and block.settings.youtube_url != blank
+                  assign has_video = true
+                elsif media_type == 'instagram' and block.settings.instagram_url != blank
+                  assign has_video = true
+                endif
+              %}
+              
+              {% if has_video %}
+                <div class="mt-image-card-media mt-image-card-video" data-media-type="{{ media_type }}">
+                  {% if media_type == 'video' and block.settings.video_file != blank %}
+                    <!-- Local Video -->
+                    <video 
+                      class="mt-image-card-video-player"
+                      data-autoplay="{{ block.settings.video_autoplay }}"
+                      {% if block.settings.video_autoplay %}autoplay{% endif %}
+                      {% if block.settings.video_loop %}loop{% endif %}
+                      {% if block.settings.video_autoplay or block.settings.video_muted %}muted{% endif %}
+                      playsinline
+                      {% if block.settings.video_controls %}controls{% endif %}
+                      {% if block.settings.video_poster != blank %}
+                        poster="{{ block.settings.video_poster | image_url: width: 800 }}"
+                      {% endif %}
+                    >
+                      {% for source in block.settings.video_file.sources %}
+                        <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                      {% endfor %}
+                      您的浏览器不支持视频播放功能。
+                    </video>
+                  {% elsif media_type == 'youtube' and block.settings.youtube_url != blank %}
+                    <!-- YouTube Video -->
+                    {% assign youtube_id = '' %}
+                    {% if block.settings.youtube_url contains 'youtube.com/watch?v=' %}
+                      {% assign youtube_id = block.settings.youtube_url | split: 'v=' | last | split: '&' | first %}
+                    {% elsif block.settings.youtube_url contains 'youtu.be/' %}
+                      {% assign youtube_id = block.settings.youtube_url | split: 'youtu.be/' | last | split: '?' | first %}
+                    {% elsif block.settings.youtube_url contains 'youtube.com/embed/' %}
+                      {% assign youtube_id = block.settings.youtube_url | split: 'embed/' | last | split: '?' | first %}
+                    {% endif %}
+                    <div class="mt-image-card-video-wrapper youtube-video" 
+                         data-video-id="{{ youtube_id }}" 
+                         data-video-type="youtube"
+                         data-autoplay="{{ block.settings.video_autoplay }}">
+                      {% if block.settings.video_poster != blank %}
+                        {{ block.settings.video_poster | image_url: width: 800 | image_tag: loading: 'lazy', class: 'mt-image-video-poster', alt: 'Video poster' }}
+                        <button class="mt-image-video-play-btn youtube-play-btn" aria-label="播放视频">
+                          <svg width="68" height="48" viewBox="0 0 68 48">
+                            <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"></path>
+                            <path d="M 45,24 27,14 27,34" fill="#fff"></path>
+                          </svg>
+                        </button>
+                      {% else %}
+                        <iframe 
+                          class="mt-image-card-video-iframe"
+                          src="https://www.youtube.com/embed/{{ youtube_id }}?autoplay={% if block.settings.video_autoplay %}1{% else %}0{% endif %}&mute={% if block.settings.video_autoplay %}1{% else %}0{% endif %}&loop={% if block.settings.video_loop %}1{% else %}0{% endif %}&playlist={{ youtube_id }}&rel=0&modestbranding=1&controls={% if block.settings.video_controls %}1{% else %}0{% endif %}"
+                          frameborder="0" 
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                          allowfullscreen
+                          title="YouTube 视频播放器"
+                        ></iframe>
+                      {% endif %}
+                    </div>
+                  {% elsif media_type == 'instagram' and block.settings.instagram_url != blank %}
+                    <!-- Instagram Video -->
+                    <div class="mt-image-card-video-wrapper instagram-video" data-instagram-url="{{ block.settings.instagram_url }}" data-video-type="instagram">
+                      <div class="instagram-embed-container">
+                        {% if block.settings.video_poster != blank %}
+                          {{ block.settings.video_poster | image_url: width: 800 | image_tag: loading: 'lazy', class: 'mt-image-video-poster', alt: 'Video poster' }}
+                          <a href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener" class="mt-image-video-play-btn instagram-play-btn" aria-label="在 Instagram 上查看">
+                            <svg width="48" height="48" viewBox="0 0 48 48">
+                              <circle cx="24" cy="24" r="24" fill="#E4405F"></circle>
+                              <path d="M 32,24 20,16 20,32 Z" fill="#fff"></path>
+                            </svg>
+                          </a>
+                        {% else %}
+                          <!-- Instagram 嵌入式帖子 - 需要 Instagram Embed JS -->
+                          <blockquote class="instagram-media" 
+                            data-instgrm-permalink="{{ block.settings.instagram_url }}"
+                            data-instgrm-version="14"
+                            style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+                          </blockquote>
+                        {% endif %}
+                      </div>
+                    </div>
+                  {% endif %}
+                </div>
+              {% elsif block.settings.image != blank or block.settings.mobile_image != blank %}
+                <div class="mt-image-card-image">
+                  {% if block.settings.image != blank %}
+                    <picture>
+                      {% if block.settings.mobile_image != blank %}
+                        <source media="(max-width: 767px)" srcset="{{ block.settings.mobile_image | image_url: width: 2000 }}">
+                      {% endif %}
+                      {{ block.settings.image | image_url: width: 2000 | image_tag: 
+                        loading: 'lazy',
+                        class: 'mt-image-card-img-desktop',
+                        alt: block.settings.image.alt | default: block.settings.title
+                      }}
+                    </picture>
+                  {% elsif block.settings.mobile_image != blank %}
+                    {{ block.settings.mobile_image | image_url: width: 2000 | image_tag: 
+                      loading: 'lazy',
+                      class: 'mt-image-card-img-mobile',
+                      alt: block.settings.mobile_image.alt | default: block.settings.title
+                    }}
+                  {% endif %}
+                </div>
+              {% endif %}
+              
+              <div class="mt-image-card-content">
+                {% if block.settings.title != blank %}
+                  <h3 class="mt-image-card-title">{{ block.settings.title }}</h3>
+                {% endif %}
+                
+                {% if block.settings.description != blank %}
+                  <p class="mt-image-card-description">{{ block.settings.description }}</p>
+                {% endif %}
+                
+                {% if block.settings.button_text != blank %}
+                  <a href="{{ block.settings.button_link | default: '#' }}" class="mt-image-card-button">
+                    {{ block.settings.button_text }}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="mt-image-swiper-nav mt-image-swiper-prev" aria-label="上一张卡片">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="mt-image-swiper-nav mt-image-swiper-next" aria-label="下一张卡片">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Pagination Dots -->
+    <div class="mt-image-swiper-pagination" 
+         data-show-desktop="{{ show_pagination_desktop }}" 
+         data-show-mobile="{{ show_pagination_mobile }}"></div>
+  </div>
+</div>
+
+<script src="{{ 'mt-image-list2.js' | asset_url }}" defer></script>
+
+{% liquid
+  assign has_instagram = false
+  for block in section.blocks
+    if block.settings.media_type == 'instagram' and block.settings.instagram_url != blank and block.settings.video_poster == blank
+      assign has_instagram = true
+      break
+    endif
+  endfor
+%}
+
+{% if has_instagram %}
+  <script async src="//www.instagram.com/embed.js"></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "mt-image-list2",
+  "tag": "section",
+  "class": "mt-image-swiper-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "模块主标题",
+      "default": "No.1 Retractable Tool Brand",
+      "info": "显示在轮播卡片上方的主标题，留空则不显示标题区域"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "模块副标题",
+      "info": "显示在主标题下方的副标题或描述文字，可用于补充说明"
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "标题对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "左对齐 📱💻"
+        },
+        {
+          "value": "center",
+          "label": "居中对齐 📱💻"
+        },
+        {
+          "value": "right",
+          "label": "右对齐 📱💻"
+        }
+      ],
+      "default": "center",
+      "info": "控制主标题和副标题的水平对齐方式，适用于所有设备"
+    },
+    {
+      "type": "header",
+      "content": "🎠 轮播滑动设置"
+    },
+    {
+      "type": "range",
+      "id": "desktop_peek_amount",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "PC端卡片预览宽度 💻",
+      "default": 80,
+      "info": "PC端显示前后卡片的露出宽度，增加此值可让用户看到更多相邻卡片，提升浏览体验"
+    },
+    {
+      "type": "range",
+      "id": "mobile_peek_amount",
+      "min": 0,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "label": "移动端卡片预览宽度 📱",
+      "default": 60,
+      "info": "移动端显示下一张卡片的露出宽度，让用户知道可以滑动查看更多内容"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "卡片间距",
+      "default": 20,
+      "info": "卡片之间的水平间距，影响整体视觉密度和呼吸感"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "启用自动播放 🔄",
+      "default": false,
+      "info": "自动轮播卡片，适合展示多个产品或内容时使用，提升曝光率"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 2000,
+      "max": 9500,
+      "step": 500,
+      "unit": "ms",
+      "label": "自动播放速度",
+      "default": 5000,
+      "info": "每张卡片停留的时间，单位毫秒。建议3-6秒，给用户足够时间阅读内容"
+    },
+    {
+      "type": "header",
+      "content": "🎨 视觉样式设置"
+    },
+    {
+      "type": "range",
+      "id": "slide_opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "label": "非活动卡片透明度",
+      "default": 0.6,
+      "info": "非当前显示卡片的透明度。0为完全透明，1为完全不透明。适度降低可突出当前卡片"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "卡片圆角弧度",
+      "default": 20,
+      "info": "卡片四个角的圆角程度。0为直角，数值越大越圆润，影响整体现代感"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "卡片文字位置",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "图片下方 📋 (默认推荐)"
+        },
+        {
+          "value": "overlay",
+          "label": "图片底部悬浮 🏷️"
+        },
+        {
+          "value": "center",
+          "label": "图片中央悬浮 🎯"
+        }
+      ],
+      "default": "bottom",
+      "info": "选择卡片标题、描述和按钮的显示位置。下方适合突出文字，悬浮适合营造时尚感"
+    },
+    {
+      "type": "header",
+      "content": "📍 分页指示器设置"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination_desktop",
+      "label": "PC端显示分页点 💻",
+      "default": true,
+      "info": "在PC端显示轮播进度的小圆点，帮助用户了解当前位置和总数量"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination_mobile",
+      "label": "移动端显示分页点 📱",
+      "default": true,
+      "info": "在移动端显示轮播进度的小圆点，在小屏幕上也能清楚导航位置"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "🎴 轮播卡片",
+      "settings": [
+        {
+          "type": "header",
+          "content": "🎬 媒体内容选择"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "媒体内容类型",
+          "options": [
+            {
+              "value": "image",
+              "label": "🖼️ 静态图片 (支持响应式)"
+            },
+            {
+              "value": "video",
+              "label": "🎥 本地视频文件 (可自动播放)"
+            },
+            {
+              "value": "youtube",
+              "label": "▶️ YouTube 视频 (嵌入播放)"
+            },
+            {
+              "value": "instagram",
+              "label": "📸 Instagram 视频 (跳转播放)"
+            }
+          ],
+          "default": "image",
+          "info": "⚡ 选择卡片的媒体类型。图片支持PC/移动端不同图片，视频支持自动播放控制，社交媒体视频提供专业展示效果"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "PC端图片 💻",
+          "info": "📌 PC端和平板设备(≥768px)显示的图片。仅当媒体类型为'静态图片'时生效。建议尺寸：800×600px或更高"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "移动端图片 📱 (可选)",
+          "info": "📱 移动端设备(<768px)专用图片。如果留空，将使用PC端图片。建议上传竖版或正方形图片以适配移动端屏幕"
+        },
+        {
+          "type": "header",
+          "content": "🎥 视频内容配置"
+        },
+        {
+          "type": "video",
+          "id": "video_file",
+          "label": "上传本地视频文件",
+          "info": "📹 上传视频文件，推荐MP4或WebM格式，文件大小建议<100MB。仅当媒体类型选择'本地视频文件'时使用"
+        },
+        {
+          "type": "url",
+          "id": "youtube_url",
+          "label": "YouTube 视频链接",
+          "info": "▶️ 粘贴完整的YouTube视频URL，支持多种格式。仅当媒体类型选择'YouTube视频'时使用",
+         
+        },
+        {
+          "type": "url",
+          "id": "instagram_url",
+          "label": "Instagram 视频链接",
+          "info": "📸 粘贴Instagram帖子链接。仅当媒体类型选择'Instagram视频'时使用。注意：Instagram视频无法自动播放(平台限制)，将显示封面并跳转到原页面",
+        
+        },
+        {
+          "type": "image_picker",
+          "id": "video_poster",
+          "label": "视频封面缩略图",
+          "info": "🎬 视频加载前显示的预览图片。对于所有视频类型都建议设置，提升加载体验和视觉效果"
+        },
+        {
+          "type": "checkbox",
+          "id": "video_autoplay",
+          "label": "自动播放视频 🔄",
+          "default": false,
+          "info": "📹 自动播放视频(仅限本地视频和YouTube)。启用时视频将静音播放以符合浏览器政策"
+        },
+        {
+          "type": "checkbox",
+          "id": "video_loop",
+          "label": "循环播放视频 🔁",
+          "default": false,
+          "info": "🎬 视频播放完毕后自动重新开始。适合产品展示或背景视频效果"
+        },
+        {
+          "type": "checkbox",
+          "id": "video_muted",
+          "label": "静音播放 🔇",
+          "default": true,
+          "info": "🔊 视频开始时保持静音。开启自动播放时必须启用此选项(浏览器限制)"
+        },
+        {
+          "type": "checkbox",
+          "id": "video_controls",
+          "label": "显示播放控制条 🎛️",
+          "default": true,
+          "info": "⏯️ 显示播放/暂停、进度条等视频控制按钮。仅对本地视频有效"
+        },
+        {
+          "type": "header",
+          "content": "📝 卡片文字内容"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "卡片标题",
+          "default": "Card Title",
+          "info": "显示在卡片上的主标题，建议控制在20个字符以内以保证良好的阅读体验"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "卡片描述文字",
+          "default": "Card description goes here",
+          "info": "卡片的详细描述内容，可以多行。建议控制在80个字符以内，过长会影响视觉效果"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "按钮文字",
+          "info": "行动按钮的文字内容，如'了解更多'、'立即购买'等。留空则不显示按钮",
+          "placeholder": "了解更多"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "按钮跳转链接",
+          "info": "🔗 点击按钮后跳转的页面地址，可以是内部页面或外部网址。仅在填写按钮文字时生效"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-image-list2",
+      "settings": {
+        "title": "精选产品推荐",
+        "subtitle": "发现更多优质选择",
+        "title_align": "center"
+      },
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "title": "产品标题 1",
+            "description": "这里是产品的详细描述，可以包含产品特点和优势",
+            "button_text": "了解更多"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "title": "产品标题 2", 
+            "description": "这里是产品的详细描述，可以包含产品特点和优势",
+            "button_text": "立即购买"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "title": "产品标题 3",
+            "description": "这里是产品的详细描述，可以包含产品特点和优势",
+            "button_text": "查看详情"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

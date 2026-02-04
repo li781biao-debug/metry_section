@@ -1,0 +1,418 @@
+{{ 'mt-video-list.css' | asset_url | stylesheet_tag }}
+<script src="{{ "mt-video-list.js" | asset_url }}" defer></script>
+
+
+{% style %}
+  .mt-video-list-{{ section.id }} {
+    background-color:{{ section.settings.bgcolor }};
+  }
+
+  @media (min-width:1280px){
+        #mt-video-list-{{ section.id }}-padding{
+            padding-top:{{ section.settings.padding-top-pc }}px;
+            padding-bottom:{{ section.settings.padding-bottom-pc }}px;
+
+        }
+        #mt-video-list-swiper-wrapper-{{ section.id }}{
+             display:flex;
+             gap:{{section.settings["card-gap-pc"]}}px;
+            
+        }
+        #mt-video-list-card-{{ section.id }}{
+            border-radius:{{ section.settings["card-border-radius-pc"] }}px;
+                    overflow: hidden;
+        }
+        #mt-video-list-title-wrapper-{{ section.id }}{
+            margin-bottom:{{ section.settings["title-gap-pc"] }}px;
+             justify-content:{{ section.settings["title-position-pc"] }}; 
+        }
+
+  }
+  @media  (min-width:750px)and (max-width:1279px){
+        #mt-video-list-{{ section.id }}-padding{
+            padding-top:{{ section.settings.padding-top-pc | times: 0.7 | round  }}px;
+            padding-bottom:{{ section.settings.padding-bottom-pc | times: 0.7 | round  }}px;
+
+        }
+
+        #mt-video-list-swiper-wrapper-{{ section.id }}{
+             display:flex;
+             gap:{{section.settings["card-gap-pc"]  | times: 0.7 | round  }}px;
+            
+        }
+         #mt-video-list-card-{{ section.id }}{
+            border-radius:{{ section.settings["card-border-radius-pc"] }}px;
+                    overflow: hidden;
+        }
+
+        #mt-video-list-title-wrapper-{{ section.id }}{
+            margin-bottom:{{ section.settings["title-gap-pc"]  | times: 0.7 | round}}px;
+             justify-content:{{ section.settings["title-position-pc"] }};
+        }
+
+  }
+  @media (max-width:749px){
+        #mt-video-list-{{ section.id }}-padding{
+            padding-top:{{ section.settings.padding-top-mb }}px;
+            padding-bottom:{{ section.settings.padding-bottom-mb }}px;
+
+       }
+
+        #mt-video-list-swiper-wrapper-{{ section.id }}{
+             display:flex;
+             gap:{{section.settings["card-gap-mb"]}}px;
+        }
+         #mt-video-list-card-{{ section.id }}{
+            border-radius:{{ section.settings["card-border-radius-mb"] }}px;
+                    overflow: hidden;
+        }
+
+        #mt-video-list-title-wrapper-{{ section.id }}{
+            margin-bottom:{{ section.settings["title-gap-mb"] }}px;
+        }
+
+  }
+{% endstyle %}
+
+<div class='mt-video-list mt-video-list-{{ section.id }} {{ section.settings.customer-css }}' data-section-id="{{ section.id }}">
+    <div class='mt-video-list-mainContent' id='mt-video-list-{{ section.id }}-padding'>
+
+        <div class="mt-video-list-title-wrapper" id="mt-video-list-title-wrapper-{{ section.id }}">
+            <div class="mt-video-list-title">{{ section.settings["title-1"] }}</div>
+            {%- if section.settings.nav_position_desktop == 'title-right' -%}
+              <div class="mt-video-list-button {{ section.settings.nav_position_desktop }}">
+                <span class="mt-video-list-left-btn" id="mt-video-list-left-btn-{{ section.id }}">
+                     <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1.02694 0.0820512L6.9172 5.87236L7 5.95442L6.9172 6.03647L1.03154 11.9168L0.948743 12L0.864794 11.9179L0.0839494 11.1499L0 11.0678L0.0827994 10.9858L5.11171 5.96239L0.0873998 1.02222L0.00345042 0.940171L0.0862498 0.85698L0.860194 0.0831909L0.944144 -4.12698e-08L1.02694 0.0820512Z" fill="#3F4146"/>
+                    </svg>
+                </span>
+                <span class="mt-video-list-right-btn" id="mt-video-list-right-btn-{{ section.id }}">
+                    <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1.02694 0.0820512L6.9172 5.87236L7 5.95442L6.9172 6.03647L1.03154 11.9168L0.948743 12L0.864794 11.9179L0.0839494 11.1499L0 11.0678L0.0827994 10.9858L5.11171 5.96239L0.0873998 1.02222L0.00345042 0.940171L0.0862498 0.85698L0.860194 0.0831909L0.944144 -4.12698e-08L1.02694 0.0820512Z" fill="#3F4146"/>
+                    </svg>
+                </span>
+              </div>
+            {%- endif  -%}
+        </div>
+        <div class="mt-video-list-swiper-items">
+     
+            <div class="mt-video-list-swiper-wrapper" id="mt-video-list-swiper-wrapper-{{ section.id }}">
+                {% for block in section.blocks %}
+                    <div class="mt-video-list-card" id="mt-video-list-card-{{ section.id }}">
+                        {% if block.settings.video_type == 'youtube' and block.settings.youtube_url != blank %}
+                            {%- liquid
+                                assign youtube_id = ''
+                                assign youtube_url = block.settings.youtube_url | strip
+                                if youtube_url contains 'youtube.com/watch?v='
+                                    assign youtube_id = youtube_url | split: 'v=' | last | split: '&' | first | split: '?' | first
+                                elsif youtube_url contains 'youtu.be/'
+                                    assign youtube_id = youtube_url | split: 'youtu.be/' | last | split: '?' | first | split: '&' | first
+                                elsif youtube_url contains 'youtube.com/embed/'
+                                    assign youtube_id = youtube_url | split: 'embed/' | last | split: '?' | first | split: '&' | first
+                                elsif youtube_url contains '/v/'
+                                    assign youtube_id = youtube_url | split: '/v/' | last | split: '?' | first | split: '&' | first
+                                endif
+                            -%}
+                            {% if youtube_id != blank %}
+                                <div class="mt-youtube-video-wrapper" data-youtube-id="{{ youtube_id }}">
+                                    <iframe 
+                                        class="mt-youtube-iframe" 
+                                        src="https://www.youtube.com/embed/{{ youtube_id }}?enablejsapi=1&autoplay=0&mute=0&controls=1&rel=0&modestbranding=1" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                            {% else %}
+                                <div class="mt-youtube-error" style="padding: 20px; text-align: center; color: #999;">
+                                    <p>YouTube 视频链接格式不正确，请检查链接</p>
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            {% if block.settings["video"] != blank %}
+                                {{ block.settings["video"] | video_tag: class: 'mt-video', loop: false, controls: false, muted: true, preload: "metadata" }}
+                            {% endif %}
+                            {% if block.settings.poster_image != blank %}
+                                {{ block.settings.poster_image | image_url:width: block.settings.poster_image.width  | image_tag:  class:"mt-poster", loading: 'lazy' }}
+                            {% endif %}
+                        {% endif %}
+
+                        {% unless block.settings.video_type == 'youtube' %}
+                        <div class="mt-media-icon">
+                             <div class="mt-media-icon-before">
+                                <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16.5 8.06482C17.8333 8.83463 17.8333 10.7591 16.5 11.5289L3 19.3232C1.66667 20.093 0 19.1307 0 17.5911V2.00265C0 0.463045 1.66667 -0.499206 3 0.270595L16.5 8.06482Z" fill="white"/>
+                                </svg>
+                             </div>
+                             <div class="mt-media-icon-after" style="display:none;">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2.5 2.5L2.5 17.5" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M17.5 2.5L17.5 17.5" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                                </svg>
+                             </div>
+                            
+                        </div>
+                        {% endunless %}
+                    </div>
+                {% endfor %}
+            </div>
+            {%-  if section.settings.nav_position_desktop == 'image-sides' -%}
+              <div class="mt-video-list-button {{ section.settings.nav_position_desktop }}">
+                <span class="mt-video-list-left-btn" id="mt-video-list-left-btn-{{ section.id }}">
+                     <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1.02694 0.0820512L6.9172 5.87236L7 5.95442L6.9172 6.03647L1.03154 11.9168L0.948743 12L0.864794 11.9179L0.0839494 11.1499L0 11.0678L0.0827994 10.9858L5.11171 5.96239L0.0873998 1.02222L0.00345042 0.940171L0.0862498 0.85698L0.860194 0.0831909L0.944144 -4.12698e-08L1.02694 0.0820512Z" fill="#3F4146"/>
+                    </svg>
+                </span>
+                <span class="mt-video-list-right-btn" id="mt-video-list-right-btn-{{ section.id }}">
+                    <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1.02694 0.0820512L6.9172 5.87236L7 5.95442L6.9172 6.03647L1.03154 11.9168L0.948743 12L0.864794 11.9179L0.0839494 11.1499L0 11.0678L0.0827994 10.9858L5.11171 5.96239L0.0873998 1.02222L0.00345042 0.940171L0.0862498 0.85698L0.860194 0.0831909L0.944144 -4.12698e-08L1.02694 0.0820512Z" fill="#3F4146"/>
+                    </svg>
+                </span>
+              </div>
+            {%-  endif  -%}      
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "mt-video-list",
+  "disabled_on": {
+     "groups": ["header","footer"]
+   },
+  "settings": [
+    {
+        "type": "text",
+        "id": "title-1",
+        "label": "标题"
+    },
+
+    {
+        "type": "select",
+        "id": "title-position-pc",
+        "label": "标题在桌面端的位置",
+        "options": [
+            {
+                "label": "right",
+                "value": "flex-end"
+            },
+            {
+                "label": "center",
+                "value": "center"
+            },
+             {
+                "label": "left",
+                "value": "flex-start"
+            }
+        ]
+    },
+    {
+        "type": "color",
+        "id": "bgcolor",
+        "label": "背景颜色",
+        "default": "#FFF"
+    },
+    {
+        "type": "header",
+        "content": "🖥️ 间距设置 - 标题"
+    },
+    {
+        "type": "range",
+        "id": "title-gap-pc",
+        "label": "桌面端标题间距",
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "default":50
+    },
+     {
+        "type": "range",
+        "id": "title-gap-mb",
+        "label": "移动端标题间距",
+        "max": 100,
+        "min": 0,
+        "step": 1,
+        "default":35
+    },
+    {
+      "type": "header",
+      "content": "🖥️ 导航箭头位置 - 桌面端"
+    },
+    {
+      "type": "select",
+      "id": "nav_position_desktop",
+      "label": "桌面端导航箭头位置",
+      "info": "选择左右切换箭头在桌面端的位置",
+      "options": [
+        {                                            
+          "value": "title-right",
+          "label": "标题右侧"
+        },
+        {
+          "value": "image-sides",
+          "label": "图片两侧（居中显示）"
+        },
+        
+        {
+          "value": "hidden",
+          "label": "隐藏"
+        }
+      ],
+      "default": "image-sides"
+    },
+    {
+        "type": "header",
+        "content": "🎨 圆角设置 - 视频"
+    },
+    {
+        "type": "range",
+        "id": "card-border-radius-pc",
+        "label": "桌面端视频圆角度数",
+        "max": 50,
+        "min": 0,
+        "step": 1,
+        "default":20
+    },
+    {
+        "type": "range",
+        "id": "card-border-radius-mb",
+        "label": "移动端视频圆角度数",
+        "max": 50,
+        "min": 0,
+        "step": 1,
+        "default":15
+    },
+     {
+        "type": "header",
+        "content": "🖥️ 间距设置 - 视频"
+    },
+    {
+        "type": "range",
+        "id": "card-gap-pc",
+        "label": "pc端视频间距",
+        "max": 50,
+        "min": 0,
+        "step": 1,
+        "default":20
+    },
+     {
+        "type": "range",
+        "id": "card-gap-mb",
+        "label": "移动端视频间距",
+        "max": 50,
+        "min": 0,
+        "step": 1,
+        "default":10
+    },
+    {
+        "type": "header",
+        "content": "🖥️ 间距设置 - 桌面端"
+    },
+    {
+        "type": "range",
+        "id": "padding-top-pc",
+        "min": 0,
+        "max": 200,
+        "step": 4,
+        "unit": "px",
+        "label": "上外边距",
+        "info": "组件头部的内边距",
+        "default": 20
+
+    },
+    {
+        "type": "range",
+        "id": "padding-bottom-pc",
+        "min": 0,
+        "max": 200,
+        "step": 4,
+        "unit": "px",
+        "label": "下外边距",
+        "info": "组件底部的内边距",
+        "default": 20
+
+    },
+    {
+        "type": "header",
+        "content": "📱 间距设置 - 移动端"
+    },
+    {
+        "type": "range",
+        "id": "padding-top-mb",
+        "min": 0,
+        "max": 200,
+        "step": 4,
+        "unit": "px",
+        "label": "上外边距",
+        "info": "组件头部的外边距",
+        "default": 20
+
+    },
+    {
+        "type": "range",
+        "id": "padding-bottom-mb",
+        "min": 0,
+        "max": 200,
+        "step": 4,
+        "unit": "px",
+        "label": "下外边距",
+        "info": "组件底部的外边距",
+        "default": 20
+    },    
+    {
+        "type": "text",
+        "id": "customer-css",
+        "label": "自定义CSS类型(研发专用)"
+    }
+
+  ],
+  "blocks": [
+    {
+        "type": "video_card",
+        "name":"video_card",
+        "settings": [
+            {
+                "type": "select",
+                "id": "video_type",
+                "label": "视频类型",
+                "options": [
+                    {
+                        "value": "upload",
+                        "label": "上传视频"
+                    },
+                    {
+                        "value": "youtube",
+                        "label": "YouTube 视频"
+                    }
+                ],
+                "default": "upload"
+            },
+            {
+                "type": "video",
+                "id": "video",
+                "label": "上传视频",
+                "info": "当视频类型选择为上传视频时使用"
+            },
+            {
+                "type": "text",
+                "id": "youtube_url",
+                "label": "YouTube 视频链接",
+                "info": "当视频类型选择为YouTube视频时使用。支持以下格式：https://www.youtube.com/watch?v=VIDEO_ID 或 https://youtu.be/VIDEO_ID 或 https://www.youtube.com/embed/VIDEO_ID"
+            },
+            {
+                "type": "image_picker",
+                "id": "poster_image",
+                "label": "封面图片",
+                "info": "视频播放前的封面图片。如果未设置，YouTube 视频将使用默认缩略图"
+            }
+        ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "mt-video-list"
+    }
+  ]
+}
+{% endschema %}

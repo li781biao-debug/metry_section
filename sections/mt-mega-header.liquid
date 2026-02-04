@@ -1,0 +1,1089 @@
+{{ 'mt-mega-header.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #MtMegaHeader-{{ section.id }} {
+    background-color: {{ section.settings.background_color | default: '#ffffff' }};
+    {%- if section.settings.desktop_padding_top != blank -%}
+      padding-top: {{ section.settings.desktop_padding_top }}px;
+    {%- endif -%}
+    {%- if section.settings.desktop_padding_bottom != blank -%}
+      padding-bottom: {{ section.settings.desktop_padding_bottom }}px;
+      --header-padding-bottom: {{ section.settings.desktop_padding_bottom }}px;
+    {%- else -%}
+      --header-padding-bottom: 0px;
+    {%- endif -%}
+    {%- if section.settings.desktop_padding_left != blank -%}
+      padding-left: {{ section.settings.desktop_padding_left }}px;
+    {%- endif -%}
+    {%- if section.settings.desktop_padding_right != blank -%}
+      padding-right: {{ section.settings.desktop_padding_right }}px;
+    {%- endif -%}
+  }
+
+  @media screen and (max-width: 749px) {
+    #MtMegaHeader-{{ section.id }} {
+      {%- if section.settings.mobile_padding_top != blank -%}
+        padding-top: {{ section.settings.mobile_padding_top }}px;
+      {%- endif -%}
+      {%- if section.settings.mobile_padding_bottom != blank -%}
+        padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+        --header-padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+      {%- else -%}
+        --header-padding-bottom: 0px;
+      {%- endif -%}
+      {%- if section.settings.mobile_padding_left != blank -%}
+        padding-left: {{ section.settings.mobile_padding_left }}px;
+      {%- endif -%}
+      {%- if section.settings.mobile_padding_right != blank -%}
+        padding-right: {{ section.settings.mobile_padding_right }}px;
+      {%- endif -%}
+    }
+  }
+
+  {%- if section.settings.logo_max_width != blank -%}
+    #MtMegaHeader-{{ section.id }} .mt-mega-header__logo img {
+      max-width: {{ section.settings.logo_max_width }}px;
+    }
+  {%- endif -%}
+
+  {{ section.settings.custom_css }}
+{%- endstyle -%}
+
+<header id="MtMegaHeader-{{ section.id }}" class="mt-mega-header">
+  <div class="mt-mega-header__container">
+    <div class="mt-mega-header__wrapper">
+      <!-- Logo -->
+      <div class="mt-mega-header__logo">
+        <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 200 }}"
+              srcset="
+                {%- if section.settings.logo.width >= 150 -%}{{ section.settings.logo | image_url: width: 150 }} 150w,{%- endif -%}
+                {%- if section.settings.logo.width >= 200 -%}{{ section.settings.logo | image_url: width: 200 }} 200w,{%- endif -%}
+                {%- if section.settings.logo.width >= 300 -%}{{ section.settings.logo | image_url: width: 300 }} 300w{%- endif -%}
+              "
+              sizes="(max-width: 749px) 150px, 200px"
+              alt="{{ section.settings.logo.alt | default: shop.name | escape }}"
+              width="{{ section.settings.logo.width }}"
+              height="{{ section.settings.logo.height }}"
+              loading="eager"
+            >
+          {%- else -%}
+            <span class="mt-mega-header__logo-text">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- Menu Navigation -->
+      {%- if section.settings.menu != blank -%}
+        <nav class="mt-mega-header__nav" aria-label="Main navigation">
+          <ul class="mt-mega-header__menu">
+            {%- for link in section.settings.menu.links -%}
+              {%- assign item_index = forloop.index -%}
+              {%- assign has_block_content = false -%}
+              {%- for block in section.blocks -%}
+                {%- if block.settings.menu_item_index == item_index -%}
+                  {%- if block.type == 'menu_item_content' or block.type == 'menu_product_showcase' or block.type == 'menu_multi_menu' -%}
+                  {%- assign has_block_content = true -%}
+                  {%- break -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- assign has_dropdown = false -%}
+              {%- if link.links != blank -%}
+                {%- assign has_dropdown = true -%}
+              {%- endif -%}
+              {%- if has_block_content -%}
+                {%- assign has_dropdown = true -%}
+              {%- endif -%}
+              <li class="mt-mega-header__menu-item{% if has_dropdown %} has-dropdown{% endif %}" data-item-index="{{ item_index }}">
+                <a href="{{ link.url }}" class="mt-mega-header__menu-link">
+                  {{ link.title | escape }}
+                  {%- if has_dropdown -%}
+                    <svg class="mt-mega-header__dropdown-icon" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  {%- endif -%}
+                </a>
+                {%- if has_dropdown -%}
+                  <ul class="mt-mega-header__dropdown mt-mega" role="menu">
+                    {%- assign related_blocks = section.blocks -%}
+                    {%- assign has_mega_blocks = false -%}
+                    {%- for block in related_blocks -%}
+                      {%- if block.type == 'menu_item_content' and block.settings.menu_item_index == item_index -%}
+                        {%- assign has_mega_blocks = true -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+
+                    {%- if has_mega_blocks -%}
+                      <li class="mt-mega__content">
+                        <div class="mt-mega__inner">
+                          <div class="mt-mega__left" role="tablist">
+                            {%- assign tab_index = 0 -%}
+                            {%- for block in section.blocks -%}
+                              {%- if block.type == 'menu_item_content' and block.settings.menu_item_index == item_index -%}
+                                {%- assign tab_index = tab_index | plus: 1 -%}
+                                <a 
+                                  href="{{ block.settings.title_link | default: '#' }}"
+                                  class="mt-mega__left-item{% if tab_index == 1 %} is-active{% endif %}"
+                                  data-mega-tab="{{ tab_index }}"
+                                  {{ block.shopify_attributes }}
+                                >
+                                  {{ block.settings.title | default: link.title | escape }}
+                                </a>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </div>
+                          <div class="mt-mega__right" data-mega-right>
+                            {%- assign panel_index = 0 -%}
+                            {%- for block in section.blocks -%}
+                              {%- if block.type == 'menu_item_content' and block.settings.menu_item_index == item_index -%}
+                                {%- assign panel_index = panel_index | plus: 1 -%}
+                                <div class="mt-mega__panel{% if panel_index == 1 %} is-active{% endif %}" data-mega-panel="{{ panel_index }}">
+                                  <div class="mt-mega__panel-header">
+                                    <div class="mt-mega__panel-title">
+                                      {{ block.settings.title | default: link.title | escape }}
+                                    </div>
+                                    {%- assign view_all_text = block.settings.view_all_text -%}
+                                    {%- assign view_all_link = block.settings.view_all_link -%}
+                                    {%- if view_all_text != blank and view_all_link != blank -%}
+                                      <a href="{{ view_all_link }}" class="mt-mega__panel-view-all">
+                                        {{ view_all_text }}
+                                      </a>
+                                    {%- endif -%}
+                                  </div>
+                                  <div class="mt-mega__right">
+                                    <!-- Featured (40%) -->
+                                    <div class="mt-mega__featured">
+                                      {%- assign p1 = all_products[block.settings.product_1] -%}
+                                      {%- if p1 -%}
+                                        <a class="mt-mega__product-card mt-mega__product-card--featured" href="{{ p1.url }}">
+                                          {%- if p1.featured_image -%}
+                                            <img src="{{ p1.featured_image | image_url: width: 600 }}" alt="{{ p1.title | escape }}" loading="lazy" width="600" height="600">
+                                          {%- else -%}
+                                            <div class="mt-mega__product-placeholder"></div>
+                                          {%- endif -%}
+                                          <div class="mt-mega__product-title">{{ p1.title }}</div>
+                                        </a>
+                                      {%- else -%}
+                                        <div class="mt-mega__product-card mt-mega__product-card--empty mt-mega__product-card--featured">
+                                          <div class="mt-mega__product-placeholder"></div>
+                                          <div class="mt-mega__product-title"></div>
+                                        </div>
+                                      {%- endif -%}
+                                    </div>
+
+                                    <!-- Grid (70%) -->
+                                    <div class="mt-mega__grid">
+                                      {%- assign printed = 0 -%}
+                                      {%- assign p2 = all_products[block.settings.product_2] -%}
+                                      {%- if p2 -%}
+                                        {%- assign printed = printed | plus: 1 -%}
+                                        <a class="mt-mega__product-card" href="{{ p2.url }}">
+                                          {%- if p2.featured_image -%}
+                                            <img src="{{ p2.featured_image | image_url: width: 400 }}" alt="{{ p2.title | escape }}" loading="lazy" width="400" height="400">
+                                          {%- else -%}
+                                            <div class="mt-mega__product-placeholder"></div>
+                                          {%- endif -%}
+                                          <div class="mt-mega__product-title">{{ p2.title }}</div>
+                                        </a>
+                                      {%- endif -%}
+
+                                      {%- assign p3 = all_products[block.settings.product_3] -%}
+                                      {%- if p3 -%}
+                                        {%- assign printed = printed | plus: 1 -%}
+                                        <a class="mt-mega__product-card" href="{{ p3.url }}">
+                                          {%- if p3.featured_image -%}
+                                            <img src="{{ p3.featured_image | image_url: width: 400 }}" alt="{{ p3.title | escape }}" loading="lazy" width="400" height="400">
+                                          {%- else -%}
+                                            <div class="mt-mega__product-placeholder"></div>
+                                          {%- endif -%}
+                                          <div class="mt-mega__product-title">{{ p3.title }}</div>
+                                        </a>
+                                      {%- endif -%}
+
+                                      {%- assign p4 = all_products[block.settings.product_4] -%}
+                                      {%- if p4 -%}
+                                        {%- assign printed = printed | plus: 1 -%}
+                                        <a class="mt-mega__product-card" href="{{ p4.url }}">
+                                          {%- if p4.featured_image -%}
+                                            <img src="{{ p4.featured_image | image_url: width: 400 }}" alt="{{ p4.title | escape }}" loading="lazy" width="400" height="400">
+                                          {%- else -%}
+                                            <div class="mt-mega__product-placeholder"></div>
+                                          {%- endif -%}
+                                          <div class="mt-mega__product-title">{{ p4.title }}</div>
+                                        </a>
+                                      {%- endif -%}
+
+                                      {%- assign p5 = all_products[block.settings.product_5] -%}
+                                      {%- if p5 -%}
+                                        {%- assign printed = printed | plus: 1 -%}
+                                        <a class="mt-mega__product-card" href="{{ p5.url }}">
+                                          {%- if p5.featured_image -%}
+                                            <img src="{{ p5.featured_image | image_url: width: 400 }}" alt="{{ p5.title | escape }}" loading="lazy" width="400" height="400">
+                                          {%- else -%}
+                                            <div class="mt-mega__product-placeholder"></div>
+                                          {%- endif -%}
+                                          <div class="mt-mega__product-title">{{ p5.title }}</div>
+                                        </a>
+                                      {%- endif -%}
+
+                                      {%- assign p6 = all_products[block.settings.product_6] -%}
+                                      {%- if p6 -%}
+                                        {%- assign printed = printed | plus: 1 -%}
+                                        <a class="mt-mega__product-card" href="{{ p6.url }}">
+                                          {%- if p6.featured_image -%}
+                                            <img src="{{ p6.featured_image | image_url: width: 400 }}" alt="{{ p6.title | escape }}" loading="lazy" width="400" height="400">
+                                          {%- else -%}
+                                            <div class="mt-mega__product-placeholder"></div>
+                                          {%- endif -%}
+                                          <div class="mt-mega__product-title">{{ p6.title }}</div>
+                                        </a>
+                                      {%- endif -%}
+
+                                      {%- comment -%} Always show view all if configured, unless all 6 grid slots are filled {%- endcomment -%}
+                                      {%- if printed < 6 and block.settings.view_all_text != blank and block.settings.view_all_link != blank -%}
+                                        <a class="mt-mega__product-card mt-mega__product-card--view-all" href="{{ block.settings.view_all_link }}">
+                                          <div class="mt-mega__view-all-icon">
+                                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                              <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+                                              <path d="M16 24L32 24M24 16L24 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            </svg>
+                                          </div>
+                                          <div class="mt-mega__product-title">{{ block.settings.view_all_text }}</div>
+                                        </a>
+                                      {%- endif -%}
+                                    </div>
+                                  </div>
+                                </div>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                      </li>
+                    {%- endif -%}
+
+                    {%- assign has_product_showcase = false -%}
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'menu_product_showcase' and block.settings.menu_item_index == item_index -%}
+                        {%- assign has_product_showcase = true -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+
+                    {%- if has_product_showcase -%}
+                      {%- for block in section.blocks -%}
+                        {%- if block.type == 'menu_product_showcase' and block.settings.menu_item_index == item_index -%}
+                          <li class="mt-mega__custom" {{ block.shopify_attributes }}>
+                            <div class="mt-mega-product-showcase">
+                              {%- if block.settings.block_heading != blank -%}
+                                <div class="mt-mega-product-showcase__heading">{{ block.settings.block_heading }}</div>
+                              {%- endif -%}
+                              <div class="mt-mega-product-showcase__grid">
+                                {%- assign product_cards_rendered = 0 -%}
+                                {%- for product_index in (1..5) -%}
+                                  {%- capture product_key -%}product_{{ product_index }}{%- endcapture -%}
+                                  {%- capture product_title_key -%}product_{{ product_index }}_title{%- endcapture -%}
+                                  {%- capture product_image_key -%}product_{{ product_index }}_image{%- endcapture -%}
+                                  {%- assign product_handle = block.settings[product_key] -%}
+                                  {%- assign product_obj = nil -%}
+                                  {%- if product_handle != blank -%}
+                                    {%- assign product_obj = all_products[product_handle] -%}
+                                  {%- endif -%}
+                                  {%- assign custom_title = block.settings[product_title_key] -%}
+                                  {%- assign card_title = custom_title -%}
+                                  {%- if card_title == blank and product_obj -%}
+                                    {%- assign card_title = product_obj.title -%}
+                                  {%- endif -%}
+                                  {%- assign custom_image = block.settings[product_image_key] -%}
+                                  {%- assign has_icons = false -%}
+                                  {%- for icon_index in (1..4) -%}
+                                    {%- capture icon_image_key -%}product_{{ product_index }}_icon_{{ icon_index }}{%- endcapture -%}
+                                    {%- capture icon_text_key -%}product_{{ product_index }}_icon_{{ icon_index }}_text{%- endcapture -%}
+                                    {%- if block.settings[icon_image_key] != blank or block.settings[icon_text_key] != blank -%}
+                                      {%- assign has_icons = true -%}
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                  {%- assign has_media = false -%}
+                                  {%- if custom_image != blank -%}
+                                    {%- assign has_media = true -%}
+                                  {%- elsif product_obj and product_obj.featured_image -%}
+                                    {%- assign has_media = true -%}
+                                  {%- endif -%}
+                                  {%- if card_title != blank or has_media or has_icons -%}
+                                    {%- assign product_cards_rendered = product_cards_rendered | plus: 1 -%}
+                                    <article class="mt-mega-product-showcase__card">
+                                      <a{% if product_obj %} href="{{ product_obj.url }}"{% endif %} class="mt-mega-product-showcase__card-link">
+                                        {%- if card_title != blank -%}
+                                          <span class="mt-mega-product-showcase__title">{{ card_title }}</span>
+                                        {%- endif -%}
+                                        <div class="mt-mega-product-showcase__body">
+                                          <div class="mt-mega-product-showcase__media">
+                                            {%- if custom_image != blank -%}
+                                              <img src="{{ custom_image | image_url: width: 320 }}" alt="{{ card_title | escape }}" loading="lazy" width="140" height="140">
+                                            {%- elsif product_obj and product_obj.featured_image -%}
+                                              <img src="{{ product_obj.featured_image | image_url: width: 320 }}" alt="{{ product_obj.featured_image.alt | default: card_title | escape }}" loading="lazy" width="140" height="140">
+                                            {%- endif -%}
+                                          </div>
+                                          {%- if has_icons -%}
+                                            <div class="mt-mega-product-showcase__icons">
+                                              {%- for icon_index in (1..4) -%}
+                                                {%- capture icon_image_key -%}product_{{ product_index }}_icon_{{ icon_index }}{%- endcapture -%}
+                                                {%- capture icon_text_key -%}product_{{ product_index }}_icon_{{ icon_index }}_text{%- endcapture -%}
+                                                {%- assign icon_image = block.settings[icon_image_key] -%}
+                                                {%- assign icon_text = block.settings[icon_text_key] -%}
+                                                {%- if icon_image or icon_text -%}
+                                                  <div class="mt-mega-product-showcase__icon">
+                                                    {%- if icon_image -%}
+                                                      <img src="{{ icon_image | image_url: width: 80 }}" alt="{{ icon_text | default: card_title | escape }}" loading="lazy" width="28" height="28">
+                                                    {%- endif -%}
+                                                    {%- if icon_text != blank -%}
+                                                      <span>{{ icon_text }}</span>
+                                                    {%- endif -%}
+                                                  </div>
+                                                {%- endif -%}
+                                              {%- endfor -%}
+                                            </div>
+                                          {%- endif -%}
+                                        </div>
+                                      </a>
+                                    </article>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                                {%- if block.settings.view_more_title != blank or block.settings.view_more_link != blank -%}
+                                  {%- assign view_more_bg_image = '' -%}
+                                  {%- if block.settings.view_more_image -%}
+                                    {%- assign view_more_bg_image = block.settings.view_more_image | image_url: width: 600 -%}
+                                  {%- endif -%}
+                                  <div class="mt-mega-product-showcase__card mt-mega-product-showcase__card--more"{% if view_more_bg_image != blank %} style="background-image: url('{{ view_more_bg_image }}');"{% endif %}>
+                                    <a href="{{ block.settings.view_more_link | default: '#' }}" class="mt-mega-product-showcase__more-link">
+                                      <span>{{ block.settings.view_more_title | default: 'View more' }}</span>
+                                    </a>
+                                  </div>
+                                {%- endif -%}
+                              </div>
+                            </div>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+
+                    {%- assign has_multi_menu = false -%}
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'menu_multi_menu' and block.settings.menu_item_index == item_index -%}
+                        {%- assign has_multi_menu = true -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+
+                    {%- if has_multi_menu -%}
+                      {%- for block in section.blocks -%}
+                        {%- if block.type == 'menu_multi_menu' and block.settings.menu_item_index == item_index -%}
+                          <li class="mt-mega__custom" {{ block.shopify_attributes }}>
+                            <div class="mt-mega-multi-menu">
+                              {%- if block.settings.block_title != blank -%}
+                                <div class="mt-mega-multi-menu__heading">{{ block.settings.block_title }}</div>
+                              {%- endif -%}
+                              <div class="mt-mega-multi-menu__columns">
+                                {%- for column_index in (1..4) -%}
+                                  {%- capture menu_key -%}menu_{{ column_index }}{%- endcapture -%}
+                                  {%- capture menu_title_key -%}menu_{{ column_index }}_title{%- endcapture -%}
+                                  {%- assign menu_obj = block.settings[menu_key] -%}
+                                  {%- if menu_obj -%}
+                                    <div class="mt-mega-multi-menu__column">
+                                      {%- assign column_title = block.settings[menu_title_key] | default: menu_obj.title -%}
+                                      {%- if column_title != blank -%}
+                                        <p class="mt-mega-multi-menu__column-title">{{ column_title }}</p>
+                                      {%- endif -%}
+                                      <ul class="mt-mega-multi-menu__list">
+                                        {%- for menu_link in menu_obj.links -%}
+                                          <li><a href="{{ menu_link.url }}" class="mt-mega-multi-menu__link">{{ menu_link.title }}</a></li>
+                                        {%- endfor -%}
+                                      </ul>
+                                    </div>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                              </div>
+                            </div>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+
+                    {%- if link.links != blank -%}
+                      {%- for childlink in link.links -%}
+                        <li class="mt-mega-header__dropdown-item">
+                          <a href="{{ childlink.url }}" class="mt-mega-header__dropdown-link">
+                            {{ childlink.title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    {%- endif -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <!-- Right Actions -->
+      <div class="mt-mega-header__actions">
+        <!-- Search Button -->
+        {%- if section.settings.show_search -%}
+          <button type="button" class="mt-mega-header__action-btn mt-mega-header__action-btn--search" aria-label="{{ 'general.search.search' | t }}" data-search-drawer-trigger>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="mt-mega-header__action-label">{{ 'general.search.search' | t }}</span>
+          </button>
+        {%- endif -%}
+
+        <!-- Login Button -->
+        {%- if section.settings.show_login -%}
+          <a href="{{ routes.account_login_url }}" class="mt-mega-header__action-btn mt-mega-header__action-btn--login" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 10a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM10 12c-5 0-9 2.5-9 5v1h18v-1c0-2.5-4-5-9-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="mt-mega-header__action-label">
+              {%- if customer -%}
+                Account
+              {%- else -%}
+                Login
+              {%- endif -%}
+            </span>
+          </a>
+        {%- endif -%}
+
+        <!-- Cart Button -->
+        {%- if section.settings.show_cart -%}
+          <button type="button" class="mt-mega-header__action-btn mt-mega-header__action-btn--cart" aria-label="Cart" data-cart-drawer-trigger>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 3h2l.5 2M6 13h11l-2-7H5.5M6 13L4 5H2M6 13l-1 1M16 13h1m-2 4a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="mt-mega-header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+            <span class="mt-mega-header__action-label">Cart</span>
+          </button>
+        {%- endif -%}
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mt-mega-header__mobile-toggle" aria-label="Menu" aria-expanded="false">
+          <span class="mt-mega-header__mobile-toggle-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    {%- if section.settings.menu != blank -%}
+      <div class="mt-mega-header__mobile-menu">
+        <nav class="mt-mega-header__mobile-nav" aria-label="Mobile navigation">
+          <ul class="mt-mega-header__mobile-menu-list">
+            {%- for link in section.settings.menu.links -%}
+              {%- assign item_index = forloop.index -%}
+              {%- assign has_block_content = false -%}
+              {%- assign has_product_showcase = false -%}
+              {%- assign has_multi_menu = false -%}
+              {%- for block in section.blocks -%}
+                {%- if block.settings.menu_item_index == item_index -%}
+                  {%- if block.type == 'menu_item_content' -%}
+                  {%- assign has_block_content = true -%}
+                  {%- elsif block.type == 'menu_product_showcase' -%}
+                    {%- assign has_product_showcase = true -%}
+                  {%- elsif block.type == 'menu_multi_menu' -%}
+                    {%- assign has_multi_menu = true -%}
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- assign has_dropdown = false -%}
+              {%- if link.links != blank -%}
+                {%- assign has_dropdown = true -%}
+              {%- endif -%}
+              {%- if has_block_content or has_product_showcase or has_multi_menu -%}
+                {%- assign has_dropdown = true -%}
+              {%- endif -%}
+              {%- assign dropdown_id = 'MobileDropdown-' | append: section.id | append: '-' | append: item_index -%}
+              <li class="mt-mega-header__mobile-menu-item{% if has_dropdown %} has-dropdown{% endif %}" data-item-index="{{ item_index }}">
+                <div class="mt-mega-header__mobile-menu-item-header">
+                  <a href="{{ link.url }}" class="mt-mega-header__mobile-menu-link">
+                    {{ link.title | escape }}
+                  </a>
+                  {%- if has_dropdown -%}
+                    <button type="button" class="mt-mega-header__mobile-dropdown-toggle" data-mobile-menu-toggle aria-expanded="false" aria-controls="{{ dropdown_id }}">
+                      <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  {%- endif -%}
+                </div>
+                {%- if has_dropdown -%}
+                  <div class="mt-mega-header__mobile-dropdown" id="{{ dropdown_id }}">
+                    {%- if link.links != blank -%}
+                      <div class="mt-mega-header__mobile-submenu">
+                        {%- for childlink in link.links -%}
+                          <a href="{{ childlink.url }}" class="mt-mega-header__mobile-submenu-link">
+                            {{ childlink.title | escape }}
+                          </a>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+
+                    {%- assign block_count = 0 -%}
+                    <div class="mt-mega-header__mobile-blocks">
+                      {%- for block in section.blocks -%}
+                        {%- if block.settings.menu_item_index == item_index -%}
+                          {%- if block.type == 'menu_item_content' -%}
+                          {%- assign block_count = block_count | plus: 1 -%}
+                            <div class="mt-mega-header__mobile-block mt-mega-header__mobile-block--products" {{ block.shopify_attributes }}>
+                              {%- if block.settings.title != blank -%}
+                            <div class="mt-mega-header__mobile-block-title">
+                              <div class="mt-mega-header__mobile-block-title-text">
+                                {%- if block.settings.title_link != blank -%}
+                                      <a href="{{ block.settings.title_link }}">{{ block.settings.title | escape }}</a>
+                                {%- else -%}
+                                      <span>{{ block.settings.title | escape }}</span>
+                                {%- endif -%}
+                              </div>
+                            </div>
+                              {%- endif -%}
+                              <div class="mt-mega-header__mobile-products-wrapper">
+                              <div class="mt-mega-header__mobile-products" role="list">
+                                {%- assign printed = 0 -%}
+                                {%- for i in (1..6) -%}
+                                  {%- assign product_key = 'product_' | append: i -%}
+                                  {%- assign product_handle = block.settings[product_key] -%}
+                                  {%- if product_handle != blank -%}
+                                    {%- assign product = all_products[product_handle] -%}
+                                    {%- if product -%}
+                                      {%- assign printed = printed | plus: 1 -%}
+                                      <a class="mt-mega-header__mobile-product-card" href="{{ product.url }}" role="listitem">
+                                        <div class="mt-mega-header__mobile-product-media">
+                                          {%- if product.featured_image -%}
+                                            <img src="{{ product.featured_image | image_url: width: 320 }}" alt="{{ product.title | escape }}" loading="lazy" width="320" height="320">
+                                          {%- else -%}
+                                            <div class="mt-mega-header__mobile-product-placeholder"></div>
+                                          {%- endif -%}
+                                        </div>
+                                        <div class="mt-mega-header__mobile-product-title">{{ product.title }}</div>
+                                      </a>
+                                    {%- endif -%}
+                                  {%- endif -%}
+                                {%- endfor -%}
+                                {%- if block.settings.view_all_text != blank and block.settings.view_all_link != blank -%}
+                                  <a class="mt-mega-header__mobile-product-card mt-mega-header__mobile-product-card--view-all" href="{{ block.settings.view_all_link }}">
+                                    <div class="mt-mega-header__mobile-product-media">
+                                      <div class="mt-mega-header__mobile-view-all-icon">
+                                        <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+                                          <path d="M16 24H32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                          <path d="M24 16V32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        </svg>
+                                      </div>
+                                    </div>
+                                    <div class="mt-mega-header__mobile-product-title">{{ block.settings.view_all_text }}</div>
+                                  </a>
+                                {%- endif -%}
+                                {%- if printed == 0 -%}
+                                  {%- if block.settings.view_all_text == blank or block.settings.view_all_link == blank -%}
+                                    <div class="mt-mega-header__mobile-product-empty">
+                                      No products added yet.
+                                    </div>
+                                  {%- endif -%}
+                                {%- endif -%}
+                              </div>
+                            </div>
+                          </div>
+                          {%- elsif block.type == 'menu_product_showcase' -%}
+                            {%- assign block_count = block_count | plus: 1 -%}
+                            {%- assign block_uid = dropdown_id | append: '-showcase-' | append: block_count -%}
+                            <div class="mt-mega-header__mobile-block mt-mega-header__mobile-block--showcase" {{ block.shopify_attributes }}>
+                              <div class="mt-mega-header__mobile-block-title">
+                                <div class="mt-mega-header__mobile-block-title-text">
+                                  <span>{{ block.settings.block_heading | default: '产品展示' | escape }}</span>
+                                </div>
+                                <button
+                                  type="button"
+                                  class="mt-mega-header__mobile-dropdown-toggle mt-mega-header__mobile-block-toggle"
+                                  data-mobile-block-toggle
+                                  aria-expanded="false"
+                                  aria-controls="{{ block_uid }}"
+                                >
+                                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                  </svg>
+                                </button>
+                              </div>
+                              <div class="mt-mega-header__mobile-showcase-wrapper is-collapsed" id="{{ block_uid }}" data-mobile-block-panel>
+                                <div class="mt-mega-header__mobile-showcase">
+                                {%- for product_index in (1..5) -%}
+                                  {%- capture product_key -%}product_{{ product_index }}{%- endcapture -%}
+                                  {%- capture product_title_key -%}product_{{ product_index }}_title{%- endcapture -%}
+                                  {%- capture product_image_key -%}product_{{ product_index }}_image{%- endcapture -%}
+                                  {%- assign product_handle = block.settings[product_key] -%}
+                                  {%- assign product_obj = nil -%}
+                                  {%- if product_handle != blank -%}
+                                    {%- assign product_obj = all_products[product_handle] -%}
+                                  {%- endif -%}
+                                  {%- assign custom_title = block.settings[product_title_key] -%}
+                                  {%- assign card_title = custom_title -%}
+                                  {%- if card_title == blank and product_obj -%}
+                                    {%- assign card_title = product_obj.title -%}
+                                  {%- endif -%}
+                                  {%- assign custom_image = block.settings[product_image_key] -%}
+                                  {%- assign has_icons = false -%}
+                                  {%- for icon_index in (1..4) -%}
+                                    {%- capture icon_image_key -%}product_{{ product_index }}_icon_{{ icon_index }}{%- endcapture -%}
+                                    {%- capture icon_text_key -%}product_{{ product_index }}_icon_{{ icon_index }}_text{%- endcapture -%}
+                                    {%- if block.settings[icon_image_key] != blank or block.settings[icon_text_key] != blank -%}
+                                      {%- assign has_icons = true -%}
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                  {%- if card_title != blank or custom_image != blank or product_obj -%}
+                                    <div class="mt-mega-header__mobile-showcase-card">
+                                      <a{% if product_obj %} href="{{ product_obj.url }}"{% endif %} class="mt-mega-header__mobile-showcase-link">
+                                        {%- if card_title != blank -%}
+                                          <span class="mt-mega-header__mobile-showcase-title">{{ card_title }}</span>
+                                        {%- endif -%}
+                                        <div class="mt-mega-header__mobile-showcase-body">
+                                          <div class="mt-mega-header__mobile-showcase-media">
+                                            {%- if custom_image != blank -%}
+                                              <img src="{{ custom_image | image_url: width: 320 }}" alt="{{ card_title | escape }}" loading="lazy" width="120" height="120">
+                                            {%- elsif product_obj and product_obj.featured_image -%}
+                                              <img src="{{ product_obj.featured_image | image_url: width: 320 }}" alt="{{ product_obj.featured_image.alt | default: card_title | escape }}" loading="lazy" width="120" height="120">
+                                            {%- endif -%}
+                                          </div>
+                                          {%- if has_icons -%}
+                                            <div class="mt-mega-header__mobile-showcase-icons">
+                                              {%- for icon_index in (1..4) -%}
+                                                {%- capture icon_image_key -%}product_{{ product_index }}_icon_{{ icon_index }}{%- endcapture -%}
+                                                {%- capture icon_text_key -%}product_{{ product_index }}_icon_{{ icon_index }}_text{%- endcapture -%}
+                                                {%- assign icon_image = block.settings[icon_image_key] -%}
+                                                {%- assign icon_text = block.settings[icon_text_key] -%}
+                                                {%- if icon_image or icon_text -%}
+                                                  <div class="mt-mega-header__mobile-showcase-icon">
+                                                    {%- if icon_image -%}
+                                                      <img src="{{ icon_image | image_url: width: 80 }}" alt="{{ icon_text | default: card_title | escape }}" loading="lazy" width="24" height="24">
+                                                    {%- endif -%}
+                                                    {%- if icon_text != blank -%}
+                                                      <span>{{ icon_text }}</span>
+                                                    {%- endif -%}
+                                                  </div>
+                                                {%- endif -%}
+                                              {%- endfor -%}
+                                            </div>
+                                          {%- endif -%}
+                                        </div>
+                                      </a>
+                                    </div>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                                {%- if block.settings.view_more_title != blank or block.settings.view_more_link != blank -%}
+                                  {%- assign view_more_bg_image = '' -%}
+                                  {%- if block.settings.view_more_image -%}
+                                    {%- assign view_more_bg_image = block.settings.view_more_image | image_url: width: 600 -%}
+                                  {%- endif -%}
+                                  <a href="{{ block.settings.view_more_link | default: '#' }}" class="mt-mega-header__mobile-showcase-card mt-mega-header__mobile-showcase-card--more"{% if view_more_bg_image != blank %} style="background-image: url('{{ view_more_bg_image }}');"{% endif %}>
+                                    <div class="mt-mega-header__mobile-showcase-body">
+                                      <div class="mt-mega-header__mobile-showcase-icons">
+                                        <span>{{ block.settings.view_more_title | default: 'View more' }}</span>
+                                      </div>
+                                    </div>
+                                  </a>
+                                {%- endif -%}
+                                </div>
+                              </div>
+                            </div>
+                          {%- elsif block.type == 'menu_multi_menu' -%}
+                            {%- assign block_count = block_count | plus: 1 -%}
+                            {%- assign block_uid = dropdown_id | append: '-menus-' | append: block_count -%}
+                            <div class="mt-mega-header__mobile-block mt-mega-header__mobile-block--menus" {{ block.shopify_attributes }}>
+                              <div class="mt-mega-header__mobile-block-title">
+                                <div class="mt-mega-header__mobile-block-title-text">
+                                  <span>{{ block.settings.block_title | default: '菜单' | escape }}</span>
+                                </div>
+                                <button
+                                  type="button"
+                                  class="mt-mega-header__mobile-dropdown-toggle mt-mega-header__mobile-block-toggle"
+                                  data-mobile-block-toggle
+                                  aria-expanded="false"
+                                  aria-controls="{{ block_uid }}"
+                                >
+                                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                  </svg>
+                                </button>
+                              </div>
+                              <div class="mt-mega-header__mobile-menus-wrapper is-collapsed" id="{{ block_uid }}" data-mobile-block-panel>
+                                <div class="mt-mega-header__mobile-menus">
+                                {%- for column_index in (1..4) -%}
+                                  {%- capture menu_key -%}menu_{{ column_index }}{%- endcapture -%}
+                                  {%- capture menu_title_key -%}menu_{{ column_index }}_title{%- endcapture -%}
+                                  {%- assign menu_obj = block.settings[menu_key] -%}
+                                  {%- if menu_obj -%}
+                                    <div class="mt-mega-header__mobile-menu-group">
+                                      {%- assign column_title = block.settings[menu_title_key] | default: menu_obj.title -%}
+                                      {%- if column_title != blank -%}
+                                        <p class="mt-mega-header__mobile-menu-title">{{ column_title }}</p>
+                                      {%- endif -%}
+                                      <ul class="mt-mega-header__mobile-menu-links">
+                                        {%- for menu_link in menu_obj.links -%}
+                                          <li><a href="{{ menu_link.url }}">{{ menu_link.title }}</a></li>
+                                        {%- endfor -%}
+                                      </ul>
+                                    </div>
+                                  {%- endif -%}
+                                {%- endfor -%}
+                                </div>
+                              </div>
+                            </div>
+                          {%- endif -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                      {%- if block_count == 0 -%}
+                        <div class="mt-mega-header__mobile-block mt-mega-header__mobile-block--empty">
+                          <div class="mt-mega-header__mobile-product-empty">
+                            No featured items yet.
+                          </div>
+                        </div>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      </div>
+    {%- endif -%}
+  </div>
+</header>
+
+{%- render 'mt-search-drawer' -%}
+
+{{ 'mt-search-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-search-drawer.js' | asset_url }}" defer></script>
+<script src="{{ 'mt-mega-header.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Mega Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo 设置"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo 图片"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo 最大宽度",
+      "default": 200
+    },
+    {
+      "type": "header",
+      "content": "导航设置"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "菜单",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "操作按钮"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "显示搜索按钮",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_login",
+      "label": "显示登录按钮",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "显示购物车按钮",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "样式设置"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "桌面端内边距"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "顶部内边距",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "底部内边距",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_left",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "左侧内边距",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_right",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "右侧内边距",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "移动端内边距"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "顶部内边距",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "底部内边距",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_left",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "左侧内边距",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_right",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "右侧内边距",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "自定义 CSS"
+    },
+    {
+      "type": "html",
+      "id": "custom_css",
+      "label": "自定义 CSS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_item_content",
+      "name": "菜单项内容",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题"
+        },
+        {
+          "type": "url",
+          "id": "title_link",
+          "label": "标题链接"
+        },
+        {
+          "type": "header",
+          "content": "菜单项选择"
+        },
+        {
+          "type": "number",
+          "id": "menu_item_index",
+          "label": "菜单项编号",
+          "info": "输入菜单项编号（1, 2, 3, 等等）来将此内容附加到",
+          "default": 1
+        },
+        {
+          "type": "header",
+          "content": "产品"
+        },
+        { "type": "product", "id": "product_1", "label": "产品 1" },
+        { "type": "product", "id": "product_2", "label": "产品 2" },
+        { "type": "product", "id": "product_3", "label": "产品 3" },
+        { "type": "product", "id": "product_4", "label": "产品 4" },
+        { "type": "product", "id": "product_5", "label": "产品 5" },
+        { "type": "product", "id": "product_6", "label": "产品 6" },
+        {
+          "type": "header",
+          "content": "查看所有"
+        },
+        { "type": "text", "id": "view_all_text", "label": "查看所有文本", "default": "查看所有" },
+        { "type": "url", "id": "view_all_link", "label": "查看所有链接" }
+      ]
+    },
+    {
+      "type": "menu_product_showcase",
+      "name": "产品展示块",
+      "settings": [
+        { "type": "text", "id": "block_heading", "label": "模块标题" },
+        {
+          "type": "number",
+          "id": "menu_item_index",
+          "label": "菜单项编号",
+          "info": "输入菜单项编号（1, 2, 3, ...）来附加到对应菜单",
+          "default": 1
+        },
+        { "type": "header", "content": "产品 1" },
+        { "type": "product", "id": "product_1", "label": "产品 1" },
+        { "type": "text", "id": "product_1_title", "label": "自定义标题" },
+        { "type": "image_picker", "id": "product_1_image", "label": "图片（可选）" },
+        { "type": "image_picker", "id": "product_1_icon_1", "label": "图标 1 图片" },
+        { "type": "text", "id": "product_1_icon_1_text", "label": "图标 1 文本" },
+        { "type": "image_picker", "id": "product_1_icon_2", "label": "图标 2 图片" },
+        { "type": "text", "id": "product_1_icon_2_text", "label": "图标 2 文本" },
+        { "type": "image_picker", "id": "product_1_icon_3", "label": "图标 3 图片" },
+        { "type": "text", "id": "product_1_icon_3_text", "label": "图标 3 文本" },
+        { "type": "image_picker", "id": "product_1_icon_4", "label": "图标 4 图片" },
+        { "type": "text", "id": "product_1_icon_4_text", "label": "图标 4 文本" },
+        { "type": "header", "content": "产品 2" },
+        { "type": "product", "id": "product_2", "label": "产品 2" },
+        { "type": "text", "id": "product_2_title", "label": "自定义标题" },
+        { "type": "image_picker", "id": "product_2_image", "label": "图片（可选）" },
+        { "type": "image_picker", "id": "product_2_icon_1", "label": "图标 1 图片" },
+        { "type": "text", "id": "product_2_icon_1_text", "label": "图标 1 文本" },
+        { "type": "image_picker", "id": "product_2_icon_2", "label": "图标 2 图片" },
+        { "type": "text", "id": "product_2_icon_2_text", "label": "图标 2 文本" },
+        { "type": "image_picker", "id": "product_2_icon_3", "label": "图标 3 图片" },
+        { "type": "text", "id": "product_2_icon_3_text", "label": "图标 3 文本" },
+        { "type": "image_picker", "id": "product_2_icon_4", "label": "图标 4 图片" },
+        { "type": "text", "id": "product_2_icon_4_text", "label": "图标 4 文本" },
+        { "type": "header", "content": "产品 3" },
+        { "type": "product", "id": "product_3", "label": "产品 3" },
+        { "type": "text", "id": "product_3_title", "label": "自定义标题" },
+        { "type": "image_picker", "id": "product_3_image", "label": "图片（可选）" },
+        { "type": "image_picker", "id": "product_3_icon_1", "label": "图标 1 图片" },
+        { "type": "text", "id": "product_3_icon_1_text", "label": "图标 1 文本" },
+        { "type": "image_picker", "id": "product_3_icon_2", "label": "图标 2 图片" },
+        { "type": "text", "id": "product_3_icon_2_text", "label": "图标 2 文本" },
+        { "type": "image_picker", "id": "product_3_icon_3", "label": "图标 3 图片" },
+        { "type": "text", "id": "product_3_icon_3_text", "label": "图标 3 文本" },
+        { "type": "image_picker", "id": "product_3_icon_4", "label": "图标 4 图片" },
+        { "type": "text", "id": "product_3_icon_4_text", "label": "图标 4 文本" },
+        { "type": "header", "content": "产品 4" },
+        { "type": "product", "id": "product_4", "label": "产品 4" },
+        { "type": "text", "id": "product_4_title", "label": "自定义标题" },
+        { "type": "image_picker", "id": "product_4_image", "label": "图片（可选）" },
+        { "type": "image_picker", "id": "product_4_icon_1", "label": "图标 1 图片" },
+        { "type": "text", "id": "product_4_icon_1_text", "label": "图标 1 文本" },
+        { "type": "image_picker", "id": "product_4_icon_2", "label": "图标 2 图片" },
+        { "type": "text", "id": "product_4_icon_2_text", "label": "图标 2 文本" },
+        { "type": "image_picker", "id": "product_4_icon_3", "label": "图标 3 图片" },
+        { "type": "text", "id": "product_4_icon_3_text", "label": "图标 3 文本" },
+        { "type": "image_picker", "id": "product_4_icon_4", "label": "图标 4 图片" },
+        { "type": "text", "id": "product_4_icon_4_text", "label": "图标 4 文本" },
+        { "type": "header", "content": "产品 5" },
+        { "type": "product", "id": "product_5", "label": "产品 5" },
+        { "type": "text", "id": "product_5_title", "label": "自定义标题" },
+        { "type": "image_picker", "id": "product_5_image", "label": "图片（可选）" },
+        { "type": "image_picker", "id": "product_5_icon_1", "label": "图标 1 图片" },
+        { "type": "text", "id": "product_5_icon_1_text", "label": "图标 1 文本" },
+        { "type": "image_picker", "id": "product_5_icon_2", "label": "图标 2 图片" },
+        { "type": "text", "id": "product_5_icon_2_text", "label": "图标 2 文本" },
+        { "type": "image_picker", "id": "product_5_icon_3", "label": "图标 3 图片" },
+        { "type": "text", "id": "product_5_icon_3_text", "label": "图标 3 文本" },
+        { "type": "image_picker", "id": "product_5_icon_4", "label": "图标 4 图片" },
+        { "type": "text", "id": "product_5_icon_4_text", "label": "图标 4 文本" },
+        { "type": "header", "content": "查看更多" },
+        { "type": "image_picker", "id": "view_more_image", "label": "查看更多图片" },
+        { "type": "text", "id": "view_more_title", "label": "查看更多标题", "default": "查看更多" },
+        { "type": "url", "id": "view_more_link", "label": "查看更多链接" }
+      ]
+    },
+    {
+      "type": "menu_multi_menu",
+      "name": "菜单组合块",
+      "settings": [
+        { "type": "text", "id": "block_title", "label": "模块标题" },
+        {
+          "type": "number",
+          "id": "menu_item_index",
+          "label": "菜单项编号",
+          "info": "输入菜单项编号（1, 2, 3, ...）来附加到对应菜单",
+          "default": 1
+        },
+        { "type": "header", "content": "菜单 1" },
+        { "type": "text", "id": "menu_1_title", "label": "菜单 1 标题" },
+        { "type": "link_list", "id": "menu_1", "label": "菜单 1" },
+        { "type": "header", "content": "菜单 2" },
+        { "type": "text", "id": "menu_2_title", "label": "菜单 2 标题" },
+        { "type": "link_list", "id": "menu_2", "label": "菜单 2" },
+        { "type": "header", "content": "菜单 3" },
+        { "type": "text", "id": "menu_3_title", "label": "菜单 3 标题" },
+        { "type": "link_list", "id": "menu_3", "label": "菜单 3" },
+        { "type": "header", "content": "菜单 4" },
+        { "type": "text", "id": "menu_4_title", "label": "菜单 4 标题" },
+        { "type": "link_list", "id": "menu_4", "label": "菜单 4" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mega Header"
+    }
+  ]
+}
+{% endschema %}

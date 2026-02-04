@@ -1,0 +1,283 @@
+.mt-side-by-side {
+  width: 100%;
+  overflow: hidden;
+}
+
+.mt-side-by-side .container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.mt-side-by-side__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  justify-items: center;
+}
+
+/* 图片对比容器 */
+.mt-side-by-side__image-container {
+  position: relative;
+  width: 100%;
+}
+
+.image-comparison {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  user-select: none;
+}
+
+.image-comparison__before,
+.image-comparison__after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.image-comparison__before img,
+.image-comparison__after img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.image-comparison__after {
+  clip-path: inset(0 50% 0 0);
+}
+
+/* 标签样式 */
+.image-comparison__label {
+  position: absolute;
+  top: 20px;
+  padding: 5px 10px;
+  background: white;
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.image-comparison__label--before {
+  left: 20px;
+}
+
+.image-comparison__label--after {
+  /* 移到右下角并确保不被裁剪，同时置于更高的 z-index */
+  top: auto;
+  bottom: 20px;
+  right: 20px;
+  z-index: 6;
+}
+
+/* 滑动条 */
+.image-comparison__slider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: white;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  z-index: 3;
+}
+
+.image-comparison__slider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+/* 滑动按钮 */
+.image-comparison__button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: none;
+  background: #fff;
+  cursor: ew-resize;
+  transition: transform 0.2s ease;
+  z-index: 4;
+  border-radius:50%;
+}
+
+.image-comparison__button:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.image-comparison__button svg {
+  width: 50%;
+  height: 50%;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
+}
+
+/* 文字内容区域 */
+.mt-side-by-side__content {
+  padding: 0 20px;
+      display: flex;
+    flex-direction: column;
+    align-items: center;
+        max-width: 500px;
+}
+
+.mt-side-by-side__subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  color: #000;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.5px;
+  font-weight:600;
+}
+
+.mt-side-by-side__title {
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #000;
+  margin: 0 0 24px 0;
+}
+
+.mt-side-by-side__description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0 0 32px 0;
+}
+
+.mt-side-by-side__description p {
+  margin: 0 0 16px 0;
+}
+
+.mt-side-by-side__description p:last-child {
+  margin-bottom: 0;
+}
+
+/* 内容对齐（由后台 setting: content_alignment 控制） */
+.mt-side-by-side__content--left {
+  text-align: left;
+}
+
+.mt-side-by-side__content--center {
+  text-align: center;
+}
+
+.mt-side-by-side__content--right {
+  text-align: right;
+}
+
+/* 确保按钮随文本对齐 */
+.mt-side-by-side__button {
+  display: inline-block;
+  padding: 10px 40px;
+  background: transparent;
+  color: #000;
+  text-decoration: none;
+  border: 2px solid #000;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.mt-side-by-side__button:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* 移动端样式 */
+@media (max-width: 989px) {
+  .mt-side-by-side__wrapper {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .mt-side-by-side__content {
+    padding: 0;
+    text-align: center;
+    order: 1; /* 文字置顶 */
+  }
+
+  .mt-side-by-side__image-container {
+    order: 2; /* 图片置底 */
+  }
+
+  .mt-side-by-side__title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 749px) {
+  .mt-side-by-side .container {
+    padding: 0 16px;
+  }
+
+  .mt-side-by-side__wrapper {
+    gap: 32px;
+  }
+
+  .mt-side-by-side__title {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .mt-side-by-side__subtitle {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .mt-side-by-side__description {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .image-comparison__label {
+    font-size: 12px;
+    padding: 6px 16px;
+  }
+
+  .image-comparison__label--before {
+    left: 12px;
+  }
+
+  .image-comparison__label--after {
+    right: 12px;
+  }
+
+  .image-comparison__button {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* 无触摸设备的额外样式 */
+@media (hover: hover) {
+  .image-comparison__button:active {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+}
+
+/* 占位符SVG样式 */
+.image-comparison__before .placeholder-svg,
+.image-comparison__after .placeholder-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

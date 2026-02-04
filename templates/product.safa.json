@@ -1,0 +1,398 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mt_product_info_fhYXWC": {
+      "type": "mt-product-info",
+      "blocks": {
+        "product_title_86GrQT": {
+          "type": "product_title",
+          "settings": {}
+        },
+        "product_price_yJFrzN": {
+          "type": "product_price",
+          "settings": {
+            "show_compare_price": true
+          }
+        },
+        "product_reviews_bAWWQ6": {
+          "type": "product_reviews",
+          "settings": {
+            "star_rating": 5,
+            "review_count": 201
+          }
+        },
+        "product_highlights_9wmhdH": {
+          "type": "product_highlights",
+          "settings": {
+            "title": "Highlights",
+            "content": ""
+          }
+        },
+        "add_to_cart_UTnxh6": {
+          "type": "add_to_cart",
+          "settings": {
+            "button_text": "ADD TO CART",
+            "show_discount_info": true,
+            "discount_text": "4 interest-free installments, or from $36.10/mo with shop pay",
+            "show_buy_now": true,
+            "buy_now_text": "BUY IT NOW"
+          }
+        },
+        "care_product_b8XL3k": {
+          "type": "care_product",
+          "settings": {
+            "title": "Would you like to add GT Care?",
+            "care_product": "",
+            "show_addon_compare_price": true
+          }
+        },
+        "addon_products_jb3WHX": {
+          "type": "addon_products",
+          "settings": {
+            "title": "Essential Add-ons You May Need",
+            "addon_products": [],
+            "show_addon_compare_price": true
+          }
+        },
+        "accordion_product_detail_jiBLHT": {
+          "type": "accordion_product_detail",
+          "settings": {
+            "title": "Product Detail",
+            "content": ""
+          }
+        },
+        "accordion_whats_in_box_gTEPbr": {
+          "type": "accordion_whats_in_box",
+          "settings": {
+            "title": "What's in the Box?",
+            "box_products": [],
+            "fallback_content": ""
+          }
+        },
+        "accordion_specifications_6WfQEn": {
+          "type": "accordion_specifications",
+          "settings": {
+            "title": "Specifications"
+          }
+        },
+        "accordion_detail_video_fmJxzJ": {
+          "type": "accordion_detail_video",
+          "settings": {
+            "title": "Detail Video",
+            "custom_video_url": "",
+            "fallback_content": ""
+          }
+        },
+        "icon_text_group_CQhQTf": {
+          "type": "icon_text_group",
+          "settings": {
+            "layout": "row",
+            "columns_desktop": 3,
+            "columns_mobile": "1",
+            "gap": 8,
+            "icon_text_gap": 4,
+            "icon_size": 40,
+            "text_size": 13,
+            "text_color": "#333333",
+            "background_color": "#f5f5f5",
+            "border_radius": 9,
+            "padding_top": 16,
+            "padding_bottom": 16,
+            "padding_horizontal": 20,
+            "margin_top": 10,
+            "margin_bottom": 10,
+            "icon_1": "shopify://shop_images/c34b8c02bc790c4d89bc0a2978df4050.svg",
+            "text_1": "Free Shipping & Fast Express",
+            "icon_2": "shopify://shop_images/WIFI.svg",
+            "text_2": "2-Year Satisfaction Warranty",
+            "icon_3": "shopify://shop_images/AC_89e0dc9f-fd45-455b-b2e8-e6e3bd2f57aa.svg",
+            "text_3": "30-Day Returns Guarantee",
+            "text_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_title_86GrQT",
+        "product_price_yJFrzN",
+        "product_reviews_bAWWQ6",
+        "product_highlights_9wmhdH",
+        "add_to_cart_UTnxh6",
+        "care_product_b8XL3k",
+        "addon_products_jb3WHX",
+        "accordion_product_detail_jiBLHT",
+        "accordion_whats_in_box_gTEPbr",
+        "accordion_specifications_6WfQEn",
+        "accordion_detail_video_fmJxzJ",
+        "icon_text_group_CQhQTf"
+      ],
+      "disabled": true,
+      "name": "mt-product-info",
+      "settings": {
+        "accent_color": "#0a4d3c",
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_left_desktop": 16,
+        "padding_right_desktop": 16,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "padding_left_mobile": 12,
+        "padding_right_mobile": 12,
+        "gallery_width": 1.1,
+        "gallery_alignment": "center",
+        "show_thumbnails": true,
+        "show_thumbnail_dots": true,
+        "show_videos_button": true,
+        "sticky_first_block": false,
+        "fallback_video_url": ""
+      }
+    },
+    "mt_compare_KeaFBY": {
+      "type": "mt-compare",
+      "blocks": {
+        "comparison_feature_6b6F3k": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode"
+          }
+        },
+        "comparison_feature_RkdQrF": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "anti theft",
+            "metafield_key": "anti_theft"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_feature_6b6F3k",
+        "comparison_feature_RkdQrF"
+      ],
+      "disabled": true,
+      "name": "mt compare",
+      "settings": {
+        "product1": "",
+        "product2": "",
+        "vs_text": "VS",
+        "vs_alignment": "center",
+        "icon_alignment": "type1",
+        "correct_text": "",
+        "error_text": "",
+        "pic_alignment": "right",
+        "bg_color": "#f7f9fa",
+        "border_color": "#e2e3e3",
+        "table_radius_pc": 24,
+        "table_radius_m": 24,
+        "picture_radius_pc": 0,
+        "picture_radius_m": 0,
+        "spacing_pc": 16.5,
+        "spacing_m": 16.5,
+        "correct_color": "#64cc44",
+        "error_color": "#121212",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_atc_7qhPbY": {
+      "type": "mt-atc",
+      "disabled": true,
+      "name": "mt atc",
+      "settings": {
+        "disappear_class": "",
+        "isShow": "true",
+        "main_form_selector": ".product-form",
+        "submit_button_selector": ".product-form",
+        "quantity_input_selector": ".product-form",
+        "image_selector": ".image-magnify-lightbox",
+        "radius_pc": 0,
+        "radius_m": 0,
+        "button_bg_color": "",
+        "font_color": ""
+      }
+    },
+    "faq_como_hD4E8a": {
+      "type": "mt-faq-como",
+      "blocks": {
+        "six_text_gdUQ3M": {
+          "type": "six-text",
+          "settings": {
+            "text-1": "What is the recommended treatment plan?",
+            "viceText-1": ""
+          }
+        }
+      },
+      "block_order": [
+        "six_text_gdUQ3M"
+      ],
+      "disabled": true,
+      "name": "mt-faq-como",
+      "settings": {
+        "title": "FAQ",
+        "como-customer-css": "",
+        "bgcolor": "#ffffff",
+        "load_more_text": "LOAD MORE",
+        "como-padding-top-pc": 88,
+        "como-padding-bottom-pc": 88,
+        "como-padding-top-mb": 88,
+        "como-padding-bottom-mb": 88,
+        "como-padding-left-mb": 15,
+        "como-padding-right-mb": 15
+      }
+    },
+    "mt_safa_product_YAXWdq": {
+      "type": "mt-safa-product",
+      "blocks": {
+        "title_xBGLHn": {
+          "type": "title",
+          "settings": {}
+        },
+        "price_rmqGUY": {
+          "type": "price",
+          "settings": {
+            "anchor": "MtFooter-sections--24873858597151__mt_footer_PwtbgD",
+            "name": "Dimensions"
+          }
+        },
+        "classification_item_6NrP6c": {
+          "type": "classification_item",
+          "settings": {
+            "title": "Configuration",
+            "classification_type": "1"
+          }
+        },
+        "variant_picker_pAHi4G": {
+          "type": "variant_picker",
+          "settings": {
+            "need_classify_name": "color",
+            "variant_picker_clssify": "lvory",
+            "variant_picker_clssify2": "leather",
+            "metafield_name1": "color-safa_color",
+            "metafield_name2": "leg-safa_leg_color",
+            "metafield_name3": "safa_type-safa_type",
+            "more": "Order Swatches",
+            "collection": "布料"
+          }
+        },
+        "product_upgrades_CWdGqp": {
+          "type": "product_upgrades",
+          "settings": {
+            "image": "shopify://shop_images/Frame_42219_2.png",
+            "text": "Add Upgrades",
+            "metafield_name": "shopify--discovery--product_recommendation.related_products"
+          }
+        },
+        "single_product_upgrade_aYXytx": {
+          "type": "single_product_upgrade",
+          "settings": {
+            "image": "shopify://shop_images/Frame_42219_4.png",
+            "text": "Add Upgrade",
+            "metafield_name": "repair_product"
+          }
+        },
+        "discount_code_3f4RGe": {
+          "type": "discount_code",
+          "settings": {
+            "icon": "shopify://shop_images/Frame_42219_1.png",
+            "title": "Add Discount Code",
+            "input_placeholder": "Postal Code",
+            "button_text": "CHECK AVAILABILITY",
+            "powered_by_text": "Powered by",
+            "powered_by_logo": "shopify://shop_images/Frame_41774_2.png",
+            "padding_top": 0,
+            "padding_bottom": 0,
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "mobile_padding_top": 0,
+            "mobile_padding_bottom": 0,
+            "mobile_margin_top": 0,
+            "mobile_margin_bottom": 0,
+            "show_border_top": false,
+            "show_border_bottom": false
+          }
+        },
+        "add_to_cart_raYxaP": {
+          "type": "add_to_cart",
+          "settings": {}
+        },
+        "stock_daMWJX": {
+          "type": "stock",
+          "settings": {
+            "icon": "shopify://shop_images/051116537c22ed0682f4d8c6a5c9b28d.svg",
+            "has_stock": "in stock",
+            "out_stock": "out in stock"
+          }
+        }
+      },
+      "block_order": [
+        "title_xBGLHn",
+        "price_rmqGUY",
+        "classification_item_6NrP6c",
+        "variant_picker_pAHi4G",
+        "product_upgrades_CWdGqp",
+        "single_product_upgrade_aYXytx",
+        "discount_code_3f4RGe",
+        "add_to_cart_raYxaP",
+        "stock_daMWJX"
+      ],
+      "name": "safa product",
+      "settings": {
+        "theme_color": "#000000",
+        "theme_color2": "#f5f3f1",
+        "classification_title1": "Armchairs",
+        "classification1_img1": "shopify://shop_images/Field-Armchair.svg",
+        "classification1_url1": "shopify://products/field-1-piece-sofa",
+        "classification1_img2": "shopify://shop_images/Field-2-Piece.svg",
+        "classification1_url2": "shopify://products/field-2-piece-sofa",
+        "classification1_url3": "",
+        "classification1_url4": "",
+        "classification1_url5": "",
+        "classification1_url6": "",
+        "classification1_url7": "",
+        "classification1_url8": "",
+        "classification_title2": "Armchairs",
+        "classification2_img1": "shopify://shop_images/Field-Armchair-Chaise.svg",
+        "classification2_url1": "shopify://products/field-2-piece-sofa",
+        "classification2_img2": "shopify://shop_images/Field-3-Piece.svg",
+        "classification2_url2": "",
+        "classification2_url3": "",
+        "classification2_url4": "",
+        "classification2_url5": "",
+        "classification2_url6": "",
+        "classification2_url7": "",
+        "classification2_url8": "",
+        "classification_title3": "Armchairs",
+        "classification3_img1": "shopify://shop_images/Field-4-Piece-Ottoman.svg",
+        "classification3_url1": "shopify://products/field-6-piece-sofa",
+        "classification3_img2": "shopify://shop_images/Field-4-Piece-Ottoman.svg",
+        "classification3_url2": "shopify://products/field-6-piece-sofa",
+        "classification3_url3": "",
+        "classification3_url4": "",
+        "classification3_url5": "",
+        "classification3_url6": "",
+        "classification3_url7": "",
+        "classification3_url8": "",
+        "padding_top": 80,
+        "padding_bottom": 45,
+        "mb-padding_top": 45,
+        "mb-padding_bottom": 45
+      }
+    }
+  },
+  "order": [
+    "mt_product_info_fhYXWC",
+    "mt_compare_KeaFBY",
+    "mt_atc_7qhPbY",
+    "faq_como_hD4E8a",
+    "mt_safa_product_YAXWdq"
+  ]
+}

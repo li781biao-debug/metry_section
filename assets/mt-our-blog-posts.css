@@ -1,0 +1,252 @@
+.mt-community-blog {
+  padding-top: var(--mt-blog-mt-desktop, 60px);
+  padding-bottom: var(--mt-blog-mb-desktop, 60px);
+}
+
+.mt-community-blog__container {
+  max-width: 1320px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.mt-community-blog__header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative; /* 新增：为横线创建定位上下文 */
+}
+
+.mt-community-blog__title::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .12) 50%);
+    margin-right: 20px;
+}
+.mt-community-blog__title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent 0%, rgba(0, 0, 0, .12) 50%);
+    margin-left: 20px;
+}
+
+.mt-community-blog__title {
+text-align: center;
+    font-size: 36px;
+    font-family: Poppins;
+    font-weight: 400;
+    line-height: 100%;
+    margin: 0;
+    color: #201f1f;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .8s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    z-index: 1;
+    margin-bottom:15px;
+}
+
+.mt-community-blog__subtitle {
+  color: #606060;
+  font-size: 14px;
+  margin:0;
+  font-family:Poppins;
+  font-weight:400;
+}
+
+/* ===== slider ===== */
+.mt-community-blog__slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mt-community-blog__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.mt-community-blog__track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+.mt-community-blog__item {
+  flex: 0 0 33.3333%;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.mt-community-blog__image img {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+
+.mt-community-blog__item-title{
+margin: 30px 0 20px;
+    line-height: 100%;
+}
+
+.mt-community-blog__item-title a{
+  font-size: 20px;
+  margin: 20px 0 10px;
+  color:#201f1f;
+  font-family:Poppins;
+  text-decoration:none;
+  transition:all 0.3s ease;
+  font-weight:500;
+  letter-spacing:0;
+}
+.mt-community-blog__item-title a:hover{
+  color:#c28b47;
+}
+
+.mt-community-blog__meta {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-bottom: 14px;
+  font-family:Poppins;
+  font-weight:400;
+}
+
+.mt-community-blog__meta span {
+  color: #d79b5c;
+}
+
+.mt-community-blog__excerpt {
+  color: #606060;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  font-size:14px;
+  font-family:Poppins;
+  font-weight:400;
+      display: -webkit-box;
+    /* 标准属性以提高兼容性 */
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mt-community-blog__btn {
+  display: inline-block;
+  padding: 13px 36px;
+  border: 2px solid #eee;
+  text-decoration: none;
+  color: #201f1f;
+  font-family:Poppins;
+  font-weight:40px;
+  transition:all 0.3s ease;
+  font-size:14px;
+  font-weight:500;
+}
+.mt-community-blog__btn:hover {
+  border: 2px solid #d79b5c;
+  color: #d79b5c;
+}
+
+/* arrows */
+.mt-community-blog__nav {
+  width: 48px;
+  height: 48px;
+  background: rgba(0,0,0,.15);
+  border: none;
+  cursor: pointer;
+  position:absolute;
+  /* 默认隐藏，只有在容器悬浮时显示 */
+  opacity: 0;
+  visibility: hidden;
+  transition: all .3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.mt-community-blog__nav:hover {
+  background: #201f1f;
+}
+.mt-community-blog__slider .prev {
+  left:10px;
+}
+.mt-community-blog__slider .next {
+  right:10px;
+}
+
+/* 当鼠标悬浮在整个滑块上时显示按钮（桌面端） */
+.mt-community-blog__slider:hover .mt-community-blog__nav {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mt-community-blog__nav::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+  margin: auto;
+}
+
+.mt-community-blog__nav.prev::before {
+  transform: rotate(-135deg);
+}
+
+.mt-community-blog__nav.next::before {
+  transform: rotate(45deg);
+}
+
+/* ===== mobile ===== */
+@media (max-width: 767px) {
+  .mt-community-blog__title {
+   font-size:26px;
+  }
+  .mt-community-blog__item {
+    flex: 0 0 100%;
+  }
+
+  /* 手机端没有悬浮概念，始终显示按钮 */
+  .mt-community-blog__nav {
+    position: absolute;
+    top: 35%;
+    z-index: 2;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    width:30px;
+   height:30px;
+  }
+
+  .mt-community-blog__nav.prev {
+    left: 10px;
+  }
+
+  .mt-community-blog__nav.next {
+    right: 10px;
+  }
+  .mt-community-blog__container {
+    padding:0;
+  }
+
+  /* mobile padding overrides */
+  .mt-community-blog {
+    padding-top: var(--mt-blog-mt-mobile, 60px);
+    padding-bottom: var(--mt-blog-mb-mobile, 60px);
+  }
+  .mt-community-blog__item-title{
+margin: 20px 0 10px;
+    line-height: 100%;
+}
+.mt-community-blog__header {
+  margin-bottom: 30px;
+}
+.mt-community-blog__btn {
+  padding:10px 30px;
+}
+}

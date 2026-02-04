@@ -1,0 +1,1855 @@
+{{ 'mt-product-info.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  {% if section.settings.sticky_first_block %}
+    #community-product-showcase-{{ section.id }} .community-info > .community-info-block:first-child {
+      position: sticky !important;
+      top: 0px !important;
+      background-color: #fff !important;
+      z-index: 3 !important;
+      padding: 10px 0 !important;
+      margin-top: 0 !important;
+    }
+
+    /* 确保容器允许sticky定位 */
+    #community-product-showcase-{{ section.id }} .community-info {
+      position: relative !important;
+      overflow: visible !important;
+    }
+
+    #community-product-showcase-{{ section.id }} .community-product-showcase__inner {
+      overflow: visible !important;
+    }
+
+  {% else %}
+    #community-product-showcase-{{ section.id }} .community-info > .community-info-block:first-child {
+      position: static !important;
+      background-color: transparent !important;
+      z-index: auto !important;
+      box-shadow: none !important;
+    }
+
+
+    {% if request.design_mode %}
+      #community-product-showcase-{{ section.id }} .community-info > .community-info-block:first-child {
+        border: 2px dashed #ccc !important;
+      }
+      #community-product-showcase-{{ section.id }} .community-info > .community-info-block:first-child:before {
+        content: "STICKY DISABLED" !important;
+        position: absolute !important;
+        top: -20px !important;
+        left: 0 !important;
+        background: #ccc !important;
+        color: white !important;
+        font-size: 10px !important;
+        padding: 2px 6px !important;
+        border-radius: 3px !important;
+      }
+    {% endif %}
+  {% endif %}
+{%- endstyle -%}
+
+<section
+  id="community-product-showcase-{{ section.id }}"
+  class="community-product-showcase"
+  style="--accent: {{ section.settings.accent_color | default: '#ff6a00' }}; --padding-top-desktop: {{ section.settings.padding_top_desktop | default: 28 }}px; --padding-bottom-desktop: {{ section.settings.padding_bottom_desktop | default: 28 }}px; --padding-left-desktop: {{ section.settings.padding_left_desktop | default: 16 }}px; --padding-right-desktop: {{ section.settings.padding_right_desktop | default: 16 }}px; --padding-top-mobile: {{ section.settings.padding_top_mobile | default: 18 }}px; --padding-bottom-mobile: {{ section.settings.padding_bottom_mobile | default: 18 }}px; --padding-left-mobile: {{ section.settings.padding_left_mobile | default: 12 }}px; --padding-right-mobile: {{ section.settings.padding_right_mobile | default: 12 }}px;"
+>
+  {%- comment -%}
+    Determine primary product:
+    - On product pages, prefer the page product.
+    - If override switch is ON and a product is selected in the section, force use it (works in preview and live).
+    - In theme editor (design mode), if a product is selected in the section, use it for preview.
+    - On non-product pages, fall back to the section product if set.
+  {%- endcomment -%}
+  {% assign primary_product = product %}
+  {% if section.settings.override_product and section.settings.product != blank %}
+    {% assign primary_product = all_products[section.settings.product] %}
+  {% elsif request.design_mode and section.settings.product != blank %}
+    {% assign primary_product = all_products[section.settings.product] %}
+  {% elsif primary_product == blank and section.settings.product != blank %}
+    {% assign primary_product = all_products[section.settings.product] %}
+  {% endif %}
+  {% assign product = primary_product %}
+
+  {% comment %} Debug info for theme editor {% endcomment %}
+
+  {% comment %} Get video URLs from metafield {% endcomment %}
+  {% assign video_data = '' %}
+  {% if product.metafields.custom.pop_videos %}
+    {% assign videos_metafield = product.metafields.custom.pop_videos %}
+    {% comment %} Handle different metafield types {% endcomment %}
+    {% if videos_metafield.value %}
+      {% assign video_data = videos_metafield.value %}
+    {% else %}
+      {% assign video_data = videos_metafield %}
+    {% endif %}
+  {% endif %}
+
+  {% assign gallery_width = section.settings.gallery_width | default: 1.1 %}
+
+  <div class="community-product-showcase__inner" style=" grid-template-columns: {{ gallery_width }}fr 1fr;">
+    <!-- LEFT: Gallery - Always visible -->
+    <div
+      class="community-gallery"
+      aria-label="Product gallery"
+      style="--gallery-alignment: {{ section.settings.gallery_alignment | default: 'center' }}; visibility: visible !important; display: flex !important;"
+    >
+      <div class="community-gallery__main" id="community-main-image-{{ section.id }}">
+        {% if product and product.images.size > 0 %}
+          <img src="{{ product.featured_image | image_url: width: 2048 }}" alt="{{ product.title }}" data-image-index="0" width="2048" height="2048">
+        {% else %}
+          <div style="width:100%;height:400px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;border-radius:8px;border:2px dashed #ccc;">
+            <div style="text-align:center;color:#666;">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" style="margin-bottom:8px;">
+                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+              </svg>
+              <p>请选择一个产品来显示图片</p>
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Zoom button -->
+        <button
+          type="button"
+          class="community-gallery__zoom-btn"
+          id="community-zoom-btn-{{ section.id }}"
+          aria-label="Zoom image"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            <path d="M12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/>
+          </svg>
+        </button>
+
+        <!-- Navigation arrows -->
+        <div class="community-gallery__nav community-gallery__nav--prev" data-nav="prev" aria-label="Previous image">
+          <button type="button" class="community-gallery__nav-btn" aria-label="Previous">
+            <svg viewBox="0 0 24 24">
+              <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="community-gallery__nav community-gallery__nav--next" data-nav="next" aria-label="Next image">
+          <button type="button" class="community-gallery__nav-btn" aria-label="Next">
+            <svg viewBox="0 0 24 24">
+              <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {% if section.settings.show_thumbnail_dots %}
+        <div class="community-gallery__dots" id="community-dots-{{ section.id }}">
+          {% if product %}
+            {% for img in product.images %}
+              <span
+                class="community-gallery__dot {% if forloop.first %}is-active{% endif %}"
+                data-dot-index="{{ forloop.index0 }}"
+              ></span>
+            {% endfor %}
+          {% else %}
+            <span class="community-gallery__dot is-active" data-dot-index="0"></span>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if section.settings.show_thumbnails %}
+        <div class="community-thumbs-container">
+          <!-- 左箭头 -->
+          <button
+            type="button"
+            class="community-thumbs__nav community-thumbs__nav--prev"
+            id="thumbs-prev-{{ section.id }}"
+            aria-label="Previous thumbnails"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+          </button>
+
+          <div class="community-gallery__thumbs" id="community-thumbs-{{ section.id }}">
+            {% if product and product.images.size > 0 %}
+              {% for img in product.images %}
+                <div
+                  class="community-gallery__thumb {% if forloop.first %}is-active{% endif %}"
+                  data-src="{{ img | image_url: width: 800 }}"
+                  data-index="{{ forloop.index0 }}"
+                >
+                  <img src="{{ img | image_url: width: 160 }}" alt="{{ product.title }} thumbnail {{ forloop.index }}" width="160" height="160">
+                </div>
+              {% endfor %}
+            {% else %}
+              <!-- fallback single thumb -->
+              <div
+                class="community-gallery__thumb is-active"
+                data-src="#"
+                data-index="0"
+              >
+                <div style="width:160px;height:160px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;border-radius:6px;border:2px dashed #ccc;">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="#ccc">
+                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                  </svg>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- 右箭头 -->
+          <button
+            type="button"
+            class="community-thumbs__nav community-thumbs__nav--next"
+            id="thumbs-next-{{ section.id }}"
+            aria-label="Next thumbnails"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+          </button>
+        </div>
+      {% endif %}
+
+      <!-- Feature / Video buttons like screenshot -->
+      {% if section.settings.show_videos_button %}
+        <div class="community-btn-container">
+          <button type="button" class="community-btn-community community-btn-features active" data-mode="features">
+            Features
+          </button>
+          <button
+            type="button"
+            class="community-btn-community community-btn-videos"
+            data-mode="videos"
+            {% if video_data != blank %}
+              data-videos='{{ video_data | json }}'
+            {% endif %}
+          >
+            Videos
+          </button>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- RIGHT: Info -->
+    <div class="community-info">
+      {% for block in section.blocks %}
+        <div class="community-info-block" {{ block.shopify_attributes }}>
+          {% case block.type %}
+            {% when 'product_title' %}
+              <h2 class="community-title {% if block.settings.sticky_title %}community-title--sticky{% endif %}">
+                {% if product %}{{ product.title }}{% else %}Product Title{% endif %}
+              </h2>
+
+            {% when 'product_price' %}
+              <div class="community-price">
+                {% if product %}
+                  <span class="community-price__current">{{ product.price | money }}</span>
+                  {% if block.settings.show_compare_price
+                    and product.compare_at_price
+                    and product.compare_at_price > product.price
+                  %}
+                    <span class="community-price__compare">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                {% else %}
+                  <span class="community-price__current">$0.00</span>
+                {% endif %}
+              </div>
+
+            {% when 'product_reviews' %}
+              <div class="community-reviews">
+                <div class="community-reviews__stars">
+                  {% assign star_rating = block.settings.star_rating | default: 5 %}
+                  {% for i in (1..5) %}
+                    <svg
+                      class="community-icon"
+                      viewBox="0 0 24 24"
+                      fill="{% if i <= star_rating %}#ffb400{% else %}#eee{% endif %}"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 .587l3.668 7.431L23.4 9.75l-5.7 5.555L19.8 24 12 20.064 4.2 24l1.99-8.695L.49 9.75l7.732-1.732z"/>
+                    </svg>
+                  {% endfor %}
+                </div>
+                <span class="community-reviews__count">{{ block.settings.review_count | default: 201 }} reviews</span>
+              </div>
+
+            {% when 'product_highlights' %}
+              <div class="community-highlights">
+                <strong>{{ block.settings.title | default: 'Highlights' }}</strong>
+                <div class="community-highlights__list">
+                  {% if block.settings.content != blank %}
+                    {{ block.settings.content }}
+                  {% else %}
+                    {{ product.description }}
+                  {% endif %}
+                </div>
+              </div>
+
+            {% when 'add_to_cart' %}
+              <div class="community-cart-wrapper">
+                <form
+                  method="post"
+                  action="{{ routes.cart_add_url }}"
+                  class="community-add-to-cart"
+                  data-section-id="{{ section.id }}"
+                >
+                  {% if product %}
+                    <input
+                      type="hidden"
+                      name="id"
+                      value="{{ product.variants.first.id }}"
+                      id="community-variant-{{ section.id }}"
+                    >
+                  {% else %}
+                    <input type="hidden" name="id" value="" id="community-variant-{{ section.id }}">
+                  {% endif %}
+
+                  <div class="community-add">
+                    <div class="community-qty" aria-label="Quantity selector">
+                      <button type="button" class="community-qty-decrease" aria-label="Decrease">−</button>
+                      <input type="number" class="community-qty-input" name="quantity" value="1" min="1">
+                      <button type="button" class="community-qty-increase" aria-label="Increase">+</button>
+                    </div>
+                    <button type="submit" class="community-add__btn">
+                      {{ block.settings.button_text | default: 'ADD TO CART' }}
+                    </button>
+                  </div>
+                </form>
+
+                {% if block.settings.show_buy_now %}
+                  <form
+                    method="post"
+                    action="{{ routes.cart_add_url }}"
+                    class="community-buy-now-form"
+                  >
+                    {% if product %}
+                      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                    {% else %}
+                      <input type="hidden" name="id" value="">
+                    {% endif %}
+                    <input type="hidden" name="quantity" value="1" class="community-buy-now-qty">
+                    <button type="submit" class="community-buy-now__btn">
+                      {{ block.settings.buy_now_text | default: 'BUY IT NOW' }}
+                    </button>
+                  </form>
+                {% endif %}
+
+                {% if block.settings.show_discount_info %}
+                  <div class="community-finance">
+                    {% assign discount_content = block.settings.discount_text %}
+                    {% if discount_content and discount_content != blank %}
+                      {{ discount_content }}
+                    {% else %}
+                      4 interest-free installments, or from <strong>$36.10/mo</strong> with
+                      <span class="community-finance__badge">shop pay</span>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              </div>
+
+            {% when 'care_product' %}
+              {% assign add_care_metafield = product.metafields.custom.add_care %}
+              {% if add_care_metafield != blank %}
+                <div>
+                  <strong>{{ block.settings.title | default: 'Would you like to add GT Care?' }}</strong>
+                  <div class="community-care-wrapper">
+                    {% comment %} Handle product list type metafield {% endcomment %}
+                    {% if add_care_metafield.type == 'list.product_reference' %}
+                      {% assign care_products = add_care_metafield.value %}
+                    {% else %}
+                      {% assign care_products = add_care_metafield %}
+                    {% endif %}
+                    {% for care_product in care_products %}
+                      {% if care_product %}
+                        <a
+                          href="/products/{{ care_product.handle }}"
+                          class="community-addon-care"
+                          target="_blank"
+                          rel="noopener"
+                          data-variant-id="{{ care_product.selected_or_first_available_variant.id }}"
+                          data-product-handle="{{ care_product.handle }}"
+                        >
+                          <div class="community-addon-plus" style="width:22px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                          </div>
+                          {% if care_product.featured_image %}
+                            <img
+                              src="{{ care_product.featured_image | image_url: width: 120 }}"
+                              alt="{{ care_product.title }}"
+                              width="120"
+                              height="120"
+                            >
+                          {% else %}
+                            <div style="width:120px;height:120px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;">
+                              No Image
+                            </div>
+                          {% endif %}
+                          <div>
+                            <div class="community-addon-card__title">{{ care_product.title }}</div>
+                            {% if care_product.metafields.custom.short_description %}
+                              <div class="community-addon-card__desc">
+                                {{ care_product.metafields.custom.short_description }}
+                              </div>
+                            {% elsif care_product.description != blank %}
+                              <div class="community-addon-card__desc">
+                                {{ care_product.description | strip_html | truncate: 80 }}
+                              </div>
+                            {% endif %}
+                          </div>
+                          <div class="community-addon-card__price">
+                            <span class="community-addon-card__price-current">{{ care_product.price | money }}</span>
+                            {% if block.settings.show_addon_compare_price
+                              and care_product.compare_at_price
+                              and care_product.compare_at_price > care_product.price
+                            %}
+                              <span class="community-addon-card__price-compare">
+                                {{- care_product.compare_at_price | money -}}
+                              </span>
+                            {% endif %}
+                          </div>
+                          <div class="community-addon-care__spacer"></div>
+                        </a>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+              {% elsif block.settings.care_product != blank %}
+                {% assign care_product = all_products[block.settings.care_product] %}
+                {% if care_product %}
+                  <div>
+                    <strong>{{ block.settings.title | default: 'Would you like to add GT Care?' }}</strong>
+                    <div class="community-care-wrapper">
+                      <a
+                        href="/products/{{ care_product.handle }}"
+                        class="community-addon-care"
+                        target="_blank"
+                        rel="noopener"
+                        data-variant-id="{{ care_product.selected_or_first_available_variant.id }}"
+                        data-product-handle="{{ care_product.handle }}"
+                      >
+                        <div class="community-addon-plus" style="width:22px;">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                          </svg>
+                        </div>
+                        {% if care_product.featured_image %}
+                          <img
+                            src="{{ care_product.featured_image | image_url: width: 120 }}"
+                            alt="{{ care_product.title }}"
+                            width="120"
+                            height="120"
+                          >
+                        {% else %}
+                          <div style="width:120px;height:120px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;">
+                            No Image
+                          </div>
+                        {% endif %}
+                        <div>
+                          <div class="community-addon-card__title">{{ care_product.title }}</div>
+                          {% if care_product.metafields.custom.short_description %}
+                            <div class="community-addon-card__desc">
+                              {{ care_product.metafields.custom.short_description }}
+                            </div>
+                          {% elsif care_product.description != blank %}
+                            <div class="community-addon-card__desc">
+                              {{ care_product.description | strip_html | truncate: 80 }}
+                            </div>
+                          {% endif %}
+                        </div>
+                        <div class="community-addon-card__price">
+                          <span class="community-addon-card__price-current">{{ care_product.price | money }}</span>
+                          {% if block.settings.show_addon_compare_price
+                            and care_product.compare_at_price
+                            and care_product.compare_at_price > care_product.price
+                          %}
+                            <span class="community-addon-card__price-compare">
+                              {{- care_product.compare_at_price | money -}}
+                            </span>
+                          {% endif %}
+                        </div>
+                        <div class="community-addon-care__spacer"></div>
+                      </a>
+                    </div>
+                  </div>
+                {% endif %}
+              {% endif %}
+
+            {% when 'addon_products' %}
+              {% assign add_need_metafield = product.metafields.custom.add_need %}
+
+              {% comment %} 获取addon产品列表和数量 {% endcomment %}
+              {% if add_need_metafield != blank %}
+                {% comment %} Handle product list type metafield {% endcomment %}
+                {% if add_need_metafield.type == 'list.product_reference' %}
+                  {% assign addon_products = add_need_metafield.value %}
+                {% else %}
+                  {% assign addon_products = add_need_metafield %}
+                {% endif %}
+
+                {% comment %} 尝试获取产品数量 - 多种方法 {% endcomment %}
+                {% assign addon_count = 0 %}
+                {% if addon_products.size %}
+                  {% assign addon_count = addon_products.size %}
+                {% elsif addon_products %}
+                  {% comment %} 如果size不可用，手动计数 {% endcomment %}
+                  {% for item in addon_products %}
+                    {% assign addon_count = addon_count | plus: 1 %}
+                  {% endfor %}
+                {% endif %}
+              {% else %}
+                {% assign addon_products = block.settings.addon_products %}
+                {% if addon_products %}
+                  {% assign addon_count = addon_products.count | default: 0 %}
+                {% else %}
+                  {% assign addon_count = 0 %}
+                {% endif %}
+              {% endif %}
+
+              {% if add_need_metafield != blank or addon_count > 0 %}
+                <div class="community-addons-section">
+                  <strong>{{ block.settings.title | default: 'Essential Add-ons You May Need' }}</strong>
+                  <div class="community-addons-list" id="community-addons-list-{{ block.id }}">
+                    {% if add_need_metafield != blank and addon_products.size > 0 %}
+                      {% for addon_product in addon_products %}
+                        {% if addon_product %}
+                          <a
+                            href="/products/{{ addon_product.handle }}"
+                            class="community-addon-card {% if forloop.index > 2 %}community-addon-card--hidden{% endif %}"
+                            data-addon-index="{{ forloop.index }}"
+                            target="_blank"
+                            rel="noopener"
+                            data-variant-id="{{ addon_product.selected_or_first_available_variant.id }}"
+                            data-product-handle="{{ addon_product.handle }}"
+                          >
+                            <div class="community-addon-plus">
+                              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                              </svg>
+                            </div>
+                            {% if addon_product.featured_image %}
+                              <img
+                                src="{{ addon_product.featured_image | image_url: width: 120 }}"
+                                alt="{{ addon_product.title }}"
+                                width="120"
+                                height="120"
+                              >
+                            {% else %}
+                              <div style="width:120px;height:120px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;">
+                                No Image
+                              </div>
+                            {% endif %}
+                            <div class="community-addon-card__content">
+                              <div class="community-addon-card__title">{{ addon_product.title }}</div>
+                              {% if addon_product.metafields.custom.short_description %}
+                                <div class="community-addon-card__desc">
+                                  {{ addon_product.metafields.custom.short_description }}
+                                </div>
+                              {% elsif addon_product.description != blank %}
+                                <div class="community-addon-card__desc">
+                                  {{ addon_product.description | strip_html | truncate: 50 }}
+                                </div>
+                              {% endif %}
+                            </div>
+                            <div class="community-addon-card__price">
+                              <span class="community-addon-card__price-current">{{ addon_product.price | money }}</span>
+                              {% if block.settings.show_addon_compare_price
+                                and addon_product.compare_at_price
+                                and addon_product.compare_at_price > addon_product.price
+                              %}
+                                <span class="community-addon-card__price-compare">
+                                  {{- addon_product.compare_at_price | money -}}
+                                </span>
+                              {% endif %}
+                            </div>
+                          </a>
+                        {% endif %}
+                      {% endfor %}
+                    {% else %}
+                      {% for addon_product in addon_products %}
+                        <a
+                          href="/products/{{ addon_product.handle }}"
+                          class="community-addon-card {% if forloop.index > 2 %}community-addon-card--hidden{% endif %}"
+                          data-addon-index="{{ forloop.index }}"
+                          target="_blank"
+                          rel="noopener"
+                          data-variant-id="{{ addon_product.selected_or_first_available_variant.id }}"
+                          data-product-handle="{{ addon_product.handle }}"
+                        >
+                          <div class="community-addon-plus">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                            </svg>
+                          </div>
+                          {% if addon_product.featured_image %}
+                            <img
+                              src="{{ addon_product.featured_image | image_url: width: 120 }}"
+                              alt="{{ addon_product.title }}"
+                              width="120"
+                              height="120"
+                            >
+                          {% else %}
+                            <div style="width:120px;height:120px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;">
+                              No Image
+                            </div>
+                          {% endif %}
+                          <div class="community-addon-card__content">
+                            <div class="community-addon-card__title">{{ addon_product.title }}</div>
+                            {% if addon_product.metafields.custom.short_description %}
+                              <div class="community-addon-card__desc">
+                                {{ addon_product.metafields.custom.short_description }}
+                              </div>
+                            {% elsif addon_product.description != blank %}
+                              <div class="community-addon-card__desc">
+                                {{ addon_product.description | strip_html | truncate: 50 }}
+                              </div>
+                            {% endif %}
+                          </div>
+                          <div class="community-addon-card__price">
+                            <span class="community-addon-card__price-current">{{ addon_product.price | money }}</span>
+                            {% if block.settings.show_addon_compare_price
+                              and addon_product.compare_at_price
+                              and addon_product.compare_at_price > addon_product.price
+                            %}
+                              <span class="community-addon-card__price-compare">
+                                {{- addon_product.compare_at_price | money -}}
+                              </span>
+                            {% endif %}
+                          </div>
+                        </a>
+                      {% endfor %}
+                    {% endif %}
+
+                    {% if addon_count > 2 %}
+                      <div class="community-addons-toggle-wrapper">
+                        <button
+                          type="button"
+                          class="community-addons-toggle"
+                          id="community-addons-toggle-{{ block.id }}"
+                          aria-expanded="false"
+                          aria-label="Show more add-ons"
+                        >
+                          <svg
+                            class="community-addons-toggle__icon"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                          >
+                            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+                          </svg>
+                        </button>
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endif %}
+
+            {% when 'icon_text_group' %}
+              <div
+                class="community-icon-text-group"
+                data-layout="{{ block.settings.layout }}"
+                data-mobile-cols="{{ block.settings.columns_mobile }}"
+                style="--bg-color: {{ block.settings.background_color }}; --padding-top: {{ block.settings.padding_top }}px; --padding-bottom: {{ block.settings.padding_bottom }}px; --padding-horizontal: {{ block.settings.padding_horizontal }}px; --border-radius: {{ block.settings.border_radius }}px; --margin-top: {{ block.settings.margin_top }}px; --margin-bottom: {{ block.settings.margin_bottom }}px; --gap: {{ block.settings.gap }}px; --icon-text-gap: {{ block.settings.icon_text_gap }}px; --icon-size: {{ block.settings.icon_size }}px; --text-size: {{ block.settings.text_size }}px; --text-color: {{ block.settings.text_color }}; --columns-desktop: {{ block.settings.columns_desktop }};"
+              >
+                <div class="community-icon-text-grid">
+                  {% if block.settings.icon_1 != blank or block.settings.text_1 != blank %}
+                    <div class="community-icon-text-item">
+                      {% if block.settings.icon_1 != blank %}
+                        <div class="community-icon-wrapper">
+                          <img
+                            src="{{ block.settings.icon_1 | image_url: width: 120 }}"
+                            alt="{{ block.settings.text_1 }}"
+                            loading="lazy"
+                          >
+                        </div>
+                      {% endif %}
+                      {% if block.settings.text_1 != blank %}
+                        <div class="community-icon-text">{{ block.settings.text_1 }}</div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.icon_2 != blank or block.settings.text_2 != blank %}
+                    <div class="community-icon-text-item">
+                      {% if block.settings.icon_2 != blank %}
+                        <div class="community-icon-wrapper">
+                          <img
+                            src="{{ block.settings.icon_2 | image_url: width: 120 }}"
+                            alt="{{ block.settings.text_2 }}"
+                            loading="lazy"
+                          >
+                        </div>
+                      {% endif %}
+                      {% if block.settings.text_2 != blank %}
+                        <div class="community-icon-text">{{ block.settings.text_2 }}</div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.icon_3 != blank or block.settings.text_3 != blank %}
+                    <div class="community-icon-text-item">
+                      {% if block.settings.icon_3 != blank %}
+                        <div class="community-icon-wrapper">
+                          <img
+                            src="{{ block.settings.icon_3 | image_url: width: 120 }}"
+                            alt="{{ block.settings.text_3 }}"
+                            loading="lazy"
+                          >
+                        </div>
+                      {% endif %}
+                      {% if block.settings.text_3 != blank %}
+                        <div class="community-icon-text">{{ block.settings.text_3 }}</div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  {% if block.settings.icon_4 != blank or block.settings.text_4 != blank %}
+                    <div class="community-icon-text-item">
+                      {% if block.settings.icon_4 != blank %}
+                        <div class="community-icon-wrapper">
+                          <img
+                            src="{{ block.settings.icon_4 | image_url: width: 120 }}"
+                            alt="{{ block.settings.text_4 }}"
+                            loading="lazy"
+                          >
+                        </div>
+                      {% endif %}
+                      {% if block.settings.text_4 != blank %}
+                        <div class="community-icon-text">{{ block.settings.text_4 }}</div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+
+            {% when 'icon_text_features' %}
+              {% comment %} This block type is handled by the container below {% endcomment %}
+
+            {% when 'accordion_product_detail' %}
+              <div class="community-accordion__item" {{ block.shopify_attributes }}>
+                <div class="community-accordion__head" data-target="detail-{{ block.id }}">
+                  <span>{{ block.settings.title | default: 'Product Detail' }}</span>
+                  <span>›</span>
+                </div>
+                <div id="detail-{{ block.id }}" class="community-accordion__body product-detail-inf">
+                  {% if block.settings.content != blank %}
+                    {{ block.settings.content }}
+                  {% elsif product.metafields.custom.product_detail %}
+                    {{ product.metafields.custom.product_detail | metafield_tag }}
+                  {% elsif product.description != blank %}
+                    {{ product.description }}
+                  {% else %}
+                    <p>No product details available.</p>
+                  {% endif %}
+                </div>
+              </div>
+
+            {% when 'accordion_whats_in_box' %}
+              <div class="community-accordion__item" {{ block.shopify_attributes }}>
+                <div class="community-accordion__head" data-target="box-{{ block.id }}">
+                  <span>{{ block.settings.title | default: "What's in the Box?" }}</span>
+                  <span>›</span>
+                </div>
+                <div id="box-{{ block.id }}" class="community-accordion__body">
+                  {% comment %} 安全地获取 in_box 元字段 {% endcomment %}
+                  {% assign in_box_metafield = '' %}
+                  {% assign box_products = '' %}
+                  {% assign box_count = 0 %}
+                  
+                  {% if product and product.metafields and product.metafields.custom %}
+                    {% assign in_box_metafield = product.metafields.custom.in_box %}
+                  {% endif %}
+                  
+                  {% comment %} 安全地处理元字段数据 {% endcomment %}
+                  {% if in_box_metafield != blank %}
+                    {% comment %} Handle product list type metafield {% endcomment %}
+                    {% if in_box_metafield.type == 'list.product_reference' and in_box_metafield.value %}
+                      {% assign box_products = in_box_metafield.value %}
+                      {% assign box_count = box_products.size %}
+                    {% elsif in_box_metafield.type == 'list.product_reference' %}
+                      {% assign box_products = in_box_metafield %}
+                      {% if box_products.size %}
+                        {% assign box_count = box_products.size %}
+                      {% else %}
+                        {% assign box_count = 0 %}
+                      {% endif %}
+                    {% else %}
+                      {% assign box_products = in_box_metafield %}
+                      {% if box_products.size %}
+                        {% assign box_count = box_products.size %}
+                      {% else %}
+                        {% assign box_count = 0 %}
+                      {% endif %}
+                    {% endif %}
+                  {% else %}
+                    {% assign box_products = block.settings.box_products %}
+                    {% if box_products %}
+                      {% assign box_count = box_products.count | default: 0 %}
+                    {% else %}
+                      {% assign box_count = 0 %}
+                    {% endif %}
+                  {% endif %}
+
+                  {% comment %} 显示内容 - 使用安全检查 {% endcomment %}
+                  {% if in_box_metafield != blank or box_count > 0 %}
+                    <div class="community-box-products">
+                      {% comment %} 安全地尝试渲染产品列表 {% endcomment %}
+                      {% if in_box_metafield != blank and box_products and box_products.size > 0 %}
+                        {% for box_product in box_products %}
+                          {% if box_product %}
+                            <div class="community-box-product-item">
+                              <div class="community-box-product-image">
+                                {% if box_product.featured_image %}
+                                  <img
+                                    src="{{ box_product.featured_image | image_url: width: 120 }}"
+                                    alt="{{ box_product.title }}"
+                                    width="120"
+                                    height="120"
+                                  >
+                                {% else %}
+                                  <div
+                                    class="placeholder-image"
+                                    style="width:120px;height:120px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;"
+                                  >
+                                    No Image
+                                  </div>
+                                {% endif %}
+                              </div>
+                              <div class="community-box-product-info">
+                                <h4 class="community-box-product-title">{{ box_product.title }}*{{ forloop.index }}</h4>
+                                <a
+                                  href="/products/{{ box_product.handle }}"
+                                  class="community-box-product-link"
+                                  target="_blank"
+                                  rel="noopener"
+                                  >View Details »</a
+                                >
+                              </div>
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                      {% else %}
+                        {% for box_product in box_products %}
+                          <div class="community-box-product-item">
+                            <div class="community-box-product-image">
+                              {% if box_product.featured_image %}
+                                <img
+                                  src="{{ box_product.featured_image | image_url: width: 120 }}"
+                                  alt="{{ box_product.title }}"
+                                  width="120"
+                                  height="120"
+                                >
+                              {% else %}
+                                <div
+                                  class="placeholder-image"
+                                  style="width:120px;height:120px;background:#f0f0f0;display:flex;align-items:center;justify-content:center;"
+                                >
+                                  No Image
+                                </div>
+                              {% endif %}
+                            </div>
+                            <div class="community-box-product-info">
+                              <h4 class="community-box-product-title">{{ box_product.title }}*{{ forloop.index }}</h4>
+                              <a
+                                href="/products/{{ box_product.handle }}"
+                                class="community-box-product-link"
+                                target="_blank"
+                                rel="noopener"
+                                >View Details »</a
+                              >
+                            </div>
+                          </div>
+                        {% endfor %}
+                      {% endif %}
+                    </div>
+                  {% elsif block.settings.fallback_content != blank %}
+                    {{ block.settings.fallback_content }}
+                  {% else %}
+                    <ul style="padding-left:18px; margin:8px 0;">
+                      <li>Pressure washer unit</li>
+                      <li>Hose & spray gun</li>
+                      <li>Wall mount and screws</li>
+                    </ul>
+                  {% endif %}
+                </div>
+              </div>
+
+            {% when 'accordion_specifications' %}
+              <div class="community-accordion__item" {{ block.shopify_attributes }}>
+                <div class="community-accordion__head" data-target="spec-{{ block.id }}">
+                  <span>{{ block.settings.title | default: 'Specifications' }}</span>
+                  <span>›</span>
+                </div>
+                <div id="spec-{{ block.id }}" class="community-accordion__body">
+                  {% if block.settings.content != blank %}
+                    {{ block.settings.content }}
+                  {% else %}
+                    {% assign specs_mf = product.metafields.custom.specs %}
+                    {% assign specs_entries = specs_mf.value | default: specs_mf %}
+
+                    {% if request.design_mode %}
+                      <details style="margin:6px 0; font-size:12px; color:#666;">
+                        <summary>debug: specs type={{ specs_mf.type }} count_est={{ specs_entries | size }}</summary>
+                        <pre style="white-space:pre-wrap;max-height:220px;overflow:auto;background:#fafafa;border:1px solid #eee;padding:6px;">entries={{ specs_entries | json }}</pre>
+                      </details>
+                    {% endif %}
+
+                    {% if specs_entries and specs_entries != blank %}
+                      <div class="community-specs-grid">
+                        {% for row in specs_entries %}
+                          <div class="community-specs-item">
+                            {% if row.label %}
+                              <div class="community-specs-label">{{ row.label }}</div>
+                            {% endif %}
+                            {% if row.value %}
+                              <div class="community-specs-value">{{ row.value }}</div>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% elsif product and product.metafields.custom.specifications %}
+                      {{ product.metafields.custom.specifications | metafield_tag }}
+                    {% else %}
+                      <table style="width:100%; font-size:13px; color:#444;">
+                        <tr>
+                          <td style="width:45%;;">PSI</td>
+                          <td>2900</td>
+                        </tr>
+                        <tr>
+                          <td>Flow (GPM)</td>
+                          <td>2.2</td>
+                        </tr>
+                        <tr>
+                          <td>Hose length</td>
+                          <td>100ft</td>
+                        </tr>
+                      </table>
+                    {% endif %}
+                  {% endif %}
+                </div>
+              </div>
+
+            {% when 'accordion_detail_video' %}
+              <div class="community-accordion__item" {{ block.shopify_attributes }}>
+                <div class="community-accordion__head" data-target="video-{{ block.id }}">
+                  <span>{{ block.settings.title | default: 'Detail Video' }}</span>
+                  <span>›</span>
+                </div>
+                <div id="video-{{ block.id }}" class="community-accordion__body">
+                  {% assign custom_url = block.settings.custom_video_url %}
+                  {% assign dv = product.metafields.custom.detail_video %}
+                  {% assign media_type = '' %}
+                  {% assign media_source = '' %}
+
+                  {% if custom_url != blank %}
+                    {% assign media_source = custom_url %}
+                    {% assign media_type = 'url' %}
+                  {% elsif dv != blank %}
+                    {% assign media_source = dv %}
+                    {% assign media_type = dv.type | default: 'url' %}
+                  {% endif %}
+
+                  {% if media_source != blank %}
+                    {% if media_type == 'file_reference' %}
+                      <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                        style="width:100%;border-radius:8px;background:#000;"
+                      >
+                        <source src="{{ media_source | file_url }}" type="video/mp4">
+                        您的浏览器不支持视频播放。
+                      </video>
+                    {% else %}
+                      {% assign url = media_source %}
+                      {% if url contains 'youtube.com' or url contains 'youtu.be' %}
+                        {% assign youtube_id = url | split: 'v=' | last | split: '&' | first %}
+                        {% if youtube_id == url %}
+                          {% assign youtube_id = url | split: 'youtu.be/' | last | split: '?' | first %}
+                        {% endif %}
+                        <div style="position:relative;width:100%;height:0;padding-bottom:56.25%;border-radius:8px;overflow:hidden;">
+                          <iframe
+                            src="https://www.youtube.com/embed/{{ youtube_id }}?rel=0&modestbranding=1"
+                            style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                            allowfullscreen
+                            loading="lazy"
+                          ></iframe>
+                        </div>
+                      {% elsif url contains 'vimeo.com' %}
+                        {% assign vimeo_id = url | split: 'vimeo.com/' | last | split: '?' | first %}
+                        <div style="position:relative;width:100%;height:0;padding-bottom:56.25%;border-radius:8px;overflow:hidden;">
+                          <iframe
+                            src="https://player.vimeo.com/video/{{ vimeo_id }}"
+                            style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+                            allowfullscreen
+                            loading="lazy"
+                          ></iframe>
+                        </div>
+                      {% else %}
+                        <video
+                          controls
+                          playsinline
+                          preload="metadata"
+                          style="width:100%;border-radius:8px;background:#000;"
+                          poster="{% if product.featured_image %}{{ product.featured_image | image_url: width: 600 }}{% endif %}"
+                        >
+                          <source src="{{ url }}" type="video/mp4">
+                          您的浏览器不支持视频播放。
+                        </video>
+                      {% endif %}
+                    {% endif %}
+                  {% elsif block.settings.fallback_content != blank %}
+                    {{ block.settings.fallback_content }}
+                  {% else %}
+                    <p style="padding:28px;background:#f9f9f9;border-radius:6px;font-style:italic;color:#666;">
+                      暂无详情视频。请设置 detail_video 元字段或填写自定义视频URL。
+                    </p>
+                  {% endif %}
+                </div>
+              </div>
+          {% endcase %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Lightbox for image zoom -->
+  <div
+    class="community-lightbox"
+    id="community-lightbox-{{ section.id }}"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image zoom"
+  >
+    <button
+      type="button"
+      class="community-lightbox__close"
+      id="community-lightbox-close-{{ section.id }}"
+      aria-label="Close zoom"
+    >
+      <svg viewBox="0 0 24 24" width="24" height="24">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+      </svg>
+    </button>
+    <div class="community-lightbox__main" id="community-lightbox-main-{{ section.id }}">
+      <img
+        src="{{ product.featured_image | image_url: width: 120 }}"
+        alt="{{ product.title }}"
+        id="community-lightbox-img-{{ section.id }}"
+        width="120"
+        height="120"
+      >
+      <button
+        type="button"
+        class="community-lightbox__nav community-lightbox__nav--prev"
+        id="community-lightbox-prev-{{ section.id }}"
+        aria-label="Previous image"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="community-lightbox__nav community-lightbox__nav--next"
+        id="community-lightbox-next-{{ section.id }}"
+        aria-label="Next image"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="community-lightbox__thumbs" id="community-lightbox-thumbs-{{ section.id }}">
+      {% if product %}
+        {% for img in product.images %}
+          <div
+            class="community-lightbox__thumb {% if forloop.first %}is-active{% endif %}"
+            data-lightbox-index="{{ forloop.index0 }}"
+            data-lightbox-src="{{ img | image_url: width: 2048 }}"
+          >
+            <img
+              src="{{ img | image_url: width: 160 }}"
+              alt="{{ product.title }} thumbnail {{ forloop.index }}"
+              width="160"
+              height="160"
+            >
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+
+{% comment %} <script src="{{  'mt-product-info.js' | asset_url }}" defer></script> {% endcomment %}
+<script src="{{  'mt-product-info2.js' | asset_url }}" defer></script>
+
+  {% schema %}
+{
+  "name": "产品展示",
+  "settings": [
+    {
+      "type": "header",
+      "content": "产品设置"
+    },
+    {
+      "type": "header",
+      "content": "样式设置"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "主题颜色",
+      "default": "#ff6a00",
+      "info": "用于按钮、边框和高亮的主要主题色"
+    },
+    {
+      "type": "header",
+      "content": "区块间距 - 桌面端"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "顶部内边距（桌面端）",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "底部内边距（桌面端）",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "label": "左侧内边距（桌面端）",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "label": "右侧内边距（桌面端）",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "区块间距 - 移动端"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "顶部内边距（移动端）",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "底部内边距（移动端）",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "左侧内边距（移动端）",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "右侧内边距（移动端）",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "图片库设置"
+    },
+    {
+      "type": "range",
+      "id": "gallery_width",
+      "label": "第一列宽度",
+      "min": 0.8,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 1.1,
+      "info": "控制第一列（图片库）在网格模板中的宽度比例"
+    },
+    {
+      "type": "select",
+      "id": "gallery_alignment",
+      "label": "图片库垂直对齐",
+      "options": [
+        {
+          "value": "start",
+          "label": "顶部"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "end",
+          "label": "底部"
+        }
+      ],
+      "default": "center",
+      "info": "主要图片库图像的垂直对齐方式"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "显示缩略图",
+      "default": true,
+      "info": "显示或隐藏缩略图图库"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnail_dots",
+      "label": "显示缩略图圆点",
+      "default": false,
+      "info": "在缩略图上显示指示圆点"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_videos_button",
+      "label": "显示视频按钮",
+      "default": true,
+      "info": "在图片库控件中显示或隐藏视频按钮"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_first_block",
+      "label": "启用首个区块固定",
+      "default": false,
+      "info": "在滚动时使右列的第一个区块保持固定"
+    },
+    {
+      "type": "header",
+      "content": "视频设置"
+    },
+    {
+      "type": "text",
+      "id": "fallback_video_url",
+      "label": "默认视频URL",
+      "info": "当产品没有配置 pop_videos 元字段时使用。支持格式：单个URL、JSON数组 [\"url1\",\"url2\"]、YouTube、Vimeo",
+      "placeholder": "https://example.com/video.mp4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_title",
+      "name": "产品标题",
+      "limit": 1
+    },
+    {
+      "type": "product_price",
+      "name": "产品价格",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_compare_price",
+          "label": "显示对比价格",
+          "default": true,
+          "info": "当产品打折时显示原价"
+        }
+      ]
+    },
+    {
+      "type": "product_reviews",
+      "name": "产品评价",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "star_rating",
+          "label": "星级评分",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "number",
+          "id": "review_count",
+          "label": "评价数量",
+          "default": 201
+        }
+      ]
+    },
+    {
+      "type": "product_highlights",
+      "name": "产品亮点",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Highlights"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "内容",
+          "info": "留空则使用产品描述"
+        }
+      ]
+    },
+    {
+      "type": "add_to_cart",
+      "name": "加购物车",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "按钮文字",
+          "default": "ADD TO CART"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_discount_info",
+          "label": "显示折扣信息",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "discount_text",
+          "label": "折扣文字",
+          "default": "4 interest-free installments, or from $36.10/mo with shop pay",
+          "info": "在这里输入您的折扣信息文字"
+        },
+        {
+          "type": "header",
+          "content": "立即购买按钮"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_buy_now",
+          "label": "显示立即购买按钮",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "buy_now_text",
+          "label": "立即购买按钮文字",
+          "default": "BUY IT NOW"
+        }
+      ]
+    },
+    {
+      "type": "care_product",
+      "name": "GT 护理产品",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Would you like to add GT Care?"
+        },
+        {
+          "type": "product",
+          "id": "care_product",
+          "label": "护理产品"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_addon_compare_price",
+          "label": "显示附加产品对比价格",
+          "default": true,
+          "info": "当附加产品打折时显示原价"
+        }
+      ]
+    },
+    {
+      "type": "addon_products",
+      "name": "附加产品",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Essential Add-ons You May Need"
+        },
+        {
+          "type": "product_list",
+          "id": "addon_products",
+          "label": "附加产品",
+          "limit": 10
+        },
+        {
+          "type": "checkbox",
+          "id": "show_addon_compare_price",
+          "label": "显示附加产品对比价格",
+          "default": true,
+          "info": "当附加产品打折时显示原价"
+        }
+      ]
+    },
+    {
+      "type": "icon_text_group",
+      "name": "图标文字组",
+      "settings": [
+        {
+          "type": "header",
+          "content": "布局设置"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "布局方向",
+          "options": [
+            {
+              "value": "row",
+              "label": "水平布局（图标在左，文字在右）"
+            },
+            {
+              "value": "column",
+              "label": "垂直布局（图标在上，文字在下）"
+            }
+          ],
+          "default": "row"
+        },
+        {
+          "type": "range",
+          "id": "columns_desktop",
+          "label": "桌面端列数",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 3,
+          "info": "桌面端每行显示的项目数量"
+        },
+        {
+          "type": "select",
+          "id": "columns_mobile",
+          "label": "移动端列数",
+          "options": [
+            {
+              "value": "1",
+              "label": "一行一个"
+            },
+            {
+              "value": "2",
+              "label": "一行2个"
+            }
+          ],
+          "default": "1",
+          "info": "移动端每行显示的项目数量"
+        },
+        {
+          "type": "range",
+          "id": "gap",
+          "label": "项目间距",
+          "min": 8,
+          "max": 40,
+          "step": 2,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "icon_text_gap",
+          "label": "图标与文字间距",
+          "min": 4,
+          "max": 20,
+          "step": 2,
+          "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "样式设置"
+        },
+        {
+          "type": "range",
+          "id": "icon_size",
+          "label": "图标大小",
+          "min": 24,
+          "max": 80,
+          "step": 2,
+          "default": 48,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "文字大小",
+          "min": 12,
+          "max": 20,
+          "step": 1,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "文字颜色",
+          "default": "#333333"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "背景颜色",
+          "default": "#f5f5f5"
+        },
+        {
+          "type": "range",
+          "id": "border_radius",
+          "label": "圆角大小",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 8,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "间距设置"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "顶部内边距",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "底部内边距",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_horizontal",
+          "label": "左右内边距",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "顶部外边距",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "底部外边距",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "项目 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_1",
+          "label": "图标 1"
+        },
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "文字 1",
+          "default": "Free Shipping & Fast Express"
+        },
+        {
+          "type": "header",
+          "content": "项目 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_2",
+          "label": "图标 2"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "文字 2",
+          "default": "2-Year Satisfaction Warranty"
+        },
+        {
+          "type": "header",
+          "content": "项目 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_3",
+          "label": "图标 3"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "文字 3",
+          "default": "30-Day Returns Guarantee"
+        },
+        {
+          "type": "header",
+          "content": "项目 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_4",
+          "label": "图标 4"
+        },
+        {
+          "type": "text",
+          "id": "text_4",
+          "label": "文字 4"
+        }
+      ]
+    },
+    {
+      "type": "icon_text_features",
+      "name": "特性图标文字",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "图标图片",
+          "info": "推荐尺寸：80x80px"
+        },
+        {
+          "type": "range",
+          "id": "icon_size",
+          "label": "图标大小",
+          "min": 30,
+          "max": 80,
+          "step": 2,
+          "default": 50,
+          "unit": "px"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "文字",
+          "default": "Free Shipping & Fast Express"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "文字大小",
+          "min": 11,
+          "max": 18,
+          "step": 1,
+          "default": 13,
+          "unit": "px"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "文字颜色",
+          "default": "#666666"
+        }
+      ]
+    },
+    {
+      "type": "accordion_product_detail",
+      "name": "手风琴：产品详情",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Product Detail"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "自定义内容",
+          "info": "留空则使用产品元字段或描述"
+        }
+      ]
+    },
+    {
+      "type": "accordion_whats_in_box",
+      "name": "包装内容",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "What's in the Box?"
+        },
+        {
+          "type": "product_list",
+          "id": "box_products",
+          "label": "包装产品",
+          "limit": 10
+        },
+        {
+          "type": "richtext",
+          "id": "fallback_content",
+          "label": "后备内容",
+          "info": "当没有选择产品时显示的内容"
+        }
+      ]
+    },
+    {
+      "type": "accordion_specifications",
+      "name": "手风琴：产品规格",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Specifications",
+          "info": "表格信息通过后台元字段Specs设置"
+        }
+      ]
+    },
+    {
+      "type": "accordion_detail_video",
+      "name": "手风琴：详情视频",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Detail Video"
+        },
+        {
+          "type": "header",
+          "content": "视频设置"
+        },
+        {
+          "type": "url",
+          "id": "custom_video_url",
+          "label": "自定义视频URL",
+          "info": "优先使用此URL。支持YouTube、Vimeo或直接视频文件链接。留空则使用产品的detail_video元字段"
+        },
+        {
+          "type": "richtext",
+          "id": "fallback_content",
+          "label": "后备内容",
+          "info": "当没有视频时显示的内容"
+        },
+        {
+          "type": "header",
+          "content": "元字段说明"
+        },
+        {
+          "type": "paragraph",
+          "content": "此组件会自动读取产品的 'detail_video' 元字段。元字段可以是视频文件、YouTube链接或Vimeo链接。"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "产品展示",
+      "category": "Product",
+      "blocks": [
+        {
+          "type": "product_title"
+        },
+        {
+          "type": "product_price"
+        },
+        {
+          "type": "product_reviews"
+        },
+        {
+          "type": "product_highlights"
+        },
+        {
+          "type": "add_to_cart"
+        },
+        {
+          "type": "care_product"
+        },
+        {
+          "type": "addon_products"
+        },
+        {
+          "type": "icon_text_features",
+          "settings": {
+            "text": "Free Shipping & Fast Express"
+          }
+        },
+        {
+          "type": "icon_text_features",
+          "settings": {
+            "text": "2-Year Satisfaction Warranty"
+          }
+        },
+        {
+          "type": "icon_text_features",
+          "settings": {
+            "text": "30-Day Returns Guarantee"
+          }
+        },
+        {
+          "type": "accordion_product_detail"
+        },
+        {
+          "type": "accordion_whats_in_box"
+        },
+        {
+          "type": "accordion_specifications"
+        },
+        {
+          "type": "accordion_detail_video"
+        }
+      ]
+    }
+  ]
+}
+  {% endschema %}
+</section>

@@ -1,0 +1,228 @@
+{{ 'mt-side-by-side.css' | asset_url | stylesheet_tag }}
+
+<div class="mt-side-by-side section-{{ section.id }}-padding">
+  <div class="container">
+    <div class="mt-side-by-side__wrapper">
+      <!-- 左侧图片对比区域 -->
+      <div class="mt-side-by-side__image-container">
+        <div class="image-comparison">
+          <!-- Before 图片 -->
+          <div class="image-comparison__before">
+            {% if section.settings.image_before %}
+              <img
+                src="{{ section.settings.image_before | image_url: width: 800 }}"
+                srcset="
+                  {{ section.settings.image_before | image_url: width: 400 }} 400w,
+                  {{ section.settings.image_before | image_url: width: 600 }} 600w,
+                  {{ section.settings.image_before | image_url: width: 800 }} 800w
+                "
+                sizes="(min-width: 990px) 50vw, 100vw"
+                alt="{{ section.settings.before_label }}"
+                loading="lazy"
+                width="800"
+                height="800"
+              >
+            {% else %}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+            {% if section.settings.show_labels %}
+              <span class="image-comparison__label image-comparison__label--before">
+                {{ section.settings.before_label }}
+              </span>
+            {% endif %}
+          </div>
+
+          <!-- After 图片 -->
+          <div class="image-comparison__after">
+            {% if section.settings.image_after %}
+              <img
+                src="{{ section.settings.image_after | image_url: width: 800 }}"
+                srcset="
+                  {{ section.settings.image_after | image_url: width: 400 }} 400w,
+                  {{ section.settings.image_after | image_url: width: 600 }} 600w,
+                  {{ section.settings.image_after | image_url: width: 800 }} 800w
+                "
+                sizes="(min-width: 990px) 50vw, 100vw"
+                alt="{{ section.settings.after_label }}"
+                loading="lazy"
+                width="800"
+                height="800"
+              >
+            {% else %}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+
+          <!-- 滑动按钮 -->
+          <div class="image-comparison__slider">
+            <button class="image-comparison__button" aria-label="Slide to compare images">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                focusable="false"
+                fill="none"
+                viewBox="0 0 11 16"
+              >
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0.5C0 0.223858 0.223858 0 0.5 0C0.776142 0 1 0.223858 1 0.5V15.5C1 15.7761 0.776142 16 0.5 16C0.223858 16 0 15.7761 0 15.5V0.5ZM5 0.5C5 0.223858 5.22386 0 5.5 0C5.77614 0 6 0.223858 6 0.5V15.5C6 15.7761 5.77614 16 5.5 16C5.22386 16 5 15.7761 5 15.5V0.5ZM11 0.5C11 0.223858 10.7761 0 10.5 0C10.2239 0 10 0.223858 10 0.5V15.5C10 15.7761 10.2239 16 10.5 16C10.7761 16 11 15.7761 11 15.5V0.5Z" fill="currentColor"></path>
+              </svg>
+            </button>
+          </div>
+
+          {% if section.settings.show_labels %}
+            <!-- 将 after 标签放在 image-comparison 容器内部但不在被裁剪的 after 区域内，确保始终可见 -->
+            <span class="image-comparison__label image-comparison__label--after">
+              {{ section.settings.after_label }}
+            </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- 右侧文字内容区域 -->
+      <div class="mt-side-by-side__content {% if section.settings.content_alignment %}mt-side-by-side__content--{{ section.settings.content_alignment }}{% endif %}">
+        {% if section.settings.subtitle %}
+          <p class="mt-side-by-side__subtitle">{{ section.settings.subtitle }}</p>
+        {% endif %}
+
+        {% if section.settings.title %}
+          <h2 class="mt-side-by-side__title">{{ section.settings.title }}</h2>
+        {% endif %}
+
+        {% if section.settings.description %}
+          <div class="mt-side-by-side__description">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_label %}
+          <a href="{{ section.settings.button_link }}" class="mt-side-by-side__button">
+            {{ section.settings.button_label }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-side-by-side.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Side by Side Comparison",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "图片对比设置"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "After 图片"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "Before 图片"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "显示标签",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Before 标签",
+      "default": "Before"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "After 标签",
+      "default": "After"
+    },
+    {
+      "type": "header",
+      "content": "文字内容设置"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题",
+      "default": "Mix & Match"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "Layer up with pieces designed"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "描述",
+      "default": "<p>Here is your chance to upgrade your wardrobe with a variation of styles and fits that are both.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "按钮文字",
+      "default": "Shop Mix & Match"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "按钮链接"
+    },
+    {
+      "type": "header",
+      "content": "间距设置"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "上边距",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "下边距",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "内容对齐",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "左对齐" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右对齐" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-side-by-side"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+{% endstylesheet %}

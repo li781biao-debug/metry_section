@@ -1,0 +1,534 @@
+<style>
+  .spook-slider {
+    color:#fff;
+  }
+  .spook-slider__container {
+    max-width:1440px;
+    margin:auto;
+    padding:0 15px;
+  }
+  .spook-slider__header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+  }
+  .spook-slider__title { font-size:40px; font-weight:600;font-family:Londrina Solid;letter-spacing:0; }
+  .spook-slider__subtitle { margin:0px; color:#d1d1d1;font-family:Poppins;font-size:14px;letter-spacing:0; }
+  .spook-slider__btn {
+    border:2px solid #ff9f1a;
+    padding:10px 30px;
+    color:#ff9f1a;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:600;
+    font-size:20px;
+    font-family:Inter;
+    line-height:100%;
+    letter-spacing:0;
+    transition:all 0.3s ease;
+  }
+    .spook-slider__btn:hover {
+    border:2px solid #ff9f1a;
+    color:#fff;
+    background:#ff9f1a;
+  }
+
+  .spook-slider__viewport { overflow:hidden; }
+  .spook-slider__track {
+    display:flex;
+    transition:transform .6s ease;
+    gap:40px;
+    user-select:none;
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+  }
+  .spook-slider__item {
+    flex-shrink:0;
+    box-sizing:border-box;
+  }
+
+  /* 卡片 */
+  .spook-card {
+    border-radius:999px 999px 0 0;
+    border:2px solid #50179b;
+    display:block;
+    color:#fff;
+    text-decoration:none;
+    letter-spacing:0;
+    overflow:hidden;
+    height:100%;
+    transition:all .3s ease;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .spook-card:hover{background:#50179b;}
+  .spook-card__image {
+    position:relative;
+    overflow:hidden;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .spook-card__image img {
+    width:100%;
+    display:block;
+    pointer-events:none;
+    user-select:none;
+    -webkit-user-select:none;
+    transition: opacity 0.3s ease;
+  }
+  .spook-card__image img.hover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+  .spook-card:hover .spook-card__image img.hover-image {
+    opacity: 1;
+  }
+  .spook-card:hover .spook-card__image img.main-image {
+    opacity: 0;
+  }
+  .spook-card__badge {
+  position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff9f1a;
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 14px;
+      font-weight: 400;
+      font-family: Poppins;
+      line-height:100%;
+      z-index: 10;
+  }
+  .spook-card__icons {
+    position:absolute;
+    bottom:12px;
+    left:50%;
+    transform:translateX(-50%) translateY(-20px);
+    display:flex;
+    gap:10px;
+    opacity:0;
+    transition:all 0.3s ease;
+  }
+  .spook-card:hover .spook-card__icons {
+    transform:translateX(-50%) translateY(0);
+    opacity:1;
+  }
+  .spook-card__icons span {
+    width:36px;
+    height:36px;
+    background:#fff;
+    border-radius:5px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#000;
+    overflow:hidden;
+  }
+    .spook-card__icons span svg,
+   {
+    width:16px;
+    color:#ff9a10;
+    }
+    .sc svg {
+    fill:#ff9a10;
+    }
+
+
+  .spook-card__meta {
+    margin-top:20px;
+    padding:0 15px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap:5px;
+  }
+  .spook-card__category {
+    color:#ff9f1a;
+    font-size:14px;
+    font-family:Poppins;
+    letter-spacing:0;
+    line-height:100%;
+  }
+  .spook-card__title {
+    font-size:16px;
+    font-weight:600;
+    font-family:Poppins;
+    line-height:100%;
+    text-align:center;
+  }
+  .spook-card__price {
+    font-size:16px;
+    font-weight:800;
+    font-family:Poppins;
+    letter-spacing:0;
+    line-height:100%;
+    padding-top:10px;
+    color:#fff;
+  }
+  .spook-card__price s {
+    color:#fff;
+    margin-right:6px;
+  }
+  .spook-card__price span {
+    color:#fff;
+  }
+  .spook-card__price.has-compare span {
+    color:#ff9a10;
+  }
+
+  /* dots */
+  .spook-slider__dots {
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:32px;
+  }
+  .spook-slider__dot {
+    width:10px;
+    height:10px;
+    border-radius:50%;
+      background: transparent;
+      border: 1px solid #6c2bef;
+    cursor:pointer;
+  }
+  .spook-slider__dot.is-active {
+    background:#ff9f1a;
+     border: 1px solid #ff9f1a;
+  }
+
+  /* 响应式 */
+  @media (min-width:1150px) {
+    .spook-slider__item { width:22.85%; }
+  }
+  @media (min-width:767px) and (max-width:1149px) {
+    .spook-slider__item { width:31.5%; }
+    .spook-slider__track {
+      gap: 20px;
+     }
+     .spook-slider__header {
+    flex-direction: column;
+    gap:12px;
+    }
+    .spook-slider__title {
+    font-size:34px;
+    line-height:100%;
+    margin-bottom:12px;
+    }
+    .spook-slider__header {
+        margin-bottom: 15px;
+    }
+    .spook-card {background:#1f1f1f;}
+  }
+  @media (max-width:766px) {
+    .spook-slider__item { width:47.7%; }
+    .spook-slider__track {
+      gap: 15px;
+     }
+     .spook-slider__header {
+    flex-direction: column;
+    gap:12px;
+    }
+    .spook-slider__title {
+    font-size:34px;
+    line-height:100%;
+    margin-bottom:12px;
+    text-align:center;
+    }
+    .spook-slider__subtitle {
+        text-align:center;
+    }
+    .spook-slider__btn {
+      height: 49px;
+      display: flex;
+      align-items: center;
+    }
+    .spook-slider__header {
+        margin-bottom: 15px;
+    }
+    .spook-card__meta {background:transparent;}
+    .spook-card__meta {
+      margin-top: 20px;
+      padding: 0 5px 5px;
+    }
+  }
+  .spook-card__icons svg{
+  width:16px;
+  color:#ff9a10;
+  }
+</style>
+
+<section class="spook-slider" id="spook-slider-{{ section.id }}">
+  <div class="spook-slider__container">
+    <div class="spook-slider__header">
+      <div>
+        <div class="spook-slider__title">{{ section.settings.title }}</div>
+        <div class="spook-slider__subtitle">{{ section.settings.subtitle }}</div>
+      </div>
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link }}" class="spook-slider__btn">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="spook-slider__viewport">
+      <div class="spook-slider__track">
+        {% for block in section.blocks %}
+          {% assign product = block.settings.product %}
+          {% if product %}
+            <div class="spook-slider__item" {{ block.shopify_attributes }}>
+              <a href="{{ product.url }}" class="spook-card">
+                <div class="spook-card__image">
+                  {% comment %}调试：显示所有标签{% endcomment %}
+                  {% if product.tags contains 'New' or product.tags contains 'new' or product.tags contains 'NEW' %}
+                    <div class="spook-card__badge" style="background:#22c55e;">New</div>
+                  {% elsif product.tags contains 'Pre-Order'
+                    or product.tags contains 'Pre-order'
+                    or product.tags contains 'pre-order'
+                  %}
+                    <div class="spook-card__badge">Pre-Order</div>
+                  {% elsif product.compare_at_price > product.price %}
+                    <div class="spook-card__badge" style="background:#ef4444;">Sale</div>
+                  {% endif %}
+
+                  <img
+                    class="main-image"
+                    src="{{ product.featured_image | img_url: '600x' }}"
+                    alt="{{ product.title }}"
+                  >
+                  {% if product.images[1] %}
+                    <img
+                      class="hover-image"
+                      src="{{ product.images[1] | img_url: '600x' }}"
+                      alt="{{ product.title }}"
+                    >
+                  {% endif %}
+
+                  <div class="spook-card__icons">
+                    <span>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        class="hdt-svg-pr-icon hdt-svg-qv"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </span>
+                    <span>
+                      <svg
+                        class="hdt-svg-pr-icon hdt-svg-atc"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="1.2"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+
+                      >
+                        <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                      </svg>
+                    </span>
+                    <span class="sc">
+                      <svg t="1769155273265" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4818" width="16" height="16"><path d="M512 901.746939c-13.583673 0-26.122449-4.179592-37.093878-13.061225-8.881633-7.314286-225.697959-175.020408-312.424489-311.379592C133.746939 532.37551 94.040816 471.24898 94.040816 384.522449c0-144.718367 108.146939-262.269388 240.326531-262.269388 67.395918 0 131.657143 30.82449 177.632653 84.636735 45.453061-54.334694 109.191837-84.636735 177.110204-84.636735 132.702041 0 240.326531 117.55102 240.326531 262.269388 0 85.159184-37.093878 143.673469-67.395919 191.216327l-1.044898 1.567346c-86.726531 136.359184-303.542857 304.587755-312.424489 311.379592-10.44898 8.359184-22.987755 13.061224-36.571429 13.061225zM334.367347 164.04898c-109.714286 0-198.530612 98.742857-198.530612 220.473469 0 74.187755 33.959184 127.477551 61.648979 170.318367 83.069388 130.089796 294.138776 294.138776 303.020408 300.930613 3.657143 2.612245 7.314286 4.179592 11.493878 4.179591s7.836735-1.567347 11.493878-4.179591c8.881633-6.791837 219.95102-170.840816 303.020408-300.930613l1.044898-1.567347c28.212245-44.930612 60.604082-95.608163 60.604081-168.75102 0-121.208163-89.338776-220.473469-198.530612-220.473469-60.081633 0-115.983673 29.257143-153.6 80.979591l-6.269388 8.881633c-4.179592 5.22449-10.44898 8.359184-16.718367 8.359184s-13.061224-3.134694-16.718367-8.359184l-6.269388-8.881633C450.35102 193.828571 393.926531 164.04898 334.367347 164.04898z"  p-id="4819"></path></svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="spook-card__meta">
+                  <div class="spook-card__category">
+                    {{ product.type }}
+                  </div>
+                  <div class="spook-card__title">
+                    {{ product.title }}
+                  </div>
+                  <div class="spook-card__price{% if product.compare_at_price > product.price %} has-compare{% endif %}">
+                    {% if product.compare_at_price > product.price %}
+                      <s>{{ product.compare_at_price | money }}</s>
+                    {% endif %}
+                    <span>{{ product.price | money }}</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="spook-slider__dots"></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const section = document.getElementById('spook-slider-{{ section.id }}');
+    const track = section.querySelector('.spook-slider__track');
+    const dotsWrap = section.querySelector('.spook-slider__dots');
+    const items = section.querySelectorAll('.spook-slider__item');
+    let perView = 4;
+    let index = 0;
+
+    // 拖拽相关变量
+    let isDragging = false;
+    let hasDragged = false;
+    let startX = 0;
+    let currentX = 0;
+    let startTranslate = 0;
+    let currentTranslate = 0;
+
+    function calcPerView() {
+      const w = window.innerWidth;
+      if (w >= 1150) perView = 4;
+      else if (w >= 767) perView = 3;
+      else perView = 2;
+    }
+
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      const totalPages = Math.ceil(items.length / perView);
+      for (let i = 0; i < totalPages; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'spook-slider__dot' + (i === index ? ' is-active' : '');
+        dot.onclick = () => go(i);
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function go(i) {
+      const maxIndex = Math.ceil(items.length / perView) - 1;
+      index = Math.max(0, Math.min(i, maxIndex));
+      const itemWidth = items[0].offsetWidth;
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      currentTranslate = -(itemWidth + gap) * perView * index;
+      track.style.transform = `translateX(${currentTranslate}px)`;
+      [...dotsWrap.children].forEach((d, n) => d.classList.toggle('is-active', n === index));
+    }
+
+    function init() {
+      if (!items.length) return;
+      calcPerView();
+      buildDots();
+      go(0);
+    }
+
+    // 拖拽事件处理
+    function dragStart(e) {
+      isDragging = true;
+      hasDragged = false;
+      startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+      startTranslate = currentTranslate;
+      track.style.transition = 'none';
+    }
+
+    function dragMove(e) {
+      if (!isDragging) return;
+      currentX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+      const diff = currentX - startX;
+
+      // 如果移动超过5px，标记为已拖拽
+      if (Math.abs(diff) > 5) {
+        hasDragged = true;
+        e.preventDefault();
+      }
+
+      currentTranslate = startTranslate + diff;
+      track.style.transform = `translateX(${currentTranslate}px)`;
+    }
+
+    function dragEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      track.style.transition = 'transform .6s ease';
+
+      const movedBy = currentTranslate - startTranslate;
+      const itemWidth = items[0].offsetWidth;
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      const pageWidth = (itemWidth + gap) * perView;
+
+      // 判断滑动方向和距离 - 每次滑动一整排
+      if (movedBy < -pageWidth / 4 && index < Math.ceil(items.length / perView) - 1) {
+        index++;
+      } else if (movedBy > pageWidth / 4 && index > 0) {
+        index--;
+      }
+
+      go(index);
+    }
+
+    // 绑定拖拽事件
+    track.addEventListener('mousedown', dragStart);
+    track.addEventListener('mousemove', dragMove);
+    track.addEventListener('mouseup', dragEnd);
+    track.addEventListener('mouseleave', dragEnd);
+
+    track.addEventListener('touchstart', dragStart, { passive: true });
+    track.addEventListener('touchmove', dragMove, { passive: false });
+    track.addEventListener('touchend', dragEnd);
+
+    // 阻止拖拽时的链接跳转
+    const links = track.querySelectorAll('a');
+    links.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (hasDragged) {
+          e.preventDefault();
+          hasDragged = false;
+        }
+      });
+    });
+
+    // 防止图片拖拽
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // 禁止复制
+    section.addEventListener('copy', (e) => e.preventDefault());
+    section.addEventListener('cut', (e) => e.preventDefault());
+    section.addEventListener('selectstart', (e) => {
+      if (isDragging) e.preventDefault();
+    });
+
+    window.addEventListener('resize', init);
+    init();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Spook Product Slider",
+  "settings": [
+    { "type": "text", "id": "title", "label": "标题" },
+    { "type": "text", "id": "subtitle", "label": "副标题" },
+    { "type": "text", "id": "button_text", "label": "按钮文字" },
+    { "type": "url", "id": "button_link", "label": "按钮链接" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "商品",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "选择商品"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spook Product Slider（Block 选商品）"
+    }
+  ]
+}
+{% endschema %}

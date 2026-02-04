@@ -1,0 +1,783 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_banner_switch_bEm93g": {
+      "type": "mt-banner-switch",
+      "blocks": {
+        "slide_EALet4": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/PC_3440x_b61e95e7-4a07-4fc4-b88d-b5d66d30305e.webp",
+            "image_mobile": "shopify://shop_images/0.33_800x_520a8fd2-2d74-4a31-b5bb-369d8e1c7e3d.webp",
+            "title": "<p>Cyber Week FinaleUp to</p><p> 50% OFF!</p>",
+            "subtitle": "",
+            "button_text": "SAVE NOW",
+            "button_link": "shopify://products/aquaglide-chinook-120-inflatable-kayak",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_MPPKBn": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/PRO_2400x_ab46739a-4993-4517-8bb8-f7c1c11a9cce.webp",
+            "image_mobile": "shopify://shop_images/PRO_800x_7cf99cac-f7c3-4b4b-9a08-6ed1facceb00.webp",
+            "title": "<p>Grandfalls Pressure Washer</p><p> UltraFlow</p>",
+            "subtitle": "",
+            "button_text": "SAVE NOW",
+            "button_link": "",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        },
+        "slide_cKAciq": {
+          "type": "slide",
+          "settings": {
+            "image_desktop": "shopify://shop_images/PC_3440x_b61e95e7-4a07-4fc4-b88d-b5d66d30305e.webp",
+            "image_mobile": "shopify://shop_images/0.33_800x_520a8fd2-2d74-4a31-b5bb-369d8e1c7e3d.webp",
+            "title": "<p>Grandfalls Pressure Washer </p><p>UltraFlow</p>",
+            "subtitle": "",
+            "button_text": "SAVE NOW",
+            "button_link": "shopify://products/aquaglide-chinook-120-inflatable-kayak",
+            "text_top_desktop": 50,
+            "text_left_desktop": 4,
+            "text_top_mobile": 30,
+            "text_left_mobile": 50
+          }
+        }
+      },
+      "block_order": [
+        "slide_EALet4",
+        "slide_MPPKBn",
+        "slide_cKAciq"
+      ],
+      "disabled": true,
+      "name": "mt-banner-switch",
+      "settings": {
+        "width_of_component": "100%",
+        "text_position": "on-image",
+        "text_align": "left",
+        "font_color": "#ffffff",
+        "btn-bg": "#ff6900",
+        "btn_font_color": "#ffffff",
+        "btn_radius": 6,
+        "autoplay_speed": 4500,
+        "dot_style_desktop": "bar",
+        "dot_style_mobile": "bar",
+        "dot_active_color": "#64cc44",
+        "nav_position_desktop": "image-sides",
+        "nav_position_mobile": "hidden",
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "image_border_radius-topleft": 0,
+        "image_border_radius-topright": 0,
+        "image_border_radius-bottomright": 0,
+        "image_border_radius-bottomleft": 0,
+        "text_border_radius-topleft": 0,
+        "text_border_radius-topright": 0,
+        "text_border_radius-bottomright": 0,
+        "text_border_radius-bottomleft": 0,
+        "custom_css": ""
+      }
+    },
+    "banner_slider_4YwfLc": {
+      "type": "banner-slider",
+      "blocks": {
+        "slide_t3Bh7g": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/d8a855c893c14c12be5139501c86f592_3440x_790fb0b9-c92a-411b-a65a-a35a4586fb47.jpg",
+            "mobile_image": "shopify://shop_images/94d53239037849179c79285840325f32_1200x_d879271a-2a33-4ddc-8378-cf56ac2d4ac1.webp",
+            "kicker": "",
+            "title": "New Year Refresh Up to  $200 OFF!",
+            "subtitle": "New Year, New Upgrades for Garage & Garden",
+            "text_position": "left",
+            "button_text": "Show now",
+            "button_link": "",
+            "button_bg": "#fcd590",
+            "button_color": "#383f42"
+          }
+        },
+        "slide_dEnHfb": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/PC_3440x_b61e95e7-4a07-4fc4-b88d-b5d66d30305e.webp",
+            "mobile_image": "shopify://shop_images/0.33_800x_520a8fd2-2d74-4a31-b5bb-369d8e1c7e3d.webp",
+            "kicker": "Beyond Traditional | Vacuuming Redefined",
+            "title": "Retractable Vacuum Cleaner",
+            "subtitle": "Vacuum with ease, store with breeze and effortlessly have it all in one.",
+            "text_position": "left",
+            "button_text": "SHOW NOW",
+            "button_link": "",
+            "button_bg": "#3b82f6",
+            "button_color": "#ffffff"
+          }
+        },
+        "slide_i3PAGF": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/aw_2400x_0ce4fc4b-c699-434f-9e00-1877f01b9b3a.webp",
+            "mobile_image": "shopify://shop_images/AW40_1_1080x_27cfd801-4e2c-4b1e-bfb1-56ba7de50024.webp",
+            "kicker": "TOP CONVENIENT WATERING TOOLS",
+            "title": "Auto Reels Easy Watering",
+            "subtitle": "",
+            "text_position": "left",
+            "button_text": "SHOW NOW",
+            "button_link": "",
+            "button_bg": "#ff6900",
+            "button_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "slide_t3Bh7g",
+        "slide_dEnHfb",
+        "slide_i3PAGF"
+      ],
+      "name": "Banner Slider (PC/Mobile)",
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 5000
+      }
+    },
+    "mt_logo_list_XApQQc": {
+      "type": "mt-logo-list",
+      "blocks": {
+        "image_group_WXCA9P": {
+          "type": "image_group",
+          "settings": {
+            "direction": "left",
+            "speed": 40,
+            "image_1": "shopify://shop_images/20251209172546_74_1.png",
+            "image_2": "shopify://shop_images/20251209172807_75_1.png",
+            "image_3": "shopify://shop_images/20251209172546_74_1.png",
+            "image_4": "shopify://shop_images/20251209172807_75_1.png",
+            "image_5": "shopify://shop_images/20251209172546_74_1.png",
+            "image_6": "shopify://shop_images/20251209172807_75_1.png",
+            "image_7": "shopify://shop_images/20251209172546_74_1.png",
+            "image_8": "shopify://shop_images/20251209172807_75_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_group_WXCA9P"
+      ],
+      "name": "mt-logo-list",
+      "settings": {
+        "max_width": "1280",
+        "title": "NO.1 Retractable Tool Brand",
+        "title_alignment": "left",
+        "background_color": "#ffffff",
+        "desktop_padding_top": 40,
+        "desktop_padding_bottom": 40,
+        "mobile_padding_top": 30,
+        "mobile_padding_bottom": 30,
+        "customer_css": ""
+      }
+    },
+    "mt_image_text_grid_A44G4V": {
+      "type": "mt-image-text-grid",
+      "blocks": {
+        "image_text_block_3jJgmX": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f3f3f3",
+            "top_image": "shopify://shop_images/1_67dd9b50-cb87-4630-8a28-e3d6615129b8.webp",
+            "top_title": "Pressure Washers",
+            "top_title_position": "above",
+            "top_link": "shopify://products/deuter-aircontact-ultra-50-5-trekking-pack-1",
+            "btn_text_up": "",
+            "top_div_height": 200,
+            "bottom_image": "shopify://shop_images/2479504fbea0351a0bf4f033fce6548a.webp",
+            "bottom_title": "Pressure Washers",
+            "bottom_title_position": "above",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 400
+          }
+        },
+        "image_text_block_jgYwR8": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f3f3f3",
+            "top_image": "shopify://shop_images/1_67dd9b50-cb87-4630-8a28-e3d6615129b8.webp",
+            "top_title": "Pressure Washers",
+            "top_title_position": "above",
+            "top_link": "shopify://products/deuter-aircontact-ultra-50-5-trekking-pack-1",
+            "btn_text_up": "",
+            "top_div_height": 200,
+            "bottom_image": "shopify://shop_images/2479504fbea0351a0bf4f033fce6548a.webp",
+            "bottom_title": "Pressure Washers",
+            "bottom_title_position": "above",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 400
+          }
+        },
+        "image_text_block_cj7JRd": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f3f3f3",
+            "top_image": "shopify://shop_images/1_67dd9b50-cb87-4630-8a28-e3d6615129b8.webp",
+            "top_title": "Pressure Washers",
+            "top_title_position": "above",
+            "top_link": "shopify://products/deuter-aircontact-ultra-50-5-trekking-pack-1",
+            "btn_text_up": "",
+            "top_div_height": 200,
+            "bottom_image": "shopify://shop_images/2479504fbea0351a0bf4f033fce6548a.webp",
+            "bottom_title": "Pressure Washers",
+            "bottom_title_position": "above",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 400
+          }
+        },
+        "image_text_block_MPmPwd": {
+          "type": "image_text_block",
+          "settings": {
+            "background_color": "#f3f3f3",
+            "top_image": "shopify://shop_images/1_67dd9b50-cb87-4630-8a28-e3d6615129b8.webp",
+            "top_title": "Pressure Washers",
+            "top_title_position": "above",
+            "top_link": "shopify://products/deuter-aircontact-ultra-50-5-trekking-pack-1",
+            "btn_text_up": "",
+            "top_div_height": 200,
+            "bottom_image": "shopify://shop_images/2479504fbea0351a0bf4f033fce6548a.webp",
+            "bottom_title": "Pressure Washers",
+            "bottom_title_position": "above",
+            "bottom_link": "",
+            "btn_text_bottom": "",
+            "block_height": 400
+          }
+        }
+      },
+      "block_order": [
+        "image_text_block_3jJgmX",
+        "image_text_block_jgYwR8",
+        "image_text_block_cj7JRd",
+        "image_text_block_MPmPwd"
+      ],
+      "name": "多图文组件",
+      "settings": {
+        "title": "Shop by Category",
+        "padding_top": 46,
+        "padding_bottom": 46,
+        "mb_padding_top": 30,
+        "mb_padding_bottom": 30,
+        "customer_css": ".mt-image-text-grid__media-wrapper {\n    padding: 0 10px 10px;\n    background: #ffffff;\n}\n.mt-image-text-grid__image {\n    height: 90%;\n}",
+        "section_background": "#f3f3f3",
+        "btn_active_color": "",
+        "div_border_radius": 8
+      }
+    },
+    "mt_product_list_xA7i9c": {
+      "type": "mt-product-list",
+      "name": "mt-product-list",
+      "settings": {
+        "bg": "#f3f3f3",
+        "dot_bg": "#dbdde1",
+        "is_show_discount": "block",
+        "title": "Must-Have Selections",
+        "title_position": "left",
+        "title_spacing_pc": 40,
+        "title_spacing_m": 40,
+        "container_width_mode": "fullscreen",
+        "enable_loop": false,
+        "center_slide": false,
+        "interval": 5,
+        "products": [
+          "grandfalls-retractable-pressure-washer-pro",
+          "retractable-air-hose-reel-alloy-steel-reel-3-8in-25ft-50ft",
+          "metal-water-hose-splitter-water-hose-splitter",
+          "osmo-action-4",
+          "dji-mic-3",
+          "dji-mic-4"
+        ],
+        "mt_pc_progress_bar": true,
+        "progress_bar_color": "#ffffff",
+        "show_dots": false,
+        "dot_style": "countdown",
+        "dot_color_default": "#dbdde1",
+        "dot_color": "#64cc44",
+        "pc_right_gap_mode": "equal_left_gap",
+        "control_position": "top",
+        "control_position_style": "square",
+        "discount_bg": "#ff6900",
+        "desktop_card_width": 300,
+        "mobile_card_width": 75,
+        "spacing_pc": 20,
+        "spacing_m": 20,
+        "border_pc": 8,
+        "border_m": 8,
+        "product_text_color": "#3f4146",
+        "product_text_align": "left",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "mb-padding_top": 20,
+        "mb-padding_bottom": 20,
+        "custom_css": ""
+      }
+    },
+    "mt_image_list3_caCmRE": {
+      "type": "mt-image-list3",
+      "blocks": {
+        "tab_NhNzdJ": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Garage"
+          }
+        },
+        "tab_E89B3y": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Garden"
+          }
+        },
+        "tab_PPXg8M": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Desktop"
+          }
+        },
+        "slide_zhpj4K": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Frame_851799303_1_1.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "autoplay": false,
+            "muted": true,
+            "autoplay_youtube": false,
+            "autoplay_instagram": false,
+            "link": "shopify://products/aquaglide-chinook-120-inflatable-kayak",
+            "title": "Blooming Garden Space",
+            "subtitle": "Simplify watering with innovative garden reels."
+          }
+        },
+        "slide_4MDnRQ": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Frame_851799306_1_1.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "autoplay": false,
+            "muted": true,
+            "autoplay_youtube": false,
+            "autoplay_instagram": false,
+            "link": "",
+            "title": "Efficient Desktop Setup",
+            "subtitle": "Power your desk with clutter-free solutions."
+          }
+        },
+        "slide_bwQadF": {
+          "type": "slide",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/Frame_851799303_1_1.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "autoplay": false,
+            "muted": true,
+            "autoplay_youtube": false,
+            "autoplay_instagram": false,
+            "link": "",
+            "title": "Blooming Garden Space",
+            "subtitle": "Simplify watering with innovative garden reels."
+          }
+        }
+      },
+      "block_order": [
+        "tab_NhNzdJ",
+        "tab_E89B3y",
+        "tab_PPXg8M",
+        "slide_zhpj4K",
+        "slide_4MDnRQ",
+        "slide_bwQadF"
+      ],
+      "name": "mt-image-list3",
+      "settings": {
+        "title": "Retractable for Every Space",
+        "help_link": "shopify://collections/all",
+        "header_alignment": "flex-start",
+        "slide_width": 78,
+        "show_dots": false,
+        "image_border_radius": 10,
+        "padding_top_desktop": 32,
+        "padding_bottom_desktop": 32,
+        "padding_left_desktop": 40,
+        "padding_right_desktop": 40,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "padding_left_mobile": 18,
+        "padding_right_mobile": 18
+      }
+    },
+    "mt_image_list2_bMpPxY": {
+      "type": "mt-image-list2",
+      "blocks": {
+        "card_gyYG7F": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/2_07e673cd-5e4c-49dd-b6aa-95b7dc7f5864.webp",
+            "mobile_image": "shopify://shop_images/3_1_9a00ed50-4d00-470d-b082-85f6199ba972.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "Innovation at the Core",
+            "description": "With patented DS Trigger, G-Layering, and Shift-Lock, we set the benchmark in retractables.",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "card_QJPqFA": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/pc_1_1.webp",
+            "mobile_image": "shopify://shop_images/1_1_cf71a46b-8821-4d92-9535-31dee89456ca.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "Innovation at the Core",
+            "description": "With patented DS Trigger, G-Layering, and Shift-Lock, we set the benchmark in retractables.",
+            "button_text": "",
+            "button_link": ""
+          }
+        },
+        "card_DGTH6i": {
+          "type": "card",
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/2_07e673cd-5e4c-49dd-b6aa-95b7dc7f5864.webp",
+            "mobile_image": "shopify://shop_images/b336963401506612b5210620f5c4da89_14a01c71-632c-4f81-aa3e-4c1087782842.webp",
+            "youtube_url": "",
+            "instagram_url": "",
+            "video_autoplay": false,
+            "video_loop": false,
+            "video_muted": true,
+            "video_controls": true,
+            "title": "Innovation at the Core",
+            "description": "With patented DS Trigger, G-Layering, and Shift-Lock, we set the benchmark in retractables.",
+            "button_text": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_gyYG7F",
+        "card_QJPqFA",
+        "card_DGTH6i"
+      ],
+      "name": "mt-image-list2",
+      "settings": {
+        "title": "No.1 Retractable Tool Brand",
+        "subtitle": "",
+        "title_align": "left",
+        "desktop_peek_amount": 140,
+        "mobile_peek_amount": 60,
+        "card_gap": 20,
+        "autoplay": false,
+        "autoplay_speed": 5000,
+        "slide_opacity": 0.6,
+        "card_border_radius": 20,
+        "text_position": "overlay",
+        "show_pagination_desktop": true,
+        "show_pagination_mobile": true
+      }
+    },
+    "mt_see_convenience_cEhCrF": {
+      "type": "mt-see-convenience",
+      "blocks": {
+        "video_item_jfLCtR": {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Cleaning",
+            "description": "",
+            "video_pc": "shopify://files/videos/C300宣传视频_6358bc72-4858-4645-ba87-e13ba9de1a37.mp4",
+            "poster_pc": "shopify://shop_images/PRO_800x_7cf99cac-f7c3-4b4b-9a08-6ed1facceb00.webp",
+            "video_mobile": "shopify://files/videos/mb-video_22ea456e-21dc-43b7-8e49-28a6a2625c3a.mp4",
+            "poster_mobile": "shopify://shop_images/Frame_851799306_1_1.webp"
+          }
+        },
+        "video_item_9FVc8M": {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Cleaning",
+            "description": "",
+            "video_pc": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+            "poster_pc": "shopify://shop_images/Frame_851799303_1_1.webp",
+            "video_mobile": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4"
+          }
+        },
+        "video_item_ajDxHG": {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Cleaning",
+            "description": "",
+            "video_pc": "shopify://files/videos/C300宣传视频_6358bc72-4858-4645-ba87-e13ba9de1a37.mp4",
+            "poster_pc": "shopify://shop_images/PRO_800x_7cf99cac-f7c3-4b4b-9a08-6ed1facceb00.webp",
+            "video_mobile": "shopify://files/videos/mb-video_22ea456e-21dc-43b7-8e49-28a6a2625c3a.mp4",
+            "poster_mobile": "shopify://shop_images/Frame_851799306_1_1.webp"
+          }
+        },
+        "video_item_iKkiRN": {
+          "type": "video_item",
+          "settings": {
+            "title": "Easy Cleaning",
+            "description": "",
+            "video_pc": "shopify://files/videos/C300Pro宣传视频 (1).mp4",
+            "poster_pc": "shopify://shop_images/Frame_851799303_1_1.webp",
+            "video_mobile": "shopify://files/videos/56e650c3210740a89d43530f5b57d121.SD-480p-1.5Mbps-47704114.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "video_item_jfLCtR",
+        "video_item_9FVc8M",
+        "video_item_ajDxHG",
+        "video_item_iKkiRN"
+      ],
+      "name": "mt-see-convenience",
+      "settings": {
+        "heading": "See Convenience in Action",
+        "background_color": "#f3f3f3",
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 30,
+        "padding_left_desktop": 50,
+        "padding_right_desktop": 50,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15
+      }
+    },
+    "mt_product_list3_LV8add": {
+      "type": "mt-product-list3",
+      "custom_css": [
+        ".mt-product-list3 .mt-product-list3-title {max-width: 1280px; padding: 0 40px;}",
+        ".mt-product-list3 .mt-product-grid-container {max-width: 1280px; padding: 0 40px;}"
+      ],
+      "name": "mt-product-list3",
+      "settings": {
+        "title": "Real Reviews, Real Results",
+        "position": "left",
+        "bg_color": "#f3f3f3",
+        "dot_active_color": "#ff6900",
+        "dot_color": "#ffffff",
+        "products": [
+          "retractable-air-hose-reel-alloy-steel-reel-3-8in-25ft-50ft",
+          "grandfalls-retractable-pressure-washer-pro",
+          "metal-water-hose-splitter-water-hose-splitter"
+        ],
+        "product_spacing_pc": 20,
+        "product_spacing_m": 20,
+        "border_pc": 8,
+        "border_m": 8,
+        "info_title": "哪款无人机适合我?",
+        "info_link_1": "shopify://products/aquaglide-chinook-120-inflatable-kayak",
+        "info_image": "shopify://shop_images/5_2000x_6c7e1e89-49a4-423f-8191-bb021dd1f0f7.webp",
+        "info_link": "shopify://collections",
+        "info_link_text": "查看所有型号",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "mb_padding_top": 40,
+        "mb_padding_bottom": 40
+      }
+    },
+    "mt_pic_yX8Mr8": {
+      "type": "mt-pic",
+      "blocks": {
+        "block_UGNyKT": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/20251211170412_76_1.png",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#121212",
+            "title2": "",
+            "title": "<h3><strong>Software & App</strong></h3><p> Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_6wPHLj": {
+          "type": "block",
+          "settings": {
+            "zb": 4,
+            "img": "shopify://shop_images/1_bbdd9f4b-e6cf-45ce-8a15-7d87f0a0e67b.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#121212",
+            "title2": "",
+            "title": "<p>Software & App Package - sep 2024</p>",
+            "zz": 0
+          }
+        },
+        "block_YQdney": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/20251211171052_77_1.png",
+            "img_m": "shopify://shop_images/20251211171052_77_1.png",
+            "url": "",
+            "btn_text": "",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#121212",
+            "title2": "",
+            "title": "<h3><strong>30-Day Returns </strong></h3><p>30-day money back guarantee</p>",
+            "zz": 0
+          }
+        },
+        "block_XtGDVq": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/20251211171136_78_1.png",
+            "img_m": "shopify://shop_images/20251211171136_78_1.png",
+            "url": "",
+            "btn_text": "",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#121212",
+            "title2": "",
+            "title": "<h3><strong>30-Day Returns </strong></h3><p>30-day money back guarantee</p>",
+            "zz": 0
+          }
+        },
+        "block_A8EQ3U": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/20251211171136_78_1.png",
+            "img_m": "shopify://shop_images/20251211171136_78_1.png",
+            "url": "",
+            "btn_text": "",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#121212",
+            "title2": "",
+            "title": "<h3><strong>30-Day Returns</strong></h3><p> 30-day money back guarantee</p>",
+            "zz": 0
+          }
+        },
+        "block_CWap7Q": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/20251211171136_78_1.png",
+            "img_m": "shopify://shop_images/854121b225c64ea370a9b5c2bd696a1c.webp",
+            "url": "",
+            "btn_text": "",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#121212",
+            "title2": "",
+            "title": "<h3><strong>30-Day Returns </strong></h3><p>30-day money back guarantee</p>",
+            "zz": 0
+          }
+        },
+        "block_h69Fmx": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/20251211171136_78_1.png",
+            "img_m": "shopify://shop_images/854121b225c64ea370a9b5c2bd696a1c.webp",
+            "url": "",
+            "btn_text": "",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#121212",
+            "title2": "",
+            "title": "<h3><strong>30-Day Returns </strong></h3><p>30-day money back guarantee</p>",
+            "zz": 0
+          }
+        }
+      },
+      "block_order": [
+        "block_UGNyKT",
+        "block_6wPHLj",
+        "block_YQdney",
+        "block_XtGDVq",
+        "block_A8EQ3U",
+        "block_CWap7Q",
+        "block_h69Fmx"
+      ],
+      "custom_css": [
+        ".mt-pic2-item {max-height: 280px;}",
+        ".mt-pic-box-zz {padding: 5px 20px; align-items: flex-start; justify-content: flex-start;}",
+        ".mt-pic-box-zz > p {text-align: left;}"
+      ],
+      "name": "mt-pic",
+      "settings": {
+        "title": "<p>Shop with Confidence</p>",
+        "position": "left",
+        "radius": 8,
+        "select_position": "zdy",
+        "btn_x": 0,
+        "btn_y": 0,
+        "text_x": 0,
+        "text_y": 0,
+        "btn_x2": "right",
+        "btn_y2": "top",
+        "text_x2": "center",
+        "text_y2": "center",
+        "mobile_layout": "carousel",
+        "color": "#ff6900",
+        "columns": 8,
+        "bg_color": "#f3f3f3",
+        "zz_color": "#121212",
+        "zz_color_a": "#ffffff",
+        "padding_top": 20,
+        "padding_bottom": 60,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_banner_switch_bEm93g",
+    "banner_slider_4YwfLc",
+    "mt_logo_list_XApQQc",
+    "mt_image_text_grid_A44G4V",
+    "mt_product_list_xA7i9c",
+    "mt_image_list3_caCmRE",
+    "mt_image_list2_bMpPxY",
+    "mt_see_convenience_cEhCrF",
+    "mt_product_list3_LV8add",
+    "mt_pic_yX8Mr8"
+  ]
+}

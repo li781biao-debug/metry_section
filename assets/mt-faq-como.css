@@ -1,0 +1,380 @@
+.faq-como {
+    *{
+       margin:0;
+       padding:0;
+       box-sizing:border-box;
+   }
+   img{
+       width:100%;
+       height:auto;
+       object-fit:cover;
+   }
+    @media (min-width:769px){
+       .faq-como-mainContent{
+            max-width:1280px;
+            padding:0 40px;
+            margin:0 auto;
+       }
+       .faq-como-mainContent-title{
+          font-family: Poppins;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 38px;
+leading-trim: NONE;
+line-height: 50px;
+letter-spacing: 0%;
+text-align: center;
+           color:#1D1D1D;
+            text-align: center;
+           margin:0 0 60px;
+       }
+       .faq-como-box{
+
+       }
+       .faq-como-card{
+           display:flex;
+           flex-direction:column;
+       }
+       .faq-como-card-item{
+           border-bottom:1px solid #C4C4C4;
+           overflow:hidden;
+           position: relative;
+           transition: border 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s ease;
+       }
+       .faq-como-card-item-top{
+           display:flex;
+           justify-content:space-between;
+           align-items:center;
+           padding:32.5px 0;
+       }
+        .faq-como-card-item .faq-como-card-item-top span:nth-of-type(1){
+           font-family: Poppins;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 20px;
+leading-trim: NONE;
+line-height: 30px;
+letter-spacing: 0%;
+
+            color:#5D5F69;
+       }
+       .faq-como-card-item-bottom  {
+        font-family: Poppins;
+font-weight: 400;
+font-style: Regular;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 21px;
+letter-spacing: 0%;
+color:#666;
+       }
+       .faq-como-card-icon{
+           width:48px;
+           height:48px;
+           display:flex;
+           justify-content:center;
+           align-items:center;
+           flex-shrink:0;
+       }
+       .faq-como-card-plus{
+           width:100%;
+             width: 15px;
+           height: 15px;
+       }
+        .faq-como-card-plus svg ,.faq-como-card-decrease svg{
+            width:15px;
+            height:15px;
+        }
+       .faq-como-card-decrease{
+            width:100%;
+            display:none;
+                    width: max-content;
+       }
+       .faq-como-card-item-bottom{
+           padding: 0px 25px 0px 25px;
+           font-family: Montserrat;
+           font-weight: 500;
+           font-style: Medium;
+           font-size: 14px;
+           color:#4E4B4B;
+           line-height: 22px;
+           letter-spacing: 0%;
+           max-height: 0;
+           opacity: 0;
+           overflow: hidden;
+           transform-origin: top;
+           transform: translateY(-10px);
+           transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                      opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                      padding 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                      transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+       }
+       
+       /* 间隔线样式 */
+       .faq-como-card-item-divider {
+           width: 100%;
+           height: 1px;
+           background-color: #C4C4C4;
+           opacity: 0;
+           margin: 0;
+           position: relative;
+           transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), margin 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+       }
+       
+       /* 隐藏的FAQ项 */
+       .faq-como-hidden {
+           display: none;
+       }
+       
+       /* Load More按钮样式 */
+       .faq-como-load-more-container {
+           text-align: center;
+           margin-top: 40px;
+       }
+       
+       .faq-como-load-more-btn {
+           background-color: #D2573B;
+           color: white;
+           border: none;
+           padding: 12px 24px;
+           border-radius: 25px;
+           font-family: Poppins;
+           font-weight: 500;
+           font-size: 14px;
+           cursor: pointer;
+           transition: background-color 0.3s ease;
+       }
+       
+       .faq-como-load-more-btn:hover {
+           background-color: #B8472F;
+       }
+       
+       /* Load More动画 */
+       @keyframes fadeInSlideDown {
+           from {
+               opacity: 0;
+               transform: translateY(-20px);
+           }
+           to {
+               opacity: 1;
+               transform: translateY(0);
+           }
+       }
+        }
+       /* 激活状态样式 */
+       .faq-como-card-item.active{
+           border-bottom:1px solid #C4C4C4;
+
+       }
+        .faq-como-card-item.active .faq-como-card-item-top{
+            background-color:transparent;
+        }
+
+       .faq-como-card-item.active .faq-como-card-item-top span:nth-of-type(1){
+           color:#1A1A1A;
+       }
+       .faq-como-card-item.active .faq-como-card-plus{
+           display:none;
+       }
+       .faq-como-card-item.active .faq-como-card-decrease{
+           display:block;
+            width: max-content;
+       }
+       .faq-como-card-item.active .faq-como-card-item-bottom{
+           max-height: 1000px;
+           opacity: 1;
+           padding: 0 0 35px 0;
+           margin-top: -12.5px;
+           transform: translateY(0);
+       }
+       
+       /* 激活状态下显示间隔线 */
+       .faq-como-card-item.active .faq-como-card-item-divider {
+           opacity: 1;
+           margin: 0 0 20px 0;
+           transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), margin 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+       }
+       .swiper-pagination-faq{
+        text-align:center;
+         margin-top:48px;
+       }
+        .swiper-pagination-bullet{
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+
+            font-family: Metropolis;
+            font-weight: 800;
+            font-style: Extra Bold;
+            font-size: 20px;
+          
+            letter-spacing: 0%;
+            text-align: center;
+            vertical-align: middle;
+            background:none;
+            color:#818488;
+            border-bottom:1px solid #C4C4C4;
+            border-radius:50%;
+
+             margin-left:10px!important;
+            margin-right:10px!important;
+       }
+       .swiper-pagination-bullet-active{
+            background:#BCBEC2;
+            color:#313235;
+       }
+    }
+   @media (max-width:768px){
+        .faq-como-mainContent{
+           width:100%;
+       }
+       .faq-como-mainContent-title{
+              font-family: Poppins;
+font-weight: 700;
+font-style: Bold;
+font-size: 32px;
+leading-trim: NONE;
+line-height: 48px;
+letter-spacing: 0%;
+text-align: center;
+color:#1D1D1D
+
+               margin-bottom:40px;
+       }
+         .faq-como-box{
+                   width: calc(100vw - 30px);
+        margin: auto;
+       }
+       .faq-como-card{
+           width:100%;
+           display:flex;
+           flex-direction:column;
+       }
+       .faq-como-card-item{
+           border-bottom:1px solid #C4C4C4;
+           overflow:hidden;
+           transition: border 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s ease;
+       }
+       .faq-como-card-item:hover{
+           /* border:1px solid transparent; */
+       }
+       .faq-como-card-item-top{
+           display:flex;
+           justify-content:space-between;
+           align-items:center;
+           padding: 20px 0;
+       }
+        .faq-como-card-item .faq-como-card-item-top span:nth-of-type(1){
+           font-family: Poppins;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 14px;
+leading-trim: NONE;
+line-height: 23px;
+letter-spacing: 0%;
+
+            color:#5D5F69;
+            width:max-content;
+       }
+       .faq-como-card-icon{
+           width:48px;
+           height:48px;
+               display: flex;
+       justify-content: center;
+       align-items: center;
+       flex-shrink:0;
+
+       }
+       .faq-como-card-plus{
+           width:100%;
+                   width: 15px;
+           height: 15px;
+       }
+       .faq-como-card-plus svg ,.faq-como-card-decrease svg{
+            width:15px;
+            height:15px;
+        }
+       .faq-como-card-decrease{
+            width:100%;
+            display:none;
+       }
+       .faq-como-card-item-bottom{
+           font-family: Poppins;
+           font-weight: 400;
+           font-style: Regular;
+           font-size: 12px;
+           line-height: 20px;
+           letter-spacing: 0%;
+           max-height: 0;
+           opacity: 0;
+           overflow: hidden;
+           transform-origin: top;
+           transform: translateY(-10px);
+           transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                      opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                      padding 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                      transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .swiper-pagination-faq{
+        text-align:center;
+         margin-top:48px;
+       }
+        .swiper-pagination-bullet{
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+
+            font-family: Metropolis;
+            font-weight: 800;
+            font-style: Extra Bold;
+            font-size: 20px;
+          
+            letter-spacing: 0%;
+            text-align: center;
+            vertical-align: middle;
+            background:none;
+            color:#818488;
+            border-bottom:1px solid #C4C4C4;
+            border-radius:50%;
+               margin-left:10px!important;
+            margin-right:10px!important;
+       }
+       .swiper-pagination-bullet-active{
+            background:#BCBEC2;
+            color:#313235;
+       }
+       .faq-como-card-item.active{
+              border-bottom:1px solid #C4C4C4;
+       }
+
+       .faq-como-card-item.active .faq-como-card-item-top{
+            background-color:transparent;
+           
+       }
+      
+       /* 移动端激活状态样式 */
+       .faq-como-card-item.active .faq-como-card-item-top span:nth-of-type(1){
+           color:#1A1A1A;
+       }
+       .faq-como-card-item.active .faq-como-card-plus{
+           display:none;
+       }
+       .faq-como-card-item.active .faq-como-card-decrease{
+           display:block;
+           width:max-content;
+       }
+       .faq-como-card-item.active .faq-como-card-item-bottom{
+           padding: 0px 0px 20px 0 !important;
+           max-height: 1000px;
+           opacity: 1;
+           transform: translateY(0);
+       }
+       
+       /* 移动端激活状态下显示间隔线 */
+       .faq-como-card-item.active .faq-como-card-item-divider {
+           opacity: 1;
+           margin: 0 0 15px 0;
+           transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), margin 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+       }
+   }
+}

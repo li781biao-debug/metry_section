@@ -1,0 +1,264 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mt_product_info_fhYXWC": {
+      "type": "mt-product-info",
+      "blocks": {
+        "product_title_86GrQT": {
+          "type": "product_title",
+          "settings": {}
+        },
+        "product_price_yJFrzN": {
+          "type": "product_price",
+          "settings": {
+            "show_compare_price": true
+          }
+        },
+        "product_reviews_bAWWQ6": {
+          "type": "product_reviews",
+          "settings": {
+            "star_rating": 5,
+            "review_count": 201
+          }
+        },
+        "product_highlights_9wmhdH": {
+          "type": "product_highlights",
+          "settings": {
+            "title": "Highlights",
+            "content": ""
+          }
+        },
+        "add_to_cart_UTnxh6": {
+          "type": "add_to_cart",
+          "settings": {
+            "button_text": "ADD TO CART",
+            "show_discount_info": true,
+            "discount_text": "4 interest-free installments, or from $36.10/mo with shop pay",
+            "show_buy_now": true,
+            "buy_now_text": "BUY IT NOW"
+          }
+        },
+        "care_product_b8XL3k": {
+          "type": "care_product",
+          "settings": {
+            "title": "Would you like to add GT Care?",
+            "care_product": "",
+            "show_addon_compare_price": true
+          }
+        },
+        "addon_products_jb3WHX": {
+          "type": "addon_products",
+          "settings": {
+            "title": "Essential Add-ons You May Need",
+            "addon_products": [],
+            "show_addon_compare_price": true
+          }
+        },
+        "accordion_product_detail_jiBLHT": {
+          "type": "accordion_product_detail",
+          "settings": {
+            "title": "Product Detail",
+            "content": ""
+          }
+        },
+        "accordion_whats_in_box_gTEPbr": {
+          "type": "accordion_whats_in_box",
+          "settings": {
+            "title": "What's in the Box?",
+            "box_products": [],
+            "fallback_content": ""
+          }
+        },
+        "accordion_specifications_6WfQEn": {
+          "type": "accordion_specifications",
+          "settings": {
+            "title": "Specifications"
+          }
+        },
+        "accordion_detail_video_fmJxzJ": {
+          "type": "accordion_detail_video",
+          "settings": {
+            "title": "Detail Video",
+            "custom_video_url": "",
+            "fallback_content": ""
+          }
+        },
+        "icon_text_group_CQhQTf": {
+          "type": "icon_text_group",
+          "settings": {
+            "layout": "row",
+            "columns_desktop": 3,
+            "columns_mobile": "1",
+            "gap": 8,
+            "icon_text_gap": 4,
+            "icon_size": 40,
+            "text_size": 13,
+            "text_color": "#333333",
+            "background_color": "#f5f5f5",
+            "border_radius": 9,
+            "padding_top": 16,
+            "padding_bottom": 16,
+            "padding_horizontal": 20,
+            "margin_top": 10,
+            "margin_bottom": 10,
+            "icon_1": "shopify://shop_images/c34b8c02bc790c4d89bc0a2978df4050.svg",
+            "text_1": "Free Shipping & Fast Express",
+            "icon_2": "shopify://shop_images/WIFI.svg",
+            "text_2": "2-Year Satisfaction Warranty",
+            "icon_3": "shopify://shop_images/AC_89e0dc9f-fd45-455b-b2e8-e6e3bd2f57aa.svg",
+            "text_3": "30-Day Returns Guarantee",
+            "text_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_title_86GrQT",
+        "product_price_yJFrzN",
+        "product_reviews_bAWWQ6",
+        "product_highlights_9wmhdH",
+        "add_to_cart_UTnxh6",
+        "care_product_b8XL3k",
+        "addon_products_jb3WHX",
+        "accordion_product_detail_jiBLHT",
+        "accordion_whats_in_box_gTEPbr",
+        "accordion_specifications_6WfQEn",
+        "accordion_detail_video_fmJxzJ",
+        "icon_text_group_CQhQTf"
+      ],
+      "name": "mt-product-info",
+      "settings": {
+        "product": "",
+        "override_product": false,
+        "accent_color": "#0a4d3c",
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_left_desktop": 16,
+        "padding_right_desktop": 16,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "padding_left_mobile": 12,
+        "padding_right_mobile": 12,
+        "gallery_width": 1.1,
+        "gallery_alignment": "center",
+        "show_thumbnails": true,
+        "show_thumbnail_dots": true,
+        "show_videos_button": true,
+        "sticky_first_block": false,
+        "fallback_video_url": ""
+      }
+    },
+    "mt_compare_KeaFBY": {
+      "type": "mt-compare",
+      "blocks": {
+        "comparison_feature_6b6F3k": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "auto_mode",
+            "metafield_key": "auto_mode"
+          }
+        },
+        "comparison_feature_RkdQrF": {
+          "type": "comparison_feature",
+          "settings": {
+            "feature_name": "anti theft",
+            "metafield_key": "anti_theft"
+          }
+        }
+      },
+      "block_order": [
+        "comparison_feature_6b6F3k",
+        "comparison_feature_RkdQrF"
+      ],
+      "disabled": true,
+      "name": "mt compare",
+      "settings": {
+        "product1": "",
+        "product2": "",
+        "vs_text": "VS",
+        "vs_alignment": "center",
+        "icon_alignment": "type1",
+        "correct_text": "",
+        "error_text": "",
+        "pic_alignment": "right",
+        "bg_color": "#f7f9fa",
+        "border_color": "#e2e3e3",
+        "table_radius_pc": 24,
+        "table_radius_m": 24,
+        "picture_radius_pc": 0,
+        "picture_radius_m": 0,
+        "spacing_pc": 16.5,
+        "spacing_m": 16.5,
+        "correct_color": "#64cc44",
+        "error_color": "#121212",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_atc_7qhPbY": {
+      "type": "mt-atc",
+      "disabled": true,
+      "name": "mt atc",
+      "settings": {}
+    },
+    "faq_como_hD4E8a": {
+      "type": "mt-faq-como",
+      "blocks": {
+        "six_text_gdUQ3M": {
+          "type": "six-text",
+          "settings": {
+            "text-1": "What is the recommended treatment plan?",
+            "viceText-1": "Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors.",
+            "text-2": "What is the recommended treatment plan?",
+            "viceText-2": "Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors.",
+            "text-3": "What is the recommended treatment plan?",
+            "viceText-3": "Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors.",
+            "text-4": "What is the recommended treatment plan?",
+            "viceText-4": "Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors.",
+            "text-5": "What is the recommended treatment plan?",
+            "viceText-5": "Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors.",
+            "text-6": "What is the recommended treatment plan?",
+            "viceText-6": "Recharge your B330 SST anytime, anywhere, using AC, car, solar, USB-C PD, or a combination of charging methods. Get up to 80% power in just 70 minutes for ultra-fast energy top-ups at home, on the road, or outdoors."
+          }
+        }
+      },
+      "block_order": [
+        "six_text_gdUQ3M"
+      ],
+      "disabled": true,
+      "name": "mt-faq-como",
+      "settings": {
+        "title": "FAQ",
+        "title-bottom-pc": 32,
+        "title-bottom-mb": 32,
+        "como-customer-css": "",
+        "bgcolor": "#ffffff",
+        "item-gap-flex-pc": 16,
+        "item-gap-flex-mb": 16,
+        "item-bgcolor": "#f7f9fafc",
+        "item-bgcolor-bottom": "#ffffff",
+        "item-border-radius-pc": 16,
+        "item-border-radius-mb": 16,
+        "como-padding-top-pc": 88,
+        "como-padding-bottom-pc": 88,
+        "como-padding-top-mb": 88,
+        "como-padding-bottom-mb": 88
+      }
+    }
+  },
+  "order": [
+    "mt_product_info_fhYXWC",
+    "mt_compare_KeaFBY",
+    "mt_atc_7qhPbY",
+    "faq_como_hD4E8a"
+  ]
+}

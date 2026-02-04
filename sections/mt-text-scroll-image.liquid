@@ -1,0 +1,358 @@
+{{ 'mt-text-scroll-image.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #mt-text-scroll-image-{{ section.id }} {
+    padding-top: {{ section.settings.desktop_padding_top | default: 0 }}px;
+    padding-bottom: {{ section.settings.desktop_padding_bottom | default: 0 }}px;
+    background-color: {{ section.settings.background_color | default: 'transparent' }};
+  }
+
+  #mt-text-scroll-image-{{ section.id }} .mt-text-scroll-image__scroll-text {
+    color: {{ section.settings.scroll_text_color | default: '#000000' }};
+    font-size: {{ section.settings.scroll_text_size | default: 120 }}px;
+  }
+
+  #mt-text-scroll-image-{{ section.id }} .mt-text-scroll-image__left {
+    top: {{ section.settings.left_top_position | default: 50 }}%;
+    transform: translateY(-50%);
+  }
+
+  #mt-text-scroll-image-{{ section.id }} .mt-text-scroll-image__right {
+    top: {{ section.settings.right_top_position | default: 50 }}%;
+    transform: translateY(-50%);
+  }
+
+  #mt-text-scroll-image-{{ section.id }} .mt-text-scroll-image__center {
+    top: {{ section.settings.center_top_position | default: 50 }}%;
+    transform: translate(-50%, -50%);
+    width: {{ section.settings.center_image_width | default: 400 }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #mt-text-scroll-image-{{ section.id }} {
+      padding-top: {{ section.settings.mobile_padding_top | default: 0 }}px;
+      padding-bottom: {{ section.settings.mobile_padding_bottom | default: 0 }}px;
+    }
+    #mt-text-scroll-image-{{ section.id }} .mt-text-scroll-image__scroll-text {
+      font-size: {{ section.settings.scroll_text_size | default: 120 | times: 0.5 | round }}px;
+    }
+    #mt-text-scroll-image-{{ section.id }} .mt-text-scroll-image__left {
+      top: {{ section.settings.left_top_position_mobile | default: section.settings.left_top_position | default: 50 }}%;
+    }
+    #mt-text-scroll-image-{{ section.id }} .mt-text-scroll-image__right {
+      top: {{ section.settings.right_top_position_mobile | default: section.settings.right_top_position | default: 50 }}%;
+    }
+    #mt-text-scroll-image-{{ section.id }} .mt-text-scroll-image__center {
+      top: {{ section.settings.center_top_position_mobile | default: section.settings.center_top_position | default: 50 }}%;
+      transform: translate(-50%, -50%);
+      width: {{ section.settings.center_image_width_mobile | default: section.settings.center_image_width | default: 400 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="mt-text-scroll-image-{{ section.id }}"
+  class="mt-text-scroll-image{% if section.settings.customer_css != blank %} {{ section.settings.customer_css }}{% endif %}"
+>
+  <div class="mt-text-scroll-image__container">
+    <div class="mt-text-scroll-image__wrapper">
+      {%- comment -%} 无限滚动文本背景 {%- endcomment -%}
+      <div class="mt-text-scroll-image__scroll-background">
+        <div class="mt-text-scroll-image__scroll-wrapper">
+          <div class="mt-text-scroll-image__scroll-text">
+            {{ section.settings.scroll_text | default: 'Scroll Text' }}
+          </div>
+          <div class="mt-text-scroll-image__scroll-text" aria-hidden="true">
+            {{ section.settings.scroll_text | default: 'Scroll Text' }}
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} 内容区域 {%- endcomment -%}
+      <div class="mt-text-scroll-image__content">
+        {%- comment -%} 左侧文本 {%- endcomment -%}
+        <div class="mt-text-scroll-image__left">
+          {%- if section.settings.left_title != blank -%}
+            <h2 class="mt-text-scroll-image__title mt-text-scroll-image__title--left">
+              {{ section.settings.left_title }}
+            </h2>
+          {%- endif -%}
+          {%- if section.settings.left_description != blank -%}
+            <div class="mt-text-scroll-image__description mt-text-scroll-image__description--left">
+              {{ section.settings.left_description }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} 中间图片 {%- endcomment -%}
+        <div class="mt-text-scroll-image__center">
+          {%- if section.settings.center_image != blank -%}
+            {{
+              section.settings.center_image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                sizes: '(min-width: 750px) 50vw, 100vw',
+                widths: '375, 550, 750, 1100, 1200',
+                class: 'mt-text-scroll-image__image',
+                alt: section.settings.center_image.alt | default: section.settings.left_title | escape
+            }}
+          {%- else -%}
+            <div class="mt-text-scroll-image__placeholder">
+              <span>请上传图片</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} 右侧文本 {%- endcomment -%}
+        <div class="mt-text-scroll-image__right">
+          {%- if section.settings.right_title != blank -%}
+            <h2 class="mt-text-scroll-image__title mt-text-scroll-image__title--right">
+              {{ section.settings.right_title }}
+            </h2>
+          {%- endif -%}
+          {%- if section.settings.right_description != blank -%}
+            <div class="mt-text-scroll-image__description mt-text-scroll-image__description--right">
+              {{ section.settings.right_description }}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "mt-text-scroll-image",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "中间图片"
+    },
+    {
+      "type": "range",
+      "id": "center_top_position",
+      "label": "中间图片距离顶部位置",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "info": "控制中间图片距离容器顶部的百分比位置（0%为顶部，100%为底部）"
+    },
+    {
+      "type": "range",
+      "id": "center_image_width",
+      "label": "中间图片宽度",
+      "min": 200,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 400,
+      "info": "设置中间图片的固定宽度（高度将根据图片比例自动调整）"
+    },
+    {
+      "type": "header",
+      "content": "左侧内容"
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "左侧标题"
+    },
+    {
+      "type": "richtext",
+      "id": "left_description",
+      "label": "左侧描述"
+    },
+    {
+      "type": "range",
+      "id": "left_top_position",
+      "label": "左侧文本距离顶部位置",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "info": "控制左侧文本距离容器顶部的百分比位置（0%为顶部，100%为底部）"
+    },
+    {
+      "type": "header",
+      "content": "右侧内容"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "右侧标题"
+    },
+    {
+      "type": "richtext",
+      "id": "right_description",
+      "label": "右侧描述"
+    },
+    {
+      "type": "range",
+      "id": "right_top_position",
+      "label": "右侧文本距离顶部位置",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "info": "控制右侧文本距离容器顶部的百分比位置（0%为顶部，100%为底部）"
+    },
+    {
+      "type": "header",
+      "content": "滚动文本设置"
+    },
+    {
+      "type": "text",
+      "id": "scroll_text",
+      "label": "滚动文本",
+      "default": "Scroll Text",
+      "info": "将在图片背后无限滚动显示"
+    },
+    {
+      "type": "color",
+      "id": "scroll_text_color",
+      "label": "滚动文本颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "scroll_text_size",
+      "label": "滚动文本大小",
+      "min": 60,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "header",
+      "content": "样式设置"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "组件背景色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "PC端边距"
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "PC端上边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "desktop_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "PC端下边距",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "移动端设置"
+    },
+    {
+      "type": "range",
+      "id": "left_top_position_mobile",
+      "label": "移动端左侧文本距离顶部位置",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "info": "移动端左侧文本距离容器顶部的百分比位置"
+    },
+    {
+      "type": "range",
+      "id": "right_top_position_mobile",
+      "label": "移动端右侧文本距离顶部位置",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "info": "移动端右侧文本距离容器顶部的百分比位置"
+    },
+    {
+      "type": "range",
+      "id": "center_top_position_mobile",
+      "label": "移动端中间图片距离顶部位置",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "info": "移动端中间图片距离容器顶部的百分比位置"
+    },
+    {
+      "type": "range",
+      "id": "center_image_width_mobile",
+      "label": "移动端中间图片宽度",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 300,
+      "info": "移动端中间图片的固定宽度（高度将根据图片比例自动调整）"
+    },
+    {
+      "type": "header",
+      "content": "移动端边距"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端上边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "移动端下边距",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "customer_css",
+      "label": "自定义CSS类名"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-text-scroll-image",
+      "category": "Nyan"
+    }
+  ]
+}
+{% endschema %}
+

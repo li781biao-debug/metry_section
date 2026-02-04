@@ -1,0 +1,221 @@
+
+
+<section id="mt-hero-split-slider-{{ section.id }}" class="mt-hero-split-slider" style="--mt-right-bg: {{ section.settings.right_bg_color }}; --mt-left-w: {{ section.settings.left_width | default: 50 }}%; --mt-desktop-direction: {{ section.settings.desktop_layout | default: 'row' }}; --mt-mobile-direction: {{ section.settings.mobile_layout | default: 'column' }}; --mt-desktop-margin-top: {{ section.settings.desktop_margin_top | default: 0 }}px; --mt-desktop-margin-bottom: {{ section.settings.desktop_margin_bottom | default: 0 }}px; --mt-mobile-margin-top: {{ section.settings.mobile_margin_top | default: 0 }}px; --mt-mobile-margin-bottom: {{ section.settings.mobile_margin_bottom | default: 0 }}px;">
+  <div class="mt-hero-split-slider__inner">
+    <!-- LEFT column: images with big heading overlay -->
+    <div class="mt-hero-split-slider__col mt-hero-split-slider__col--left">
+      <div class="mt-hero-split-slider__left-track">
+        {% for block in section.blocks %}
+          <div class="mt-hero-split-slider__slide-left" data-index="{{ forloop.index0 }}">
+            {% if block.settings.slide_image != blank %}
+              <div class="mt-hero-split-slider__img" style="background-image: url('{{ block.settings.slide_image | image_url: width: 1600 }}')"></div>
+            {% else %}
+              <div class="mt-hero-split-slider__img mt-hero-split-slider__img--placeholder"></div>
+            {% endif %}
+            <div class="mt-hero-split-slider__bigheading rte">
+              {{ block.settings.big_heading }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+
+    <!-- RIGHT column: whole column background controlled by section setting -->
+    <div class="mt-hero-split-slider__col mt-hero-split-slider__col--right">
+      <div class="mt-hero-split-slider__right-stack">
+        {% for block in section.blocks %}
+          <div class="mt-hero-split-slider__slide-right" data-index="{{ forloop.index0 }}" data-right-bg="{{ block.settings.right_bg_color | default: section.settings.right_bg_color }}" data-right-text="{{ block.settings.right_text_color | default: '#111' }}">
+            <div class="mt-hero-split-slider__meta">
+              <span class="mt-hero-split-slider__counter">{{ forloop.index }} / {{ section.blocks.size }}</span>
+            </div>
+            <h2 class="mt-hero-split-slider__title">{{ block.settings.title }}</h2>
+            <div class="mt-hero-split-slider__content rte">
+              {{ block.settings.content }}
+            </div>
+            {% if block.settings.button_text != blank %}
+              <a class="mt-hero-split-slider__cta button" href="{{ block.settings.button_link }}" style="color: {{ block.settings.button_text_color | default: '#111111' }}; border-color: {{ block.settings.button_border_color | default: 'rgba(0,0,0,0.2)' }}; background: {{ block.settings.button_bg_color | default: 'transparent' }};">
+                {{ block.settings.button_text }}
+                <span class="arrow">→</span>
+              </a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+
+      <!-- bottom controls -->
+      <div class="mt-hero-split-slider__controls">
+        <div class="mt-hero-split-slider__progress-outer">
+          <div class="mt-hero-split-slider__progress-inner"></div>
+        </div>
+        <div class="mt-hero-split-slider__nav">
+          <button class="mt-hero-split-slider__arrow mt-hero-split-slider__arrow--prev" aria-label="Previous slide">←</button>
+          <button class="mt-hero-split-slider__arrow mt-hero-split-slider__arrow--next" aria-label="Next slide">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+{{ 'mt-hero-split-slider.css' | asset_url | stylesheet_tag }}
+
+
+<script src="{{ 'mt-hero-split-slider.js' | asset_url }}" defer></script>
+
+
+  {% schema %}
+   {
+     "name": "Hero Split Slider",
+     "settings": [
+      {
+        "type": "range",
+        "id": "left_width",
+        "label": "Desktop left column width (%)",
+        "min": 30,
+        "max": 70,
+        "step": 1,
+        "default": 50
+      },
+      {
+        "type": "select",
+        "id": "desktop_layout",
+        "label": "Desktop columns order",
+        "options": [
+          { "value": "row", "label": "Left then Right (row)" },
+          { "value": "row-reverse", "label": "Right then Left (row-reverse)" }
+        ],
+        "default": "row"
+      },
+      {
+        "type": "select",
+        "id": "mobile_layout",
+        "label": "Mobile stack order",
+        "options": [
+          { "value": "column", "label": "Left above Right" },
+          { "value": "column-reverse", "label": "Right above Left" }
+        ],
+        "default": "column"
+      },
+      {
+        "type": "header",
+        "content": "Spacing Settings"
+      },
+      {
+        "type": "range",
+        "id": "desktop_margin_top",
+        "label": "Desktop top margin (px)",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "desktop_margin_bottom",
+        "label": "Desktop bottom margin (px)",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "mobile_margin_top",
+        "label": "Mobile top margin (px)",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "mobile_margin_bottom",
+        "label": "Mobile bottom margin (px)",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "default": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "slide_image",
+            "label": "Background image"
+          },
+          {
+            "type": "text",
+            "id": "big_heading",
+            "label": "Left big heading (HTML allowed)",
+            "default": "From Regular Folks to (Literal) Royalty"
+          },
+          {
+            "type": "color",
+            "id": "right_bg_color",
+            "label": "Right panel background color",
+            "default": "#ea5b2a"
+          },
+          {
+            "type": "color",
+            "id": "right_text_color",
+            "label": "Right panel text color",
+            "default": "#111111"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Right panel title",
+            "default": "Rad Ebikes for Rad People"
+          },
+          {
+            "type": "textarea",
+            "id": "content",
+            "label": "Right panel content",
+            "default": "What do a Pacific Northwest hair stylist, a Pennsylvania adventure-seeker... "
+          },
+          {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button text",
+            "default": "Meet Our Riders"
+          },
+          {
+            "type": "url",
+            "id": "button_link",
+            "label": "Button link"
+          },
+          {
+            "type": "color",
+            "id": "button_text_color",
+            "label": "Button text color",
+            "default": "#111111"
+          },
+          {
+            "type": "color",
+            "id": "button_border_color",
+            "label": "Button border color",
+            "default": "rgba(0,0,0,0.2)"
+          },
+          {
+            "type": "color",
+            "id": "button_bg_color",
+            "label": "Button background color",
+            "default": "transparent"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 10,
+    "presets": [
+      {
+        "name": "mt-hero-split-slider",
+      }
+    ]
+  }
+  {% endschema %}
+</section>

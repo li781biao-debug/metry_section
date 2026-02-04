@@ -1,0 +1,316 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "mt_product_info_fhYXWC": {
+      "type": "mt-product-info",
+      "blocks": {
+        "product_title_86GrQT": {
+          "type": "product_title",
+          "settings": {}
+        },
+        "product_price_yJFrzN": {
+          "type": "product_price",
+          "settings": {
+            "show_compare_price": true
+          }
+        },
+        "product_reviews_bAWWQ6": {
+          "type": "product_reviews",
+          "settings": {
+            "star_rating": 5,
+            "review_count": 201
+          }
+        },
+        "product_highlights_9wmhdH": {
+          "type": "product_highlights",
+          "settings": {
+            "title": "Highlights",
+            "content": ""
+          }
+        },
+        "add_to_cart_UTnxh6": {
+          "type": "add_to_cart",
+          "settings": {
+            "button_text": "ADD TO CART",
+            "show_discount_info": true,
+            "discount_text": "4 interest-free installments, or from $36.10/mo with shop pay",
+            "show_buy_now": true,
+            "buy_now_text": "BUY IT NOW"
+          }
+        },
+        "care_product_b8XL3k": {
+          "type": "care_product",
+          "settings": {
+            "title": "Would you like to add GT Care?",
+            "care_product": "",
+            "show_addon_compare_price": true
+          }
+        },
+        "addon_products_jb3WHX": {
+          "type": "addon_products",
+          "settings": {
+            "title": "Essential Add-ons You May Need",
+            "addon_products": [],
+            "show_addon_compare_price": true
+          }
+        },
+        "accordion_product_detail_jiBLHT": {
+          "type": "accordion_product_detail",
+          "settings": {
+            "title": "Product Detail",
+            "content": ""
+          }
+        },
+        "accordion_whats_in_box_gTEPbr": {
+          "type": "accordion_whats_in_box",
+          "settings": {
+            "title": "What's in the Box?",
+            "box_products": [],
+            "fallback_content": ""
+          }
+        },
+        "accordion_specifications_6WfQEn": {
+          "type": "accordion_specifications",
+          "settings": {
+            "title": "Specifications"
+          }
+        },
+        "accordion_detail_video_fmJxzJ": {
+          "type": "accordion_detail_video",
+          "settings": {
+            "title": "Detail Video",
+            "custom_video_url": "",
+            "fallback_content": ""
+          }
+        },
+        "icon_text_group_CQhQTf": {
+          "type": "icon_text_group",
+          "settings": {
+            "layout": "row",
+            "columns_desktop": 3,
+            "columns_mobile": "1",
+            "gap": 8,
+            "icon_text_gap": 4,
+            "icon_size": 40,
+            "text_size": 13,
+            "text_color": "#333333",
+            "background_color": "#f5f5f5",
+            "border_radius": 9,
+            "padding_top": 16,
+            "padding_bottom": 16,
+            "padding_horizontal": 20,
+            "margin_top": 10,
+            "margin_bottom": 10,
+            "icon_1": "shopify://shop_images/c34b8c02bc790c4d89bc0a2978df4050.svg",
+            "text_1": "Free Shipping & Fast Express",
+            "icon_2": "shopify://shop_images/WIFI.svg",
+            "text_2": "2-Year Satisfaction Warranty",
+            "icon_3": "shopify://shop_images/AC_89e0dc9f-fd45-455b-b2e8-e6e3bd2f57aa.svg",
+            "text_3": "30-Day Returns Guarantee",
+            "text_4": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_title_86GrQT",
+        "product_price_yJFrzN",
+        "product_reviews_bAWWQ6",
+        "product_highlights_9wmhdH",
+        "add_to_cart_UTnxh6",
+        "care_product_b8XL3k",
+        "addon_products_jb3WHX",
+        "accordion_product_detail_jiBLHT",
+        "accordion_whats_in_box_gTEPbr",
+        "accordion_specifications_6WfQEn",
+        "accordion_detail_video_fmJxzJ",
+        "icon_text_group_CQhQTf"
+      ],
+      "name": "mt-product-info",
+      "settings": {
+        "product": "",
+        "override_product": false,
+        "accent_color": "#0a4d3c",
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_left_desktop": 16,
+        "padding_right_desktop": 16,
+        "padding_top_mobile": 18,
+        "padding_bottom_mobile": 18,
+        "padding_left_mobile": 12,
+        "padding_right_mobile": 12,
+        "gallery_width": 1.1,
+        "gallery_alignment": "center",
+        "show_thumbnails": true,
+        "show_thumbnail_dots": true,
+        "show_videos_button": true,
+        "sticky_first_block": false,
+        "fallback_video_url": ""
+      }
+    },
+    "mt_atc_7qhPbY": {
+      "type": "mt-atc",
+      "name": "mt atc",
+      "settings": {
+        "disappear_class": "community-add__btn",
+        "isShow": "true",
+        "main_form_selector": ".community-add-to-cart",
+        "submit_button_selector": ".community-add__btn",
+        "quantity_input_selector": ".community-qty-input",
+        "image_selector": ".community-gallery__main>img",
+        "radius_pc": 0,
+        "radius_m": 0,
+        "button_bg_color": "#0A4D3C",
+        "font_color": "#0a4d3c"
+      }
+    },
+    "mt_pic_B4jaxF": {
+      "type": "mt-pic",
+      "blocks": {
+        "block_zJhiHe": {
+          "type": "block",
+          "settings": {
+            "zb": 6,
+            "img": "shopify://shop_images/bc3d5c3956ebfc66b6cb2f40c140c871.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "<h4>随心置换，意外无忧</h4>",
+            "title": "<p>如果发生意外，导致您的产品被损坏，您只需支付相应的置换费用，即可将损坏产品置换为完好产品。置换产品为全新产品或与全新产品具有相同性能和可靠性的产品。</p>",
+            "zz": 0
+          }
+        },
+        "block_fUHKzX": {
+          "type": "block",
+          "settings": {
+            "zb": 4,
+            "img": "shopify://shop_images/b0af26bc5f48fe93b1191eb13fdc8b27.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "<h4>极速换新，双向免邮</h4>",
+            "title": "<p>DJI 大疆将在物流完成上门取件的同时为您寄出置换产品，节省等待时间。往返物流和上门取送服务均免费。</p>",
+            "zz": 0
+          }
+        },
+        "block_ytBczH": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/4097f6cb81b3b2d3f43c03bd881228fa.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "<h4>全球联保 安心随行</h4>",
+            "title": "<p>您可在全球任一支持 DJI Care 随心换服务的官方授权维修中心享受服务权益。</p>",
+            "zz": 0
+          }
+        },
+        "block_LhyTEc": {
+          "type": "block",
+          "settings": {
+            "zb": 2,
+            "img": "shopify://shop_images/b7f01a1ee8206ae886d379a5960e0d39.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "<h4>官方保修，品质无忧</h4>",
+            "title": "<p>DJI Care 随心换服务期限内，主要部件可继续享受官方保修，为您的产品带来更长久的守护。</p>",
+            "zz": 0
+          }
+        },
+        "block_P4Nj8x": {
+          "type": "block",
+          "settings": {
+            "zb": 4,
+            "img": "shopify://shop_images/26b795b879bd33b39d1952f88969db47.webp",
+            "url": "",
+            "btn_text": "Click To Download",
+            "btn_text_color": "#ffffff",
+            "zz_p_color": "#ffffff",
+            "title2": "<h4>专线专享 优先服务</h4>",
+            "title": "<p>DJI Care 随心换设立技术服务专线，您可通过在线聊天、热线电话等多种渠道，快速获取 DJI 产品专家的帮助。</p>",
+            "zz": 0
+          }
+        }
+      },
+      "block_order": [
+        "block_zJhiHe",
+        "block_fUHKzX",
+        "block_ytBczH",
+        "block_LhyTEc",
+        "block_P4Nj8x"
+      ],
+      "name": "mt-pic",
+      "settings": {
+        "title": "<p>深入了解</p>",
+        "position": "center",
+        "mobile_layout": "stack",
+        "color": "#000000",
+        "columns": 6,
+        "bg_color": "#ffffff",
+        "zz_color": "#ffffff",
+        "zz_color_a": "#ffffff",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_icon_zfLfjm": {
+      "type": "mt-icon",
+      "blocks": {
+        "block_nTDNXP": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/051116537c22ed0682f4d8c6a5c9b28d.svg",
+            "text": "<p>全场满￥59 包邮</p>"
+          }
+        },
+        "block_PNkeh3": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/051116537c22ed0682f4d8c6a5c9b28d.svg",
+            "text": "<p>支持支付宝、微信、银联<br/>支持花呗、京东白条和招行分期</p>"
+          }
+        },
+        "block_9Xg93R": {
+          "type": "block",
+          "settings": {
+            "icon": "shopify://shop_images/051116537c22ed0682f4d8c6a5c9b28d.svg",
+            "text": "<p>联系我们：<a href=\"https://live-chat.dji.com/onlineAgent/channel?instanceId=MjIxNjMzMw==&lang=zh_CN&from=storeweb\" target=\"_blank\"> 在线支持</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "block_nTDNXP",
+        "block_PNkeh3",
+        "block_9Xg93R"
+      ],
+      "name": "mt-icon",
+      "settings": {
+        "padding_top": 64,
+        "padding_bottom": 0,
+        "mb-padding_top": 48,
+        "mb-padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "mt_product_info_fhYXWC",
+    "mt_atc_7qhPbY",
+    "mt_pic_B4jaxF",
+    "mt_icon_zfLfjm"
+  ]
+}

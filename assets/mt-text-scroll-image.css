@@ -1,0 +1,239 @@
+.mt-text-scroll-image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.mt-text-scroll-image__container {
+  width: 100%;
+  margin: 0 auto; 
+  position: relative;
+  z-index: 2;
+}
+
+.mt-text-scroll-image__wrapper {
+  position: relative;
+  min-height: 600px;
+}
+
+/* 无限滚动文本背景 */
+.mt-text-scroll-image__scroll-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mt-text-scroll-image__scroll-wrapper {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll-text 20s linear infinite;
+  will-change: transform;
+}
+
+.mt-text-scroll-image__scroll-text {
+  display: inline-block;
+  opacity: 0.5;
+  white-space: nowrap;
+  font-family: Gloock;
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 68px;
+  letter-spacing: normal;
+  text-align: center;
+  text-transform: uppercase;
+  margin-top:215px;
+  padding:0;
+}
+
+@keyframes scroll-text {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* 内容区域 */
+.mt-text-scroll-image__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 600px;
+  padding: 100px 0;
+}
+
+/* 左侧文本 */
+.mt-text-scroll-image__left {
+  flex: 1;
+  max-width: 20.5%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: absolute;
+  left: 40px;
+  z-index: 2;
+  padding-left: 0;
+}
+
+.mt-text-scroll-image__title--left {
+  text-align: left;
+}
+
+.mt-text-scroll-image__description--left {
+  text-align: left;
+}
+
+/* 中间图片 */
+.mt-text-scroll-image__center {
+  flex: 0 0 auto;
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  background-color: transparent;
+  height: auto;
+}
+
+.mt-text-scroll-image__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 3;
+  background-color: transparent;
+}
+
+.mt-text-scroll-image__placeholder {
+  width: 100%;
+  min-height: 400px;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+/* 右侧文本 */
+.mt-text-scroll-image__right {
+  flex: 1;
+  max-width: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: absolute;
+  right: 40px;
+  z-index: 2;
+  padding-right: 0;
+}
+
+.mt-text-scroll-image__title--right {
+  text-align: left;
+}
+
+.mt-text-scroll-image__description--right {
+  text-align: left;
+}
+
+/* 标题和描述通用样式 */
+.mt-text-scroll-image__title {
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: normal;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.mt-text-scroll-image__description {
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: normal;
+  color:#5D5F69;
+}
+
+.mt-text-scroll-image__description p {
+  margin: 0 0 12px 0;
+}
+
+.mt-text-scroll-image__description p:last-child {
+  margin-bottom: 0;
+}
+
+/* 移动端样式 */
+@media screen and (max-width: 749px) {
+
+  .mt-text-scroll-image__wrapper {
+    min-height: 400px;
+  }
+  .mt-text-scroll-image__image{
+    width: calc(100% - 60px);
+    margin: 0 auto;
+  }
+
+  .mt-text-scroll-image__content {
+    flex-direction: column;
+    gap: 30px;
+    min-height: 400px;
+    padding: 40px 15px;
+  }
+
+  .mt-text-scroll-image__left,
+  .mt-text-scroll-image__right {
+    max-width: 100%;
+    width: calc(100% - 30px);
+    position: absolute;
+    left: 15px;
+    right: 15px;
+  }
+  .mt-text-scroll-image__left{
+    padding-left:0;
+  }
+  .mt-text-scroll-image__right{
+    padding-right:0;
+  }
+
+  .mt-text-scroll-image__center {
+    max-width: calc(100% - 30px);
+    min-width: auto;
+    left: 50%;
+    order: -1;
+  }
+
+  .mt-text-scroll-image__title {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .mt-text-scroll-image__title--left,
+  .mt-text-scroll-image__title--right {
+    text-align: center;
+  }
+
+  .mt-text-scroll-image__description {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .mt-text-scroll-image__description--left,
+  .mt-text-scroll-image__description--right {
+    text-align: center;
+  }
+
+  .mt-text-scroll-image__scroll-text {
+    padding-right: 50px;
+  }
+}
+

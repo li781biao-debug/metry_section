@@ -1,0 +1,393 @@
+.mt-product-introduction {
+  width: 100%;
+}
+
+.mt-product-introduction__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mt-product-introduction__inner {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.mt-product-introduction--layout-right .mt-product-introduction__inner {
+  flex-direction: row-reverse;
+}
+
+/* 产品区域 - 1/3宽度 */
+.mt-product-introduction__product {
+  flex: 0 0 33.333%;
+  width: 33.333%;
+}
+
+.mt-product-introduction__product-card {
+  position: sticky;
+  top: 20px;
+}
+
+.mt-product-introduction__product-image-link {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mt-product-introduction__product-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.mt-product-introduction__product-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  color: #999;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.mt-product-introduction__product-info {
+  text-align: center;
+}
+
+.mt-product-introduction__product-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 15px;
+  line-height: 1.4;
+}
+
+.mt-product-introduction__product-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.mt-product-introduction__product-title a:hover {
+  opacity: 0.7;
+}
+
+.mt-product-introduction__product-price {
+  margin-bottom: 20px;
+}
+
+.mt-product-introduction__price-current {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  margin-right: 10px;
+}
+
+.mt-product-introduction__price-compare {
+  font-size: 20px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.mt-product-introduction__product-link {
+  display: inline-block;
+  padding: 12px 30px;
+  background: #333;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.mt-product-introduction__product-link:hover {
+  background: #555;
+}
+
+/* 内容区域 - 2/3宽度 */
+.mt-product-introduction__content {
+  flex: 0 0 66.666%;
+  width: 66.666%;
+}
+
+/* Tab导航 */
+.mt-product-introduction__tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #e5e5e5;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.mt-product-introduction__tab {
+  padding: 15px 30px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.3s;
+  position: relative;
+  bottom: -2px;
+  margin-bottom: -2px;
+}
+
+.mt-product-introduction__tab:hover {
+  color: #333;
+}
+
+.mt-product-introduction__tab.is-active {
+  color: #333;
+  border-bottom-color: #333;
+  font-weight: 600;
+}
+
+/* Tab内容 */
+.mt-product-introduction__tab-contents {
+  position: relative;
+}
+
+.mt-product-introduction__tab-content {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.mt-product-introduction__tab-content.is-active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 内容块样式 */
+.mt-product-introduction__content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* 图片和图标区域横向排列 */
+.mt-product-introduction__content-image-wrapper {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.mt-product-introduction__content-image {
+  flex: 0 0 50%;
+  max-width: 50%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mt-product-introduction__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* 图标区域 - 纵向布局 */
+.mt-product-introduction__icons {
+  flex: 0 0 50%;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mt-product-introduction__icon-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+}
+
+.mt-product-introduction__icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.mt-product-introduction__icon-label {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* 富文本样式 */
+.mt-product-introduction__richtext {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.mt-product-introduction__richtext p {
+  margin: 0 0 15px;
+}
+
+.mt-product-introduction__richtext p:last-child {
+  margin-bottom: 0;
+}
+
+/* 规格说明样式 */
+.mt-product-introduction__specifications {
+  min-height: 200px;
+}
+
+.mt-product-introduction__spec-content {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+}
+
+.mt-product-introduction__spec-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.mt-product-introduction__spec-content table th,
+.mt-product-introduction__spec-content table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.mt-product-introduction__spec-content table th {
+  font-weight: 600;
+  background: #f9f9f9;
+}
+
+.mt-product-introduction__spec-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #999;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.mt-product-introduction__empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: #999;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 990px) {
+  .mt-product-introduction__inner {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .mt-product-introduction--layout-right .mt-product-introduction__inner {
+    flex-direction: column;
+  }
+
+  .mt-product-introduction__product {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .mt-product-introduction__product-card {
+    position: static;
+  }
+
+  .mt-product-introduction__content {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+}
+
+@media screen and (max-width: 990px) {
+  .mt-product-introduction__content-image-wrapper {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .mt-product-introduction__content-image {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .mt-product-introduction__icons {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 750px) {
+  .mt-product-introduction__container {
+    padding: 0 15px;
+  }
+
+  .mt-product-introduction__inner {
+    gap: 20px;
+  }
+
+  .mt-product-introduction__tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .mt-product-introduction__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mt-product-introduction__tab {
+    padding: 12px 20px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .mt-product-introduction__product-title {
+    font-size: 20px;
+  }
+
+  .mt-product-introduction__price-current {
+    font-size: 24px;
+  }
+
+  .mt-product-introduction__content-block {
+    gap: 20px;
+  }
+
+  .mt-product-introduction__content-image-wrapper {
+    gap: 15px;
+  }
+
+  .mt-product-introduction__icons {
+    gap: 12px;
+  }
+
+  .mt-product-introduction__icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .mt-product-introduction__icon-label {
+    font-size: 13px;
+  }
+}
+

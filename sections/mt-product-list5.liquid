@@ -1,0 +1,272 @@
+{{ 'mt-product-list5.css' | asset_url | stylesheet_tag}}
+{{ 'mt-product-info.css' | asset_url | stylesheet_tag}}
+{{ 'mt-quick-add.css' | asset_url | stylesheet_tag }}
+{{  'mt-product-info.css' | asset_url | stylesheet_tag }}
+<style>
+    .mt-product-list5-title>h2,.mt-product-list5-sub-title1,.mt-product-list5-sub-title2 {
+        text-align:{{ section.settings.title_position }}
+    }
+  @media screen and (min-width: 769px) {
+       .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .mt-product-list5-content {
+        grid-template-columns: repeat({{ section.settings.num_pc }}, 1fr);
+    }
+   }
+  @media screen and (max-width:768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+    }
+    .mt-product-list5-content {
+        grid-template-columns: repeat({{ section.settings.num_m }}, 1fr);
+    }
+  }
+</style>
+<div class="section-{{ section.id }}-padding mt-product-list5-box">
+ <div class="mt-product-list5 mt-anim-box">
+    <div class="mt-product-list5-title">
+        <p class="mt-product-list5-sub-title1">{{ section.settings.sub_title }}</p>
+        <h2>{{ section.settings.title }}</h2>
+        <p class="mt-product-list5-sub-title2">{{ section.settings.sub_title2 }}</p>
+    </div>
+    <div class="mt-product-list5-content">
+        {% for product in section.settings.product_list %}
+          {% assign mt_discount = null %}
+          {%- assign mt_compare_price = product.compare_at_price -%}
+              {%- assign mt_price = product.price -%}
+              {%- if mt_compare_price > mt_price and mt_compare_price > 0 -%}
+                {%- assign mt_savings = mt_compare_price | minus: mt_price -%}
+                {%- assign mt_discount = mt_savings | times: 100 | divided_by: mt_compare_price -%}
+              {% endif %}
+          
+
+            <div class="mt-product-list5-item" data-product-index="{{ forloop.index0 }}">
+                <div class="mt-product-list5-item-img">
+                    {%- assign second_image = product.images | slice: 1, 1 | first -%}
+                    <img 
+                        src="{{ product.featured_image | image_url: width: 500 }}" 
+                        alt="{{ product.title }}"
+                        class="mt-product-list5-primary-img"
+                        {% if second_image %}
+                        data-secondary-image="{{ second_image | image_url: width: 500 }}"
+                        {% endif %}
+                    >
+                    {% if mt_discount %}
+                    <div class="mt-product5-item-discount">{{ mt_discount }}%</div>
+                    {% endif %}
+                    <div class="mt-product-list5-item-img-zz">
+                    {%- assign first_variant = product.selected_or_first_available_variant -%}
+                    <button   class="mt-quick-add-btn"   data-product-url="{{ product.url }}"  data-quick-add-selector=".community-product-showcase"  data-variant-id="{{ first_variant.id }}"  data-quantity="1"> 
+                         <span>{{ section.settings.quick_view }}</span>
+                           <svg t="1767497240262" class="mt-eye-icon5" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2478" width="200" height="200"><path d="M512 832c-156.448 0-296.021333-98.730667-418.410667-291.605333a52.938667 52.938667 0 0 1 0-56.789334C215.978667 290.730667 355.552 192 512 192c156.448 0 296.021333 98.730667 418.410667 291.605333a52.938667 52.938667 0 0 1 0 56.789334C808.021333 733.269333 668.448 832 512 832z m0-576c-129.514667 0-249.461333 83.850667-360.117333 256C262.538667 684.149333 382.485333 768 512 768c129.514667 0 249.461333-83.850667 360.117333-256C761.461333 339.850667 641.514667 256 512 256z m0 405.333333c-83.210667 0-150.666667-66.858667-150.666667-149.333333S428.789333 362.666667 512 362.666667s150.666667 66.858667 150.666667 149.333333S595.210667 661.333333 512 661.333333z m0-64c47.552 0 86.101333-38.208 86.101333-85.333333S559.552 426.666667 512 426.666667c-47.552 0-86.101333 38.208-86.101333 85.333333s38.549333 85.333333 86.101333 85.333333z" fill="#000000" p-id="2479"></path></svg>
+                      
+                        </button>
+                    <button 
+                      class="mt-add-to-cart{% unless first_variant.available %} mt-add-to-cart--sold-out{% endunless %}" 
+                      data-variant-id="{{ first_variant.id }}" 
+                      data-product-url="{{ product.url }}"
+                      {% unless first_variant.available %}disabled{% endunless %}
+                    >
+                     <span>
+                          {%- if first_variant.available -%}
+                        {{ section.settings.add_to_cart }}
+                      {%- else -%}
+                        {{ section.settings.sold_out }}
+                      {%- endif -%}
+                    </span> 
+                    <svg class="mt-cart-icon5" aria-hidden="true" focusable="false" data-prefix="fal" data-icon="shopping-bag" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="svg-cart"><path fill="currentColor" d="M352 128C352 57.421 294.579 0 224 0 153.42 0 96 57.421 96 128H0v304c0 44.183 35.817 80 80 80h288c44.183 0 80-35.817 80-80V128h-96zM224 32c52.935 0 96 43.065 96 96H128c0-52.935 43.065-96 96-96zm192 400c0 26.467-21.533 48-48 48H80c-26.467 0-48-21.533-48-48V160h64v48c0 8.837 7.164 16 16 16s16-7.163 16-16v-48h192v48c0 8.837 7.163 16 16 16s16-7.163 16-16v-48h64v272z" class=""></path></svg>
+                    </button>
+                    </div>
+                </div>
+                <div class="mt-product-list5-item-info">
+                    <div class="mt-product-list5-item-info-title">
+                        <h3>{{ product.title }}</h3>
+                    </div>
+                    <div class="mt-product-list5-item-price">
+                      {% if mt_discount %}
+                        <div class="mt-product-list5-des2">On sale from </div>
+                      {% assign mt_discount = null %}
+                        
+                      {% endif %}
+                    <div class="mt-product-list5-item-info-price-new">
+                        <span class="mt-product-list5-item-info-price-new-price">{{ product.price | money }}</span>
+                    </div>
+                       <div class="mt-product-list5-item-info-price">
+                        <span class="mt-product-list5-item-info-price-old">{{ product.compare_at_price | money }}</span>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {%- assign product_count = section.settings.product_list.count -%}
+    {%- if product_count > 4 -%}
+    <div class="mt-product-list5-learn-more-wrapper">
+        <button class="mt-product-list5-learn-more-btn" type="button">
+            <span class="mt-learn-more-text">{{ section.settings.view_more }}</span>
+            <span class="mt-learn-less-text" style="display: none;">{{ section.settings.view_less }}</span>
+        </button>
+    </div>
+    {%- endif -%}
+ </div>
+</div>
+<script src="{{ 'mt-product-list5.js' | asset_url }}" defer></script>
+<script src="{{ 'mt-quick-add.js' | asset_url }}" defer></script>
+
+<script>
+  // 1. 定义全局变量：定时器标识（用于清除检测）、超时标识（用于10秒后停止）
+  let checkClassTimer = null;
+  let stopCheckTimeout = null;
+
+  // 2. 核心检测函数：判断类名是否存在
+  function checkTargetClassAndLoadScript() {
+    // 检测是否存在带有 .community-product-showcase 类的元素
+    const targetElement = document.querySelector('.community-product-showcase');
+    
+    // 如果存在目标元素
+    if (targetElement) {
+      console.log('检测到 .community-product-showcase 类，开始加载JS文件');
+      // ① 先清除检测定时器（停止后续的0.5秒轮询）
+      clearInterval(checkClassTimer);
+      // ② 先清除10秒超时器（避免重复执行停止逻辑）
+      clearTimeout(stopCheckTimeout);
+      // ③ 动态创建并加载指定JS文件
+      const script = document.createElement('script');
+      script.src = "{{ 'mt-product-info2.js' | asset_url }}";
+      // 可选：脚本加载完成后的回调
+      script.onload = function() {
+        console.log('mt-product-info2.js 加载成功');
+        // 若需要在JS加载后执行事件绑定等逻辑，可在此处编写
+      };
+      // 可选：脚本加载失败的回调
+      script.onerror = function() {
+        console.error('mt-product-info2.js 加载失败');
+      };
+      // 插入到body末尾（对页面渲染影响最小）
+      document.body.appendChild(script);
+      return; // 存在则直接返回，无需后续操作
+    }
+    // 如果不存在，定时器会继续下一次检测（0.5秒后）
+  }
+
+  // 3. 启动轮询检测：每隔500毫秒（0.5秒）执行一次检测
+  checkClassTimer = setInterval(checkTargetClassAndLoadScript, 500);
+
+  // 4. 设置10秒后停止监听：无论是否找到类名，都终止检测
+  stopCheckTimeout = setTimeout(function() {
+    console.log('10秒超时，停止检测 .community-product-showcase 类');
+    // 清除0.5秒的轮询定时器，停止检测
+    clearInterval(checkClassTimer);
+    // 释放变量（可选，优化内存）
+    checkClassTimer = null;
+    stopCheckTimeout = null;
+  }, 10000); // 10000毫秒 = 10秒
+</script>
+{% schema %}
+{
+  "name": "mt-product-list5",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sub_title",
+      "label": "副标题"
+    },
+    {
+        "type":"text",
+        "id":"title",
+        "label":"标题",
+        "default":"标题"
+    },
+    {
+      "type": "text",
+      "id": "sub_title2",
+      "label": "副标题"
+    },
+    {
+        "type":"select",
+        "id":"title_position",
+        "label":"标题位置",
+        "default":"left",
+        "options": [
+          { "value": "left", "label": "left" },
+          { "value": "center", "label": "center" },
+          { "value": "right", "label": "right" }
+        ]
+    },
+    {
+        "type":"range",
+        "id":"num_pc",
+        "label":"每行显示产品数量 pc端",
+        "default":4,
+        "min":1,
+        "max":6,
+        "step":1
+    },
+    {
+        "type":"range",
+        "id":"num_m",
+        "label":"每行显示产品数量 移动端",
+        "default":2,
+        "min":1,
+        "max":6,
+        "step":1
+    },
+    {
+        "type":"product_list",
+        "id":"product_list",
+        "label":"产品列表",
+    },
+    {
+        "type": "text",
+        "id": "quick_view",
+        "label": "quick more",
+        "default":"Quick View"
+    },
+    {
+        "type": "text",
+        "id": "add_to_cart",
+        "label": "add to cart",
+        "default":"Add To Cart"
+    },
+    {
+        "type": "text",
+        "id": "sold_out",
+        "label": "sold out",
+        "default":"Sold out"
+    },
+    {
+        "type":"number",
+        "id":"padding_top",
+        "label":"PC端内边距",
+        "default":0
+    },
+    {
+        "type":"number",
+        "id":"padding_bottom",
+        "label":"PC端内边距",   
+    },
+    {
+        "type":"number",
+        "id":"mb-padding_top",
+        "label":"移动端内边距",
+        "default":0
+    },
+    {
+        "type":"number",
+        "id":"mb-padding_bottom",
+        "label":"移动端内边距",
+        "default":0
+    }
+
+  ],
+  "presets": [
+    {
+      "name": "mt-product-list5",
+      "category": "Mandy"
+    }
+  ]
+}
+{% endschema %}

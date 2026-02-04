@@ -1,0 +1,142 @@
+{{ 'mt-sale-picture.css' | asset_url | stylesheet_tag }}
+
+<section class="jfy-section">
+  <div class="jfy-container">
+    <!-- 标题 -->
+    <div class="jfy-header">
+      <div class="jfy-header__small">{{ section.settings.sub_title }}</div>
+      <div class="jfy-header__title">{{ section.settings.main_title }}</div>
+    </div>
+
+    <div class="jfy-grid">
+      <!-- 左侧 -->
+      <div
+        class="jfy-left"
+        style="background-image:url({{ section.settings.left_bg | image_url }})"
+      >
+        <div class="jfy-badge">
+          <div class="jfy-badge__title">{{ section.settings.badge_title }}</div>
+          <div class="jfy-badge__discount">
+            <div>{{ section.settings.discount_number }}</div>
+            <div class="jfy-badge__discount-off">
+              <p>%</p>
+              <p>OFF</p>
+            </div>
+          </div>
+          <a
+            href="{{ section.settings.left_btn_link }}"
+            class="jfy-badge__btn"
+          >
+            {{ section.settings.left_btn_text }}
+          </a>
+        </div>
+      </div>
+
+      <!-- 右侧 -->
+      <div class="jfy-right">
+        <div class="jfy-right__image">
+          {% if section.settings.right_image != blank %}
+            <img
+              src="{{ section.settings.right_image | image_url }}"
+              alt=""
+            >
+          {% endif %}
+        </div>
+
+        <div class="jfy-right__text">
+          <div class="jfy-right__text-left">
+            <h3>{{ section.settings.right_title }}</h3>
+            <p>{{ section.settings.right_text }}</p>
+          </div>
+          <a
+            href="{{ section.settings.right_btn_link }}"
+            class="jfy-right__btn"
+          >
+            {{ section.settings.right_btn_text }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Just for you split",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sub_title",
+      "label": "顶部小标题",
+      "default": "Just for you"
+    },
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "主标题",
+      "default": "Making & crafting"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_bg",
+      "label": "左侧背景图"
+    },
+    {
+      "type": "text",
+      "id": "badge_title",
+      "label": "圆形标题",
+      "default": "Spring sale"
+    },
+    {
+      "type": "text",
+      "id": "discount_number",
+      "label": "折扣数字",
+      "default": "40"
+    },
+    {
+      "type": "text",
+      "id": "left_btn_text",
+      "label": "左侧按钮文字",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "left_btn_link",
+      "label": "左侧按钮链接"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "右侧图片"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "右侧标题",
+      "default": "10% off"
+    },
+    {
+      "type": "textarea",
+      "id": "right_text",
+      "label": "右侧文案",
+      "default": "Your next purchase"
+    },
+    {
+      "type": "text",
+      "id": "right_btn_text",
+      "label": "右侧按钮文字",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "right_btn_link",
+      "label": "右侧按钮链接"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-sale-picture"
+    }
+  ]
+}
+{% endschema %}

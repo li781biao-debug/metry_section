@@ -1,0 +1,287 @@
+{{ 'mt-shopify-fixed-image-accordion.css' | asset_url | stylesheet_tag }}
+
+<div class="fixed-image-accordion" 
+     data-section-id="{{ section.id }}"
+     data-desktop-layout="{{ section.settings.desktop_media_position }}"
+     data-mobile-layout="{{ section.settings.mobile_media_position }}">
+  <div class="fixed-image-accordion__container" style="--grid-left-width: {{ section.settings.grid_left_width | default: 50 }}%;">
+    <style>
+      /* 桌面端布局控制 */
+      @media (min-width: 768px) {
+        /* 媒体在右侧时: 文字在左,媒体在右 */
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-desktop-layout="right"] .fixed-image-accordion__container {
+          grid-template-columns: calc(100% - var(--grid-left-width)) var(--grid-left-width);
+        }
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-desktop-layout="right"] .fixed-image-accordion__content-wrapper {
+          order: 1;
+        }
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-desktop-layout="right"] .fixed-image-accordion__scroll-wrapper {
+          order: 2;
+        }
+        
+        /* 媒体在左侧时: 媒体在左,文字在右 */
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-desktop-layout="left"] .fixed-image-accordion__container {
+          grid-template-columns: var(--grid-left-width) calc(100% - var(--grid-left-width));
+        }
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-desktop-layout="left"] .fixed-image-accordion__scroll-wrapper {
+          order: 1;
+        }
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-desktop-layout="left"] .fixed-image-accordion__content-wrapper {
+          order: 2;
+        }
+      }
+      
+      /* 移动端布局控制 */
+      @media (max-width: 767px) {
+        /* 媒体在下方时: 文字在上,媒体在下 */
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-mobile-layout="bottom"] .fixed-image-accordion__container {
+          grid-template-rows: auto 1fr;
+        }
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-mobile-layout="bottom"] .fixed-image-accordion__content-wrapper {
+          order: 1;
+        }
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-mobile-layout="bottom"] .fixed-image-accordion__scroll-wrapper {
+          order: 2;
+        }
+        
+        /* 媒体在上方时: 媒体在上,文字在下 */
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-mobile-layout="top"] .fixed-image-accordion__container {
+          grid-template-rows: 1fr auto;
+        }
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-mobile-layout="top"] .fixed-image-accordion__scroll-wrapper {
+          order: 1;
+        }
+        .fixed-image-accordion[data-section-id="{{ section.id }}"][data-mobile-layout="top"] .fixed-image-accordion__content-wrapper {
+          order: 2;
+        }
+      }
+    </style>
+
+    <!-- 媒体滚动区域 -->
+    <div class="fixed-image-accordion__scroll-wrapper">
+      {% for block in section.blocks %}
+        <div class="fixed-image-accordion__scroll-section" 
+             data-index="{{ forloop.index0 }}"
+             {{ block.shopify_attributes }}>
+          <div class="fixed-image-accordion__media-container" style="border-radius: {{ section.settings.image_radius | default: 12 }}px; overflow: hidden;">
+            {% if block.settings.video != blank %}
+              <!-- 视频显示 -->
+              <video class="fixed-image-accordion__video"
+                     {% if block.settings.video_autoplay %}autoplay{% endif %}
+                     {% if block.settings.video_loop %}loop{% endif %}
+                     {% if block.settings.video_muted %}muted{% endif %}
+                     playsinline
+                     preload="metadata">
+                <source src="{{ block.settings.video }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            {% elsif block.settings.image != blank %}
+              <!-- 图片显示 -->
+              <img src="{{ block.settings.image | image_url: width: 800 }}"
+                   srcset="{{ block.settings.image | image_url: width: 400 }} 400w,
+                           {{ block.settings.image | image_url: width: 600 }} 600w,
+                           {{ block.settings.image | image_url: width: 800 }} 800w,
+                           {{ block.settings.image | image_url: width: 1000 }} 1000w"
+                   alt="{{ block.settings.title | escape }}"
+                   width="800"
+                   height="800"
+                   loading="lazy">
+            {% else %}
+              <div class="fixed-image-accordion__placeholder">
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- 固定内容区域 -->
+    <div class="fixed-image-accordion__content-wrapper">
+      <div class="fixed-image-accordion__content">
+        {% for block in section.blocks %}
+          <div class="fixed-image-accordion__item" 
+               data-index="{{ forloop.index0 }}"
+               {{ block.shopify_attributes }}>
+            
+            <!-- 标题区域 -->
+            <div class="fixed-image-accordion__header">
+              <h3 class="fixed-image-accordion__title {% if forloop.first %}active{% endif %}">
+                {{ block.settings.title }}
+              </h3>
+            </div>
+
+            <!-- 正文内容区域 -->
+            <div class="fixed-image-accordion__body {% if forloop.first %}active{% endif %}">
+              <div class="fixed-image-accordion__text">
+                {{ block.settings.content }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-shopify-fixed-image-accordion.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Fixed Image Accordion",
+  "tag": "section",
+  "class": "section-fixed-image-accordion",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "desktop_media_position",
+      "label": "PC端媒体位置",
+      "options": [
+        {
+          "value": "left",
+          "label": "左侧"
+        },
+        {
+          "value": "right",
+          "label": "右侧"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "mobile_media_position",
+      "label": "移动端媒体位置",
+      "options": [
+        {
+          "value": "top",
+          "label": "上方"
+        },
+        {
+          "value": "bottom",
+          "label": "下方"
+        }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "range",
+      "id": "grid_left_width",
+      "min": 30,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "label": "媒体区域宽度占比",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "媒体圆角",
+      "default": 12
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion_item",
+      "name": "Accordion Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "url",
+          "id": "video",
+          "label": "视频文件URL",
+          "info": "上传视频到Shopify文件库后,复制URL粘贴到这里。视频优先级高于图片。"
+        },
+        {
+          "type": "checkbox",
+          "id": "video_autoplay",
+          "label": "视频自动播放",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_loop",
+          "label": "视频循环播放",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_muted",
+          "label": "视频静音",
+          "default": true,
+          "info": "自动播放的视频必须静音"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Flawless finishes"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "内容",
+          "default": "<p>Each light is made in our California Digital Factory, blending cutting-edge tech with thoughtful, hands-on craftsmanship.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-fixed-image-accordion",
+      "blocks": [
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Flawless finishes",
+            "content": "<p>Designed to resist wear and fading, our materials are built to last through daily use—without sacrificing beauty.</p>"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Engineered for longevity",
+            "content": "<p>Designed to resist wear and fading, our materials are built to last through daily use—without sacrificing beauty.</p>"
+          }
+        },
+        {
+          "type": "accordion_item",
+          "settings": {
+            "title": "Crafted with care",
+            "content": "<p>Each light is made in our California Digital Factory, blending cutting-edge tech with thoughtful, hands-on craftsmanship.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

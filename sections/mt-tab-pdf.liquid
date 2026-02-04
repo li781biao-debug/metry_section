@@ -1,0 +1,635 @@
+{{ 'mt-tab-pdf.css' | asset_url | stylesheet_tag }}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+    .mt-tab-btn--active::after,.mt-tab-badge  {
+        background:{{ section.settings.color }}
+    }
+  @media screen and (min-width: 751px) {
+       .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+   }
+  @media screen and (max-width:750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+    }
+  }
+</style>
+
+<div class="mt-tab-section section-{{ section.id }}-padding" data-section-id="{{ section.id }}">
+  <div class="mt-tab-container">
+    <!-- Mobile List Items (only visible on mobile) -->
+    <div class="mt-mobile-list">
+      {% for block in section.blocks %}
+        {% if block.type == 'description' %}
+          <div class="mt-mobile-list-item" 
+               data-tab="description-{{ block.id }}" 
+               data-block-id="{{ block.id }}">
+            <span class="mt-mobile-list-text">{{ block.settings.tab_title | default: 'Beschreibung' }}</span>
+            <svg class="mt-mobile-list-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        {% elsif block.type == 'specifications' %}
+          <div class="mt-mobile-list-item" 
+               data-tab="specifications-{{ block.id }}" 
+               data-block-id="{{ block.id }}">
+            <span class="mt-mobile-list-text">{{ block.settings.tab_title | default: 'Produktinformationen' }}</span>
+            <svg class="mt-mobile-list-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        {% elsif block.type == 'documents' %}
+          <div class="mt-mobile-list-item" 
+               data-tab="documents-{{ block.id }}" 
+               data-block-id="{{ block.id }}">
+            <span class="mt-mobile-list-text">{{ block.settings.tab_title | default: 'Dokumente' }}</span>
+            {% assign doc_count = 0 %}
+            {% for i in (1..8) %}
+              {% assign doc_url_key = 'doc_url_' | append: i %}
+              {% if block.settings[doc_url_key] != blank %}
+                {% assign doc_count = doc_count | plus: 1 %}
+              {% endif %}
+            {% endfor %}
+            {% if doc_count > 0 %}
+              <span class="mt-tab-badge">{{ doc_count }}</span>
+            {% endif %}
+            <svg class="mt-mobile-list-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Tab Navigation (desktop only) -->
+    <div class="mt-tab-nav">
+      {% for block in section.blocks %}
+        {% if block.type == 'description' %}
+          <button class="mt-tab-btn {% if forloop.first %}mt-tab-btn--active{% endif %}" 
+                  data-tab="description-{{ block.id }}" 
+                  data-block-id="{{ block.id }}">
+            {{ block.settings.tab_title | default: 'Beschreibung' }}
+          </button>
+        {% elsif block.type == 'specifications' %}
+          <button class="mt-tab-btn {% if forloop.first %}mt-tab-btn--active{% endif %}" 
+                  data-tab="specifications-{{ block.id }}" 
+                  data-block-id="{{ block.id }}">
+            {{ block.settings.tab_title | default: 'Produktinformationen' }}
+          </button>
+        {% elsif block.type == 'documents' %}
+          <button class="mt-tab-btn {% if forloop.first %}mt-tab-btn--active{% endif %}" 
+                  data-tab="documents-{{ block.id }}" 
+                  data-block-id="{{ block.id }}">
+            {{ block.settings.tab_title | default: 'Dokumente' }}
+            {% assign doc_count = 0 %}
+            {% for i in (1..8) %}
+              {% assign doc_url_key = 'doc_url_' | append: i %}
+              {% if block.settings[doc_url_key] != blank %}
+                {% assign doc_count = doc_count | plus: 1 %}
+              {% endif %}
+            {% endfor %}
+            {% if doc_count > 0 %}
+              <span class="mt-tab-badge">{{ doc_count }}</span>
+            {% endif %}
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Tab Content -->
+    <div class="mt-tab-content-wrapper">
+      {% for block in section.blocks %}
+        <!-- Description Block -->
+        {% if block.type == 'description' %}
+          <div class="mt-tab-content {% if forloop.first %}mt-tab-content--active{% endif %}" 
+               id="description-{{ block.id }}" 
+               data-block-id="{{ block.id }}">
+            <div class="mt-description-block">
+              <h2 class="mt-description-title">{{ block.settings.title | default: 'Die Fakten im Überblick' }}</h2>
+              
+              <!-- 4组图片+文字 -->
+              <div class="mt-description-features">
+                {% for i in (1..4) %}
+                  {% assign icon_key = 'icon_' | append: i %}
+                  {% assign text_key = 'text_' | append: i %}
+                  {% assign image_key = 'image_' | append: i %}
+                  
+                  <div class="mt-description-feature">
+                    {% if block.settings[image_key] != blank %}
+                      <div class="mt-description-feature-icon">
+                        <img src="{{ block.settings[image_key] | image_url: width: 60 }}" 
+                             alt="{{ block.settings[text_key] }}" 
+                             loading="lazy">
+                      </div>
+                    {% endif %}
+                    <div class="mt-description-feature-text">
+                      {{ block.settings[text_key] }}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+
+              <!-- 富文本内容 -->
+              {% if block.settings.rich_text != blank %}
+                <div class="mt-description-rich-text">
+                  {{ block.settings.rich_text }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Specifications Block -->
+        {% if block.type == 'specifications' %}
+          <div class="mt-tab-content {% if forloop.first %}mt-tab-content--active{% endif %}" 
+               id="specifications-{{ block.id }}" 
+               data-block-id="{{ block.id }}">
+            <div class="mt-specifications-block">
+              <h2 class="mt-specifications-title">{{ block.settings.title | default: 'Technische Daten' }}</h2>
+              
+              <div class="mt-specifications-table">
+                {% for i in (1..8) %}
+                  {% assign param_key = 'param_' | append: i %}
+                  {% assign value_key = 'value_' | append: i %}
+                  
+                  {% if block.settings[param_key] != blank %}
+                    <div class="mt-specifications-row {% cycle 'mt-specifications-row--odd', 'mt-specifications-row--even' %}">
+                      <div class="mt-specifications-param">{{ block.settings[param_key] }}</div>
+                      <div class="mt-specifications-value">{{ block.settings[value_key] }}</div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+
+        <!-- Documents Block -->
+        {% if block.type == 'documents' %}
+          <div class="mt-tab-content {% if forloop.first %}mt-tab-content--active{% endif %}" 
+               id="documents-{{ block.id }}" 
+               data-block-id="{{ block.id }}">
+            <div class="mt-documents-block">
+              <div class="mt-documents-layout">
+                <!-- 左侧文档列表 -->
+                <div class="mt-documents-list">
+                  {% assign has_documents = false %}
+                  {% assign first_doc = true %}
+                  {% for i in (1..8) %}
+                    {% assign doc_url_key = 'doc_url_' | append: i %}
+                    {% assign doc_name_key = 'doc_name_' | append: i %}
+                    {% if block.settings[doc_url_key] != blank %}
+                      {% assign has_documents = true %}
+                      <div class="mt-document-item {% if first_doc %}mt-document-item--active{% assign first_doc = false %}{% endif %}" 
+                           data-document-url="{{ block.settings[doc_url_key] }}"
+                           data-document-index="{{ forloop.index0 }}">
+                        <svg class="mt-document-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="mt-document-name">{{ block.settings[doc_name_key] | default: 'Document ' | append: i }}</span>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                  {% unless has_documents %}
+                    <div class="mt-documents-empty">No documents available</div>
+                  {% endunless %}
+                </div>
+
+                <!-- 右侧PDF查看器 -->
+                <div class="mt-documents-viewer">
+                  <div class="mt-pdf-toolbar">
+                    {% comment %} <button class="mt-pdf-btn mt-pdf-btn--search" title="Search">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </button> {% endcomment %}
+                    <button class="mt-pdf-btn mt-pdf-btn--prev" title="Previous Page">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                    <div class="mt-pdf-page-info">
+                      <input type="text" class="mt-pdf-page-input" value="1 / 1" readonly>
+                    </div>
+                    <button class="mt-pdf-btn mt-pdf-btn--next" title="Next Page">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                    <button class="mt-pdf-btn mt-pdf-btn--zoom-out" title="Zoom Out">-</button>
+                    <select class="mt-pdf-zoom-select">
+                      <option value="auto">自动缩放</option>
+                      <option value="50">50%</option>
+                      <option value="75">75%</option>
+                      <option value="100" selected>100%</option>
+                      <option value="125">125%</option>
+                      <option value="150">150%</option>
+                      <option value="200">200%</option>
+                    </select>
+                    <button class="mt-pdf-btn mt-pdf-btn--zoom-in" title="Zoom In">+</button>
+                    <button class="mt-pdf-btn mt-pdf-btn--print" title="Print">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 9V2h12v7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 14h12v8H6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                    <button class="mt-pdf-btn mt-pdf-btn--download" title="Download">
+                      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="mt-pdf-canvas-wrapper">
+                    <canvas class="mt-pdf-canvas"></canvas>
+                    <div class="mt-pdf-loading">Loading PDF...</div>
+                    <div class="mt-pdf-error" style="display: none;">Failed to load PDF</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Mobile Modal -->
+  <div class="mt-mobile-modal" id="mt-mobile-modal-{{ section.id }}">
+    <div class="mt-mobile-modal-overlay"></div>
+    <div class="mt-mobile-modal-content">
+      <div class="mt-mobile-modal-header">
+        <h2 class="mt-mobile-modal-title"></h2>
+        <button class="mt-mobile-modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mt-mobile-modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-tab-pdf.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "MT Tab Section",
+  "settings": [
+    {
+        "type": "color",
+        "id": "color",
+        "label": "主题色",
+        "default":"#025b24"
+    },
+    {
+    "type": "number",
+    "id": "padding_top",
+    "label": "Desktop Padding Top",
+    "default": 0
+  },
+  {
+    "type": "number",
+    "id": "padding_bottom",
+    "label": "Desktop Padding Bottom",
+    "default": 0
+  },
+  {
+    "type": "number",
+    "id": "mb-padding_top",
+    "label": "Mobile Padding Top",
+    "default": 0
+  },
+  {
+    "type": "number",
+    "id": "mb-padding_bottom",
+    "label": "Mobile Padding Bottom",
+    "default": 0
+  }
+  ],
+  "blocks": [
+    {
+      "type": "description",
+      "name": "Description Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "Beschreibung"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Section Title",
+          "default": "Die Fakten im Überblick"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Feature 1 Image"
+        },
+        {
+          "type": "text",
+          "id": "text_1",
+          "label": "Feature 1 Text",
+          "default": "Feature description 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Feature 2 Image"
+        },
+        {
+          "type": "text",
+          "id": "text_2",
+          "label": "Feature 2 Text",
+          "default": "Feature description 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Feature 3 Image"
+        },
+        {
+          "type": "text",
+          "id": "text_3",
+          "label": "Feature 3 Text",
+          "default": "Feature description 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_4",
+          "label": "Feature 4 Image"
+        },
+        {
+          "type": "text",
+          "id": "text_4",
+          "label": "Feature 4 Text",
+          "default": "Feature description 4"
+        },
+        {
+          "type": "richtext",
+          "id": "rich_text",
+          "label": "Rich Text Content"
+        }
+      ]
+    },
+    {
+      "type": "specifications",
+      "name": "Specifications Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "Produktinformationen"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Section Title",
+          "default": "Technische Daten"
+        },
+        {
+          "type": "text",
+          "id": "param_1",
+          "label": "Parameter 1"
+        },
+        {
+          "type": "text",
+          "id": "value_1",
+          "label": "Value 1"
+        },
+        {
+          "type": "text",
+          "id": "param_2",
+          "label": "Parameter 2"
+        },
+        {
+          "type": "text",
+          "id": "value_2",
+          "label": "Value 2"
+        },
+        {
+          "type": "text",
+          "id": "param_3",
+          "label": "Parameter 3"
+        },
+        {
+          "type": "text",
+          "id": "value_3",
+          "label": "Value 3"
+        },
+        {
+          "type": "text",
+          "id": "param_4",
+          "label": "Parameter 4"
+        },
+        {
+          "type": "text",
+          "id": "value_4",
+          "label": "Value 4"
+        },
+        {
+          "type": "text",
+          "id": "param_5",
+          "label": "Parameter 5"
+        },
+        {
+          "type": "text",
+          "id": "value_5",
+          "label": "Value 5"
+        },
+        {
+          "type": "text",
+          "id": "param_6",
+          "label": "Parameter 6"
+        },
+        {
+          "type": "text",
+          "id": "value_6",
+          "label": "Value 6"
+        },
+        {
+          "type": "text",
+          "id": "param_7",
+          "label": "Parameter 7"
+        },
+        {
+          "type": "text",
+          "id": "value_7",
+          "label": "Value 7"
+        },
+        {
+          "type": "text",
+          "id": "param_8",
+          "label": "Parameter 8"
+        },
+        {
+          "type": "text",
+          "id": "value_8",
+          "label": "Value 8"
+        }
+      ]
+    },
+    {
+      "type": "documents",
+      "name": "Documents Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title",
+          "default": "Dokumente"
+        },
+        {
+          "type": "header",
+          "content": "Document 1"
+        },
+        {
+          "type": "url",
+          "id": "doc_url_1",
+          "label": "PDF URL 1"
+        },
+        {
+          "type": "text",
+          "id": "doc_name_1",
+          "label": "Document Name 1",
+          "default": "Document 1"
+        },
+        {
+          "type": "header",
+          "content": "Document 2"
+        },
+        {
+          "type": "url",
+          "id": "doc_url_2",
+          "label": "PDF URL 2"
+        },
+        {
+          "type": "text",
+          "id": "doc_name_2",
+          "label": "Document Name 2",
+          "default": "Document 2"
+        },
+        {
+          "type": "header",
+          "content": "Document 3"
+        },
+        {
+          "type": "url",
+          "id": "doc_url_3",
+          "label": "PDF URL 3"
+        },
+        {
+          "type": "text",
+          "id": "doc_name_3",
+          "label": "Document Name 3",
+          "default": "Document 3"
+        },
+        {
+          "type": "header",
+          "content": "Document 4"
+        },
+        {
+          "type": "url",
+          "id": "doc_url_4",
+          "label": "PDF URL 4"
+        },
+        {
+          "type": "text",
+          "id": "doc_name_4",
+          "label": "Document Name 4",
+          "default": "Document 4"
+        },
+        {
+          "type": "header",
+          "content": "Document 5"
+        },
+        {
+          "type": "url",
+          "id": "doc_url_5",
+          "label": "PDF URL 5"
+        },
+        {
+          "type": "text",
+          "id": "doc_name_5",
+          "label": "Document Name 5",
+          "default": "Document 5"
+        },
+        {
+          "type": "header",
+          "content": "Document 6"
+        },
+        {
+          "type": "url",
+          "id": "doc_url_6",
+          "label": "PDF URL 6"
+        },
+        {
+          "type": "text",
+          "id": "doc_name_6",
+          "label": "Document Name 6",
+          "default": "Document 6"
+        },
+        {
+          "type": "header",
+          "content": "Document 7"
+        },
+        {
+          "type": "url",
+          "id": "doc_url_7",
+          "label": "PDF URL 7"
+        },
+        {
+          "type": "text",
+          "id": "doc_name_7",
+          "label": "Document Name 7",
+          "default": "Document 7"
+        },
+        {
+          "type": "header",
+          "content": "Document 8"
+        },
+        {
+          "type": "url",
+          "id": "doc_url_8",
+          "label": "PDF URL 8"
+        },
+        {
+          "type": "text",
+          "id": "doc_name_8",
+          "label": "Document Name 8",
+          "default": "Document 8"
+        }
+      ]
+  }
+  ],
+  "presets": [
+    {
+      "name": "MT Tab Section",
+      "category": "Mandy",
+      "blocks": [
+        {
+          "type": "description"
+        },
+        {
+          "type": "specifications"
+        },
+        {
+          "type": "documents"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

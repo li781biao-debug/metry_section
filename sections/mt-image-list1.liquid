@@ -1,0 +1,783 @@
+{{ 'mt-image-list1.css' | asset_url | stylesheet_tag }}
+
+<style>
+  /* 卡片宽度控制 */
+  .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__card {
+    {% comment %} flex: 0 0 {{ section.settings.card_width }}px; {% endcomment %}
+    {% comment %} width: {{ section.settings.card_width }}px; {% endcomment %}
+    border-radius: {{ section.settings.card_border_radius }}px;
+  }
+  
+  /* 标题样式控制 - PC端 */
+  @media screen and (min-width: 769px) {
+    .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__title {
+      padding-left: {{ section.settings.title_padding_left }}px;
+      text-align: {{ section.settings.title_align }};
+    }
+  }
+  
+  /* 标题样式控制 - 移动端 */
+  @media screen and (max-width: 768px) {
+    .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__title {
+      padding-left: {{ section.settings.title_padding_left_mobile }}px;
+      text-align: {{ section.settings.title_align }};
+    }
+  }
+  
+  /* 卡片宽度控制 - 移动端 */
+  @media screen and (max-width: 768px) {
+    .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__card {
+      {% comment %} flex: 0 0 {{ section.settings.card_width_mobile }}px; {% endcomment %}
+      height:auto;
+    }
+  }
+  
+  /* Overlay 对齐方式控制 */
+  {% if section.settings.overlay_align=='flex-out' %}
+    /* 图片高度限制，为底部文字留出空间 */
+    .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__image {
+      height: 77%;
+      object-fit: cover;
+    }
+    
+    /* Overlay 显示在图片下方，作为独立区域 */
+    .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__overlay {
+      background: rgba(0,0,0,0.{{ section.settings.zzz }});
+      position: relative;
+      display: block;
+      padding: 12px 16px;
+      text-align: center;
+    }
+    
+  {% else %}
+    .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__overlay {
+    background:rgba(0,0,0,0.{{ section.settings.zzz }});
+
+    align-items: {{ section.settings.overlay_align }};
+    {% unless section.settings.show_overlay %}
+    display: none;
+    {% endunless %}
+  }
+
+  {% endif %}
+  
+  
+  /* Grid 伪元素宽度控制（左右间距） */
+  @media screen and (min-width: 1280px) {
+    .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__grid::before,
+    .mt-image-list1[data-section-id="{{ section.id }}"] .mt-image-list1__grid::after {
+      flex: 0 0 {{ section.settings.grid_spacing }}px;
+      width: {{ section.settings.grid_spacing }}px;
+    }
+  }
+  
+  /* PC端上下内边距 */
+  @media screen and (min-width: 769px) {
+    .mt-image-list1[data-section-id="{{ section.id }}"] {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+  }
+  
+  /* 移动端上下左右内边距 */
+  @media screen and (max-width: 768px) {
+    .mt-image-list1[data-section-id="{{ section.id }}"] {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+      padding-left: {{ section.settings.padding_left_mobile }}px;
+      padding-right: {{ section.settings.padding_right_mobile }}px;
+    }
+  }
+  
+  /* 自定义 CSS */
+  {% if section.settings.custom_css != blank %}
+    {{ section.settings.custom_css }}
+  {% endif %}
+</style>
+
+<div class="mt-image-list1" data-section-id="{{ section.id }}">
+  {% if section.settings.title != blank %}
+      <h2 class="mt-image-list1__title">{{ section.settings.title }}</h2>
+    {% endif %}
+  <div class="mt-image-list1__container">
+    <div class="mt-image-list1__wrapper">
+      <button class="mt-image-list1__nav mt-image-list1__nav--prev" aria-label="Previous">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="mt-image-list1__scroll">
+        <div class="mt-image-list1__grid">
+          {% for block in section.blocks %}
+            {% liquid
+              assign media_type = block.settings.media_type | default: 'image'
+              assign has_video = false
+              if media_type == 'video' and block.settings.video_file != blank
+                assign has_video = true
+              elsif media_type == 'youtube' and block.settings.youtube_url != blank
+                assign has_video = true
+              elsif media_type == 'instagram' and block.settings.instagram_url != blank
+                assign has_video = true
+              endif
+            %}
+            
+            <div class="mt-image-list1__card {% if has_video %}has-video{% endif %}" {{ block.shopify_attributes }} data-media-type="{{ media_type }}">
+              <div class="mt-image-list1__image-wrapper">
+                {% if has_video %}
+                  <!-- Video Content -->
+                  {% if media_type == 'video' and block.settings.video_file != blank %}
+                    <div class="mt-image-list1__video-container{% if block.settings.video_poster != blank %} has-poster{% endif %}">
+                      {% if block.settings.video_poster != blank %}
+                        <div class="mt-image-list1__video-container-img">
+                        <img src="{{ block.settings.video_poster | image_url: width: 800 }}" 
+                             alt="Video thumbnail" 
+                             class="mt-image-list1__video-poster">
+                        </div>
+                      {% endif %}
+                      <video 
+                        class="mt-image-list1__video"
+                        data-hover-play="true"
+                        loop
+                        muted
+                        playsinline
+                      >
+                        {% for source in block.settings.video_file.sources %}
+                          <source src="{{ source.url }}" type="{{ source.mime_type }}">
+                        {% endfor %}
+                      </video>
+                      <button class="mt-image-list1__play-btn" aria-label="Play video">
+                        <div class="play-triangle"></div>
+                      </button>
+                    </div>
+                  {% elsif media_type == 'youtube' %}
+                    {% assign youtube_id = '' %}
+                    {% if block.settings.youtube_url contains 'youtube.com/watch?v=' %}
+                      {% assign youtube_id = block.settings.youtube_url | split: 'v=' | last | split: '&' | first %}
+                    {% elsif block.settings.youtube_url contains 'youtu.be/' %}
+                      {% assign youtube_id = block.settings.youtube_url | split: 'youtu.be/' | last | split: '?' | first %}
+                    {% elsif block.settings.youtube_url contains 'youtube.com/embed/' %}
+                      {% assign youtube_id = block.settings.youtube_url | split: 'embed/' | last | split: '?' | first %}
+                    {% endif %}
+                    <div class="mt-image-list1__video-wrapper" data-video-type="youtube" data-video-id="{{ youtube_id }}">
+                      {% comment %}统一使用封面图（有上传封面则使用上传图，否则使用 YouTube 缩略图），并增加播放按钮{% endcomment %}
+                      {% if block.settings.video_poster != blank %}
+                        <img src="{{ block.settings.video_poster | image_url: width: 800 }}" 
+                             alt="Video thumbnail" 
+                             class="mt-image-list1__video-poster">
+                      {% else %}
+                        <img src="https://img.youtube.com/vi/{{ youtube_id }}/hqdefault.jpg" 
+                             alt="YouTube thumbnail" 
+                             class="mt-image-list1__video-poster">
+                      {% endif %}
+
+                      <button class="mt-image-list1__play-btn" aria-label="Play video">
+                        <div class="play-triangle"></div>
+                      </button>
+                    </div>
+                  {% elsif media_type == 'instagram' %}
+                    <div class="mt-image-list1__video-wrapper mt-image-list1__instagram-wrapper" data-video-type="instagram" data-instagram-url="{{ block.settings.instagram_url }}">
+                      {% if block.settings.video_poster != blank %}
+                        <img src="{{ block.settings.video_poster | image_url: width: 800 }}" 
+                             alt="Instagram video thumbnail" 
+                             class="mt-image-list1__video-poster mt-image-list1__instagram-poster">
+                      {% else %}
+                        <!-- 使用 Instagram 默认缩略图 -->
+                        <div class="mt-image-list1__instagram-placeholder">
+                          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+                            <rect width="100" height="100" rx="12" fill="#E4405F"/>
+                            <path d="M50 30C37.85 30 28 39.85 28 52C28 64.15 37.85 74 50 74C62.15 74 72 64.15 72 52C72 39.85 62.15 30 50 30ZM50 66C42.27 66 36 59.73 36 52C36 44.27 42.27 38 50 38C57.73 38 64 44.27 64 52C64 59.73 57.73 66 50 66Z" fill="white"/>
+                            <circle cx="65" cy="35" r="3" fill="white"/>
+                          </svg>
+                        </div>
+                      {% endif %}
+                      <a href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener" class="mt-image-list1__instagram-link">
+                        <span class="mt-image-list1__instagram-btn">
+                          <svg width="60" height="60" viewBox="0 0 60 60">
+                            <circle cx="30" cy="30" r="30" fill="rgba(228, 64, 95, 0.9)"/>
+                            <path d="M 38,30 24,20 24,40 Z" fill="#fff"></path>
+                          </svg>
+                          <span class="mt-image-list1__instagram-text">在 Instagram 上观看</span>
+                        </span>
+                      </a>
+                    </div>
+                  {% endif %}
+                {% elsif block.settings.image != blank %}
+                  <!-- Image Content -->
+                  <img 
+                    src="{{ block.settings.image | image_url: width: 800 }}"
+                    srcset="{{ block.settings.image | image_url: width: 400 }} 400w,
+                            {{ block.settings.image | image_url: width: 600 }} 600w,
+                            {{ block.settings.image | image_url: width: 800 }} 800w"
+                    sizes="(max-width: 768px) 90vw, 430px"
+                    alt="{{ block.settings.image.alt | default: block.settings.title }}"
+                    loading="lazy"
+                    class="mt-image-list1__image"
+                  >
+                {% else %}
+                  <div class="mt-image-list1__placeholder">
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {% endif %}
+                
+                <div class="mt-image-list1__overlay">
+                  <div class="mt-image-list1__content">
+                    {% if block.settings.subtitle != blank %}
+                      <p class="mt-image-list1__card-subtitle">{{ block.settings.subtitle }}</p>
+                    {% endif %}
+                    {% if block.settings.title != blank %}
+                      <h3 class="mt-image-list1__card-title">{{ block.settings.title }}</h3>
+                    {% endif %}
+                    {% if block.settings.description != blank %}
+                      <p class="mt-image-list1__card-description">{{ block.settings.description }}</p>
+                    {% endif %}
+                    {% comment %}如果填写了按钮文字且存在跳转链接（且不是视频卡片），显示按钮；否则保持整卡可点击的行为{% endcomment %}
+                    {% if block.settings.link != blank and block.settings.button_text != blank and has_video == false %}
+                      <a href="{{ block.settings.link }}" class="mt-image-list1__card-btn" aria-label="{{ block.settings.button_text }}">{{ block.settings.button_text }}</a>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+              
+              {% if block.settings.link != blank and has_video == false and block.settings.button_text == blank %}
+                <a href="{{ block.settings.link }}" class="mt-image-list1__link" aria-label="{{ block.settings.title }}"></a>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button class="mt-image-list1__nav mt-image-list1__nav--next" aria-label="Next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-image-list1.js' | asset_url }}" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const section = document.querySelector('.mt-image-list1[data-section-id="{{ section.id }}"]');
+  if (!section) return;
+
+  // 添加必要的样式（确保按钮定位）
+  const style = document.createElement('style');
+  style.innerHTML = `
+    .mt-image-list1__video-container, .mt-image-list1__video-wrapper { position: relative; overflow: hidden; height: 100%; }
+    .mt-image-list1__video { display: block; width: 100%; height: auto; transition: opacity 0.3s ease; }
+    .mt-image-list1__video-container .mt-image-list1__video { opacity: 0; position: absolute; top: 0; left: 0; }
+    .mt-image-list1__video-container:not(.has-poster) .mt-image-list1__video { opacity: 1; position: relative; }
+    .mt-image-list1__video-poster { display: block; width: 100%; height: auto; transition: opacity 0.3s ease; }
+    .mt-image-list1__play-btn { 
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); 
+      background: white; border: none; border-radius: 50%; 
+      width: 50px; height: 50px; cursor: pointer; z-index: 5; 
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 4px 20px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+    .mt-image-list1__play-btn::before {
+      content: '';
+      position: absolute;
+      top: -10px; left: -10px; right: -10px; bottom: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(255 255 255) 56%, rgb(255 255 255 / 39%) 11%);
+      z-index: -1;
+    }
+    .mt-image-list1__play-btn .play-triangle {
+      width: 0; height: 0;
+      border-left: 15px solid #333;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      margin-left: 4px;
+    }
+    .mt-image-list1__play-btn:hover { 
+      transform: translate(-50%, -50%) scale(1.1); 
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 6px 30px rgba(0, 0, 0, 0.2);
+    }
+    .mt-image-list1__play-btn.playing, .mt-image-list1__video-poster.playing { opacity: 0; }
+    `;
+  document.head.appendChild(style);
+
+  section.querySelectorAll('.mt-image-list1__card').forEach(card => {
+    const video = card.querySelector('video.mt-image-list1__video');
+    const playBtn = card.querySelector('.mt-image-list1__play-btn');
+    const posterImg = card.querySelector('.mt-image-list1__video-poster');
+    const videoWrapper = card.querySelector('.mt-image-list1__video-wrapper');
+
+    // 本地 video 的 hover 行为
+    if (video) {
+      const videoPoster = card.querySelector('.mt-image-list1__video-poster');
+      
+      card.addEventListener('mouseenter', () => {
+        try { 
+          video.muted = true; 
+          video.play(); 
+          if (playBtn) playBtn.classList.add('playing');
+          if (videoPoster) videoPoster.classList.add('playing');
+          video.style.opacity = '1';
+        } catch(e){}
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        try { 
+          video.pause(); 
+          video.currentTime = 0; 
+          if (playBtn) playBtn.classList.remove('playing');
+          if (videoPoster) videoPoster.classList.remove('playing');
+          video.style.opacity = videoPoster ? '0' : '1';
+        } catch(e){}
+      });
+      
+      if (playBtn) {
+        playBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (video.paused) {
+            video.muted = false;
+            video.play();
+            playBtn.classList.add('playing');
+            if (videoPoster) videoPoster.classList.add('playing');
+            video.style.opacity = '1';
+          } else {
+            video.pause();
+            try { video.currentTime = 0; } catch(e){}
+            playBtn.classList.remove('playing');
+            if (videoPoster) videoPoster.classList.remove('playing');
+            video.style.opacity = videoPoster ? '0' : '1';
+          }
+        });
+      }
+    }
+
+    // YouTube 的 hover/点击行为：动态创建/移除 iframe
+    if (videoWrapper && videoWrapper.dataset.videoType === 'youtube') {
+      const videoId = videoWrapper.dataset.videoId;
+      const posterImg = videoWrapper.querySelector('.mt-image-list1__video-poster');
+      let iframe = null;
+
+      const createIframe = (autoplay, mute, controls) => {
+        const f = document.createElement('iframe');
+        f.className = 'mt-image-list1__video-iframe';
+        f.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1&controls=${controls?1:0}&autoplay=${autoplay?1:0}&mute=${mute?1:0}`;
+        f.setAttribute('frameborder', '0');
+        f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        f.allowFullscreen = true;
+        f.style.width = '100%';
+        f.style.height = '100%';
+        f.style.position = 'absolute';
+        f.style.top = '0';
+        f.style.left = '0';
+        return f;
+      };
+
+      card.addEventListener('mouseenter', () => {
+        if (!iframe) {
+          iframe = createIframe(true, true, false);
+          videoWrapper.appendChild(iframe);
+          if (playBtn) playBtn.classList.add('playing');
+          if (posterImg) posterImg.classList.add('playing');
+        }
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (iframe) {
+          iframe.remove();
+          iframe = null;
+          if (playBtn) playBtn.classList.remove('playing');
+          if (posterImg) posterImg.classList.remove('playing');
+        }
+      });
+
+      if (playBtn) {
+        playBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!iframe) {
+            iframe = createIframe(true, false, true);
+            videoWrapper.appendChild(iframe);
+            if (playBtn) playBtn.classList.add('playing');
+            if (posterImg) posterImg.classList.add('playing');
+          } else {
+            iframe.remove();
+            iframe = null;
+            if (playBtn) playBtn.classList.remove('playing');
+            if (posterImg) posterImg.classList.remove('playing');
+          }
+        });
+      }
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "图片列表1",
+  "settings": [
+    {
+      "type": "header",
+      "content": "标题设置"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "航拍无人机教程"
+    },
+    {
+      "type": "select",
+      "id": "title_align",
+      "label": "标题对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "right",
+          "label": "右对齐"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "title_padding_left",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "标题左边距 (PC端)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "title_padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "标题左边距 (移动端)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "卡片设置 - PC端"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "label": "卡片宽度",
+      "default": 430
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "卡片圆角",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "overlay_align",
+      "label": "文字内容对齐方式",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "顶部对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中对齐"
+        },
+        {
+          "value": "flex-end",
+          "label": "底部对齐"
+        },
+        {
+          "value": "flex-out",
+          "label": "图片底部"
+        }
+      ],
+      "default": "flex-start",
+      "info": "控制卡片内文字内容的垂直对齐位置"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlay",
+      "label": "显示遮罩层",
+      "default": true,
+      "info": "控制卡片上的文字遮罩层是否显示"
+    },
+    {
+      "type": "range",
+      "id": "zzz",
+      "label": "遮罩层暗度",
+      "step": 1,
+      "min": 0,
+      "max": 9,
+      "default":4
+    },
+    {
+      "type": "header",
+      "content": "卡片设置 - 移动端"
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "min": 0,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "卡片宽度",
+      "default": 350,
+      "info": "移动端卡片的宽度"
+    },
+    {
+      "type": "header",
+      "content": "间距设置"
+    },
+    {
+      "type": "range",
+      "id": "grid_spacing",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "列表左右间距 (PC端)",
+      "default": 80,
+      "info": "控制卡片列表两端的留白空间"
+    },
+    {
+      "type": "header",
+      "content": "内边距 - PC端"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "上内边距",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "下内边距",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "内边距 - 移动端"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "上内边距",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "下内边距",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "左内边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "右内边距",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "自定义样式"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "自定义 CSS",
+      "info": "在此添加自定义 CSS 代码。例如：.mt-image-list1__card { background: #f5f5f5; }",
+      "placeholder": "/* 在此输入自定义 CSS */\n.mt-image-list1__card {\n  /* 您的样式 */\n}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "卡片",
+      "settings": [
+        {
+          "type": "header",
+          "content": "媒体类型"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "媒体类型",
+          "options": [
+            {
+              "value": "image",
+              "label": "图片"
+            },
+            {
+              "value": "video",
+              "label": "本地视频"
+            },
+            {
+              "value": "youtube",
+              "label": "YouTube 视频"
+            },
+            {
+              "value": "instagram",
+              "label": "Instagram 视频"
+            }
+          ],
+          "default": "image",
+          "info": "选择要显示的媒体类型"
+        },
+        {
+          "type": "header",
+          "content": "图片设置"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片",
+          "info": "仅当媒体类型为图片时显示"
+        },
+        {
+          "type": "header",
+          "content": "视频设置"
+        },
+        {
+          "type": "video",
+          "id": "video_file",
+          "label": "本地视频文件",
+          "info": "上传视频文件（推荐 MP4 格式）。鼠标悬浮自动播放，点击暂停。"
+        },
+        {
+          "type": "text",
+          "id": "youtube_url",
+          "label": "YouTube 视频链接",
+          "info": "粘贴完整的 YouTube 视频 URL。鼠标悬浮自动播放。",
+          "placeholder": "https://www.youtube.com/watch?v=..."
+        },
+        {
+          "type": "text",
+          "id": "instagram_url",
+          "label": "Instagram 视频链接",
+          "info": "粘贴 Instagram 视频 URL。点击后跳转到 Instagram 观看。建议上传封面图以获得更好效果。",
+          "placeholder": "https://www.instagram.com/p/... 或 https://www.instagram.com/reel/..."
+        },
+        {
+          "type": "image_picker",
+          "id": "video_poster",
+          "label": "视频封面图",
+          "info": "视频播放前显示的缩略图（Instagram 必需）"
+        },
+        {
+          "type": "header",
+          "content": "内容设置"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "副标题",
+          "info": "显示在标题上方的副标题文字"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "DJI Avata 2 必备配件"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "描述",
+          "default": "将您的全新第一人称视角飞行体验无人机发挥到极致"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "链接",
+          "info": "仅对图片类型有效，视频卡片不可点击跳转"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "按钮文字",
+          "info": "如果填写，卡片上会显示按钮并由按钮链接跳转；未填写则整卡可点击（仅图片卡片）。"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-image-list1",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "title": "DJI Avata 2 必备配件",
+            "description": "将您的全新第一人称视角飞行体验无人机发挥到极致"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "DJI Avata 上手指南",
+            "description": "帮助你快速上手"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Mini 4 Pro: 飞行体验再升级！",
+            "description": "支持快感飞行套装，解锁沉浸飞行"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

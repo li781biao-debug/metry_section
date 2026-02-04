@@ -1,0 +1,922 @@
+{{ 'mt-banner-switch.css' | asset_url | stylesheet_tag }}
+{{ 'scroll-enter.css' | asset_url | stylesheet_tag }}
+
+
+{%- style -%}
+/* 新添加 */
+.mt-banner-switch[data-dot-style-desktop=dot] .mt-banner-dot.active {
+  background-color:{{ section.settings.dot_active_color }}
+}
+.mt-banner-switch[data-text-position=on-image] .mt-banner-slide-content {
+  color:{{ section.settings.font_color }}
+}
+.mt-banner-slide-button {
+  border-radius:{{ section.settings.btn_radius }}px;
+  background:{{ section.settings.btn-bg }};
+  color:{{ section.settings.btn_font_color }};
+}
+.mt-banner-slide-button:hover {
+  color:{{ section.settings.btn-bg }};
+  background:{{ section.settings.btn_font_color }};
+  border:1px solid {{ section.settings.btn-bg }}
+}
+  #mt-banner-switch-{{ section.id }} {
+    margin:auto;
+    margin-top: {{ section.settings.margin_top_mobile }}px;
+    margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+    padding-left: {{ section.settings.padding_left_mobile }}px;
+    padding-right: {{ section.settings.padding_right_mobile }}px;
+    max-width: {{ section.settings.width_of_component }};
+  }
+
+  @media (min-width: 750px) {
+    #mt-banner-switch-{{ section.id }}  {
+      margin-top: {{ section.settings.margin_top_desktop }}px;
+      margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+      padding-left: {{ section.settings.padding_left_desktop }}px;
+      padding-right: {{ section.settings.padding_right_desktop }}px;
+    }
+  }
+
+  #mt-banner-switch-{{ section.id }}  .mt-banner-slide-image {
+    border-radius: {{ section.settings.image_border_radius-topleft }}px {{ section.settings.image_border_radius-topright }}px {{ section.settings.image_border_radius-bottomright }}px {{ section.settings.image_border_radius-bottomleft }}px;
+  }
+  #mt-banner-switch-{{ section.id }}[data-text-position="top"] .mt-banner-slide-content {
+  border-radius:{{ section.settings.text_border_radius-topleft }}px {{ section.settings.text_border_radius-topright }}px {{ section.settings.text_border_radius-bottomright }}px {{ section.settings.text_border_radius-bottomleft }}px;
+  }
+
+  /* 新增：仅在桌面端鼠标悬浮组件时显示左右箭头和 dots（使用通用类，避免在 CSS 中使用 Liquid 对象） */
+  @media (min-width: 750px) {
+    .mt-banner-switch .mt-banner-nav,
+    .mt-banner-switch .mt-banner-dots {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .18s ease, visibility .18s ease;
+    }
+
+    /* 当鼠标悬浮在整个组件上时显示导航 */
+    .mt-banner-switch:hover .mt-banner-nav,
+    .mt-banner-switch:hover .mt-banner-dots {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+{%- endstyle -%}
+
+{%- if section.settings.custom_css != blank -%}
+  <style>
+    {{ section.settings.custom_css }}
+  </style>
+{%- endif -%}
+
+<div
+  id="mt-banner-switch-{{ section.id }}"
+  class="mt-banner-switch"
+  data-autoplay-speed="{{ section.settings.autoplay_speed }}"
+  data-text-position="{{ section.settings.text_position }}"
+  data-text-align="{{ section.settings.text_align }}"
+  data-dot-style-desktop="{{ section.settings.dot_style_desktop }}"
+  data-dot-style-mobile="{{ section.settings.dot_style_mobile }}"
+  data-nav-position-desktop="{{ section.settings.nav_position_desktop }}"
+  data-nav-position-mobile="{{ section.settings.nav_position_mobile }}"
+>
+  <div class="mt-banner-slider-wrapper">
+    <div class="mt-banner-slider">
+      {%- for block in section.blocks -%}
+        <div class="mt-banner-slide" 
+             data-slide-index="{{ forloop.index0 }}"
+             style="--text-position-top: {{ block.settings.text_top_desktop | default: 50 }}%; --text-position-left: {{ block.settings.text_left_desktop | default: 4 }}%; --text-position-top-mobile: {{ block.settings.text_top_mobile | default: 30 }}%; --text-position-left-mobile: {{ block.settings.text_left_mobile | default: 50 }}%;"
+             {{ block.shopify_attributes }}>
+          <div class="mt-banner-slide-image">
+            {%- if block.settings.image_mobile != blank -%}
+              <img
+                class="mt-banner-image-mobile"
+                src="{{ block.settings.image_mobile | image_url: width: 750 }}"
+                srcset="
+                  {{ block.settings.image_mobile | image_url: width: 375 }} 375w,
+                  {{ block.settings.image_mobile | image_url: width: 750 }} 750w
+                "
+                sizes="100vw"
+                alt="{{ block.settings.image_mobile.alt | escape }}"
+                loading="lazy"
+                width="{{ block.settings.image_mobile.width }}"
+                height="{{ block.settings.image_mobile.height }}"
+              >
+            {%- endif -%}
+
+            {%- if block.settings.image_desktop != blank -%}
+              <img
+                class="mt-banner-image-desktop"
+                src="{{ block.settings.image_desktop | image_url: width: 1920 }}"
+                srcset="
+                  {{ block.settings.image_desktop | image_url: width: 750 }} 750w,
+                  {{ block.settings.image_desktop | image_url: width: 1200 }} 1200w,
+                  {{ block.settings.image_desktop | image_url: width: 1920 }} 1920w
+                "
+                sizes="100vw"
+                alt="{{ block.settings.image_desktop.alt | escape }}"
+                loading="lazy"
+                width="{{ block.settings.image_desktop.width }}"
+                height="{{ block.settings.image_desktop.height }}"
+              >
+            {%- endif -%}
+
+            {%- if block.settings.image_mobile == blank and block.settings.image_desktop == blank -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'mt-banner-placeholder' }}
+            {%- endif -%}
+
+            <!-- Image-sides navigation buttons (inside image for proper centering) -->
+            {%- if section.blocks.size > 1 -%}
+              <!-- Image-sides navigation buttons (inside image for proper centering) -->
+              <button class="mt-banner-nav mt-banner-nav-prev mt-banner-nav-image-sides" aria-label="Previous slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="mt-banner-nav mt-banner-nav-next mt-banner-nav-image-sides" aria-label="Next slide">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.title != blank
+            or block.settings.subtitle != blank
+            or block.settings.button_text != blank
+          -%}
+            <div class="mt-banner-slide-content-box">
+              <div class="mt-banner-slide-content text-align-{{ section.settings.text_align }} data-scroll-enter">
+                {%- if block.settings.title != blank -%}
+                  <h2 class="mt-banner-slide-title enter-title">{{ block.settings.title }}</h2>
+                {%- endif -%}
+
+                {%- if block.settings.subtitle != blank -%}
+                  <p class="mt-banner-slide-subtitle enter-subtitle">{{ block.settings.subtitle }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.button_text != blank -%}
+                  <a href="{{ block.settings.button_link | default: '#' }}" class="mt-banner-slide-button enter-content">
+                    {{ block.settings.button_text }}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.blocks.size > 1 -%}
+      <!-- Left Navigation Arrow -->
+      <button class="mt-banner-nav mt-banner-nav-prev" aria-label="Previous slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <!-- Right Navigation Arrow -->
+      <button class="mt-banner-nav mt-banner-nav-next" aria-label="Next slide">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 1 -%}
+      <!-- Dots Navigation -->
+      <div class="mt-banner-dots">
+        <!-- Left Navigation Arrow -->
+        <button class="mt-banner-nav mt-banner-nav-prev" aria-label="Previous slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- Dots -->
+        {%- for block in section.blocks -%}
+          <button
+            class="mt-banner-dot {% if forloop.first %}active{% endif %}"
+            data-slide="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+          ></button>
+        {%- endfor -%}
+
+        <!-- Right Navigation Arrow -->
+        <button class="mt-banner-nav mt-banner-nav-next" aria-label="Next slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script src="{{ 'mt-banner-switch.js' | asset_url }}" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.ScrollEnter) {
+      ScrollEnter();
+    }
+  });
+</script>
+<script src="{{ 'scroll-enter.js' | asset_url }}" defer></script>
+
+
+<style>
+  /* 动画基础样式：初始向下偏移并透明，添加 .mt-animate-show 时回到原位并显现 */
+  .mt-banner-slide-title.mt-animate,
+  .mt-banner-slide-subtitle.mt-animate,
+  .mt-banner-slide-button.mt-animate {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .mt-banner-slide-title.mt-animate-show,
+  .mt-banner-slide-subtitle.mt-animate-show,
+  .mt-banner-slide-button.mt-animate-show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+// 立即执行，不使用 defer
+(function(){
+  const sectionId = '{{ section.id }}';
+  const containerSelector = '#mt-banner-switch-' + sectionId;
+
+  // 动画函数
+  function animateSlideContent(slide) {
+    if(!slide) return;
+
+    const title = slide.querySelector('.mt-banner-slide-title');
+    const subtitle = slide.querySelector('.mt-banner-slide-subtitle');
+    const button = slide.querySelector('.mt-banner-slide-button');
+
+    // 先移除所有显示类
+    [title, subtitle, button].forEach(el => {
+      if(el) {
+        el.classList.remove('mt-animate-show');
+      }
+    });
+
+    // 强制重绘
+    void slide.offsetWidth;
+
+    // 按顺序显示（标题 -> 副标题 -> 按钮）
+    setTimeout(() => {
+      if(title) title.classList.add('mt-animate-show');
+    }, 100);
+    
+    setTimeout(() => {
+      if(subtitle) subtitle.classList.add('mt-animate-show');
+    }, 250);
+    
+    setTimeout(() => {
+      if(button) button.classList.add('mt-animate-show');
+    }, 400);
+  }
+
+  // 初始化函数
+  function initSlideAnimations() {
+    const container = document.querySelector(containerSelector);
+    if(!container) {
+      // 如果容器还没加载，等待一下再试
+      setTimeout(initSlideAnimations, 100);
+      return;
+    }
+
+    // 检查是否已经初始化过
+    if(container.dataset.animationInitialized === 'true') {
+      return;
+    }
+    container.dataset.animationInitialized = 'true';
+
+    const slides = container.querySelectorAll('.mt-banner-slide');
+    if(slides.length === 0) return;
+
+    // 给所有可动画元素添加基础类
+    slides.forEach(slide => {
+      const title = slide.querySelector('.mt-banner-slide-title');
+      const subtitle = slide.querySelector('.mt-banner-slide-subtitle');
+      const button = slide.querySelector('.mt-banner-slide-button');
+      
+      if(title) title.classList.add('mt-animate');
+      if(subtitle) subtitle.classList.add('mt-animate');
+      if(button) button.classList.add('mt-animate');
+    });
+
+    // 执行初始动画
+    setTimeout(() => {
+      const activeSlide = container.querySelector('.mt-banner-slide.active');
+      if(activeSlide) {
+        animateSlideContent(activeSlide);
+      }
+    }, 150);
+
+    // 使用自定义事件监听 slide 切换
+    container.addEventListener('slideChanged', function(e) {
+      const newSlide = e.detail.slide;
+      if(newSlide) {
+        animateSlideContent(newSlide);
+      }
+    });
+
+    // 作为备用方案，也监听 class 变化
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+          const slide = mutation.target;
+          const oldClasses = mutation.oldValue || '';
+          const hasActive = slide.classList.contains('active');
+          const hadActive = oldClasses.includes('active');
+          
+          // 只在 active 从无到有时触发
+          if(hasActive && !hadActive && slide.classList.contains('mt-banner-slide')) {
+            animateSlideContent(slide);
+          }
+        }
+      });
+    });
+
+    // 观察每个 slide
+    slides.forEach(slide => {
+      observer.observe(slide, { 
+        attributes: true, 
+        attributeFilter: ['class'],
+        attributeOldValue: true
+      });
+    });
+  }
+
+  // 立即尝试初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSlideAnimations);
+  } else {
+    initSlideAnimations();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "轮播横幅切换",
+  "tag": "section",
+  "class": "section-mt-banner-switch",
+  "settings": [
+    {
+      "type": "select",
+      "id": "width_of_component",
+      "label": "组件宽度",
+      "info": "选择组件的最大宽度",
+      "options": [
+        {
+          "value": "1280px",
+          "label": "1280px（固定宽度）"
+        },
+        {
+          "value": "100%",
+          "label": "满屏（100%宽度）"
+        }
+      ],
+      "default": "100%"
+    },
+    {
+      "type": "header",
+      "content": "📐 布局设置"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "文字位置",
+      "info": "选择文字内容相对于图片的位置",
+      "options": [
+        {
+          "value": "on-image",
+          "label": "图片上方（覆盖在图片上）"
+        },
+        {
+          "value": "top",
+          "label": "图片顶部（独立区域）"
+        },
+        {
+          "value": "bottom",
+          "label": "图片底部（独立区域）"
+        }
+      ],
+      "default": "on-image"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "文字对齐",
+      "info": "设置文字内容的对齐方式",
+      "options": [
+        {
+          "value": "left",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中对齐"
+        },
+        {
+          "value": "right",
+          "label": "右对齐"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "color",
+      "id": "font_color",
+      "label": "字体颜色",
+      "default":"#fff"
+    },
+    {
+      "type": "header",
+      "content": "📐 按钮圆角设置"
+    },
+    {
+      "type": "color",
+      "id": "btn-bg",
+      "label": "按钮背景颜色",
+      "default":"#ff6900"
+    },
+    {
+      "type": "color",
+      "id": "btn_font_color",
+      "label": "按钮字体颜色",
+      "default":"#fff"
+    },
+    {
+      "type": "number",
+      "id": "btn_radius",
+      "label": "按钮圆角",
+      "default":6
+    },
+    {
+      "type": "header",
+      "content": "⏱️ 轮播设置"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 2000,
+      "max": 9500,
+      "step": 500,
+      "unit": "ms",
+      "label": "自动播放速度",
+      "info": "设置轮播图自动切换的时间间隔（毫秒）",
+      "default": 5000
+    },
+    {
+      "type": "header",
+      "content": "🖥️ 指示器样式 - 桌面端"
+    },
+    {
+      "type": "select",
+      "id": "dot_style_desktop",
+      "label": "桌面端指示器样式",
+      "info": "选择桌面端轮播指示器的显示样式",
+      "options": [
+        {
+          "value": "bar",
+          "label": "条形"
+        },
+        {
+          "value": "dot",
+          "label": "圆点"
+        },
+        {
+          "value": "hybrid",
+          "label": "混合（激活状态为条形，未激活为圆点）"
+        }
+      ],
+      "default": "bar"
+    },
+    {
+      "type": "header",
+      "content": "📱 指示器样式 - 移动端"
+    },
+    {
+      "type": "select",
+      "id": "dot_style_mobile",
+      "label": "移动端指示器样式",
+      "info": "选择移动端轮播指示器的显示样式",
+      "options": [
+        {
+          "value": "bar",
+          "label": "条形"
+        },
+        {
+          "value": "dot",
+          "label": "圆点"
+        },
+        {
+          "value": "hybrid",
+          "label": "混合（激活状态为条形，未激活为圆点）"
+        }
+      ],
+      "default": "dot"
+    },
+    {
+      "type": "color",
+      "id": "dot_active_color",
+      "label": "激活dot点颜色",
+      "default":"#64cc44"
+    },
+    {
+      "type": "header",
+      "content": "🖥️ 导航箭头位置 - 桌面端"
+    },
+    {
+      "type": "select",
+      "id": "nav_position_desktop",
+      "label": "桌面端导航箭头位置",
+      "info": "选择左右切换箭头在桌面端的位置",
+      "options": [
+        {
+          "value": "image-sides",
+          "label": "图片两侧（居中显示）"
+        },
+        {
+          "value": "dot-sides",
+          "label": "指示器两侧"
+        },
+        {
+          "value": "below-image",
+          "label": "图片下方"
+        },
+        {
+          "value": "hidden",
+          "label": "隐藏"
+        }
+      ],
+      "default": "image-sides"
+    },
+    {
+      "type": "header",
+      "content": "📱 导航箭头位置 - 移动端"
+    },
+    {
+      "type": "select",
+      "id": "nav_position_mobile",
+      "label": "移动端导航箭头位置",
+      "info": "选择左右切换箭头在移动端的位置",
+      "options": [
+        {
+          "value": "image-sides",
+          "label": "图片两侧（居中显示）"
+        },
+        {
+          "value": "dot-sides",
+          "label": "指示器两侧"
+        },
+        {
+          "value": "below-image",
+          "label": "图片下方"
+        },
+        {
+          "value": "hidden",
+          "label": "隐藏"
+        }
+      ],
+      "default": "dot-sides"
+    },
+    {
+      "type": "header",
+      "content": "🖥️ 间距设置 - 桌面端"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "上外边距",
+      "info": "组件顶部的外边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "下外边距",
+      "info": "组件底部的外边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "左内边距",
+      "info": "组件左侧的内边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "右内边距",
+      "info": "组件右侧的内边距",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "📱 间距设置 - 移动端"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "上外边距",
+      "info": "组件顶部的外边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "下外边距",
+      "info": "组件底部的外边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "左内边距",
+      "info": "组件左侧的内边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "右内边距",
+      "info": "组件右侧的内边距",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "🎨 圆角设置 - 图片"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius-topleft",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "图片左上圆角",
+      "info": "设置图片左上角的圆角大小",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius-topright",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "图片右上圆角",
+      "info": "设置图片右上角的圆角大小",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius-bottomright",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "图片右下圆角",
+      "info": "设置图片右下角的圆角大小",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius-bottomleft",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "图片左下圆角",
+      "info": "设置图片左下角的圆角大小",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "🎨 圆角设置 - 文字区域"
+    },
+    {
+      "type": "range",
+      "id": "text_border_radius-topleft",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "文字区左上圆角",
+      "info": "设置文字区域左上角的圆角大小",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "text_border_radius-topright",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "文字区右上圆角",
+      "info": "设置文字区域右上角的圆角大小",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "text_border_radius-bottomright",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "文字区右下圆角",
+      "info": "设置文字区域右下角的圆角大小",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "text_border_radius-bottomleft",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "文字区左下圆角",
+      "info": "设置文字区域左下角的圆角大小",
+      "default": 0
+    },
+
+    {
+      "type": "header",
+      "content": "🛠️ 自定义 CSS（仅本组件）"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "自定义 CSS",
+      "info": "在此输入仅针对本组件的自定义 CSS，不要包含 <style> 标签。"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "幻灯片",
+      "settings": [
+        {
+          "type": "header",
+          "content": "🖥️ 桌面端图片"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_desktop",
+          "label": "桌面端图片",
+          "info": "推荐尺寸：1920x800px 或更大"
+        },
+        {
+          "type": "header",
+          "content": "📱 移动端图片"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "移动端图片",
+          "info": "推荐尺寸：750x800px。留空则移动端使用桌面端图片"
+        },
+        {
+          "type": "header",
+          "content": "📝 内容设置"
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "标题",
+          "info": "幻灯片的主标题文字",
+          "default": "<p>UBHOME MIOSmart 智能割草机器人</p>"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "副标题",
+          "info": "幻灯片的副标题文字",
+          "default": "智能割草，乐享生活"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "按钮文字",
+          "info": "行动按钮显示的文字",
+          "default": "立即购买"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "按钮链接",
+          "info": "点击按钮后跳转的页面地址"
+        },
+        {
+          "type": "header",
+          "content": "🎯 文本位置设置 - 桌面端"
+        },
+        {
+          "type": "range",
+          "id": "text_top_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "文本框垂直位置",
+          "info": "设置文本框在图片上的垂直位置（0%=顶部，50%=居中，100%=底部）",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "text_left_desktop",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "文本框水平位置",
+          "info": "设置文本框在图片上的水平位置（0%=最左，50%=居中，100%=最右）",
+          "default": 4
+        },
+        {
+          "type": "header",
+          "content": "📱 文本位置设置 - 移动端"
+        },
+        {
+          "type": "range",
+          "id": "text_top_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "文本框垂直位置",
+          "info": "设置文本框在移动端图片上的垂直位置（0%=顶部，50%=居中，100%=底部）",
+          "default": 30
+        },
+        {
+          "type": "range",
+          "id": "text_left_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "文本框水平位置",
+          "info": "设置文本框在移动端图片上的水平位置（0%=最左，50%=居中，100%=最右）",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-banner-switch",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

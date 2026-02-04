@@ -1,0 +1,73 @@
+.mt-video-list-card {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  min-height: 200px;
+}
+
+.mt-video-list-card:has(.mt-youtube-video-wrapper) {
+  cursor: default;
+}
+
+.mt-video-list-card .mt-video,
+.mt-video-list-card .mt-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.mt-video-list-card .mt-poster {
+  z-index: 1;
+}
+
+.mt-video-list-card .mt-video {
+  z-index: 2;
+}
+
+.mt-video-list-card .mt-youtube-video-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.mt-video-list-card .mt-youtube-iframe {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: none;
+}
+
+.mt-media-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.mt-media-icon-before,
+.mt-media-icon-after {
+  display: block;
+}
+
+.mt-youtube-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 100%;
+}
+

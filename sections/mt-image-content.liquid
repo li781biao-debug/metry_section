@@ -1,0 +1,216 @@
+{{ 'mt-image-content.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign section_id = 'MtImageContent-' | append: section.id
+  assign background_color = section.settings.background_color | default: '#ffffff'
+  assign title = section.settings.title
+  assign title_color = section.settings.title_color | default: '#111111'
+  assign text_color = section.settings.text_color | default: '#444444'
+  assign icon_bg_color = section.settings.icon_bg_color | default: '#f0f0f0'
+  assign icon_color = section.settings.icon_color | default: '#111111'
+  assign image = section.settings.image
+  assign items_layout = section.settings.items_layout | default: 'horizontal'
+%}
+
+<section
+  id="{{ section_id }}"
+  class="mt-image-content{% if items_layout == 'vertical' %} mt-image-content--vertical{% endif %} mt-anim-box"
+  style="background-color: {{ background_color }}; padding: {{ section.settings.section_padding_top | default: 60 }}px 0 {{ section.settings.section_padding_bottom | default: 60 }}px;"
+>
+  <div class="mt-image-content__container">
+    <div class="mt-image-content__inner">
+      <div class="mt-image-content__left">
+        {% if section.settings.text1 %}
+          <p class="mt-image-content-text1">{{ section.settings.text1 }}</p>
+        {% endif %}
+        {%- if title != blank -%}
+          <h2 class="mt-image-content__title" style="color: {{ title_color }};">
+            {{ title }}
+          </h2>
+        {%- endif -%}
+        {% if section.settings.text2 %}
+          <p class="mt-image-content-text2">{{ section.settings.text2 }}</p>
+        {% endif %}
+
+        <div class="mt-image-content__items" style="color: {{ text_color }};">
+          {%- for block in section.blocks -%}
+            <div class="mt-image-content__item" {{ block.shopify_attributes }}>
+              <div
+                class="mt-image-content__icon"
+                style="background-color: {{ block.settings.icon_bg_color | default: icon_bg_color }};"
+              >
+                {%- if block.settings.icon_image != blank -%}
+                  {{
+                    block.settings.icon_image
+                    | image_url: width: 60
+                    | image_tag:
+                      class: 'mt-image-content__icon-img',
+                      loading: 'lazy',
+                      alt: block.settings.icon_image.alt | default: block.settings.title | escape
+                  }}
+                {%- else -%}
+                  <span class="mt-image-content__icon-placeholder" style="color: {{ block.settings.icon_color | default: icon_color }};">
+                    {{ block.settings.icon_placeholder | default: block.settings.title | default: '*' }}
+                  </span>
+                {%- endif -%}
+              </div>
+              <div class="mt-image-content__text" style="color: {{ block.settings.text_color | default: text_color }};">
+                {{ block.settings.content }}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="mt-image-content__right">
+        {%- if image != blank -%}
+          {{
+            image
+            | image_url: width: 1400
+            | image_tag:
+              class: 'mt-image-content__image',
+              loading: 'lazy',
+              sizes: '(min-width: 990px) 45vw, 100vw',
+              widths: '400,600,800,1000,1200,1400,1600,1800',
+              alt: image.alt | default: title | escape
+          }}
+        {%- else -%}
+          <div class="mt-image-content__placeholder">
+            <div class="mt-image-content__placeholder-inner">
+              <span>Add an image to display this section.</span>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image + Content",
+  "tag": "section",
+  "class": "mt-image-content-section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "items_layout",
+      "label": "图标 + 文本布局",
+      "default": "horizontal",
+      "options": [
+        { "value": "horizontal", "label": "Horizontal(图标和文本一行) " },
+        { "value": "vertical", "label": "Vertical(图标在上面, 文本在下面)" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "text1",
+      "label": "text1"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "Why choose us?"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "标题颜色",
+      "default": "#111111"
+    },
+    {
+      "type": "text",
+      "id": "text2",
+      "label": "text2"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "默认文本颜色",
+      "default": "#444444"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg_color",
+      "label": "默认图标背景颜色",
+      "default": "#f4f4f4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "右侧图片"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "顶部内边距",
+      "default": 60,
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "底部内边距",
+      "default": 60,
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "图标 + 文本",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "图标图片",
+          "info": "显示在 30x30 px"
+        },
+        {
+          "type": "text",
+          "id": "icon_placeholder",
+          "label": "图标占位符文本",
+          "default": "*",
+          "info": "如果未上传图标图片，则使用"
+        },
+        {
+          "type": "color",
+          "id": "icon_bg_color",
+          "label": "图标背景颜色"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "文本颜色"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "内容",
+          "default": "<p>Describe your key feature here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image + Content",
+      "category": "Text"
+    }
+  ]
+}
+{% endschema %}

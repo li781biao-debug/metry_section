@@ -1,0 +1,235 @@
+{{ 'mt-swiper.css' | asset_url | stylesheet_tag }}
+<style>
+     .section-{{ section.id }}-padding {
+        background:{{section.settings.bg }}
+    }
+    .mt-cycle-text-title {
+        color:{{ section.settings.default_color }}
+    }
+    .mt-cycle-text-item--active .mt-cycle-text-title {
+        color:{{ section.settings.active_color }}
+
+    }
+    .mt-cycle-image-img {
+        border-radius:{{ section.settings.radius }}px;
+    }
+
+  @media screen and (min-width: 751px) {
+   
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width:750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+    }
+  }
+  {% if section.settings.autoplay_interval==0 %}
+    .mt-cycle-progress-item--active .mt-cycle-progress-dot  {
+        background:{{ section.settings.progress_color }}
+    }
+  {% endif %}
+</style>
+
+<div class="mt-cycle-section section-{{ section.id }}-padding" 
+     data-section-id="{{ section.id }}" 
+     data-autoplay-interval="{{ section.settings.autoplay_interval }}"
+     data-progress-color="{{ section.settings.progress_color | default: '#ffffff' }}">
+  <div class="mt-cycle-container">
+    {% if section.settings.title != blank %}
+      <h2 class="mt-cycle-title">{{ section.settings.title }}</h2>
+    {% endif %}
+    
+    {% if section.blocks.size > 0 %}
+      <div class="mt-cycle-wrapper">
+        <div class="mt-cycle-content">
+          <!-- 左侧竖着的进度条dots -->
+          <div class="mt-cycle-progress-list">
+            {% for block in section.blocks %}
+              {% if block.type == 'cycle_block' %}
+                <div class="mt-cycle-progress-item {% if forloop.first %}mt-cycle-progress-item--active{% endif %}" 
+                     data-index="{{ forloop.index0 }}">
+                  <div class="mt-cycle-progress-dot">
+                    <div class="mt-cycle-progress-fill"></div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          
+          <!-- 中间文字内容 - 所有blocks都显示 -->
+          <div class="mt-cycle-text-list">
+            {% for block in section.blocks %}
+              {% if block.type == 'cycle_block' %}
+                <div class="mt-cycle-text-item {% if forloop.first %}mt-cycle-text-item--active{% endif %}" 
+                     data-index="{{ forloop.index0 }}">
+                  {% if block.settings.title != blank %}
+                    <h3 class="mt-cycle-text-title">{{ block.settings.title }}</h3>
+                  {% endif %}
+                  {% if block.settings.description != blank %}
+                    <div class="mt-cycle-text-description">{{ block.settings.description }}</div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          
+          <!-- 右侧图片 - 轮播切换 -->
+          <div class="mt-cycle-image-wrapper">
+            {% for block in section.blocks %}
+              {% if block.type == 'cycle_block' %}
+                <div class="mt-cycle-image-item {% if forloop.first %}mt-cycle-image-item--active{% endif %}" 
+                     data-index="{{ forloop.index0 }}">
+                  {% if block.settings.image != blank %}
+                    {{ block.settings.image | image_url: width: 800 | image_tag: 
+                      loading: 'lazy', 
+                      class: 'mt-cycle-image-img',
+                      alt: block.settings.image.alt | escape
+                    }}
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'mt-cycle-image-placeholder' }}
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script src="{{ 'mt-swiper.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "mt-swiper",
+  "settings": [
+    {
+        "type": "color",
+        "id": "bg",
+        "label": "背景颜色",
+        "default":"#000"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Understand your unique body and cycle"
+    },
+    {
+      "type": "number",
+      "id": "autoplay_interval",
+      "label": "Autoplay Interval (seconds)",
+      "default": 5,
+      "info": "Time in seconds for each slide to display (set 0 to disable autoplay)"
+    },
+    {
+      "type": "color",
+      "id": "progress_color",
+      "label": "Progress Color",
+      "default": "#ffffff",
+      "info": "Color for the progress bar fill"
+    },
+    {
+        "type": "color",
+        "id": "default_color",
+        "label": "字体默认颜色",
+        "default":"#999"
+    },
+    {
+        "type": "color",
+        "id": "active_color",
+        "label": "字体活动颜色",
+        "default":"#FFF"
+    },
+    {
+        "type": "range",
+        "id": "radius",
+        "label": "图片圆角",
+        "default":0,
+        "min": 0,
+        "max": 100,
+        "step": 1
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "Mobile Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cycle_block",
+      "name": "Cycle Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Stay aligned with your body"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Start your day with real-time insights on your cycle phase, so you can align your day with your body's needs.</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-swiper",
+      "category": "swiper",
+      "blocks": [
+        {
+          "type": "cycle_block",
+          "settings": {
+            "title": "Understand hormonal changes"
+          }
+        },
+        {
+          "type": "cycle_block",
+          "settings": {
+            "title": "Support your body through pregnancy"
+          }
+        },
+        {
+          "type": "cycle_block",
+          "settings": {
+            "title": "Stay aligned with your body"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

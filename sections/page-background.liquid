@@ -1,0 +1,43 @@
+<!-- sections/page-background.liquid -->
+<div class="page-background-section" aria-hidden="true"></div>
+
+{% comment %}
+  支持两种输入：
+  - section.settings.bg_image 存的是 image_picker（shopify://... 或内部引用）
+  - 或者直接在模板 JSON 里设置成绝对 CDN 链接（https://...）
+{% endcomment %}
+
+{% assign bg = section.settings.bg_image %}
+{% if bg != blank %}
+  {% if bg contains 'http' %}
+    {% assign bg_url = bg %}
+  {% else %}
+    {% assign bg_url = bg | img_url: '2048x' %}
+  {% endif %}
+  <style>
+    /* 调试时使用 !important，确认生效后可移除 */
+    main#MainContent {
+      background-image: url('{{ bg_url }}') !important;
+      background-size: 100% auto !important;
+      background-position: top center !important;
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Page Background",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image (or set via template JSON)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-page-background"
+    }
+  ]
+}
+{% endschema %}

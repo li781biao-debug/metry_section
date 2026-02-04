@@ -1,0 +1,43 @@
+
+<div class="mt-mobile-tab-wrapper">
+    {% for link in tab.links %}
+     <a {% if link.url!=blank  %} href="{{ link.url }}" {% endif %} data-forloop-index="{{ forloop.index }}"  class="mt-mobile-first-tab">
+        <span>{{ link.title }}</span>
+        {% if link.links!=blank %}
+        <span>
+             <svg width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.2129 0.872071L5.25098 5.87402L5.18066 5.94434L5.11035 5.87402L0.0712891 0.875977L0 0.805664L0.0703125 0.734375L0.728516 0.0712891L0.798828 0L0.869141 0.0703125L5.17383 4.34082L9.40723 0.0742191L9.47754 0.00293007L9.54883 0.0732426L10.2119 0.730469L10.2832 0.801758L10.2129 0.872071Z" fill="#222222"/>
+                </svg>
+        </span>
+        {% endif %}
+    </a>
+
+
+        {% if link.links!=blank %}
+        <div data-forloop-index="{{ forloop.index }}" class="mt-mobile-content">
+              {% if link.links[0].object.object_type == 'product' %}
+                <div class="mt-mobile-product-wrapper">
+                    {% for childrenLink in link.links %}
+                        {% assign product = childrenLink.object %}
+                        <div class="mt-mobile-product-card">
+                            <div class="mt-mobile-product-img">
+                                {{ product.featured_image | image_url: width: product.featured_image.width  | image_tag: loading: 'lazy'}}
+                            </div>
+                             <div class="mt-mobile-product-title">{{ product.title }}</div>
+                            <a class="mt-mobile-product-Learn-More" href="{{ product.url }}">Learn More</a>
+                        </div>
+                    {% endfor %}
+                </div>
+
+              {% elsif link.links[0].object.object_type == 'page' %}
+                    <div class="mt-mobile-page-wrapper">
+                         {% for childrenLink in link.links %}
+                         <a href="{{ childrenLink.url }}" class="mt-mobile-page-Tab">{{ childrenLink.title }}</a>
+                         {% endfor %}
+                    </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    {% endfor %}
+</div>

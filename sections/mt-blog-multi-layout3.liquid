@@ -1,0 +1,387 @@
+{{ 'mt-blog-multi-layout3.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  /* Width controls from schema: >750px uses px, <=750px uses vw */
+  @media screen and (min-width: 751px) {
+    .section-{{ section.id }}-padding .mt-blog-multi-layout3__slide {
+      width: {{ section.settings.desktop_card_width | default: 320 }}px;
+      flex: 0 0 {{ section.settings.desktop_card_width | default: 320 }}px;
+    }
+  }
+  @media screen and (max-width: 750px) {
+    .section-{{ section.id }}-padding .mt-blog-multi-layout3__slide {
+      width: {{ section.settings.mobile_card_width | default: 80 }}vw;
+      flex: 0 0 {{ section.settings.mobile_card_width | default: 80 }}vw;
+    }
+  }
+  @media screen and (min-width: 1279px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (min-width: 769px) and (max-width: 1280px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+    }
+  }
+
+  /* 按钮圆角 */
+  {%- assign button_radius = section.settings.button_border_radius | default: 20 -%}
+  .section-{{ section.id }}-padding .mt-blog-multi-layout3__button {
+    border-radius: {{ button_radius }}px;
+  }
+{%- endstyle -%}
+
+
+
+
+
+
+<div class="mt-blog-multi-layout3__container-box">
+  <div
+    class="mt-blog-multi-layout3__container section-{{ section.id }}-padding {% if section.settings.container_width_mode == 'max_1200px' %}mt-blog-multi-layout3__container--max-width{% endif %}"
+    data-section-id="{{ section.id }}"
+    data-section-type="mt-blog-multi-layout3"
+    data-container-width-mode="{{ section.settings.container_width_mode | default: 'fullscreen' }}"
+    data-pc-right-gap-mode="{{ section.settings.pc_right_gap_mode | default: 'equal_left_gap' }}"
+  >
+    <div class="mt-blog-multi-layout3__header">
+      <h2 class="mt-blog-multi-layout3__title">{{ section.settings.title | escape }}</h2>
+      <div class="mt-blog-multi-layout3__controls mt-blog-multi-layout3__controls--top">
+        <button type="button" class="mt-blog-multi-layout3__button mt-blog-multi-layout3__button--prev" aria-label="上一张幻灯片" disabled>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="{{ section.settings.button_border_radius | default: 20 }}" transform="matrix(-1 0 0 1 40 0)" fill="#DBDDE1" fill-opacity="0.7"/>
+            <path d="M21.9731 14.0821L16.0828 19.8724L16 19.9544L16.0828 20.0365L21.9685 25.9168L22.0513 26L22.1352 25.9179L22.9161 25.1499L23 25.0678L22.9172 24.9858L17.8883 19.9624L22.9126 15.0222L22.9965 14.9402L22.9138 14.857L22.1398 14.0832L22.0559 14L21.9731 14.0821Z" fill="#3F4146"/>
+          </svg>
+        </button>
+        <button type="button" class="mt-blog-multi-layout3__button mt-blog-multi-layout3__button--next" aria-label="下一张幻灯片">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="{{ section.settings.button_border_radius | default: 20 }}" fill="#DBDDE1"/>
+            <path d="M18.0269 14.0821L23.9172 19.8724L24 19.9544L23.9172 20.0365L18.0315 25.9168L17.9487 26L17.8648 25.9179L17.0839 25.1499L17 25.0678L17.0828 24.9858L22.1117 19.9624L17.0874 15.0222L17.0035 14.9402L17.0862 14.857L17.8602 14.0832L17.9441 14L18.0269 14.0821Z" fill="#3F4146"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-blog-multi-layout3__wrapper" data-mt-blog-multi-layout3-wrapper>
+      {%- assign selected_blog = section.settings.blog -%}
+      {%- if selected_blog != blank -%}
+        {%- comment -%} 显示博客文章 {%- endcomment -%}
+        {%- assign blog_articles = selected_blog.articles -%}
+        {%- assign max_items_count = section.settings.max_items -%}
+        {%- if max_items_count <= 0 -%}
+          {%- assign max_items_count = blog_articles.size -%}
+        {%- endif -%}
+        {%- for article in blog_articles -%}
+          {%- if forloop.index > max_items_count -%}
+            {%- break -%}
+          {%- endif -%}
+          <div class="mt-blog-multi-layout3__slide" data-mt-blog-multi-layout3-slide="{{ forloop.index0 }}">
+            <div class="mt-blog-multi-layout3__slide-content">
+              <a href="{{ article.url }}" class="mt-blog-multi-layout3__article-link" aria-label="{{ article.title | escape }}">
+                {%- if article.image -%}
+                  {{
+                    article.image
+                    | image_url: width: 600
+                    | image_tag: class: 'mt-blog-multi-layout3__article-image', loading: 'lazy', alt: article.title
+                  }}
+                {%- else -%}
+                  <div class="mt-blog-multi-layout3__article-image-placeholder">
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+              </a>
+
+              <div class="mt-blog-multi-layout3__slide-information">
+                <div class="mt-blog-multi-layout3__slide-text">
+                  {%- if section.settings.show_author_date -%}
+                    <div class="mt-blog-multi-layout3__meta">
+                      {%- if section.settings.show_author and article.author != blank -%}
+                        <span class="mt-blog-multi-layout3__author">{{ article.author }}</span>
+                      {%- endif -%}
+                      {%- if section.settings.show_date and article.published_at != blank -%}
+                        <span class="mt-blog-multi-layout3__date">{{ article.published_at | date: "%B %d, %Y" }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  <a class="mt-blog-multi-layout3__article-title" href="{{ article.url }}">{{ article.title }}</a>
+                  {%- if section.settings.show_description -%}
+                    {%- liquid
+                      assign excerpt_content = ''
+                      if article.excerpt != blank
+                        assign excerpt_content = article.excerpt
+                      elsif article.content != blank
+                        assign excerpt_content = article.content | strip_html | truncatewords: 30
+                      endif
+                    -%}
+                    {%- if excerpt_content != blank -%}
+                      <div class="mt-blog-multi-layout3__excerpt">{{ excerpt_content }}</div>
+                    {%- endif -%}
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- comment -%} 显示自定义 blocks {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          <div class="mt-blog-multi-layout3__slide" data-mt-blog-multi-layout3-slide="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <div class="mt-blog-multi-layout3__slide-content">
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" class="mt-blog-multi-layout3__article-link" aria-label="{{ block.settings.title | escape }}">
+              {%- else -%}
+                <div class="mt-blog-multi-layout3__article-link">
+              {%- endif -%}
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 600
+                    | image_tag: class: 'mt-blog-multi-layout3__article-image', loading: 'lazy', alt: block.settings.title
+                  }}
+                {%- else -%}
+                  <div class="mt-blog-multi-layout3__article-image-placeholder">
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  </div>
+                {%- endif -%}
+              {%- if block.settings.link != blank -%}
+                </a>
+              {%- else -%}
+                </div>
+              {%- endif -%}
+
+              <div class="mt-blog-multi-layout3__slide-information">
+                <div class="mt-blog-multi-layout3__slide-text">
+                  {%- if block.settings.author != blank or block.settings.date != blank -%}
+                    <div class="mt-blog-multi-layout3__meta">
+                      {%- if block.settings.author != blank -%}
+                        <span class="mt-blog-multi-layout3__author">{{ block.settings.author }}</span>
+                      {%- endif -%}
+                      {%- if block.settings.date != blank -%}
+                        <span class="mt-blog-multi-layout3__date">{{ block.settings.date }}</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.title != blank -%}
+                    {%- if block.settings.link != blank -%}
+                      <a class="mt-blog-multi-layout3__article-title" href="{{ block.settings.link }}">{{ block.settings.title }}</a>
+                    {%- else -%}
+                      <h3 class="mt-blog-multi-layout3__article-title">{{ block.settings.title }}</h3>
+                    {%- endif -%}
+                  {%- endif -%}
+                  {%- if block.settings.description != blank -%}
+                    <div class="mt-blog-multi-layout3__excerpt">{{ block.settings.description }}</div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="mt-blog-multi-layout3__controls mt-blog-multi-layout3__controls--mobile">
+      <button type="button" class="mt-blog-multi-layout3__button mt-blog-multi-layout3__button--prev" aria-label="上一张幻灯片" disabled>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="{{ section.settings.button_border_radius | default: 20 }}" transform="matrix(-1 0 0 1 40 0)" fill="#DBDDE1" fill-opacity="0.7"/>
+          <path d="M21.9731 14.0821L16.0828 19.8724L16 19.9544L16.0828 20.0365L21.9685 25.9168L22.0513 26L22.1352 25.9179L22.9161 25.1499L23 25.0678L22.9172 24.9858L17.8883 19.9624L22.9126 15.0222L22.9965 14.9402L22.9138 14.857L22.1398 14.0832L22.0559 14L21.9731 14.0821Z" fill="#3F4146"/>
+        </svg>
+      </button>
+      <button type="button" class="mt-blog-multi-layout3__button mt-blog-multi-layout3__button--next" aria-label="下一张幻灯片">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="{{ section.settings.button_border_radius | default: 20 }}" fill="#DBDDE1"/>
+          <path d="M18.0269 14.0821L23.9172 19.8724L24 19.9544L23.9172 20.0365L18.0315 25.9168L17.9487 26L17.8648 25.9179L17.0839 25.1499L17 25.0678L17.0828 24.9858L22.1117 19.9624L17.0874 15.0222L17.0035 14.9402L17.0862 14.857L17.8602 14.0832L17.9441 14L18.0269 14.0821Z" fill="#3F4146"/>
+        </svg>
+      </button>
+    </div>
+
+    {%- assign selected_blog = section.settings.blog -%}
+    {%- if selected_blog != blank -%}
+      {%- assign blog_articles = selected_blog.articles -%}
+      {%- assign max_items_count = section.settings.max_items -%}
+      {%- if max_items_count <= 0 -%}
+        {%- assign max_items_count = blog_articles.size -%}
+      {%- endif -%}
+
+
+
+    {%- endif -%}
+  </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "mt-blog-multi-layout3",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "博客轮播图标题"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "选择博客"
+    },
+    {
+      "type": "number",
+      "id": "max_items",
+      "label": "最大显示数量",
+      "info": "设置为0显示所有文章",
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author_date",
+      "label": "显示作者和日期",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "显示作者",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "显示日期",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "显示摘要",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "container_width_mode",
+      "label": "容器宽度模式",
+      "default": "fullscreen",
+      "options": [
+        { "value": "fullscreen", "label": "全屏" },
+        { "value": "max_1200px", "label": "最大宽度1200px居中" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "pc_right_gap_mode",
+      "label": "桌面端最后一屏右侧对齐模式",
+      "default": "equal_left_gap",
+      "options": [
+        { "value": "equal_left_gap", "label": "右侧留白=左侧留白" },
+        { "value": "edge", "label": "右侧贴边（无留白）" }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "desktop_card_width",
+      "label": "PC卡片宽度(px, >750px)",
+      "default": 320
+    },
+    {
+      "type": "number",
+      "id": "mobile_card_width",
+      "label": "移动端卡片宽度(vw, ≤750px)",
+      "default": 80
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "桌面端顶部内边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "桌面端底部内边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "移动端顶部内边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "移动端底部内边距",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "按钮圆角（px）",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 20,
+      "info": "滑动切换按钮的圆角大小"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom_article",
+      "name": "自定义文章",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "文章标题"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "描述",
+          "default": "文章描述内容..."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "链接地址"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "作者"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "日期",
+          "info": "例如：December 05, 2025"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-blog-multi-layout3",
+      "category": "Blog"
+    }
+  ]
+}
+{% endschema %}
+
+<script src="{{ 'mt-blog-multi-layout3.js' | asset_url }}" defer></script>

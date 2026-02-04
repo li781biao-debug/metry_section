@@ -1,0 +1,456 @@
+{{ 'mt-select-products.css' | asset_url | stylesheet_tag }}
+
+<div class="mt-select-products-section" data-section-id="{{ section.id }}">
+  <div class="container">
+    <!-- 标题和导航按钮 -->
+    <div class="section-header">
+      <div class="header-content">
+        {% if section.settings.heading != blank %}
+          <h2 class="section-heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+        {% if section.settings.subheading != blank %}
+          <p class="section-subheading">{{ section.settings.subheading }}</p>
+        {% endif %}
+      </div>
+
+      <!-- PC端导航按钮 -->
+      <div class="nav-buttons">
+        <button class="nav-btn prev-btn" aria-label="Previous">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="nav-btn next-btn" aria-label="Next">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 产品轮播 -->
+    <div class="products-swiper-wrapper">
+      <div class="swiper products-swiper">
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            {% if block.settings.product != blank %}
+              {% assign product = block.settings.product %}
+              <div class="swiper-slide" {{ block.shopify_attributes }}>
+                <div class="product-card">
+                  <!-- 产品图片 -->
+                  <div class="product-image">
+                    <a href="{{ product.url }}">
+                      {% comment %} 检查是否有第一个颜色的图片 {% endcomment %}
+                      {% assign first_color_image = blank %}
+                      {% for i in (1..5) %}
+                        {% capture color_setting %}color_{{ i }}{% endcapture %}
+                        {% capture image_setting %}color_image_{{ i }}{% endcapture %}
+                        {% assign color_value = block.settings[color_setting] %}
+                        {% if color_value != blank and color_value != '' and color_value != '#' %}
+                          {% if block.settings[image_setting] != blank %}
+                            {% assign first_color_image = block.settings[image_setting] %}
+                          {% endif %}
+                          {% break %}
+                        {% endif %}
+                      {% endfor %}
+
+                      {% if first_color_image != blank %}
+                        {% comment %} 显示第一个颜色的图片 {% endcomment %}
+                        <img
+                          class="product-main-image"
+                          src="{{ first_color_image | image_url: width: 600 }}"
+                          srcset="
+                            {{ first_color_image | image_url: width: 400 }} 400w,
+                            {{ first_color_image | image_url: width: 600 }} 600w,
+                            {{ first_color_image | image_url: width: 800 }} 800w
+                          "
+                          sizes="(max-width: 768px) 100vw, 25vw"
+                          alt="{{ first_color_image.alt | default: product.title | escape }}"
+                          loading="lazy"
+                          width="{{ first_color_image.width }}"
+                          height="{{ first_color_image.height }}"
+                          data-original-src="{{ product.featured_image | image_url: width: 600 }}"
+                        >
+                      {% elsif product.featured_image %}
+                        {% comment %} 如果没有颜色图片，显示产品默认图片 {% endcomment %}
+                        <img
+                          class="product-main-image"
+                          src="{{ product.featured_image | image_url: width: 600 }}"
+                          srcset="
+                            {{ product.featured_image | image_url: width: 400 }} 400w,
+                            {{ product.featured_image | image_url: width: 600 }} 600w,
+                            {{ product.featured_image | image_url: width: 800 }} 800w
+                          "
+                          sizes="(max-width: 768px) 100vw, 25vw"
+                          alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                          loading="lazy"
+                          width="{{ product.featured_image.width }}"
+                          height="{{ product.featured_image.height }}"
+                          data-original-src="{{ product.featured_image | image_url: width: 600 }}"
+                        >
+                      {% else %}
+                        <div class="placeholder-image">
+                          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                        </div>
+                      {% endif %}
+                    </a>
+
+                    <!-- 折扣标签 -->
+                    <div class="product-badges">
+                      {% if block.settings.save_amount != blank %}
+                        <span class="badge badge-save">Save {{ block.settings.save_amount }}</span>
+                      {% endif %}
+                      {% if block.settings.badge_text != blank %}
+                        <span class="badge badge-special">{{ block.settings.badge_text }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  <!-- 产品信息 -->
+                  <div class="product-info">
+                    <!-- 评分 -->
+                    {% if product.metafields.reviews.rating.value %}
+                      <div class="product-rating">
+                        <div class="stars">
+                          {% assign rating = product.metafields.reviews.rating.value %}
+                          {% for i in (1..5) %}
+                            {% if i <= rating %}
+                              <span class="star star-filled">★</span>
+                            {% else %}
+                              <span class="star">★</span>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                        <span class="rating-value">{{ rating }}</span>
+                        <span class="review-count">
+                          {{- product.metafields.reviews.rating_count | default: 0 }} Reviews</span
+                        >
+                      </div>
+                    {% elsif block.settings.rating != blank %}
+                      <div class="product-rating">
+                        <div class="stars">
+                          {% assign rating = block.settings.rating | times: 1.0 %}
+                          {% for i in (1..5) %}
+                            {% if i <= rating %}
+                              <span class="star star-filled">★</span>
+                            {% else %}
+                              <span class="star">★</span>
+                            {% endif %}
+                          {% endfor %}
+                        </div>
+                        <span class="rating-value">{{ block.settings.rating }}</span>
+                        <span class="review-count">{{ block.settings.review_count }} Reviews</span>
+                      </div>
+                    {% endif %}
+
+                    <!-- 产品标题 -->
+                    <h3 class="product-title">
+                      <a href="{{ product.url }}">{{ product.title }}</a>
+                    </h3>
+
+                    <!-- 适用身高 -->
+                    {% if block.settings.height_range != blank %}
+                      <p class="product-height">For riders {{ block.settings.height_range }}</p>
+                    {% endif %}
+
+                    <!-- 产品规格 -->
+                    {% if block.settings.show_specs %}
+                      <div class="product-specs">
+                        {% if block.settings.spec_speed != blank %}
+                          <span class="spec-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                              <path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 10.5c-2.5 0-4.5-2-4.5-4.5S5.5 3.5 8 3.5s4.5 2 4.5 4.5-2 4.5-4.5 4.5z" fill="currentColor"/>
+                            </svg>
+                            {{ block.settings.spec_speed }}
+                          </span>
+                        {% endif %}
+                        {% if block.settings.spec_range != blank %}
+                          <span class="spec-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                              <path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            {{ block.settings.spec_range }}
+                          </span>
+                        {% endif %}
+                        {% if block.settings.spec_power != blank %}
+                          <span class="spec-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                              <path d="M9 2L4 9h4l-1 5 5-7H8l1-5z" fill="currentColor"/>
+                            </svg>
+                            {{ block.settings.spec_power }}
+                          </span>
+                        {% endif %}
+                        {% if block.settings.spec_weight != blank %}
+                          <span class="spec-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                              <path d="M8 2L2 6v8h12V6L8 2z" fill="currentColor"/>
+                            </svg>
+                            {{ block.settings.spec_weight }}
+                          </span>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+
+                    <!-- 颜色选择 -->
+                    {% assign has_colors = false %}
+                    {% for i in (1..5) %}
+                      {% capture color_setting %}color_{{ i }}{% endcapture %}
+                      {% assign color_value = block.settings[color_setting] %}
+                      {% if color_value != blank and color_value != '' and color_value != '#' %}
+                        {% assign has_colors = true %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+
+                    {% if has_colors %}
+                      <div class="product-colors">
+                        {% for i in (1..5) %}
+                          {% capture color_setting %}color_{{ i }}{% endcapture %}
+                          {% capture image_setting %}color_image_{{ i }}{% endcapture %}
+                          {% assign color_value = block.settings[color_setting] %}
+                          {% if color_value != blank and color_value != '' and color_value != '#' %}
+                            <button
+                              class="color-swatch{% if forloop.first %} active{% endif %}"
+                              style="background-color: {{ color_value }};"
+                              data-color-index="{{ forloop.index0 }}"
+                              data-image="{% if block.settings[image_setting] %}{{ block.settings[image_setting] | image_url }}{% endif %}"
+                              title="Color {{ forloop.index }}"
+                            ></button>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+
+                    <!-- 价格 -->
+                    <div class="product-price">
+                      {% if product.compare_at_price > product.price %}
+                        <span class="price-sale">{{ product.price | money }}</span>
+                        <span class="price-compare">{{ product.compare_at_price | money }}</span>
+                      {% else %}
+                        <span class="price-regular">{{ product.price | money }}</span>
+                      {% endif %}
+                    </div>
+
+                    <!-- 分期付款信息 -->
+                    {% if block.settings.show_payment_info and product.price > 0 %}
+                      <div class="payment-info">
+                        From <strong>${{ product.price | divided_by: 100.0 | divided_by: 12 | round: 2 }}/mo</strong> or
+                        0% APR with
+                        <div class="inline-flex align-middle text-purple-primary">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 99 25"
+                            aria-label="Shop Pay"
+                            role="img"
+                            class="h-[14px] w-[59px]"
+                            style="color: rgb(85 51 235);width: 50px; position: relative;top: 3px;"
+                          >
+                            <path fill="currentColor" d="M70.842 7.915h2.25c1.561 0 2.328.642 2.328 1.715 0 1.074-.739 1.715-2.259 1.715h-2.32v-3.43ZM80.525 16.142c-.879 0-1.227-.474-1.227-.948 0-.642.725-.935 2.147-1.102l1.115-.125c-.07 1.227-.892 2.175-2.035 2.175Z"></path><path fill="currentColor" fill-rule="evenodd" d="M65.645.5a3.64 3.64 0 0 0-3.64 3.64V20.7a3.64 3.64 0 0 0 3.64 3.64h29.668a3.64 3.64 0 0 0 3.64-3.64V4.14A3.64 3.64 0 0 0 95.314.5H65.645Zm5.197 16.674v-4.197h2.64c2.412 0 3.695-1.353 3.695-3.402 0-2.05-1.283-3.277-3.695-3.277h-4.341v10.876h1.7Zm9.334.223c1.297 0 2.147-.572 2.538-1.548.112 1.088.767 1.645 2.189 1.269l.014-1.157c-.572.055-.683-.154-.683-.753v-2.845c0-1.673-1.102-2.663-3.138-2.663-2.008 0-3.165 1.004-3.165 2.705h1.562c0-.809.572-1.297 1.576-1.297 1.06 0 1.547.46 1.534 1.255v.363l-1.8.195c-2.021.223-3.137.99-3.137 2.329 0 1.101.781 2.147 2.51 2.147Zm9.906.32c-.711 1.73-1.855 2.245-3.64 2.245h-.766V18.54h.822c.977 0 1.45-.307 1.966-1.185L85.3 9.923h1.757l2.259 5.424 2.008-5.424h1.715l-2.956 7.795Z" clip-rule="evenodd"></path><path fill="currentColor" d="M6.992 11.055c-2.359-.509-3.41-.708-3.41-1.612 0-.85.711-1.274 2.134-1.274 1.25 0 2.165.544 2.839 1.61.05.081.155.11.241.066l2.655-1.335a.186.186 0 0 0 .076-.259c-1.102-1.9-3.137-2.94-5.818-2.94C2.188 5.311 0 7.037 0 9.781c0 2.915 2.664 3.651 5.027 4.16 2.362.51 3.417.709 3.417 1.613s-.769 1.33-2.303 1.33c-1.416 0-2.467-.644-3.102-1.896a.186.186 0 0 0-.251-.082L.14 16.21a.188.188 0 0 0-.083.253c1.051 2.102 3.207 3.285 6.087 3.285 3.668 0 5.885-1.698 5.885-4.527 0-2.83-2.677-3.651-5.037-4.16v-.007ZM21.218 5.311c-1.505 0-2.835.531-3.791 1.477-.06.057-.159.015-.159-.067V.687A.185.185 0 0 0 17.081.5h-3.322a.185.185 0 0 0-.187.187v18.73c0 .104.083.186.187.186h3.322a.185.185 0 0 0 .187-.186V11.2c0-1.587 1.223-2.804 2.87-2.804 1.649 0 2.843 1.191 2.843 2.804v8.216c0 .104.082.186.187.186h3.322a.185.185 0 0 0 .187-.186V11.2c0-3.452-2.274-5.89-5.459-5.89ZM33.415 4.774c-1.803 0-3.493.55-4.706 1.343a.186.186 0 0 0-.06.25l1.464 2.488c.054.089.168.12.257.066a5.853 5.853 0 0 1 3.052-.834c2.899 0 5.03 2.036 5.03 4.726 0 2.292-1.706 3.99-3.868 3.99-1.762 0-2.985-1.022-2.985-2.463 0-.825.352-1.502 1.27-1.98a.183.183 0 0 0 .073-.258l-1.381-2.327a.187.187 0 0 0-.226-.079c-1.85.683-3.15 2.327-3.15 4.533 0 3.338 2.67 5.83 6.396 5.83 4.35 0 7.478-3 7.478-7.303 0-4.612-3.64-7.982-8.644-7.982ZM51.776 5.283c-1.68 0-3.182.62-4.277 1.707a.093.093 0 0 1-.16-.066v-1.31a.185.185 0 0 0-.187-.186h-3.235a.185.185 0 0 0-.188.187v18.702c0 .104.083.186.188.186h3.32a.185.185 0 0 0 .188-.186v-6.133c0-.082.099-.123.16-.07 1.091 1.012 2.536 1.603 4.19 1.603 3.897 0 6.936-3.139 6.936-7.217 0-4.078-3.042-7.217-6.935-7.217Zm-.63 11.266c-2.215 0-3.895-1.754-3.895-4.074S48.928 8.4 51.147 8.4c2.22 0 3.893 1.726 3.893 4.075 0 2.348-1.651 4.074-3.896 4.074h.003Z"></path>
+                          </svg>
+                        </div>
+                    </div>
+                      <a href="#" class="payment-link">Check your purchasing power</a>
+                    {% endif %}
+
+                    <!-- 按钮 -->
+                    <div class="product-actions">
+                      <a href="{{ product.url }}" class="btn-select-options">
+                        Select Options
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                          <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- 移动端滚动进度条 -->
+      <div class="products-progress">
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-select-products.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "MT Select Products",
+  "tag": "section",
+  "class": "section-select-products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Rad Deals"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Save big with can't-miss deals on our best-selling ebikes."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "save_amount",
+          "label": "Save Amount",
+          "default": "$600.00",
+          "info": "e.g., $600.00"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text",
+          "default": "Black Friday",
+          "info": "e.g., Black Friday, New, Sale"
+        },
+        {
+          "type": "text",
+          "id": "rating",
+          "label": "Rating",
+          "default": "4.4",
+          "info": "e.g., 4.5"
+        },
+        {
+          "type": "text",
+          "id": "review_count",
+          "label": "Review Count",
+          "default": "3832 Reviews"
+        },
+        {
+          "type": "text",
+          "id": "height_range",
+          "label": "Height Range",
+          "default": "5'2\" - 6'2\"",
+          "info": "e.g., 5'2\" - 6'2\""
+        },
+        {
+          "type": "checkbox",
+          "id": "show_specs",
+          "label": "Show Specifications",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "spec_speed",
+          "label": "Speed",
+          "default": "20 mph"
+        },
+        {
+          "type": "text",
+          "id": "spec_range",
+          "label": "Range",
+          "default": "45+ miles"
+        },
+        {
+          "type": "text",
+          "id": "spec_power",
+          "label": "Power",
+          "default": "750 W"
+        },
+        {
+          "type": "text",
+          "id": "spec_weight",
+          "label": "Weight",
+          "default": "275lb"
+        },
+        {
+          "type": "color",
+          "id": "color_1",
+          "label": "Color 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "color_image_1",
+          "label": "Color 1 Image"
+        },
+        {
+          "type": "color",
+          "id": "color_2",
+          "label": "Color 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "color_image_2",
+          "label": "Color 2 Image"
+        },
+        {
+          "type": "color",
+          "id": "color_3",
+          "label": "Color 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "color_image_3",
+          "label": "Color 3 Image"
+        },
+        {
+          "type": "color",
+          "id": "color_4",
+          "label": "Color 4"
+        },
+        {
+          "type": "image_picker",
+          "id": "color_image_4",
+          "label": "Color 4 Image"
+        },
+        {
+          "type": "color",
+          "id": "color_5",
+          "label": "Color 5"
+        },
+        {
+          "type": "image_picker",
+          "id": "color_image_5",
+          "label": "Color 5 Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_payment_info",
+          "label": "Show Payment Info",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-select-products",
+      "blocks": [
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "product"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

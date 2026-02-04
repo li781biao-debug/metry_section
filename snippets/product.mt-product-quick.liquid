@@ -1,0 +1,36 @@
+{%- comment -%}
+  Quick view product template.
+  渲染单个产品的快速查看内容，用于 /products/handle?view=mt-product-quick
+{%- endcomment -%}
+
+<div class="mt-quickview-modal-inner">
+  <div class="mt-quickview-modal-body">
+    <div class="mt-quickview-modal-image">
+      {{ product.featured_image | image_url: width: 800 | image_tag: class: 'mt-quickview-image', loading: 'lazy', alt: product.title }}
+    </div>
+    <div class="mt-quickview-modal-info">
+      <h2 class="mt-quickview-title">{{ product.title }}</h2>
+      <div class="mt-quickview-prices">
+        <span class="mt-quickview-price">{{ product.price | money }}</span>
+        {%- if product.compare_at_price > product.price -%}
+          <s class="mt-quickview-compare">{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+      </div>
+      <div class="mt-quickview-description">
+        {{ product.description | strip_html | truncate: 200 }}
+      </div>
+      <form method="post" action="/cart/add" class="mt-quickview-form" novalidate>
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <div class="mt-quickview-qty-row">
+          <button type="button" class="mt-quickview-qty-btn mt-quickview-qty-decrease" aria-label="Decrease quantity">-</button>
+          <input type="number" name="quantity" value="1" min="1" class="mt-quickview-qty-input">
+          <button type="button" class="mt-quickview-qty-btn mt-quickview-qty-increase" aria-label="Increase quantity">+</button>
+        </div>
+        <button type="submit" class="mt-quickview-add-to-cart">Add to cart</button>
+        <button type="button" class="mt-quickview-buy-now">Buy it now</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+

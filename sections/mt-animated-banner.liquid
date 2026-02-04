@@ -1,0 +1,404 @@
+{{ 'mt-animated-banner.css' | asset_url | stylesheet_tag }}
+
+<!-- 页面加载动效 -->
+<div class="mt-animated-banner__page-loader" id="mt-page-loader-{{ section.id }}">
+  <div class="mt-animated-banner__loader-waves">
+    <span class="mt-animated-banner__loader-wave"></span>
+    <span class="mt-animated-banner__loader-wave"></span>
+    <span class="mt-animated-banner__loader-wave"></span>
+    <span class="mt-animated-banner__loader-wave"></span>
+    <span class="mt-animated-banner__loader-wave"></span>
+  </div>
+</div>
+
+<section class="mt-animated-banner" id="mt-animated-banner-{{ section.id }}">
+  <div class="mt-animated-banner__viewport">
+    <div class="mt-animated-banner__track">
+
+      {% for block in section.blocks %}
+        <div class="mt-animated-banner__slide {% if forloop.first %}is-active{% endif %}"
+             data-index="{{ forloop.index0 }}"
+             {{ block.shopify_attributes }}>
+<div class="mt-animated-banner__content-box">
+          <div class="mt-animated-banner__content">
+            <div class="mt-animated-banner__title">{{ block.settings.title }}</div>
+            <p class="mt-animated-banner__subtitle">{{ block.settings.subtitle }}</p>
+
+            {% if block.settings.button_text != blank %}
+              <a href="{{ block.settings.button_link }}"
+                 class="mt-animated-banner__btn">
+                {{ block.settings.button_text }}
+              </a>
+            {% endif %}
+          </div>
+</div>
+
+
+          <picture class="mt-animated-banner__image">
+            {% if block.settings.image_mobile %}
+              <source media="(max-width: 767px)"
+                      srcset="{{ block.settings.image_mobile | img_url: '900x' }}">
+            {% endif %}
+            <img src="{{ block.settings.image_pc | img_url: '1600x' }}" alt="">
+          </picture>
+
+        </div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+  <button class="mt-animated-banner__nav prev">
+        <svg width="44" height="44" viewBox="0 0 44 44"  fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="arrow-gradient-template--25243383365919__mt_blog_list_XTMadD-middle" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#87E9FF"></stop>
+                <stop offset="100%" stop-color="#00BCE5"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M18.5 15L25.5 22L18.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"></path>
+          </svg>
+  </button>
+  <button class="mt-animated-banner__nav next">
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="arrow-gradient-template--25243383365919__mt_blog_list_XTMadD-middle" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#87E9FF"></stop>
+                <stop offset="100%" stop-color="#00BCE5"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M18.5 15L25.5 22L18.5 29" stroke="white" stroke-width="0.8" stroke-linecap="round"></path>
+          </svg>
+  </button>
+  
+  <div class="mt-animated-banner__dots">
+    {% for block in section.blocks %}
+      <button class="mt-animated-banner__dot {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}"></button>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  #mt-animated-banner-{{ section.id }} {
+    margin-top: {{ section.settings.margin_top_pc }}px;
+    margin-bottom: {{ section.settings.margin_bottom_pc }}px;
+  }
+  
+  @media (max-width: 767px) {
+    #mt-animated-banner-{{ section.id }} {
+      margin-top: {{ section.settings.margin_top_mobile }}px;
+      margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+    }
+  }
+
+  /* 大于 767px 时将内容固定距屏幕左侧 40px */
+  @media (min-width: 768px) {
+    /* 确保视口是定位上下文 */
+    #mt-animated-banner-{{ section.id }} .mt-animated-banner__viewport {
+      position: relative;
+    }
+
+    /* 内容固定距屏幕左侧 40px，垂直居中显示（如不需要可移除 top/transform） */
+    #mt-animated-banner-{{ section.id }} .mt-animated-banner__content {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      box-sizing: border-box;
+      /* 限制宽度以避免内容超出，可根据需要调整或删除 */
+      width: calc(100% - 80px);
+    }
+  }
+</style>
+
+<script>
+(function () {
+  const section = document.getElementById('mt-animated-banner-{{ section.id }}');
+  if (!section) return;
+
+  const pageLoader = document.getElementById('mt-page-loader-{{ section.id }}');
+  const viewport = section.querySelector('.mt-animated-banner__viewport');
+  const track = section.querySelector('.mt-animated-banner__track');
+  const slides = Array.from(section.querySelectorAll('.mt-animated-banner__slide'));
+  const prev = section.querySelector('.prev');
+  const next = section.querySelector('.next');
+  const dots = Array.from(section.querySelectorAll('.mt-animated-banner__dot'));
+
+  if (!slides.length) return;
+
+  let index = 0;
+
+  // 页面加载完成处理
+  function hidePageLoader() {
+    if (pageLoader) {
+      // 最少显示 1.5 秒的加载动效
+      setTimeout(() => {
+        pageLoader.classList.add('loaded');
+        // 动画结束后移除元素
+        setTimeout(() => {
+          pageLoader.remove();
+        }, 500);
+      }, 1000);
+    }
+  }
+
+  // 自动轮播设置，从 section.settings 中读取（Liquid 注入）
+  const autoplay = {{ section.settings.autoplay_enable | default: false | json }};
+  const autoplayDelay = {{ section.settings.autoplay_interval | default: 5000 }};
+  let autoplayTimer = null;
+
+  function startAutoplay() {
+    if (!autoplay || slides.length <= 1) return;
+    clearAutoplay();
+    autoplayTimer = setInterval(() => {
+      index = (index + 1) % slides.length;
+      update();
+    }, autoplayDelay);
+  }
+
+  function clearAutoplay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function resetAutoplay() {
+    clearAutoplay();
+    // 交互后稍微延迟再重启，避免立即触发切换
+    setTimeout(startAutoplay, 300);
+  }
+
+  // 根据第一张图片的宽高比设置视口高度，保证堆叠定位时有高度
+  function setViewportHeight() {
+    const firstImg = slides.map(s => s.querySelector('img')).find(Boolean);
+    if (!firstImg) return;
+    const vw = viewport.offsetWidth;
+    if (firstImg.naturalWidth && firstImg.naturalHeight) {
+      const h = Math.round(vw * firstImg.naturalHeight / firstImg.naturalWidth);
+      viewport.style.height = h + 'px';
+    } else {
+      viewport.style.height = firstImg.getBoundingClientRect().height + 'px';
+    }
+  }
+
+  // 确保在图片加载后设置高度
+  let imagesLoaded = 0;
+  const totalImages = slides.length;
+  
+  slides.forEach(slide => {
+    const img = slide.querySelector('img');
+    if (img) {
+      if (img.complete) {
+        imagesLoaded++;
+        setViewportHeight();
+      } else {
+        img.addEventListener('load', () => {
+          imagesLoaded++;
+          setViewportHeight();
+          // 当所有图片加载完成后隐藏页面加载动画
+          if (imagesLoaded === totalImages) {
+            hidePageLoader();
+          }
+        });
+      }
+    }
+  });
+  
+  // 如果图片已经都加载完成（从缓存加载）
+  if (imagesLoaded === totalImages) {
+    hidePageLoader();
+  }
+  
+  window.addEventListener('resize', setViewportHeight);
+  setViewportHeight();
+
+  // 如果 setViewportHeight 还没能设置高度（图片未加载或未获取到 natural 宽高），再使用一个安全的回退高度
+  if (!viewport.style.height || viewport.style.height === '0px') {
+    viewport.style.height = '360px';
+  }
+
+  function update() {
+    // 不再使用 translateX 滑动，改为切换 is-active，由 CSS 控制图片淡入淡出；文本出场动画保持不变
+
+    slides.forEach(slide => {
+      // 移除 is-active 和方向类
+      slide.classList.remove('is-active','direction-rise','direction-top','direction-leftbottom');
+
+      /* 强制重绘，保证文本的 animation 每次都执行（只影响动画属性，不影响图片的 opacity 过渡） */
+      slide.querySelectorAll('*').forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+    });
+
+    // 更新 dots 状态
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === index);
+    });
+
+    // 三项循环：index%3 -> 0: riseIn, 1: riseInTop, 2: riseInLeftBottom
+    const mod = index % 3;
+    if (mod === 0) {
+      slides[index].classList.add('is-active', 'direction-rise');
+    } else if (mod === 1) {
+      slides[index].classList.add('is-active', 'direction-top');
+    } else {
+      slides[index].classList.add('is-active', 'direction-leftbottom');
+    }
+  }
+  prev.addEventListener('click', () => {
+    index = (index - 1 + slides.length) % slides.length;
+    update();
+    resetAutoplay();
+  });
+
+  next.addEventListener('click', () => {
+    index = (index + 1) % slides.length;
+    update();
+    resetAutoplay();
+  });
+
+  // Dots 点击事件
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      index = i;
+      update();
+      resetAutoplay();
+    });
+  });
+
+  // 触摸滑动支持（移动端）
+  let touchStartX = 0;
+  let touchEndX = 0;
+  let touchStartY = 0;
+  let touchEndY = 0;
+
+  section.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+    clearAutoplay();
+  }, { passive: true });
+
+  section.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    touchEndY = e.changedTouches[0].screenY;
+    handleSwipe();
+    // 触摸结束后稍后恢复自动轮播
+    resetAutoplay();
+  }, { passive: true });
+
+  function handleSwipe() {
+    const diffX = touchStartX - touchEndX;
+    const diffY = touchStartY - touchEndY;
+    const minSwipeDistance = 50; // 最小滑动距离
+
+    // 只有当横向滑动距离大于纵向滑动距离时才触发切换（避免与页面滚动冲突）
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > minSwipeDistance) {
+      if (diffX > 0) {
+        // 向左滑动 - 下一张
+        index = (index + 1) % slides.length;
+        update();
+      } else {
+        // 向右滑动 - 上一张
+        index = (index - 1 + slides.length) % slides.length;
+        update();
+      }
+    }
+  }
+
+  // 初始化：确保第一个 slide 的 is-active 已存在（模板里有一处为 first 添加 is-active），但再运行一次 update 以触发图片显示
+  update();
+
+
+  // 页面可见性变化时暂停自动轮播（节省资源）
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearAutoplay(); else startAutoplay();
+  });
+
+  // 开始自动轮播
+  startAutoplay();
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Animated Banner Slider",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay_enable",
+      "label": "自动播放",
+      "default": false
+    },
+    {
+      "type": "number",
+      "id": "autoplay_interval",
+      "label": "自动播放间隔（毫秒）",
+      "default": 5000
+    },
+    {
+      "type": "range",
+      "id": "margin_top_pc",
+      "label": "上边距 (PC)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_pc",
+      "label": "下边距 (PC)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "label": "上边距 (移动端)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "label": "下边距 (移动端)",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image_pc", "label": "PC 图片" },
+        { "type": "image_picker", "id": "image_mobile", "label": "移动端图片" },
+        { "type": "richtext", "id": "title", "label": "标题", "default": "<p>Handmade Coffee</p>" },
+        { "type": "textarea", "id": "subtitle", "label": "副标题" },
+        { "type": "text", "id": "button_text", "label": "按钮文字" },
+        { "type": "url", "id": "button_link", "label": "按钮链接" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-animated-banner",
+      "blocks": [{ "type": "slide" }]
+    }
+  ]
+}
+{% endschema %}

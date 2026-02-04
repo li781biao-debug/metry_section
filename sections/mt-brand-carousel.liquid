@@ -1,0 +1,344 @@
+{{ 'mt-brand-carousel.css' | asset_url | stylesheet_tag }}
+
+<div class="mt-brand-carousel-section section-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="mt-brand-carousel-wrapper" id="mt-brand-carousel-{{ section.id }}" data-block-id="{{ section.id }}">
+    {% if section.settings.text %}
+      <p class="mt-brand-carousel-wrapper-des">{{ section.settings.text }}</p>
+    {% endif %}
+    {% if section.settings.text2 %}
+      <p class="mt-brand-carousel-wrapper-des2">{{ section.settings.text2 }}</p>
+    {% endif %}
+    
+    {% comment %} 第一条轮播（向左滑动） {% endcomment %}
+    <div class="mt-brand-carousel-track">
+      {% comment %} 第一组图片 {% endcomment %}
+      {% if section.settings.image1 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image1 | image_url: width: 200 }}" alt="Brand 1" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image2 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image2 | image_url: width: 200 }}" alt="Brand 2" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image3 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image3 | image_url: width: 200 }}" alt="Brand 3" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image4 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image4 | image_url: width: 200 }}" alt="Brand 4" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image5 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image5 | image_url: width: 200 }}" alt="Brand 5" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image6 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image6 | image_url: width: 200 }}" alt="Brand 6" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image7 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image7 | image_url: width: 200 }}" alt="Brand 7" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image8 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image8 | image_url: width: 200 }}" alt="Brand 8" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% comment %} 第二组图片（用于无缝循环） {% endcomment %}
+      {% if section.settings.image1 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image1 | image_url: width: 200 }}" alt="Brand 1" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image2 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image2 | image_url: width: 200 }}" alt="Brand 2" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image3 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image3 | image_url: width: 200 }}" alt="Brand 3" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image4 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image4 | image_url: width: 200 }}" alt="Brand 4" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image5 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image5 | image_url: width: 200 }}" alt="Brand 5" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image6 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image6 | image_url: width: 200 }}" alt="Brand 6" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image7 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image7 | image_url: width: 200 }}" alt="Brand 7" class="mt-brand-image">
+        </div>
+      {% endif %}
+      {% if section.settings.image8 %}
+        <div class="mt-brand-carousel-item">
+          <img src="{{ section.settings.image8 | image_url: width: 200 }}" alt="Brand 8" class="mt-brand-image">
+        </div>
+      {% endif %}
+    </div>
+    
+    {% comment %} 第二条轮播（向右滑动） {% endcomment %}
+    {% if section.settings.image1_2
+      or section.settings.image2_2
+      or section.settings.image3_2
+      or section.settings.image4_2
+      or section.settings.image5_2
+      or section.settings.image6_2
+      or section.settings.image7_2
+      or section.settings.image8_2
+    %}
+      <div class="mt-brand-carousel-track mt-brand-carousel-track-2">
+        {% comment %} 第一组图片 {% endcomment %}
+        {% if section.settings.image1_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image1_2 | image_url: width: 200 }}" alt="Brand 1" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image2_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image2_2 | image_url: width: 200 }}" alt="Brand 2" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image3_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image3_2 | image_url: width: 200 }}" alt="Brand 3" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image4_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image4_2 | image_url: width: 200 }}" alt="Brand 4" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image5_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image5_2 | image_url: width: 200 }}" alt="Brand 5" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image6_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image6_2 | image_url: width: 200 }}" alt="Brand 6" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image7_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image7_2 | image_url: width: 200 }}" alt="Brand 7" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image8_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image8_2 | image_url: width: 200 }}" alt="Brand 8" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% comment %} 第二组图片（用于无缝循环） {% endcomment %}
+        {% if section.settings.image1_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image1_2 | image_url: width: 200 }}" alt="Brand 1" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image2_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image2_2 | image_url: width: 200 }}" alt="Brand 2" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image3_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image3_2 | image_url: width: 200 }}" alt="Brand 3" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image4_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image4_2 | image_url: width: 200 }}" alt="Brand 4" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image5_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image5_2 | image_url: width: 200 }}" alt="Brand 5" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image6_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image6_2 | image_url: width: 200 }}" alt="Brand 6" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image7_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image7_2 | image_url: width: 200 }}" alt="Brand 7" class="mt-brand-image">
+          </div>
+        {% endif %}
+        {% if section.settings.image8_2 %}
+          <div class="mt-brand-carousel-item">
+            <img src="{{ section.settings.image8_2 | image_url: width: 200 }}" alt="Brand 8" class="mt-brand-image">
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script src="{{ 'mt-brand-carousel.js' | asset_url }}" defer></script>
+
+<style>
+  @media screen and (min-width: 751px) {
+    .mt-brand-carousel-section{
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width: 750px) {
+    .mt-brand-carousel-section {
+      padding-top: {{ section.settings.mb_padding_top }}px;
+      padding-bottom: {{ section.settings.mb_padding_bottom }}px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Brand Carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Description Text"
+    },
+    {
+      "type": "text",
+      "id": "text2",
+      "label": "Description Text2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1",
+      "label": "Brand Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2",
+      "label": "Brand Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image3",
+      "label": "Brand Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image4",
+      "label": "Brand Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image5",
+      "label": "Brand Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image6",
+      "label": "Brand Image 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image7",
+      "label": "Brand Image 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image8",
+      "label": "Brand Image 8"
+    },
+    {
+      "type": "header",
+      "content": "Second Carousel (Right Direction)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image1_2",
+      "label": "Brand Image 1 (Second Carousel)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2_2",
+      "label": "Brand Image 2 (Second Carousel)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image3_2",
+      "label": "Brand Image 3 (Second Carousel)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image4_2",
+      "label": "Brand Image 4 (Second Carousel)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image5_2",
+      "label": "Brand Image 5 (Second Carousel)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image6_2",
+      "label": "Brand Image 6 (Second Carousel)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image7_2",
+      "label": "Brand Image 7 (Second Carousel)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image8_2",
+      "label": "Brand Image 8 (Second Carousel)"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb_padding_top",
+      "label": "Mobile Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb_padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Carousel",
+      "category": "Mandy"
+    }
+  ]
+}
+{% endschema %}
+

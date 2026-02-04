@@ -1,0 +1,180 @@
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 100;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/Radomir_Tinkov_-_Gilroy-UltraLight.otf?v=1719758799');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 200;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/Radomir_Tinkov_-_Gilroy-UltraLight.otf?v=1719758799');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 300;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/Gilroy-Light.otf?v=1719757556');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 400;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/gilroy-regular.otf?v=1719757556');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 500;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/Radomir_Tinkov_-_Gilroy-Medium.otf?v=1719758799');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 600;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/gilroy-semibold.otf?v=1719757556');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 700;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/gilroy-Bold.otf?v=1719757556');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 800;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/gilroy-ExtraBold.otf?v=1719757556');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gilroy';
+  font-weight: 900;
+  src: url('https://cdn.shopify.com/s/files/1/0759/6428/5243/files/gilroy-black.otf?v=1719757556');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Londrina Solid';
+  font-weight: 400;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/LondrinaSolid-Regular.ttf?v=1765527913');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Londrina Solid';
+  font-weight: 600;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/LondrinaSolid-Regular.ttf?v=1765527913');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rouge Script';
+  font-weight: 400;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/RougeScript-Regular.ttf?v=1766562007');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rouge Script';
+  font-weight: 600;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/RougeScript-Regular.ttf?v=1766562007');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Belleza';
+  font-weight: 400;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/Belleza-Regular.ttf?v=1766654919');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Belleza';
+  font-weight: 600;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/Belleza-Regular.ttf?v=1766654919');
+  font-display: swap;
+}
+
+
+
+
+@font-face {
+  font-family: 'JosefinSans';
+  font-weight: 300;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/JosefinSans-Light.ttf?v=1768281224');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JosefinSans';
+  font-weight: 400;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/JosefinSans-Regular.ttf?v=1768281225');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JosefinSans';
+  font-weight: 500;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/JosefinSans-Medium.ttf?v=1768281224');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JosefinSans';
+  font-weight: 600;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/JosefinSans-SemiBold.ttf?v=1768281224');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JosefinSans';
+  font-weight: 700;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/JosefinSans-Bold.ttf?v=1768281225');
+  font-display: swap;
+}
+
+
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 300;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/Poppins-Light.ttf?v=1768378703');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 400;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/Poppins-Regular.ttf?v=1768378134');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 500;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/Poppins-Medium.ttf?v=1768377869');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 700;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/Poppins-Bold.ttf?v=1770014250');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-weight: 400;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/Roboto-Regular.ttf?v=1768548006');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-weight: 500;
+  src: url('https://cdn.shopify.com/s/files/1/0930/2084/8415/files/Roboto-Bold.ttf?v=1768548156');
+  font-display: swap;
+}
+

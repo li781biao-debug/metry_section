@@ -1,0 +1,303 @@
+{{ 'mt-footer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-footer.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #MtFooter-{{ section.id }} {
+    background-color: {{ section.settings.background_color | default: '#111111' }};
+    color: {{ section.settings.text_color | default: '#ffffff' }};
+    padding: {{ section.settings.desktop_padding_y | default: 32 }}px {{ section.settings.desktop_padding_x | default: 0 }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #MtFooter-{{ section.id }} {
+      padding: {{ section.settings.mobile_padding_y | default: 24 }}px {{ section.settings.mobile_padding_x | default: 0 }}px;
+    }
+  }
+{%- endstyle -%}
+
+<footer id="MtFooter-{{ section.id }}" class="mt-footer">
+  <div class="mt-footer__container{% if section.settings.width_mode == 'full' %} mt-footer__container--full{% endif %}">
+    <div class="mt-footer__left">
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'menu' -%}
+          <div class="mt-footer__block" {{ block.shopify_attributes }}>
+            {%- case block.type -%}
+              {%- when 'image' -%}
+                {%- if block.settings.image != blank -%}
+                  <a href="{{ block.settings.link | default: '#' }}" aria-label="image link">
+                    {{
+                      block.settings.image
+                      | image_url: width: 200
+                      | image_tag: loading: 'lazy', class: 'mt-footer__image'
+                    }}
+                  </a>
+                {%- endif -%}
+
+              {%- when 'newsletter' -%}
+                {%- if block.settings.title != blank -%}
+                  <h3 class="mt-footer__title">{{ block.settings.title }}</h3>
+                {%- endif -%}
+                {%- if block.settings.description != blank -%}
+                  <p class="mt-footer__description">{{ block.settings.description }}</p>
+                {%- endif -%}
+                {%- liquid
+                  assign newsletter_form_id = 'mt-footer-newsletter-' | append: section.id
+                -%}
+                {%- form 'customer', id: newsletter_form_id -%}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="mt-footer__newsletter-row">
+                    <input
+                      class="mt-footer__newsletter-input"
+                      type="email"
+                      name="contact[email]"
+                      value="{{ form.email }}"
+                      placeholder="{{ block.settings.placeholder | default: 'Enter your email' }}"
+                      required
+                      aria-label="Newsletter email"
+                    >
+                    <button type="submit" class="mt-footer__newsletter-btn">
+                      {{ block.settings.button_label | default: 'Subscribe' }}
+                    </button>
+                  </div>
+                  {%- if form.errors -%}
+                    <p role="alert">
+                      {{ form.errors.translated_fields.email | capitalize }}
+                      {{ form.errors.messages.email }}
+                    </p>
+                  {%- elsif form.posted_successfully? -%}
+                    <p class="mt-footer__newsletter-status" role="status">{{ block.settings.success_message | default: 'Thanks for subscribing!' }}</p>
+                  {%- endif -%}
+                {%- endform -%}
+                {%- if form.posted_successfully? -%}
+                  <script>
+                    (function(){
+                      var root = document.getElementById('MtFooter-{{ section.id }}');
+                      if (!root) return;
+                      var el = root.querySelector('.mt-footer__newsletter-status');
+                      if (!el) return;
+                      setTimeout(function(){
+                        if (!el) return;
+                        el.classList.add('is-fading');
+                        setTimeout(function(){
+                          if (el && el.parentNode) {
+                            el.parentNode.removeChild(el);
+                          }
+                        }, 400);
+                      }, 3000);
+                    })();
+                  </script>
+                {%- endif -%}
+
+              {%- when 'media_links' -%}
+                {%- if block.settings.title != blank -%}
+                  <h3 class="mt-footer__title">{{ block.settings.title }}</h3>
+                {%- endif -%}
+                <div class="mt-footer__social-list">
+                  {%- if block.settings.facebook_url != blank -%}
+                    <a href="{{ block.settings.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.instagram_url != blank -%}
+                    <a href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.youtube_url != blank -%}
+                    <a href="{{ block.settings.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.tiktok_url != blank -%}
+                    <a href="{{ block.settings.tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.twitter_url != blank -%}
+                    <a href="{{ block.settings.twitter_url }}" target="_blank" rel="noopener" aria-label="Twitter">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+                  {%- if block.settings.linkedin_url != blank -%}
+                    <a href="{{ block.settings.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+                </div>
+            {%- endcase -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="mt-footer__right">
+      {%- assign menu_index = 0 -%}
+      <div class="mt-footer__block">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'menu' -%}
+            {%- assign menu_index = menu_index | plus: 1 -%}
+            {%- if menu_index == 1 or menu_index == 2 -%}
+              {%- if block.settings.title != blank -%}
+                <h3 class="mt-footer__title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+              {%- if block.settings.menu != blank -%}
+                <ul class="mt-footer__menu" role="list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li>
+                      <a href="{{ link.url }}">{{ link.title }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- assign menu_index = 0 -%}
+      <div class="mt-footer__block">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'menu' -%}
+            {%- assign menu_index = menu_index | plus: 1 -%}
+            {%- if menu_index == 3 -%}
+              {%- if block.settings.title != blank -%}
+                <h3 class="mt-footer__title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+              {%- if block.settings.menu != blank -%}
+                <ul class="mt-footer__menu" role="list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li>
+                      <a href="{{ link.url }}">{{ link.title }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- if section.settings.show_bottom_bar -%}
+      <div class="mt-footer__bottom" id="MtFooterBottom-{{ section.id }}">
+        <div class="mt-footer__bottom-inner{% if section.settings.width_mode == 'full' %} mt-footer__container--full{% endif %}">
+          {%- if section.settings.show_policies -%}
+            <ul class="mt-footer__policies" role="list">
+              {%- if routes.policy_privacy_policy_url or shop.privacy_policy -%}
+                <li>
+                  <a href="{{ routes.policy_privacy_policy_url | default: shop.privacy_policy.url }}">{{ shop.privacy_policy.title | default: 'Privacy Policy' }}</a>
+                </li>
+              {%- endif -%}
+              {%- if routes.policy_refund_policy_url or shop.refund_policy -%}
+                <li>
+                  <a href="{{ routes.policy_refund_policy_url | default: shop.refund_policy.url }}">{{ shop.refund_policy.title | default: 'Refund Policy' }}</a>
+                </li>
+              {%- endif -%}
+              {%- if routes.policy_shipping_policy_url or shop.shipping_policy -%}
+                <li>
+                  <a href="{{ routes.policy_shipping_policy_url | default: shop.shipping_policy.url }}">{{ shop.shipping_policy.title | default: 'Shipping Policy' }}</a>
+                </li>
+              {%- endif -%}
+              {%- if routes.policy_terms_of_service_url or shop.terms_of_service -%}
+                <li>
+                  <a href="{{ routes.policy_terms_of_service_url | default: shop.terms_of_service.url }}">{{ shop.terms_of_service.title | default: 'Terms of Service' }}</a>
+                </li>
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+
+          {%- if section.settings.show_payment_icons -%}
+            <div class="mt-footer__payments" aria-label="Accepted payment methods">
+              {%- for type in shop.enabled_payment_types -%}
+                {{ type | payment_type_svg_tag: class: 'mt-footer__payment-icon' }}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "mt-footer",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "range", "id": "desktop_padding_y", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Desktop vertical padding (top/bottom)", "default": 32 },
+    { "type": "range", "id": "desktop_padding_x", "min": 0, "max": 200, "step": 2, "unit": "px", "label": "Desktop horizontal padding (left/right)", "default": 0 },
+    { "type": "range", "id": "mobile_padding_y", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile vertical padding (top/bottom)", "default": 24 },
+    { "type": "range", "id": "mobile_padding_x", "min": 0, "max": 100, "step": 1, "unit": "px", "label": "Mobile horizontal padding (left/right)", "default": 0 },
+    {
+      "type": "select",
+      "id": "width_mode",
+      "label": "Width mode",
+      "default": "max",
+      "options": [
+        { "label": "Max width 1280px", "value": "max" },
+        { "label": "Full width", "value": "full" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_bottom_bar", "label": "Show bottom bar", "default": true },
+    { "type": "checkbox", "id": "show_policies", "label": "Show policy links", "default": true },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "settings": [
+        { "type": "text", "id": "title", "label": "标题", "default": "Subscribe" },
+        { "type": "textarea", "id": "description", "label": "描述" },
+        { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Enter your email" },
+        { "type": "text", "id": "button_label", "label": "按钮标签", "default": "Subscribe" },
+        { "type": "text", "id": "success_message", "label": "成功消息", "default": "Thanks for subscribing!" }
+      ]
+    },
+    {
+      "type": "media_links",
+      "name": "Media links",
+      "settings": [
+        { "type": "text", "id": "title", "label": "标题", "default": "Follow us" },
+        { "type": "url", "id": "facebook_url", "label": "Facebook 链接" },
+        { "type": "url", "id": "instagram_url", "label": "Instagram链接" },
+        { "type": "url", "id": "youtube_url", "label": "YouTube链接" },
+        { "type": "url", "id": "tiktok_url", "label": "TikTok链接" },
+        { "type": "url", "id": "twitter_url", "label": "Twitter链接" },
+        { "type": "url", "id": "linkedin_url", "label": "LinkedIn链接" }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "标题", "default": "Quick links" },
+        { "type": "link_list", "id": "menu", "label": "菜单" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "mt-footer" }]
+}
+{% endschema %}

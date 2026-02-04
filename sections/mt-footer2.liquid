@@ -1,0 +1,508 @@
+{{ 'mt-footer2.css' | asset_url | stylesheet_tag }}
+
+<style>
+  /* 为当前 section 注入可配置的配色变量 */
+  #mt-footer-{{ section.id }} {
+    --mt-footer-bg: {{ section.settings.footer_bg_color | default: '#8B6F47' }};
+    --mt-footer-title-color: {{ section.settings.title_color | default: '#D4C4B0' }};
+    --mt-footer-text-color: {{ section.settings.text_color | default: '#FFFFFF' }};
+    --mt-footer-link-color: {{ section.settings.link_color | default: '#FFFFFF' }};
+    --mt-footer-divider-color: {{ section.settings.divider_color | default: '#A68B6B' }};
+    --mt-footer-padding-top: {{ section.settings.padding_top | default: 60 }}px;
+    --mt-footer-padding-bottom: {{ section.settings.padding_bottom | default: 40 }}px;
+    --mt-footer-column-gap: {{ section.settings.column_gap | default: 40 }}px;
+  }
+
+  @media (max-width: 768px) {
+    #mt-footer-{{ section.id }} {
+      --mt-footer-padding-top: {{ section.settings.mobile_padding_top | default: 40 }}px;
+      --mt-footer-padding-bottom: {{ section.settings.mobile_padding_bottom | default: 30 }}px;
+    }
+  }
+</style>
+
+<footer class="mt-footer" id="mt-footer-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="mt-footer-container">
+    {% comment %} 顶部区域 - 4列布局 {% endcomment %}
+    <div class="mt-footer-top">
+      <div class="mt-footer-top-grid">
+        {% comment %} 第1列：Logo {% endcomment %}
+        <div class="mt-footer-column mt-footer-column--logo">
+          {% if section.settings.logo != blank %}
+            <div class="mt-footer-logo">
+              {% if section.settings.logo_link != blank %}
+                <a href="{{ section.settings.logo_link }}" class="mt-footer-logo-link">
+                  <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ section.settings.logo.alt | default: shop.name }}" class="mt-footer-logo-img">
+                </a>
+              {% else %}
+                <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ section.settings.logo.alt | default: shop.name }}" class="mt-footer-logo-img">
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+
+        {% comment %} 第2列：Contact Us {% endcomment %}
+        <div class="mt-footer-column mt-footer-column--contact">
+          {% if section.settings.contact_title != blank %}
+            <h3 class="mt-footer-title">{{ section.settings.contact_title }}</h3>
+          {% endif %}
+          <div class="mt-footer-contact">
+            {% if section.settings.contact_address != blank %}
+              <p class="mt-footer-text">{{ section.settings.contact_address }}</p>
+            {% endif %}
+            {% if section.settings.contact_phone != blank %}
+              <p class="mt-footer-text">{{ section.settings.contact_phone }}</p>
+            {% endif %}
+            {% if section.settings.contact_email != blank %}
+              <p class="mt-footer-text">
+                {% if section.settings.contact_email_link != blank %}
+                  <a style="text-decoration: underline;color:#fff" href="mailto:{{ section.settings.contact_email_link }}" class="mt-footer-link">{{ section.settings.contact_email }}</a>
+                {% else %}
+                  {{ section.settings.contact_email }}
+                {% endif %}
+              </p>
+            {% endif %}
+          </div>
+        </div>
+
+        {% comment %} 第3列：Support {% endcomment %}
+        <div class="mt-footer-column mt-footer-column--support">
+          {% if section.settings.support_title != blank %}
+            <h3 class="mt-footer-title">{{ section.settings.support_title }}</h3>
+          {% endif %}
+          {% if section.settings.support_menu != blank %}
+            <ul class="mt-footer-support-list">
+              {% for link in section.settings.support_menu.links %}
+                <li class="mt-footer-support-item">
+                  <a href="{{ link.url }}" class="mt-footer-link">{{ link.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+
+        {% comment %} 第4列：Stay In Touch {% endcomment %}
+        <div class="mt-footer-column mt-footer-column--newsletter">
+          {% if section.settings.newsletter_title != blank %}
+            <h3 class="mt-footer-title">{{ section.settings.newsletter_title }}</h3>
+          {% endif %}
+          {% if section.settings.newsletter_description != blank %}
+            <p class="mt-footer-text mt-footer-newsletter-desc">{{ section.settings.newsletter_description }}</p>
+          {% endif %}
+          <form class="mt-footer-newsletter-form" id="mt-footer-newsletter-form-{{ section.id }}" data-section-id="{{ section.id }}" {% if section.settings.newsletter_action != blank %}action="{{ section.settings.newsletter_action }}"{% endif %}>
+            <div class="mt-footer-newsletter-input-wrapper">
+              <input 
+                type="email" 
+                name="email" 
+                class="mt-footer-newsletter-input" 
+                placeholder="{{ section.settings.newsletter_placeholder | default: 'Your email' }}"
+                required
+                aria-label="Email address"
+              >
+              <button type="submit" class="mt-footer-newsletter-submit">
+                {{ section.settings.newsletter_button_text | default: 'SUBSCRIBE' }}
+              </button>
+            </div>
+            <div class="mt-footer-newsletter-message" id="mt-footer-newsletter-message-{{ section.id }}"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+
+    
+  </div>
+  {% comment %} 底部区域 {% endcomment %}
+    <div class="mt-footer-bottom">
+      <div class="mt-footer-bottom-grid">
+        {% comment %} 左侧：社交媒体图标 {% endcomment %}
+        <div class="mt-footer-bottom-left">
+          <div class="mt-footer-social">
+            {% for block in section.blocks %}
+              {% if block.type == 'social_media_group' %}
+                {% for i in (1..10) %}
+                  {% assign social_url_key = 'social_url_' | append: i %}
+                  {% assign social_icon_key = 'social_icon_' | append: i %}
+                  {% assign social_url = block.settings[social_url_key] %}
+                  {% assign social_icon = block.settings[social_icon_key] %}
+                  {% if social_url != blank %}
+                    <a 
+                      href="{{ social_url }}" 
+                      class="mt-footer-social-link"
+                      {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                      aria-label="Social Media {{ i }}"
+                    >
+                      {% if social_icon != blank %}
+                        {{ social_icon  }}
+                      {% endif %}
+                    </a>
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {% comment %} 中间：版权信息 {% endcomment %}
+        <div class="mt-footer-bottom-center">
+          <p class="mt-footer-copyright">
+            © {{ section.settings.copyright_year | default: 'now' | date: '%Y' }}, 
+            <strong>{{ section.settings.brand_name | default: shop.name }}</strong>. 
+            Powered by {{ section.settings.platform_name | default: 'Shopify' }}
+          </p>
+        </div>
+
+        {% comment %} 右侧：支付方式图标 {% endcomment %}
+        <div class="mt-footer-bottom-right">
+          <div class="mt-footer-payment">
+              <div class="mt-footer-payment-svg">
+                {% render 'brank' %}
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</footer>
+
+<script src="{{ 'mt-footer2.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "MT Footer 2",
+  "tag": "footer",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "Logo Link URL"
+    },
+    {
+      "type": "header",
+      "content": "Contact Us Settings"
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Contact Us Title",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "contact_address",
+      "label": "Address",
+      "default": "487 Eighth Avenue West Street, New York"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Phone",
+      "default": "0035265244"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Email Text",
+      "default": "E-mail: info@onea.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_email_link",
+      "label": "Email Address (for mailto link)",
+      "default": "info@onea.com"
+    },
+    {
+      "type": "header",
+      "content": "Support Settings"
+    },
+    {
+      "type": "text",
+      "id": "support_title",
+      "label": "Support Title",
+      "default": "Support"
+    },
+    {
+      "type": "link_list",
+      "id": "support_menu",
+      "label": "Support Menu",
+      "info": "Select a menu for support links"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter Settings"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Title",
+      "default": "Stay In Touch"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_description",
+      "label": "Newsletter Description",
+      "default": "Promotions, new products and sales. Directly to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email Input Placeholder",
+      "default": "Your email"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_text",
+      "label": "Subscribe Button Text",
+      "default": "SUBSCRIBE"
+    },
+    {
+      "type": "url",
+      "id": "newsletter_action",
+      "label": "Newsletter Form Action URL",
+      "info": "Optional: Custom newsletter service URL. Leave empty to use Shopify default (/contact)"
+    },
+    {
+      "type": "header",
+      "content": "Copyright Settings"
+    },
+    {
+      "type": "text",
+      "id": "copyright_year",
+      "label": "Copyright Year",
+      "info": "Leave empty to use current year"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "Oworganic"
+    },
+    {
+      "type": "text",
+      "id": "platform_name",
+      "label": "Platform Name",
+      "default": "Shopify"
+    },
+    {
+      "type": "header",
+      "content": "Payment Methods"
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "footer_bg_color",
+      "label": "Background Color",
+      "default": "#8B6F47"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#D4C4B0"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Color",
+      "default": "#A68B6B"
+    },
+    {
+      "type": "header",
+      "content": "Spacing Settings"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Padding Top (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (Desktop)",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "column_gap",
+      "label": "Column Gap",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "mobile_padding_top",
+      "label": "Padding Top (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "mobile_padding_bottom",
+      "label": "Padding Bottom (Mobile)",
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "social_media_group",
+      "name": "Social Media Group",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Social Media 1"
+        },
+        {
+          "type": "url",
+          "id": "social_url_1",
+          "label": "Social Media URL 1"
+        },
+        {
+          "type": "html",
+          "id": "social_icon_1",
+          "label": "Social Media Icon 1",
+        },
+        {
+          "type": "header",
+          "content": "Social Media 2"
+        },
+        {
+          "type": "url",
+          "id": "social_url_2",
+          "label": "Social Media URL 2"
+        },
+        {
+          "type": "html",
+          "id": "social_icon_2",
+          "label": "Social Media Icon 2"
+        },
+        {
+          "type": "header",
+          "content": "Social Media 3"
+        },
+        {
+          "type": "url",
+          "id": "social_url_3",
+          "label": "Social Media URL 3"
+        },
+        {
+          "type": "html",
+          "id": "social_icon_3",
+          "label": "Social Media Icon 3"
+        },
+        {
+          "type": "header",
+          "content": "Social Media 4"
+        },
+        {
+          "type": "url",
+          "id": "social_url_4",
+          "label": "Social Media URL 4"
+        },
+        {
+          "type": "html",
+          "id": "social_icon_4",
+          "label": "Social Media Icon 4"
+        },
+        {
+          "type": "header",
+          "content": "Social Media 5"
+        },
+        {
+          "type": "url",
+          "id": "social_url_5",
+          "label": "Social Media URL 5"
+        },
+        {
+          "type": "html",
+          "id": "social_icon_5",
+          "label": "Social Media Icon 5"
+        },
+        {
+          "type": "header",
+          "content": "Social Media 6"
+        },
+        {
+          "type": "url",
+          "id": "social_url_6",
+          "label": "Social Media URL 6"
+        },
+        {
+          "type": "html",
+          "id": "social_icon_6",
+          "label": "Social Media Icon 6"
+        },
+        {
+          "type": "header",
+          "content": "Social Media 7"
+        },
+        {
+          "type": "url",
+          "id": "social_url_7",
+          "label": "Social Media URL 7"
+        },
+        {
+          "type": "html",
+          "id": "social_icon_7",
+          "label": "Social Media Icon 7"
+        },
+        {
+          "type": "header",
+          "content": "Social Media 8"
+        },
+        {
+          "type": "url",
+          "id": "social_url_8",
+          "label": "Social Media URL 8"
+        },
+        {
+          "type": "html",
+          "id": "social_icon_8",
+          "label": "Social Media Icon 8"
+        },
+        {
+          "type": "header",
+          "content": "General Settings"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "Open Social Media Links in New Tab",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MT Footer 2",
+      "category": "Mandy"
+    }
+  ]
+}
+{% endschema %}
+

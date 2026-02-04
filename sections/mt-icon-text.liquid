@@ -1,0 +1,300 @@
+{{ 'mt-icon-text.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign bg_color = section.settings.bg_color
+  assign desktop_columns = section.settings.desktop_columns
+  assign mobile_columns = section.settings.mobile_columns
+  assign padding_top_desktop = section.settings.padding_top_desktop
+  assign padding_bottom_desktop = section.settings.padding_bottom_desktop
+  assign padding_left_desktop = section.settings.padding_left_desktop
+  assign padding_right_desktop = section.settings.padding_right_desktop
+  assign padding_top_mobile = section.settings.padding_top_mobile
+  assign padding_bottom_mobile = section.settings.padding_bottom_mobile
+  assign padding_left_mobile = section.settings.padding_left_mobile
+  assign padding_right_mobile = section.settings.padding_right_mobile
+%}
+
+<div class="mt-icon-text-section" 
+     style="background-color: {{ bg_color }}; 
+            --padding-top-desktop: {{ padding_top_desktop }}px; 
+            --padding-bottom-desktop: {{ padding_bottom_desktop }}px;
+            --padding-left-desktop: {{ padding_left_desktop }}px;
+            --padding-right-desktop: {{ padding_right_desktop }}px;
+            --padding-top-mobile: {{ padding_top_mobile }}px;
+            --padding-bottom-mobile: {{ padding_bottom_mobile }}px;
+            --padding-left-mobile: {{ padding_left_mobile }}px;
+            --padding-right-mobile: {{ padding_right_mobile }}px;
+            --text-color: {{ section.settings.text_color }};">
+  <div class="mt-icon-text-container mt-desktop-cols-{{ desktop_columns }} mt-mobile-cols-{{ mobile_columns }}">
+    {% for block in section.blocks %}
+      <div class="mt-icon-text-item mt-icon-position-desktop-{{ block.settings.icon_position_desktop }} mt-icon-position-mobile-{{ block.settings.icon_position_mobile }}" {{ block.shopify_attributes }}>
+        <div class="mt-icon-text-content">
+          {% if block.settings.icon != blank %}
+            <div class="mt-icon-wrapper">
+              {{ block.settings.icon | image_url: width: 100 | image_tag: alt: block.settings.text, class: 'mt-icon-image', loading: 'lazy' }}
+            </div>
+          {% endif %}
+          
+          {% if block.settings.text != blank %}
+            <div class="mt-text-wrapper">
+              {{ block.settings.text }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "图标文字组合",
+  "tag": "section",
+  "class": "section-mt-icon-text",
+  "settings": [
+    {
+      "type": "header",
+      "content": "🎨 布局设置"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "背景颜色",
+      "info": "设置组件的背景颜色",
+      "default": "#3a3a3a"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "文字颜色",
+      "info": "设置组件中文字的颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "desktop_columns",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "桌面端每行数量",
+      "info": "设置桌面端每行显示的图标数",
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "移动端每行数量",
+      "info": "设置移动端每行显示的图标数量",
+      "options": [
+            {
+              "value": "1",
+              "label": "一行一个"
+            },
+            {
+              "value": "2",
+              "label": "一行两个"
+            },
+          ],
+          "default": "1"
+    },
+    {
+      "type": "header",
+      "content": "🖥️ 桌面端间距设置"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "label": "桌面端上内边距",
+      "info": "组件顶部的内边距",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 150,
+      "step": 10,
+      "unit": "px",
+      "label": "桌面端下内边距",
+      "info": "组件底部的内边距",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "桌面端左内边距",
+      "info": "组件左侧的内边距",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "桌面端右内边距",
+      "info": "组件右侧的内边距",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "📱 移动端间距设置"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "移动端上内边距",
+      "info": "组件顶部的内边距",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "移动端下内边距",
+      "info": "组件底部的内边距",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "移动端左内边距",
+      "info": "组件左侧的内边距",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "移动端右内边距",
+      "info": "组件右侧的内边距",
+      "default": 15
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon_text_item",
+      "name": "图标文字项",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "图标",
+          "info": "上传图标图片（建议尺寸：所有图标统一宽高）"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "文字内容",
+          "info": "显示在图标旁边的文字说明"
+        },
+        {
+          "type": "select",
+          "id": "icon_position_desktop",
+          "label": "桌面端图标位置",
+          "info": "选择图标相对于文字的位置（桌面端）",
+          "options": [
+            {
+              "value": "top",
+              "label": "上方"
+            },
+            {
+              "value": "bottom",
+              "label": "下方"
+            },
+            {
+              "value": "left",
+              "label": "左侧"
+            },
+            {
+              "value": "right",
+              "label": "右侧"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "select",
+          "id": "icon_position_mobile",
+          "label": "移动端图标位置",
+          "info": "选择图标相对于文字的位置（移动端）",
+          "options": [
+            {
+              "value": "top",
+              "label": "上方"
+            },
+            {
+              "value": "bottom",
+              "label": "下方"
+            },
+            {
+              "value": "left",
+              "label": "左侧"
+            },
+            {
+              "value": "right",
+              "label": "右侧"
+            }
+          ],
+          "default": "left"
+        }
+      ]
+    }
+  ],
+  "presets": [
+  {
+    "name": "mt-icon-text",
+    "blocks": [
+      {
+        "type": "icon_text_item",
+        "settings": {
+          "text": "<p>订单满€79免费配送</p>"
+        }
+      },
+      {
+        "type": "icon_text_item",
+        "settings": {
+          "text": "<p>专业客服支持</p>"
+        }
+      },
+      {
+        "type": "icon_text_item",
+        "settings": {
+          "text": "<p>1年质保</p>"
+        }
+      },
+      {
+        "type": "icon_text_item",
+        "settings": {
+          "text": "<p>30天退换货</p>"
+        }
+      }
+    ]
+  }
+]
+
+}
+{% endschema %}

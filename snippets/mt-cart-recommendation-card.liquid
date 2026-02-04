@@ -1,0 +1,50 @@
+{%- liquid
+  assign product_item = product
+  assign variant = product_item.selected_or_first_available_variant
+  assign button_label_text = button_label | default: 'Add to cart'
+-%}
+
+{%- if product_item and variant -%}
+  <article class="mt-cart-drawer__recommendation-card" data-product-id="{{ product_item.id }}">
+    <a href="{{ product_item.url }}" class="mt-cart-drawer__recommendation-image">
+      {%- if product_item.featured_image -%}
+        {%- assign featured_image = product_item.featured_image -%}
+        <img
+          src="{{ featured_image | image_url: width: 320 }}"
+          alt="{{ featured_image.alt | default: product_item.title | escape }}"
+          loading="lazy"
+          width="{{ featured_image.width }}"
+          height="{{ featured_image.height }}"
+        >
+      {%- else -%}
+        <div class="mt-cart-drawer__recommendation-image--placeholder">Image unavailable</div>
+      {%- endif -%}
+    </a>
+    <div class="mt-cart-drawer__recommendation-info">
+      <a class="mt-cart-drawer__recommendation-title" href="{{ product_item.url }}">
+        {{ product_item.title }}
+      </a>
+      <div class="mt-cart-drawer__recommendation-price">
+        <span class="mt-cart-drawer__recommendation-price-current">{{ product_item.price | money }}</span>
+        {%- if product_item.compare_at_price > product_item.price -%}
+          <span class="mt-cart-drawer__recommendation-price-compare">{{ product_item.compare_at_price | money }}</span>
+        {%- endif -%}
+      </div>
+      <button
+        type="button"
+        class="mt-cart-drawer__recommendation-atc"
+        data-recommendation-atc
+        data-variant-id="{{ variant.id }}"
+        data-quantity="1"
+        {% unless variant.available %}disabled{% endunless %}
+      >
+        {%- if variant.available -%}
+          {{ button_label_text }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t | default: 'Sold out' }}
+        {%- endif -%}
+      </button>
+    </div>
+  </article>
+{%- endif -%}
+

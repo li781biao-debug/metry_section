@@ -1,0 +1,699 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "mt_header2_UipRaz": {
+      "type": "mt-header2",
+      "blocks": {
+        "nav_badge_gLrk7P": {
+          "type": "nav_badge",
+          "settings": {
+            "nav_names": "Article page",
+            "badge_text": "FULWIDTH",
+            "badge_color": "#50d890",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "nav_badge_BUPDFJ": {
+          "type": "nav_badge",
+          "settings": {
+            "nav_names": "Basic",
+            "badge_text": "LEFT.RIGHT.FULLWIDTH",
+            "badge_color": "#50d890",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "image_grid_menu_wWr7fd": {
+          "type": "image_grid_menu",
+          "settings": {
+            "parent_link_title": "lookbook",
+            "image_1": "shopify://shop_images/w1.webp",
+            "link_1": "#",
+            "text_1": "Acne Blemishes",
+            "image_2": "shopify://shop_images/w2.webp",
+            "link_2": "#",
+            "text_2": "Body Bath",
+            "image_3": "shopify://shop_images/w3.webp",
+            "link_3": "#",
+            "text_3": "Hair Care",
+            "image_4": "shopify://shop_images/w4.webp",
+            "link_4": "#",
+            "text_4": "Best Seller"
+          }
+        },
+        "nav_badge_iefYXk": {
+          "type": "nav_badge",
+          "settings": {
+            "nav_names": "Sale off",
+            "badge_text": "SALE",
+            "badge_color": "#eb4d55",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "nav_badge_yezGXP": {
+          "type": "nav_badge",
+          "settings": {
+            "nav_names": "With video",
+            "badge_text": "STUNNING",
+            "badge_color": "#50d890",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "nav_badge_WbCRLr": {
+          "type": "nav_badge",
+          "settings": {
+            "nav_names": "List collections",
+            "badge_text": "V4.0",
+            "badge_color": "#50d890",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "nav_badge_PNLxHP": {
+          "type": "nav_badge",
+          "settings": {
+            "nav_names": "4.Isotope;Cross selling;Upselll popup",
+            "badge_text": "HOW",
+            "badge_color": "#eb4d55",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "nav_badge_BVNn9g": {
+          "type": "nav_badge",
+          "settings": {
+            "nav_names": "Home - v14;Home - v15;Infinity scroll;Coupon code;",
+            "badge_text": "NEW",
+            "badge_color": "#ff7143",
+            "badge_text_color": "#ffffff"
+          }
+        },
+        "mega_menu_3A449V": {
+          "type": "mega_menu",
+          "settings": {
+            "parent_link_title": "Layout",
+            "layout_style": "single_image",
+            "category_1_title": "DEMO1",
+            "nav_menu_1": "makeup-header1",
+            "category_2_title": "DEMO2",
+            "nav_menu_2": "demos2",
+            "category_3_title": "DEMO3",
+            "nav_menu_3": "detail-layouts",
+            "menu_image": "shopify://shop_images/m1.jpg",
+            "image_link": "shopify://blogs/test1",
+            "image_overlay_text": "SHOP OFF 50%",
+            "image_hover_text": "Shop Now",
+            "image_link_1": "",
+            "image_1_title": "",
+            "image_1_description": "",
+            "image_link_2": "",
+            "image_2_title": "",
+            "image_2_description": ""
+          }
+        },
+        "mega_menu_hbfpGd": {
+          "type": "mega_menu",
+          "settings": {
+            "parent_link_title": "Shop",
+            "layout_style": "two_images",
+            "category_1_title": "DEMO1",
+            "nav_menu_1": "product-page",
+            "category_2_title": "DEMO2",
+            "nav_menu_2": "collections-1",
+            "category_3_title": "",
+            "nav_menu_3": "",
+            "image_link": "",
+            "image_overlay_text": "",
+            "image_hover_text": "",
+            "menu_image_1": "shopify://shop_images/menu-image1_360x475_252d60f0-2581-4e63-a8b5-bc0de7afe242.jpg",
+            "image_link_1": "",
+            "image_1_title": "The new you",
+            "image_1_description": "Let this be your year. Get premium",
+            "menu_image_2": "shopify://shop_images/menu-image3_360x475_e3dc50c0-089f-4b01-a5ce-5a6da8169f97.jpg",
+            "image_link_2": "",
+            "image_2_title": "Feel balanced",
+            "image_2_description": "Helping people manage anxiety"
+          }
+        }
+      },
+      "block_order": [
+        "nav_badge_gLrk7P",
+        "nav_badge_BUPDFJ",
+        "image_grid_menu_wWr7fd",
+        "nav_badge_iefYXk",
+        "nav_badge_yezGXP",
+        "nav_badge_WbCRLr",
+        "nav_badge_PNLxHP",
+        "nav_badge_BVNn9g",
+        "mega_menu_3A449V",
+        "mega_menu_hbfpGd"
+      ],
+      "name": "mt-header2",
+      "settings": {
+        "logo": "shopify://shop_images/feats_dark_130x_2x_2fb285fa-c3d5-48c3-944f-3f9f0f6e386b.avif",
+        "logo_transparent": "shopify://shop_images/feats_130x_2x_eabcf563-e840-4d4e-a724-ec7eb1c0523b.avif",
+        "logo_text": "feats.",
+        "menu": "makeup-header2",
+        "show_account_links": true,
+        "show_country_selector": false,
+        "show_search": true,
+        "show_right_sidebar": true,
+        "sidebar_promotional_text": "Time to shop! Find your favorite product, check the latest collection & don't miss out the best discounts with Letta!",
+        "sidebar_menu": "makeup-footer",
+        "show_newsletter": true,
+        "newsletter_title": "Newsletter",
+        "newsletter_placeholder": "Your email",
+        "newsletter_action": "shopify://policies/terms-of-service",
+        "show_social_icons": true,
+        "social_facebook": "#",
+        "social_twitter": "#",
+        "social_pinterest": "#",
+        "social_instagram": "#",
+        "social_youtube": "#",
+        "enable_sticky": true,
+        "header_bg_color": "#ffffff",
+        "header_text_color": "#746661"
+      }
+    },
+    "mt_banner2_nrQdhn": {
+      "type": "mt-banner2",
+      "name": "mt-banner2",
+      "settings": {
+        "img_pc": "shopify://shop_images/h11_s1.webp",
+        "img_m": "shopify://shop_images/h11_s1.webp",
+        "title": "Finally, a better way to feel better",
+        "sub_title": "Premium CBD delivered directly to your doorstep.x",
+        "url": "#",
+        "btn_text": "Shop the Kit & Give Back",
+        "color": "#e69e6c",
+        "zz": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "mb-padding_top": 0,
+        "mb-padding_bottom": 0
+      }
+    },
+    "mt_image_content_ELk4C7": {
+      "type": "mt-image-content",
+      "blocks": {
+        "item_R4nbPa": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/hand.webp",
+            "icon_placeholder": "*",
+            "icon_bg_color": "",
+            "text_color": "",
+            "content": "<h5><strong>Try Feals risk-free</strong></h5><p>Free shipping and free returns.</p>"
+          }
+        },
+        "item_R6DtUi": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/haze.webp",
+            "icon_placeholder": "*",
+            "icon_bg_color": "",
+            "text_color": "",
+            "content": "<h5><strong>No fuzzy haze</strong></h5><p>Feel better and keep a clear head.</p>"
+          }
+        },
+        "item_8aJV9g": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/tree.webp",
+            "icon_placeholder": "*",
+            "icon_bg_color": "",
+            "text_color": "",
+            "content": "<h5><strong>All natural ingredients</strong></h5><p>Grown with care by US farmers.</p>"
+          }
+        },
+        "item_3datTi": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/flag.webp",
+            "icon_placeholder": "*",
+            "icon_bg_color": "",
+            "text_color": "",
+            "content": "<h5><strong>Ships to all 50 states</strong></h5><p>No Rx prescription needed.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_R4nbPa",
+        "item_R6DtUi",
+        "item_8aJV9g",
+        "item_3datTi"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 989px) {.mt-image-content__inner {grid-template-columns: 1fr 1fr !important; }}",
+        "@media (max-width: 768px) {.mt-image-content__inner {grid-template-columns: 1fr !important; gap: 16px; } .mt-image-content__title {line-height: 36px; } .mt-image-content__text h5 strong {line-height: 19px; font-size: 16px; color: rgb(116, 102, 97); font-weight: 700; font-family: \"DM Sans\", sans-serif; } .mt-image-content__text p:last-child {font-size: 15px; line-height: 27px; color: #aba49d; font-family: \"DM Sans\", sans-serif; }}"
+      ],
+      "name": "Image + Content",
+      "settings": {
+        "background_color": "#ffffff",
+        "items_layout": "horizontal",
+        "text1": "HAPPINESS GUARANTEE",
+        "title": "Love it, or it’s on us.",
+        "title_color": "#111111",
+        "text2": "Here’s why we know you will.",
+        "text_color": "#444444",
+        "icon_bg_color": "rgba(0,0,0,0)",
+        "image": "shopify://shop_images/h11_b4_1296x_63e87863-524b-4efa-97e2-c1a16aa62cc6.webp",
+        "section_padding_top": 100,
+        "section_padding_bottom": 100
+      }
+    },
+    "mt_icon_text_GeRGrT": {
+      "type": "mt-icon-text",
+      "blocks": {
+        "icon_text_item_eCh7d9": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/brand1_150x_3a546f02-b5d6-42fb-8adc-2631fd6c66d0.webp",
+            "text": "<p>Every bottle is quality-tested to the<br/>Nth degree.</p>",
+            "icon_position_desktop": "bottom",
+            "icon_position_mobile": "bottom"
+          }
+        },
+        "icon_text_item_UNtJdb": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/cosmo_150x_4c9c85a5-254b-40a5-b4ba-528985ad999e.webp",
+            "text": "<p>\"One of the most effective<br/>at calming my anxiety.\"</p>",
+            "icon_position_desktop": "bottom",
+            "icon_position_mobile": "bottom"
+          }
+        },
+        "icon_text_item_Q6WtKz": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/Snipaste_2026-01-05_13-38-33.png",
+            "text": "<p><a href=\"/collections\" title=\"所有产品系列\">\"Read more\"</a></p><h5><strong>6000+ 5-star reviews</strong></h5>",
+            "icon_position_desktop": "top",
+            "icon_position_mobile": "top"
+          }
+        },
+        "icon_text_item_Biwmnd": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/fashionista_150x_cef40f21-4d1b-4e63-8163-718ebee46032.webp",
+            "text": "<p>\"This stuff definitely works.\"</p>",
+            "icon_position_desktop": "bottom",
+            "icon_position_mobile": "bottom"
+          }
+        },
+        "icon_text_item_GgPG3F": {
+          "type": "icon_text_item",
+          "settings": {
+            "icon": "shopify://shop_images/the-cut_150x_0a834deb-d9e8-4f4a-8476-bfadd9196320.webp",
+            "text": "<p>\" Designed to take the<br/>guesswork out of dosage.\"</p>",
+            "icon_position_desktop": "bottom",
+            "icon_position_mobile": "bottom"
+          }
+        }
+      },
+      "block_order": [
+        "icon_text_item_eCh7d9",
+        "icon_text_item_UNtJdb",
+        "icon_text_item_Q6WtKz",
+        "icon_text_item_Biwmnd",
+        "icon_text_item_GgPG3F"
+      ],
+      "custom_css": [
+        ".mt-text-wrapper {font-family: \"DM Sans\", sans-serif;}",
+        ".mt-text-wrapper h5 {margin-top: 16px;}",
+        ".mt-icon-wrapper {margin-top: 34px;}",
+        ".mt-icon-text-item:nth-child(3) .mt-icon-wrapper {margin-top: 0;}",
+        ".mt-icon-text-container {align-items: flex-start;}",
+        "@media (max-width: 749px) {.mt-text-wrapper {font-size: 15px; line-height: 27px; font-weight: 500; } .mt-icon-position-mobile-bottom .mt-icon-text-content {gap: 24px; } .mt-icon-position-mobile-bottom .mt-icon-image {width: 150px; height: auto; } .mt-icon-text-container {gap: 24px; }}"
+      ],
+      "name": "mt-icon-text",
+      "settings": {
+        "bg_color": "#ffffff",
+        "text_color": "#aba49d",
+        "desktop_columns": 5,
+        "mobile_columns": "1",
+        "padding_top_desktop": 130,
+        "padding_bottom_desktop": 130,
+        "padding_left_desktop": 80,
+        "padding_right_desktop": 80,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 60,
+        "padding_left_mobile": 15,
+        "padding_right_mobile": 15
+      }
+    },
+    "mt_show_qiFCRT": {
+      "type": "mt-show",
+      "blocks": {
+        "block_g7WpRk": {
+          "type": "block",
+          "settings": {
+            "img": "shopify://shop_images/h11_b1_1920x_62af7f1d-b387-4a6a-b00b-42f554f06fba.webp",
+            "text1": "ANXIETY",
+            "text2": "Quiet your mind andcalm the storm."
+          }
+        },
+        "block_mJJjNb": {
+          "type": "block",
+          "settings": {
+            "img": "shopify://shop_images/h11_b2_1920x_78d8db7a-11f3-4550-9901-ecb31177cc50.webp",
+            "text1": "PAIN",
+            "text2": "Ease your pain andsoothe your joints."
+          }
+        },
+        "block_UDiLc4": {
+          "type": "block",
+          "settings": {
+            "img": "shopify://shop_images/h11_b3_1920x_5e60025f-b85f-4892-8925-fa9adba81853.webp",
+            "text1": "SLEEP",
+            "text2": "Sleep tight and wakeup refreshed."
+          }
+        }
+      },
+      "block_order": [
+        "block_g7WpRk",
+        "block_mJJjNb",
+        "block_UDiLc4"
+      ],
+      "custom_css": [
+        ".mt-show p {font-size: 15px; font-family: \"DM Sans\", sans-serif; font-weight: 500;}"
+      ],
+      "name": "mt-show",
+      "settings": {
+        "text1": "The Benefits",
+        "text2": "Feel balanced.",
+        "text3": "<p>Helping people manage anxiety, pain, </p><p>andsleeplessness.</p>",
+        "bg": "#fff7ec",
+        "theme_color": "#e69e6c",
+        "padding_top": 130,
+        "padding_bottom": 130,
+        "mb-padding_top": 60,
+        "mb-padding_bottom": 60
+      }
+    },
+    "mt_font_and_text_NiQWVH": {
+      "type": "mt-font-and-text",
+      "blocks": {
+        "text_neG9Dz": {
+          "type": "text",
+          "settings": {
+            "sub_title": "REINVENTING THE MASS SKINCARE MODEL",
+            "title": "You're more than a skin type.",
+            "des": "<p>No more putting your skin into a one-size-fits- all box. We redesigned the mass skincare model to put you at the center of it.<br/><br/>Our personalized approach identifies your unique needs through an online skin assessment, pairs you with a made-for-you serum, and empowers you with the tools to build your best routine each month.</p>",
+            "image": "shopify://shop_images/h11_b5_1296x_d93a0818-39ce-42bc-9a3a-f6684b33a347.webp",
+            "left_right": "right",
+            "url": "shopify://policies/terms-of-service",
+            "button_text": "ABOUT US"
+          }
+        }
+      },
+      "block_order": [
+        "text_neG9Dz"
+      ],
+      "custom_css": [
+        ".mt-font-and-text-a:before {transition: all 0.5s ease;}",
+        ".mt-block-image img {border-radius: 0;}",
+        ".mt-font-and-text-a {border: 0;}",
+        "@media (max-width: 749px) {.mt-block-content h3 {font-size: 30px; width: 247px; line-height: 36px; }}"
+      ],
+      "name": "mt-font-and-pic",
+      "settings": {
+        "pic_radio": "1/1",
+        "pc_title_alignment": "left",
+        "pc_alignment_box": "center",
+        "img_text": 96,
+        "block_block": 0,
+        "mb_title_alignment": "left",
+        "block_block_m": 0,
+        "text_text_pc": "24",
+        "text_text_m": "24",
+        "botton_text_pc": "48",
+        "botton_text_m": "48",
+        "btn_width_pc": 260,
+        "btn_width_m": 260,
+        "btn_height_pc": 50,
+        "btn_height_m": 50,
+        "btn_font_color": "#ffffff",
+        "btn_border": "",
+        "btn_hover_border_color": "",
+        "btn_hover_font_color": "#ffffff",
+        "btn_hover_bg_color": "#e69e6c",
+        "btn_bg": "#e69e6c",
+        "btn_alignment_pc": "left",
+        "btn_alignment_m": "left",
+        "padding_top": 130,
+        "padding_bottom": 130,
+        "mb-padding_top": 60,
+        "mb-padding_bottom": 60
+      }
+    },
+    "mt_show2_UdcwNM": {
+      "type": "mt-show2",
+      "custom_css": [],
+      "name": "mt-show2",
+      "settings": {
+        "bg": "shopify://shop_images/h11_b9_1920x_1.webp",
+        "bg_m": "shopify://shop_images/Snipaste_2026-01-06_13-12-20.png",
+        "font": "petrona_n4",
+        "color": "#e69e6c",
+        "width_pc": 410,
+        "position": "flex-end",
+        "text_position": "center",
+        "text1": "USAGE GUIDANCE",
+        "text2": "How do I use Feats?",
+        "text3": "Because everyone is different, Feals is not one-size-fits-all.We have some usage recommendations for first timers tohelp you feel like yourself again.",
+        "url": "shopify://blogs/test1/test1",
+        "btn_text": "LEARN MORE",
+        "padding_top": 360,
+        "padding_bottom": 360,
+        "mb-padding_top": 80,
+        "mb-padding_bottom": 80
+      }
+    },
+    "mt_show_product_Ct8RrA": {
+      "type": "mt-show-product",
+      "blocks": {
+        "section_title_bBx6DQ": {
+          "type": "section_title",
+          "settings": {
+            "title": "THE FIGTHING"
+          }
+        },
+        "title_QDkHWb": {
+          "type": "title",
+          "settings": {}
+        },
+        "des_H3XfWR": {
+          "type": "des",
+          "settings": {
+            "des": "Why stress over the perfect strength when you can try them all."
+          }
+        },
+        "preview_UEkUDP": {
+          "type": "preview",
+          "settings": {}
+        },
+        "price_mYJwxY": {
+          "type": "price",
+          "settings": {}
+        },
+        "btn_VthJFe": {
+          "type": "btn",
+          "settings": {
+            "btn_text": "LEARN MORE"
+          }
+        }
+      },
+      "block_order": [
+        "section_title_bBx6DQ",
+        "title_QDkHWb",
+        "des_H3XfWR",
+        "preview_UEkUDP",
+        "price_mYJwxY",
+        "btn_VthJFe"
+      ],
+      "name": "mt-show-product",
+      "settings": {
+        "product": "discover-your-strength",
+        "position": "row-reverse",
+        "color": "#e69e6c",
+        "padding_top": 130,
+        "padding_bottom": 130,
+        "mb-padding_top": 60,
+        "mb-padding_bottom": 60
+      }
+    },
+    "mt_product_list5_eDRQqp": {
+      "type": "mt-product-list5",
+      "custom_css": [
+        ".mt-product-list5-box {background: #f4f1eb;}",
+        ".mt-product-list5-item {background: #fff; padding-bottom: 25px;}",
+        ".mt-product-list5-item-info {padding: 0 15px; display: flex; flex-direction: column; justify-content: center; align-items: center;}",
+        ".mt-product-list5-item-info-title h3 {transition: all 0.5s ease;}",
+        ".mt-product-list5-item-info-title h3:hover {color: #e69e6c;}",
+        ".mt-product-list5-item-info-title h3 {text-transform: uppercase;}"
+      ],
+      "name": "mt-product-list5",
+      "settings": {
+        "sub_title": "GOOD FEALS KIT",
+        "title": "Limited Edition Kit",
+        "sub_title2": "an LA-based mental health nonprofit focused on group art therapy.",
+        "title_position": "center",
+        "num_pc": 4,
+        "num_m": 2,
+        "product_list": [
+          "blush-powder",
+          "cover-up-cream-foundation",
+          "bronzing-powder",
+          "herbal-skin-remedy"
+        ],
+        "quick_view": "Quick View",
+        "add_to_cart": "Add To Cart",
+        "sold_out": "Sold out",
+        "view_more": "Learn more",
+        "view_less": "Learn Less",
+        "padding_top": 130,
+        "padding_bottom": 130,
+        "mb-padding_top": 60,
+        "mb-padding_bottom": 60
+      }
+    },
+    "mt_blog_multi_layout_jpKXYe": {
+      "type": "mt-blog-multi-layout",
+      "custom_css": [],
+      "name": "mt-blog-multi-layout",
+      "settings": {
+        "title": "",
+        "blog": "makeup",
+        "max_items": 2,
+        "show_author_date": false,
+        "show_author": true,
+        "show_date": true,
+        "show_description": true,
+        "show_progress": true,
+        "content_position": "below",
+        "desktop_item_width": 50,
+        "mobile_item_width": 93,
+        "desktop_padding_top": 130,
+        "desktop_padding_bottom": 130,
+        "mobile_padding_top": 60,
+        "mobile_padding_bottom": 60,
+        "background_color": "#ffffff",
+        "button_bg_color": "#b3b3b3",
+        "button_hover_color": "#666666",
+        "button_border_radius": 0,
+        "customer_css": ".mt-blog-multi-layout__progress {\ndisplay:none;\n}\n.mt-blog-multi-layout__arrow {\ndisplay:none;\n}\n.mt-blog-multi-layout__title{\n  text-transform: uppercase;\n}\n.mt-blog-multi-layout__content {\ngap:0;\n}\n.mt-blog-multi-layout__title {\ncolor:rgb(230, 158, 108);\ndisplay:block;\nfont-family:\"DM Sans\", sans-serif;\nfont-size:13px;\nfont-weight:600;\nheight:26px;\nletter-spacing:3.9px;\nline-height:26px;\ntext-align:center;\n}\n.mt-blog-multi-layout__excerpt {\ncolor:rgb(116, 102, 97);\ndisplay:block;\nfont-family:Petrona, serif;\nfont-size:24px;\nfont-weight:500;\nline-height:28.8px;\nmargin-bottom:8px;\n    overflow: visible;\n    -webkit-line-clamp: 10;\n    line-clamp: 10;\nmax-height:max-content;\n\n}\n.mt-blog-multi-layout__item:hover {\n    transform: translateY(-0px) !important;\n    box-shadow: 0 0 0 transparent !important;\n\n}\n.mt-blog-multi-layout__excerpt {\n  text-align: center;\n  padding: 0 48px;\n}\n.mt-blog-multi-layout__item {\n  margin-right: 20px;\n}\n@media (max-width: 749px) {\n.mt-blog-multi-layout__wrapper {\ndisplay:grid;\ngap:40px !important;\n}\n.mt-blog-multi-layout__excerpt {\ntext-align:center;\n}\n.mt-blog-multi-layout__excerpt {\n  text-align: center;\n  padding: 0;\n}\n.mt-blog-multi-layout__item {\nwidth:100% !important;\n  margin-right:0px !important;\n}\n}\n@media screen and (min-width: 767px) and (max-width: 1000px){\n.mt-blog-multi-layout__excerpt {\npadding:0;\n}\n}"
+      }
+    },
+    "mt_show3_8mY83Y": {
+      "type": "mt-show3",
+      "name": "mt-show3",
+      "settings": {
+        "img": "shopify://shop_images/Snipaste_2026-01-06_13-56-08.png",
+        "text1": "NEED GUIDANCE?",
+        "text2": "The Feats Hotline is here for you.",
+        "text3": "<p>Speak to one of us at<a href=\"tel:+0035265244\" target=\"_blank\">003-526-5244</a></p>",
+        "padding_top": 130,
+        "padding_bottom": 130,
+        "mb-padding_top": 60,
+        "mb-padding_bottom": 60
+      }
+    },
+    "zdy_nWtRMW": {
+      "type": "zdy",
+      "name": "自定义style",
+      "settings": {
+        "liquid": "<style>\n/*第一个组件 */\n.mt-animation-slideshow__heading,.mt-animation-slideshow__body,.mt-animation-slideshow__button {  font-family: familyPetrona, serif;\n}\n.mt-animation-slideshow__heading {\nfont-size:62px !important;\nfont-weight:500 !important;\nline-height:74px !important;\n}\n.mt-animation-slideshow__body p {\nfont-size:20px !important;\nfont-weight:400 !important;\nline-height:32px !important;\nmargin:4px 0 28px !important;\n}\n.mt-animation-slideshow--layout-overlay .mt-animation-slideshow__media:after {\nbackground:transparent;\n}\n.mt-animation-slideshow__button {\nfont-size:14px;\nfont-family:\"DM Sans\", sans-serif\n}\n.mt-animation-slideshow__button:before {    content: '';\nbackground: #df8140;    \nheight: 100%;    \nwidth: 0;    \nposition: absolute;    \ntop: 0;    \nleft: auto;    \nright: 0;    \nz-index: -1;\ntransition: all  0.5s  ease;\n}\n.mt-animation-slideshow__button:hover:before {\nwidth:100%;\nleft:0;\nright:auto;\n}\n@media (max-width: 769px) {\n.mt-animation-slideshow--layout-overlay .mt-animation-slideshow__content {\n    position: relative;\n    transform: translate(0, 0) !important;\n    padding: 0 !important;\n    left: 0 !important;\n    top: 0 !important;\n    width: 100% !important;\nbackground:#f3eee7;\n}\n\n}\n\n.mt-image-content__inner {\n  gap: 116px;\n}\n.mt-image-content__right {\n  order: 1;\n}\n.mt-image-content__left {\n  order: 2;\n}\n.mt-image-content__title {\n  font-family: Petrona, serif;\n  font-size: 40px;\nfont-weight:500;\n}\n.mt-image-content__text h5 {\nmargin:0 0 8px;\n}\n@media (max-width: 769px) {\n.mt-image-content {\npadding-top:60px !important;\npadding-bottom:60px !important;\n}\n.mt-image-content__title {\nfont-size:30px;\n}\n.mt-image-content__items {\ngap:40px;\n}\n.mt-image-content__item{\ngap:24px;\n}\n.mt-image-content__inner  {\ngap:20px\n}\n}\n/*第二个组件 */\n.mt-image-content__left {\n    gap:0;\n  }\n.mt-image-content-text1 {\n  color:#e69e6c;\n  font-family:\"DM Sans\", sans-serif;\nfont-size:13px;\nfont-weight:600;\nheight:26px;\nletter-spacing:3.9px;\nline-height:26px;\nmargin:0\n}\n.mt-image-content__title {\n  color:rgb(116, 102, 97) !important;\n\n}\n.mt-image-content__icon {\n  width:auto;\n  height:auto;\n  background:transparent;\n}\n.mt-image-content__icon-img {\n  width:44px;\n  height:auto;\n}\n.mt-image-content__text h5 strong {\n  color:#746661;\n}\n.mt-image-content__text p:last-child {\n  color:rgb(116, 102, 97) !important;\n}\n.mt-image-content-text2{\ncolor:rgb(171, 164, 157) !important;\nfont-family:\"DM Sans\", sans-serif;\nfont-size:15px;\nfont-weight:500;\nheight:27px;\nline-height:27px;\nmargin:16px 0 48px;\n}\n.mt-image-content__items {\n  gap:40px;\n}\n.mt-image-content__image {\n  width:630px;\n}\n\n@media screen and (min-width: 768px) and (max-width: 1200px) {\n  .mt-image-content__image {\n  width:100%;\n}\n}\n@media screen and (max-width: 767px) {\n    .mt-image-content__image {\n  width:100%;\n}\n}\n.mt-image-content__container {\n  max-width:1440px;\n  padding: 0 80px;\n} \n.mt-image-content__text h5 strong {\n  font-size: 16px;\n}\n.mt-image-content__text p {\n  font-size: 15px;\n}\n\n.mt-icon-text-container {\nmax-width:100%;\n}\n/*第三个组件*/\n.mt-icon-text-container {\n    display: grid;\n    grid-template-columns: repeat(5, 1fr);\n\n}\n.mt-icon-text-content,.mt-text-wrapper {\njustify-content:center;\nalign-items:center;\n}\n.mt-text-wrapper p {\ntext-align:center;\n}\n.mt-icon-image {\nheight:revert-layer;\n}\n.mt-text-wrapper a {\n    text-decoration: none;\n    color: #e69e6c !important;\n}\n.mt-icon-text-section {\nborder-top:1px dashed #DDDDDD;\n}\n\n.mt-image-content__container {\npadding:0 15px;\n}\n.mt-icon-position-mobile-bottom .mt-icon-image{\nheight:revert-layer;\n}\n}\n\n/*组件五*/\n.mt-block-content h3{\nfont-family:Petrona, serif;\nfont-size:40px;\ncolor:#746661;\nfont-weight:500;\nmax-widthpx;\n}\n.mt-block-content-des p {\nfont-family:\"DM Sans\", sans-serif;\nfont-size:15px;\ncolor:#aba49d;\n}\n.mt-block-image img {\nborder-radius:0px;\n}\n.mt-font-and-text-a {\nposition: relative;\nz-index:1;\n}\n.mt-font-and-text-a:before {\ncontent: '';\nbackground: #df8140;    \nheight: 100%;    \nwidth: 0;    \nposition: absolute;    \ntop: 0;    \nleft: auto;    \nright: 0;    \nz-index: -1;\ntransition: all  0.5s  ease !important;\n}\n.mt-font-and-text-a:hover:before {\nwidth:100%;\nleft:0;\nright:auto;\n}\n.mt-block-image {\nborder-radius:0;\n}\n@media (max-width: 767px) {\n.mt-block-row {\n    flex-direction: column-reverse !important;\n}\n}\n.mt-animation-slideshow__button {\n    position: relative;\n}\n@media screen and (min-width: 767px) and (max-width: 1200px)  {\n.mt-animation-slideshow__content {\nleft:30% !important\n}\n\n}\n@media screen and (min-width: 767px) and (max-width: 1000px){\n    .mt-icon-text-container {\n        grid-template-columns: repeat(2, 1fr) !important;\n    }\n.mt-blog-multi-layout__excerpt {\npadding:0;\n}\n}\n@media (max-width: 767px)  {\n    .mt-icon-text-container {\n        grid-template-columns: repeat(1, 1fr) !important;\n    }\n\n}\n.mt-block-content h3 {\ncolor:rgb(116, 102, 97);\nfont-family:Petrona, serif;\nfont-size:40px;\nfont-weight:500;\nline-height:48px;\nmargin-bottom:24px;\n}\n\n</style>"
+      }
+    },
+    "mt_footer2_mnHjcQ": {
+      "type": "mt-footer2",
+      "blocks": {
+        "social_media_group_g6WegU": {
+          "type": "social_media_group",
+          "settings": {
+            "social_url_1": "#",
+            "social_icon_1": "<svg t=\"1768383662202\" class=\"icon\" viewbox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"23891\" width=\"200\" height=\"200\"><path d=\"M704 256h-128a42.666667 42.666667 0 0 0-42.666667 42.666667v128h170.666667a14.933333 14.933333 0 0 1 14.506667 19.626666l-31.573334 93.866667a21.333333 21.333333 0 0 1-20.053333 14.506667H533.333333v320a21.333333 21.333333 0 0 1-21.333333 21.333333H405.333333a21.333333 21.333333 0 0 1-21.333333-21.333333V554.666667H320a21.333333 21.333333 0 0 1-21.333333-21.333334v-85.333333a21.333333 21.333333 0 0 1 21.333333-21.333333H384V298.666667a170.666667 170.666667 0 0 1 170.666667-170.666667h149.333333a21.333333 21.333333 0 0 1 21.333333 21.333333v85.333334a21.333333 21.333333 0 0 1-21.333333 21.333333z\" p-id=\"23892\" fill=\"#ffffff\"></path></svg>",
+            "social_url_2": "#",
+            "social_icon_2": "<svg t=\"1768383685327\" class=\"icon\" viewbox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"24934\" width=\"200\" height=\"200\"><path d=\"M928 254.3c-30.6 13.2-63.9 22.7-98.2 26.4 35.4-21.1 62.3-54.4 75-94-32.7 19.5-69.7 33.8-108.2 41.2C765.4 194.6 721.1 174 672 174c-94.5 0-170.5 76.6-170.5 170.6 0 13.2 1.6 26.4 4.2 39.1-141.5-7.4-267.7-75-351.6-178.5-14.8 25.4-23.2 54.4-23.2 86.1 0 59.2 30.1 111.4 76 142.1-28-1.1-54.4-9-77.1-21.7v2.1c0 82.9 58.6 151.6 136.7 167.4-14.3 3.7-29.6 5.8-44.9 5.8-11.1 0-21.6-1.1-32.2-2.6C211 652 273.9 701.1 348.8 702.7c-58.6 45.9-132 72.9-211.7 72.9-14.3 0-27.5-0.5-41.2-2.1C171.5 822 261.2 850 357.8 850 671.4 850 843 590.2 843 364.7c0-7.4 0-14.8-0.5-22.2 33.2-24.3 62.3-54.4 85.5-88.2z\" p-id=\"24935\" fill=\"#ffffff\"></path></svg>",
+            "social_url_3": "#",
+            "social_icon_3": "<svg t=\"1768383781724\" class=\"icon\" viewbox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"44353\" width=\"200\" height=\"200\"><path d=\"M512 0C229.236364 0 0 229.236364 0 512s229.236364 512 512 512c282.763636 0 512-229.236364 512-512S794.763636 0 512 0zM559.104 667.042909c-37.841455 0-73.448727-20.898909-85.690182-44.637091 0 0-20.340364 82.478545-24.669091 98.397091-7.261091 26.903273-21.271273 53.76-34.257455 75.031273-18.525091 24.203636-39.889455 6.237091-42.449455-15.825455-0.837818-24.576 0.046545-53.666909 6.144-80.151273 6.749091-29.044364 45.102545-195.072 45.102545-195.072s-11.217455-22.853818-11.217455-56.645818c0-53.061818 30.114909-92.672 67.630545-92.672 31.883636 0 47.290182 24.482909 47.290182 53.76 0 32.721455-20.433455 81.687273-30.952727 127.022545-8.797091 37.981091 18.664727 68.933818 55.342545 68.933818 66.420364 0 111.197091-87.133091 111.197091-190.324364 0-78.475636-51.758545-137.169455-145.92-137.169455-106.356364 0-172.637091 80.989091-172.637091 171.426909 0 31.185455 8.983273 53.201455 23.133091 70.190545 6.469818 7.819636 7.400727 10.984727 5.026909 19.968-1.675636 6.609455-5.538909 22.434909-7.121455 28.718545-2.327273 9.076364-9.541818 12.288-17.547636 8.936727-49.012364-20.433455-71.819636-75.217455-71.819636-136.750545 0-101.701818 84.014545-223.650909 250.600727-223.650909 133.864727 0 221.975273 98.909091 221.975273 205.079273C748.311273 562.129455 671.837091 667.042909 559.104 667.042909z\" p-id=\"44354\" fill=\"#ffffff\"></path></svg>",
+            "social_url_4": "#",
+            "social_icon_4": "<svg t=\"1768383760725\" class=\"icon\" viewbox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"43329\" width=\"200\" height=\"200\"><path d=\"M512 756.437333c-134.528 0-245.632-109.354667-245.632-245.205333A244.821333 244.821333 0 0 1 512 266.026667a244.821333 244.821333 0 0 1 245.632 245.205333A244.821333 244.821333 0 0 1 512 756.437333z m0-396.714666a151.765333 151.765333 0 0 0-151.765333 151.466666A150.784 150.784 0 0 0 512 662.784a150.784 150.784 0 0 0 151.765333-151.509333A151.765333 151.765333 0 0 0 512 359.68z\" fill=\"#ffffff\" p-id=\"43330\"></path><path d=\"M768.554667 981.333333H256.981333A214.485333 214.485333 0 0 1 42.666667 767.36V256.64A213.461333 213.461333 0 0 1 256.981333 42.666667h511.573334C885.888 42.666667 981.333333 137.941333 981.333333 256.64v510.72C981.333333 884.48 885.888 981.333333 768.554667 981.333333zM256.981333 136.362667A119.424 119.424 0 0 0 136.533333 256.64v510.72a120.405333 120.405333 0 0 0 120.448 120.277333h511.573334a120.405333 120.405333 0 0 0 120.490666-120.277333V256.64c-1.578667-67.157333-54.784-120.277333-120.490666-120.277333H256.981333z\" fill=\"#ffffff\" p-id=\"43331\"></path></svg>",
+            "social_url_5": "#",
+            "social_icon_5": "<svg t=\"1768383733298\" class=\"icon\" viewbox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"42302\" width=\"200\" height=\"200\"><path d=\"M941.3 296.1c-10.3-38.6-40.7-69-79.2-79.3C792.2 198 512 198 512 198s-280.2 0-350.1 18.7C123.3 227 93 257.4 82.7 296 64 366 64 512 64 512s0 146 18.7 215.9c10.3 38.6 40.7 69 79.2 79.3C231.8 826 512 826 512 826s280.2 0 350.1-18.8c38.6-10.3 68.9-40.7 79.2-79.3C960 658 960 512 960 512s0-146-18.7-215.9zM423 646V378l232 133-232 135z\" p-id=\"42303\" fill=\"#ffffff\"></path></svg>",
+            "social_url_6": "",
+            "social_icon_6": "",
+            "social_url_7": "",
+            "social_icon_7": "",
+            "social_url_8": "",
+            "social_icon_8": "",
+            "open_new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "social_media_group_g6WegU"
+      ],
+      "name": "MT Footer 2",
+      "settings": {
+        "logo": "shopify://shop_images/feats.webp",
+        "logo_link": "#",
+        "contact_title": "Contact Us",
+        "contact_address": "487 Eighth Avenue West Street, New York",
+        "contact_phone": "0035265244",
+        "contact_email": "E-mail: info@onea.com",
+        "contact_email_link": "info@onea.com",
+        "support_title": "Support",
+        "support_menu": "makeup-footer",
+        "newsletter_title": "Stay In Touch",
+        "newsletter_description": "Promotions, new products and sales. Directly to your inbox.",
+        "newsletter_placeholder": "Your email",
+        "newsletter_button_text": "SUBSCRIBE",
+        "newsletter_action": "#",
+        "copyright_year": "© 2026, oworganic. Powered by Shopify",
+        "brand_name": "Oworganic",
+        "platform_name": "Shopify",
+        "footer_bg_color": "#746661",
+        "title_color": "#d4c4b0",
+        "text_color": "#ffffff",
+        "link_color": "#ffffff",
+        "divider_color": "#a68b6b",
+        "padding_top": 120,
+        "padding_bottom": 35,
+        "column_gap": 40,
+        "mobile_padding_top": 40,
+        "mobile_padding_bottom": 30
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mt_header2_UipRaz",
+    "mt_banner2_nrQdhn",
+    "mt_image_content_ELk4C7",
+    "mt_icon_text_GeRGrT",
+    "mt_show_qiFCRT",
+    "mt_font_and_text_NiQWVH",
+    "mt_show2_UdcwNM",
+    "mt_show_product_Ct8RrA",
+    "mt_product_list5_eDRQqp",
+    "mt_blog_multi_layout_jpKXYe",
+    "mt_show3_8mY83Y",
+    "zdy_nWtRMW",
+    "mt_footer2_mnHjcQ"
+  ]
+}

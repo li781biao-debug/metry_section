@@ -1,0 +1,2090 @@
+{{ 'mt-safa-product.css' | asset_url | stylesheet_tag }}
+<style>
+   .mt-custom-product-option-value.selected,
+    .mt-custom-product-option-value:hover {
+        border:1px solid rgba(34, 34, 34, 1);
+        color: rgba(255, 255, 255, 1);
+    }
+
+    .mt-custom-product-option-value.selected .mt-color-swatch,
+    .mt-custom-product-option-value:hover .mt-color-swatch {
+        border:1px solid rgba(34, 34, 34, 1);
+    }
+    .mt-custom-product-option-value,.mt-custom-product-atc-btn:hover {
+       color:{{section.settings.theme_color }};
+      background:#fff;
+      {% comment %} border:1px solid {{section.settings.theme_color }} {% endcomment %}
+
+    }
+    .mt-custom-product-option-value.selected, .mt-custom-product-option-value:hover,.mt-custom-product-atc-btn {
+      
+      background:{{section.settings.theme_color }};
+        color:#fff;
+      border:1px solid {{section.settings.theme_color }}
+    }
+    .mt-classify-tab.active {
+      background:{{section.settings.theme_color }};
+
+    }
+    .mt-section-part,.mt-product-upgrades-added-list,.mt-single-product-upgrade-added {
+      background:{{section.settings.theme_color2 }};
+    }
+    .mt-section-part > div:first-of-type  {
+      margin:auto;
+      border-bottom:1px solid #999;
+
+    }
+     .mt-swatch-item.selected .mt-swatch-item-check {
+        background:{{section.settings.theme_color }};
+    }
+
+     .mt-section-part:last-of-type{
+      border-bottom:0
+    }
+    .mt-custom-product-gallery-thumbs>div.active {
+        border-bottom: 1px solid {{section.settings.theme_color }};
+    } 
+    @media screen and (max-width:768px)  {
+      .mt-custom-product-gallery-thumbs>div.active {
+        border: 1px solid {{section.settings.theme_color }};
+    } 
+    }
+</style>
+
+<script>
+  // 传递数据给 JS 文件
+  window.mtCustomProductData = {
+    productId: {{ product.id }},
+    product: {{ product | json }},
+    productImages: {{ product.images | json }},
+    currencyCode: '{{ cart.currency.iso_code }}',
+    countryCode: '{{ localization.country.iso_code }}',
+    variantInventoryMap: {
+      {% for v in product.variants %}
+      {{ v.id }}: {{ v.inventory_quantity | default: 0 }}{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    }
+  };
+</script>
+{{ 'mt-safa-product.js' | asset_url | script_tag }}
+
+<style>
+  @media screen and (min-width: 768px) {
+     .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  {% for block in section.blocks %}
+    {% if block.type == 'service' %}
+      .service-section-{{ block.id }} {
+        padding-top: {{ block.settings.mobile_padding_top }}px !important;
+        padding-bottom: {{ block.settings.mobile_padding_bottom }}px !important;
+        margin-top: {{ block.settings.mobile_margin_top }}px !important;
+        margin-bottom: {{ block.settings.mobile_margin_bottom }}px !important;
+      }
+    {% endif %}
+  {% endfor %}
+  }
+
+  @media screen and (max-width:767px) {
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.mb-padding_top }}px;
+    padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+  }
+  {% for block in section.blocks %}
+    {% if block.type == 'service' %}
+      .service-section-{{ block.id }} {
+        padding-top: {{ block.settings.mobile_padding_top }}px !important;
+        padding-bottom: {{ block.settings.mobile_padding_bottom }}px !important;
+        margin-top: {{ block.settings.mobile_margin_top }}px !important;
+        margin-bottom: {{ block.settings.mobile_margin_bottom }}px !important;
+      }
+    {% endif %}
+  {% endfor %}
+  }
+
+</style>
+
+<div class="mt-custom-product-container section-{{ section.id }}-padding" id="mt-custom-product-{{ product.id }}">
+  <!-- 图片区 -->
+  <div class="mt-custom-product-gallery">
+    <div class="mt-custom-product-gallery-main">
+      <div class="mt-custom-product-gallery-slider" id="mt-gallery-slider-{{ product.id }}">
+        {% for image in product.images %}
+          <img
+            class="mt-custom-product-gallery-main-img {% if forloop.first %}active{% endif %}"
+            data-image-index="{{ forloop.index0 }}"
+            data-image-id="{{ image.id }}"
+            src="{{ image | image_url: width: 800 }}"
+            alt="{{ product.title }}"
+            width="500"
+            height="500"
+            style="cursor: zoom-in;"
+          >
+        {% endfor %}
+      </div>
+       <button class="mt-custom-product-gallery-nav left" type="button" aria-label="Previous">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="20" transform="matrix(-1 0 0 1 40 0)" fill="#DBDDE1" fill-opacity="0.7"/>
+              <path d="M21.9731 14.0821L16.0828 19.8724L16 19.9544L16.0828 20.0365L21.9685 25.9168L22.0513 26L22.1352 25.9179L22.9161 25.1499L23 25.0678L22.9172 24.9858L17.8883 19.9624L22.9126 15.0222L22.9965 14.9402L22.9138 14.857L22.1398 14.0832L22.0559 14L21.9731 14.0821Z" fill="#3F4146"/>
+            </svg>
+      </button>
+      <button class="mt-custom-product-gallery-nav right" type="button" aria-label="Next">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="20" fill="#DBDDE1"/>
+              <path d="M18.0269 14.0821L23.9172 19.8724L24 19.9544L23.9172 20.0365L18.0315 25.9168L17.9487 26L17.8648 25.9179L17.0839 25.1499L17 25.0678L17.0828 24.9858L22.1117 19.9624L17.0874 15.0222L17.0035 14.9402L17.0862 14.857L17.8602 14.0832L17.9441 14L18.0269 14.0821Z" fill="#3F4146"/>
+            </svg>
+      </button>
+    </div>
+    <!-- Modal for image zoom -->
+    <div class="mt-custom-product-image-modal" id="mt-image-modal-{{ product.id }}" style="display:none;">
+      <div class="mt-custom-product-image-modal-backdrop"></div>
+      <div class="mt-custom-product-image-modal-content">
+        <button class="mt-custom-product-image-modal-close" type="button" aria-label="Close">&times;</button>
+
+        <!-- 左侧导航按钮 -->
+        <button class="mt-modal-nav-btn mt-modal-nav-left" type="button" aria-label="Previous Image">
+          <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+          </svg>
+        </button>
+
+        <!-- 右侧导航按钮 -->
+        <button class="mt-modal-nav-btn mt-modal-nav-right" type="button" aria-label="Next Image">
+          <svg aria-hidden="true" focusable="false" class="icon icon-caret" viewBox="0 0 10 6">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor">
+          </svg>
+        </button>
+
+        <img
+          id="mt-modal-image-{{ product.id }}"
+          class="mt-modal-image"
+          src="{{ product.selected_or_first_available_variant.featured_image | image_url: width: 1200 }}"
+          alt="{{ product.title }}"
+          width="1200"
+          height="1200"
+        >
+      </div>
+    </div>
+    <div class="mt-custom-product-gallery-thumbs-wrapper" style="position:relative;">
+     
+
+      <div class="mt-custom-product-gallery-thumbs">
+        {%- comment -%} 第一个缩略图：显示当前选中变体的图片 {%- endcomment -%}
+        {%- assign current_variant = product.selected_or_first_available_variant -%}
+        {%- if current_variant.featured_image -%}
+          <div class="active mt-variant-thumb" data-is-variant-thumb="true">
+            <img
+              src="{{ current_variant.featured_image | image_url: width: 100 }}"
+              alt="{{ product.title }} thumbnail"
+              data-image-id="{{ current_variant.featured_image.id }}"
+              data-variant-id="{{ current_variant.id }}"
+              data-variant-thumb="true"
+              width="60"
+              height="60"
+            >
+          </div>
+        {%- else -%}
+          {%- comment -%} 如果当前变体没有图片，使用第一张产品图片 {%- endcomment -%}
+          {%- assign first_image = product.images.first -%}
+          <div class="active mt-variant-thumb" data-is-variant-thumb="true">
+            <img
+              src="{{ first_image | image_url: width: 100 }}"
+              alt="{{ product.title }} thumbnail"
+              data-image-id="{{ first_image.id }}"
+              data-variant-thumb="true"
+              width="60"
+              height="60"
+            >
+          </div>
+        {%- endif -%}
+        
+        {%- comment -%} 其他缩略图：显示公用的图片（不是任何变体的featured_image） {%- endcomment -%}
+        {%- for image in product.images -%}
+          {%- assign is_variant_image = false -%}
+          {%- for variant in product.variants -%}
+            {%- if variant.featured_image and variant.featured_image.id == image.id -%}
+              {%- assign is_variant_image = true -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          
+          {%- unless is_variant_image -%}
+            <div>
+              <img
+                src="{{ image | image_url: width: 100 }}"
+                alt="{{ product.title }} thumbnail"
+                data-image-id="{{ image.id }}"
+                data-common-thumb="true"
+                width="60"
+                height="60"
+              >
+            </div>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+      
+    </div>
+    <div class="mt-express-pic">
+      <svg
+        class="mt-express-icon"
+        width="50"
+        height="50"
+        viewBox="0 0 50 50"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M7.40625 43.9014H42.4648C43.1631 43.9014 43.7344 43.3301 43.7344 42.6318V7.57324C43.7344 6.875 43.1631 6.30371 42.4648 6.30371H7.40625C6.70801 6.30371 6.13672 6.875 6.13672 7.57324V42.6318C6.13672 43.3301 6.70312 43.9014 7.40625 43.9014ZM42.167 42.3389H7.69434V7.86621H42.167V42.3389Z" fill="#222222"/>
+        <path d="M37.6572 12.2021L29.5468 12.3047C29.1171 12.3096 28.7705 12.666 28.7753 13.0957C28.7802 13.5254 29.1367 13.8721 29.5664 13.8672L36.1142 13.7842L36.1972 20.332C36.2021 20.7617 36.5585 21.1084 36.9882 21.1035C37.4179 21.0986 37.7646 20.7422 37.7597 20.3125L37.6572 12.2021Z" fill="#222222"/>
+        <path d="M35.2834 13.5742L26.4748 22.5879C26.1721 22.8955 26.1769 23.3936 26.4894 23.6914C26.7971 23.9941 27.2951 23.9893 27.593 23.6768L36.4016 14.668C36.7043 14.3604 36.6994 13.8623 36.3869 13.5645C36.0793 13.2617 35.5861 13.2666 35.2834 13.5742ZM13.0568 28.8428C12.6271 28.8428 12.2756 29.1943 12.2805 29.6289L12.3049 37.7344L20.4152 37.71C20.8449 37.71 21.1965 37.3584 21.1916 36.9238C21.1916 36.4941 20.84 36.1426 20.4055 36.1475L13.8576 36.167L13.8381 29.6191C13.8381 29.1895 13.4865 28.8379 13.0568 28.8428Z" fill="#222222"/>
+        <path d="M22.4265 26.4697L12.8416 36.0254L13.9451 37.1338L23.5251 27.5732C23.8328 27.2705 23.8328 26.7725 23.5251 26.4697C23.2224 26.1621 22.7292 26.1621 22.4265 26.4697Z" fill="#222222"/>
+      </svg>
+    </div>
+  </div>
+  <!-- 信息区 -->
+  <product-info
+    id="ProductInfo-{{ section.id }}"
+    data-section="{{ section.id }}"
+    data-url="{{ product.url }}"
+    class="mt-custom-product-info"
+  >
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'title' %}
+          <div class="mt-custom-product-title">{{ product.title }}</div>
+        {% when 'price' %}
+          <div class="mt-custom-product-price-all">
+            {% if product.compare_at_price > product.price %}
+              <span class="mt-custom-product-old-price" id="old-price-{{ product.id }}">
+                {{- product.compare_at_price | money -}}
+              </span>
+              <span class="mt-custom-product-price" id="price-{{ product.id }}">
+                {{- product.price | money -}}
+              </span>
+              <span class="mt-custom-product-save" id="save-{{ product.id }}">
+                Save {{ product.compare_at_price | minus: product.price | money -}}
+                {% assign discount = product.compare_at_price | minus: product.price %}
+                {% assign percentage = discount | times: 100.0 | divided_by: product.compare_at_price %}
+                <span>({{ percentage | round }}%)</span>
+              </span>
+            {% else %}
+              <span class="mt-custom-product-price" id="price-{{ product.id }}">
+                {{- product.price | money -}}
+              </span>
+            {% endif %}
+            {%if block.settings.anchor!=blank %}
+              <a href="#{{block.settings.anchor }}" class="mt-anchor">
+              {{ block.settings.name }}
+            </a>
+            {% endif %}
+          </div>
+
+        {% when 'variant_picker' %}
+            {% assign need_classify_name = block.settings.need_classify_name | default: '' %}
+            {% assign classify1 = block.settings.variant_picker_clssify | default: '' %}
+            {% assign classify2 = block.settings.variant_picker_clssify2 | default: '' %}
+            {% assign metafield_name1 = block.settings.metafield_name1 | default: '' %}
+            {% assign metafield_name2 = block.settings.metafield_name2 | default: '' %}
+            {% assign metafield_name3 = block.settings.metafield_name3 | default: '' %}
+            {% assign metafield1 = '' | split: '' %}
+            {% assign metafield2 = '' | split: '' %}
+            {% assign metafield3 = '' | split: '' %}
+            {% comment %} 是否为图片 {% endcomment %}
+             {% assign isPic = false %}
+            {% if metafield_name1!=blank %}
+                {% assign metafield1 = metafield_name1 | split: '-'  %}
+            {% endif %}
+            {% if metafield_name2!=blank %}
+                {% assign metafield2 = metafield_name2 | split: '-'  %}
+            {% endif %}
+            {% if metafield_name3!=blank %}
+                {% assign metafield3 = metafield_name3 | split: '-'  %}
+            {% endif %}
+            {% for option in product.options_with_values %}
+              {% comment %} 再统一传给相同参数名的参数 {% endcomment %}
+               {% comment %} 多属性参数名  引用的元字段名称 {% endcomment %}
+                {% assign  attribute= '' %}
+                {% assign  field = '' %}
+                {% comment %} 判断是否一致 {% endcomment %}
+               {% if metafield1[0]!=blank and metafield1[1]!=blank and metafield1[0]==option.name %}
+                {% assign  attribute= metafield1[0] %}
+                {% assign field = metafield1[1] %}
+               {% endif %}
+               {% if metafield2[0]!=blank and metafield2[1]!=blank and metafield2[0]==option.name %}
+                {% assign  attribute= metafield2[0] %}
+                {% assign field = metafield2[1] %}
+               {% endif %}
+               {% if metafield3[0]!=blank and metafield3[1]!=blank and metafield3[0]==option.name %}
+                {% assign  attribute= metafield3[0] %}
+                {% assign field = metafield3[1] %}
+                {% assign  isPic= true %}
+               {% endif %}
+
+              {% assign is_classify_option = false %}
+              {% if need_classify_name != blank and option.name == need_classify_name %}
+                {% assign is_classify_option = true %}
+              {% endif %}
+              <div class="mt-custom-product-options{% if is_classify_option %} has-classify{% endif %}" 
+                   data-option-index="{{ forloop.index0 }}"
+                   data-option-name="{{ option.name | escape }}">
+                <span class="mt-custom-product-option-label">
+                  {{ option.name }}:
+                  <span class="mt-option-desc" data-option-index="{{ forloop.index0 }}">
+                    {{- option.selected_value -}}
+                  </span>
+                </span>
+                {% if is_classify_option and classify1 != blank and classify2 != blank %}
+                  <div class="mt-classify-tabs" data-option-index="{{ forloop.index0 }}">
+                    <button class="mt-classify-tab active" 
+                            data-classify="{{ classify1 | escape }}"
+                            data-option-index="{{ forloop.index0 }}">
+                      {{ classify1 }}
+                    </button>
+                    <button class="mt-classify-tab" 
+                            data-classify="{{ classify2 | escape }}"
+                            data-option-index="{{ forloop.index0 }}">
+                      {{ classify2 }}
+                    </button>
+                  </div>
+                {% endif %}
+                <div class="mt-custom-product-option-values">
+                  {% for value in option.values %}
+                    {% assign value_prefix = '' %}
+                    {% assign has_prefix = false %}
+                    {% if value contains '_' %}
+                      {% assign value_parts = value | split: '_' %}
+                      {% assign value_prefix = value_parts[0] %}
+                      {% assign has_prefix = true %}
+                    {% endif %}
+                    {% comment %} 获取元对象：通过用户指定的元字段名 {% endcomment %}
+                    {% assign metaobject = null %}
+                    {% assign metaobject_list = product.metafields.custom[field].value %}
+                    {% if metaobject_list!=blank %}
+                        {% for metaobject_item in metaobject_list %}
+                          {% assign metaobj = metaobject_item %}
+                          {% if metaobj!=blank %}
+                            {% comment %} 通过 label 字段匹配完整的 value {% endcomment %}
+                            {% assign meta_label = metaobj.label %}
+                            {% comment %} value----{{ value }}-----,meta_label:----{{meta_label }}-----</br> {% endcomment %}
+                            {% if meta_label == value %}
+                              {% assign metaobject = metaobj %}
+                              {% break %}
+                            {% endif %}
+                          {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                    
+                    {% comment %} 获取元对象中的颜色值 {% endcomment %}
+                    {% assign color_val = null %}
+                    {% if metaobject %}
+                      {% assign color_val = metaobject.color %}
+                    {% endif %}
+                    {% comment %} metaobject:{{metaobject |json }} {% endcomment %}
+                    <div
+                      class="mt-custom-product-option-value{% if option.selected_value == value %} selected{% endif %}{% if is_classify_option and has_prefix %} has-prefix{% endif %}{% if is_classify_option and has_prefix == false %} no-prefix{% endif %}"
+                      data-value="{{ value | escape }}"
+                      style="{% if color_val or isPic==true  %}padding:0{% endif %}"
+                      {% if is_classify_option and has_prefix %}data-prefix="{{ value_prefix | escape }}"{% endif %}
+                      {% if is_classify_option and has_prefix %}data-classify-prefix="{{ classify1 | escape }}"{% endif %}
+                    >
+                      {% if isPic==true %}
+                        <img src="{{ metaobject.image | image_url: width: 48 }}" width="100%" height="auto" style="width: 40px;height: auto;display: block;object-fit: cover;">
+                        {%else %}
+                          {% if color_val %}
+                        <span class="mt-option-color-swatch" style="background-color: {{ color_val }}; "></span>
+                    {% else %}
+                      <span class="mt-option-value-text">{{ value }}</span>
+                      {% endif %}
+                      {% endif %}
+                      
+
+                    </div>
+
+                  {% endfor %}
+                </div>
+                  {% if is_classify_option and classify1 != blank and classify2 != blank %}
+                  {% assign swatch_collection = block.settings.collection %}
+                  {% if swatch_collection != blank %}
+                    <a href="#" class="mt-order-swatches-btn" data-block-id="{{ block.id }}" data-collection-handle="{{ swatch_collection.handle }}" data-classify1="{{ classify1 | escape }}" data-classify2="{{ classify2 | escape }}" data-option-index="{{ forloop.index0 }}">Order Swatches</a>
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endfor %}
+            {% assign swatch_collection = block.settings.collection %}
+            {% if swatch_collection != blank %}
+              <!-- Swatches Modal -->
+              <div class="mt-swatches-modal" id="mt-swatches-modal-{{ block.id }}" style="display: none;">
+                <div class="mt-swatches-modal-backdrop"></div>
+                <div class="mt-swatches-modal-content">
+                  <div class="mt-swatches-modal-header">
+                    <h3 class="mt-swatches-modal-title">Order Free Swatches</h3>
+                    <button class="mt-swatches-modal-close" type="button" aria-label="Close">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="mt-swatches-modal-body">
+                    <div class="mt-swatches-grid" id="mt-swatches-grid-{{ block.id }}">
+                      <!-- Swatches will be loaded dynamically via JS -->
+                    </div>
+                  </div>
+                  <div class="mt-swatches-modal-footer">
+                    <div class="mt-swatches-selection-info">
+                      <span>Choose Free Swatches</span>
+                      <span class="mt-swatches-count">0/0 Selected</span>
+                    </div>
+                    <button class="mt-swatches-add-to-cart-btn" type="button" disabled>Add Swatches To Cart</button>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+        {%- when '@app' -%}
+          {%- assign rating = product.metafields.loox.avg_rating | default: 0 | plus: 0 -%}
+          {%- assign reviews = product.metafields.loox.num_reviews | default: 0 | plus: 0 -%}
+          {%- assign full_stars = rating | floor -%}
+          {%- assign next_star = full_stars | plus: 1 -%}
+          {%- assign has_half_star = false -%}
+          {%- if rating > full_stars -%}
+            {%- if rating < next_star -%}
+              {%- assign has_half_star = true -%}
+            {%- endif -%}
+          {%- endif -%}
+          <div class="mt-custom-product-rating">
+            <div style="display: flex; align-items: center;">
+              {%- for i in (1..5) -%}
+                {%- if i <= full_stars -%}
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#f9a200">
+                    <polygon points="12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9"/>
+                  </svg>
+                {%- elsif i == next_star and has_half_star -%}
+                  <svg width="24" height="24" viewBox="0 0 24 24">
+                    <defs><linearGradient id="half"><stop offset="50%" stop-color="#f9a200"/><stop offset="50%" stop-color="#e0e0e0"/></linearGradient></defs><polygon points="12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9" fill="url(#half)"/>
+                  </svg>
+                {%- else -%}
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#e0e0e0">
+                    <polygon points="12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9"/>
+                  </svg>
+                {%- endif -%}
+              {%- endfor -%}
+              <span>({{ reviews }} reviews)</span>
+            </div>
+          </div>
+        {% when 'dynamic_checkout' %}
+          <div class="mt-shopify-payment-button-box">
+            <div class="shopify-payment-button">
+              {{ form | payment_button }}
+            </div>
+          </div>
+        {% when 'add_to_cart' %}
+          <product-form
+            class="product-form"
+            data-section-id="{{ section.id }}"
+          >
+            {%- form 'product',
+              product,
+              id: product_form_id,
+              class: 'form',
+              novalidate: 'novalidate',
+              data-type: 'add-to-cart-form'
+            -%}
+              <input
+                type="hidden"
+                name="id"
+                value="{{ product.selected_or_first_available_variant.id }}"
+                {% if product.selected_or_first_available_variant.available == false
+                  or quantity_rule_soldout
+                  or product.selected_or_first_available_variant == null
+                %}
+                  disabled
+                {% endif %}
+                class="product-variant-id"
+                id="variant-id-{{ product.id }}"
+              >
+              <div class="mt-custom-product-atc-row">
+                <div class="mt-custom-product-qty-wrap">
+                  <button class="mt-custom-product-qty-btn minus" type="button" aria-label="Decrease">-</button>
+                  <input class="mt-custom-product-qty" name="quantity" value="1" min="1">
+                  <button class="mt-custom-product-qty-btn plus" type="button" aria-label="Increase">+</button>
+                </div>
+                {% render 'loading-spinner' %}
+
+                <button
+                  class="product-form__submit mt-custom-product-atc-btn"
+                  id="ProductSubmitButton-{{ section_id }}"
+                  type="submit"
+                  name="add"
+                >
+                  ADD TO CART – {{ product.price | money }}
+                </button>
+              </div>
+            {%- endform -%}
+          </product-form>
+        {% when 'service' %}
+          <div class="mt-service-list-section-box">
+            <div
+              class="mt-service-list-section mt-service-section-{{ block.id }}"
+              style="
+                 padding-top: {{ block.settings.padding_top }}px;
+                 padding-bottom: {{ block.settings.padding_bottom }}px;
+                margin-top: {{ block.settings.margin_top }}px;
+                 margin-bottom: {{ block.settings.margin_bottom }}px;
+                 {% if block.settings.show_border_top %}border-top: 0.5px solid rgba(34, 34, 34, 0.25);{% endif %}
+                 {% if block.settings.show_border_bottom %}border-bottom: 0.5px solid rgba(34, 34, 34, 0.25);{% endif %}
+              "
+            >
+              <ul class="mt-service-list">
+                <li
+                  class="mt-service-list-item"
+                  data-service-id="{{ block.id }}"
+                  tabindex="0"
+                  onclick="openServiceModal('{{ block.id }}')"
+                  onmouseenter="hoverServiceItem(this, '{{ block.id }}', true)"
+                  onmouseleave="hoverServiceItem(this, '{{ block.id }}', false)"
+                >
+                  <span class="mt-service-icon">
+                    <img
+                      src="{{ block.settings.icon | image_url: width: 48 }}"
+                      data-default="{{ block.settings.icon | image_url: width: 48 }}"
+                      data-hover="{{ block.settings.icon_hover | image_url: width: 48 }}"
+                      alt="icon"
+                      width="28"
+                      height="28"
+                      style="width:28px;height:28px;object-fit:contain;"
+                    >
+                  </span>
+                  <span class="mt-service-title">{{ block.settings.title }}</span>
+                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10.3536 8.85355C10.5488 8.65829 10.5488 8.34171 10.3536 8.14645L7.17157 4.96447C6.97631 4.7692 6.65973 4.7692 6.46447 4.96447C6.2692 5.15973 6.2692 5.47631 6.46447 5.67157L9.29289 8.5L6.46447 11.3284C6.2692 11.5237 6.2692 11.8403 6.46447 12.0355C6.65973 12.2308 6.97631 12.2308 7.17157 12.0355L10.3536 8.85355ZM3 8.5L3 9L10 9L10 8.5L10 8L3 8L3 8.5Z" fill="#C0C2C3"/>
+                  </svg>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Service Modal -->
+          <div class="mt-service-modal" id="mt-service-modal-{{ block.id }}">
+            <div class="mt-service-modal-content mt-modal-flex">
+              <button class="mt-service-modal-close" onclick="closeServiceModal('{{ block.id }}')" type="button">
+                &times;
+              </button>
+              <div class="mt-modal-left">
+                {% if block.settings.left_image %}
+                  <img
+                    src="{{ block.settings.left_image | image_url: width: 400 }}"
+                    alt="left image"
+                    class="mt-modal-left-image"
+                    width="320"
+                    height="320"
+                  >
+                {% endif %}
+              </div>
+              <div class="mt-modal-right">
+                <div class="mt-modal-product-info">
+                  {% if product.featured_image %}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 120 }}"
+                      alt="{{ product.title }}"
+                      class="mt-modal-product-image"
+                      width="60"
+                      height="60"
+                    >
+                  {% endif %}
+                  <div>
+                    <div class="mt-modal-product-title">{{ product.title }}</div>
+                    <div class="mt-modal-product-price">{{ product.price | money }}</div>
+                  </div>
+                </div>
+                <div class="mt-modal-services-list">
+                  {% for i in (1..5) %}
+                    {% assign icon_key = 'service' | append: i | append: '_icon' %}
+                    {% assign title_key = 'service' | append: i | append: '_title' %}
+                    {% assign content_key = 'service' | append: i | append: '_content' %}
+                    {% assign icon = block.settings[icon_key] %}
+                    {% assign title = block.settings[title_key] %}
+                    {% assign content = block.settings[content_key] %}
+                    {% if title %}
+                      <div class="mt-modal-service-item">
+                        {% if icon %}
+                          <span class="mt-modal-service-icon">
+                            <img src="{{ icon | image_url: width: 32 }}" alt="icon" width="28" height="28">
+                          </span>
+                        {% endif %}
+                        <div>
+                          <div class="mt-modal-service-title">{{ title }}</div>
+                          <div class="mt-modal-service-content">{{ content }}</div>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% when 'accordion_item' %}
+          <div class="mt-custom-accordion-section-box">
+            <div class="mt-custom-accordion-section">
+              <div
+                class="mt-accordion-item mt-accordion-item-{{ block.id }}"
+                style="
+                  padding-top: {{ block.settings.padding_top }}px;
+                  padding-bottom: {{ block.settings.padding_bottom }}px;
+                  {% unless block.settings.show_border_bottom %}border-bottom: none;{% endunless %}
+                "
+              >
+                {% if block.settings.title != blank %}
+                  <div class="mt-accordion-title-box">
+                    <button class="mt-accordion-title" type="button" data-accordion-id="{{ block.id }}">
+                      {{ block.settings.title }}
+                    </button>
+                    <svg
+                      class="mt-accordion-icon{% if block.settings.expand_by_default %} rotated{% endif %}"
+                      width="10"
+                      height="7"
+                      viewBox="0 0 10 7"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M0.112528 0.914333C0.187547 0.839314 0.292573 0.799304 0.392598 0.799304C0.492623 0.799304 0.592648 0.839314 0.672668 0.914333L4.99875 5.24542L9.32483 0.914332C9.47987 0.759294 9.72993 0.759294 9.88497 0.914332C9.95999 0.989351 10 1.09438 10 1.1944C10 1.29443 9.95999 1.39445 9.88497 1.47447L5.27882 6.08562C5.12378 6.24066 4.87372 6.24066 4.71868 6.08562L0.112528 1.47447C-0.0375094 1.31943 -0.0375094 1.06937 0.112528 0.914333Z" fill="#222222"/>
+                    </svg>
+                  </div>
+
+                  <div class="mt-accordion-content{% if block.settings.expand_by_default %} open{% endif %} collasible_icon">
+                    {{ block.settings.content }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+        {% when 'share' %}
+          <div class="mt-share">
+            <span>SHARE</span>
+            <a href="https://www.facebook.com/womolighting" class="mt-link mt-list-social__link">
+              <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1636_2050)">
+                <path d="M11.2475 20.5H7.5V10.5H5V7.05375L7.5 7.0525L7.49625 5.0225C7.49563 2.21062 8.25812 0.5 11.57 0.5H14.3275V3.94687H12.6044C11.315 3.94687 11.2525 4.42812 11.2525 5.3275L11.2475 7.0525H14.3469L13.9813 10.4987L11.25 10.5L11.2475 20.5Z" fill="black"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_1636_2050">
+                <rect width="20" height="20" fill="white" transform="translate(0 0.5)"/>
+                </clipPath>
+                </defs>
+              </svg>
+              <span class="visually-hidden">Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/womolighting/" class="mt-link mt-list-social__link">
+              <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1636_2052)">
+                <path d="M9.5374 5.12552C6.86109 5.12552 4.70117 7.2859 4.70117 9.96279C4.70117 12.6397 6.86109 14.8 9.5374 14.8C12.2137 14.8 14.3736 12.6397 14.3736 9.96279C14.3736 7.2859 12.2137 5.12552 9.5374 5.12552ZM9.5374 13.1067C7.80664 13.1067 6.39421 11.6939 6.39421 9.96279C6.39421 8.23165 7.80664 6.81892 9.5374 6.81892C11.2682 6.81892 12.6806 8.23165 12.6806 9.96279C12.6806 11.6939 11.2682 13.1067 9.5374 13.1067ZM14.5717 3.80005C13.9468 3.80005 13.4422 4.30477 13.4422 4.92977C13.4422 5.55477 13.9468 6.05948 14.5717 6.05948C15.1966 6.05948 15.7012 5.55712 15.7012 4.92977C15.6988 4.30241 15.1966 3.80005 14.5717 3.80005Z" fill="black"/>
+                <path d="M18.9982 9.9C18.9982 8.60192 19.0099 7.3156 18.937 6.01988C18.8641 4.51486 18.5208 3.17916 17.4203 2.07862C16.3174 0.97572 14.9841 0.63474 13.4791 0.561841C12.181 0.488941 10.8947 0.500699 9.59904 0.500699C8.30099 0.500699 7.0147 0.488941 5.71899 0.561841C4.21401 0.63474 2.87833 0.978072 1.7778 2.07862C0.67493 3.18151 0.333956 4.51486 0.261058 6.01988C0.18816 7.31796 0.199918 8.60427 0.199918 9.9C0.199918 11.1957 0.18816 12.4844 0.261058 13.7801C0.333956 15.2851 0.677282 16.6208 1.7778 17.7214C2.88068 18.8243 4.21401 19.1653 5.71899 19.2382C7.01705 19.3111 8.30334 19.2993 9.59904 19.2993C10.8971 19.2993 12.1834 19.3111 13.4791 19.2382C14.9841 19.1653 16.3198 18.8219 17.4203 17.7214C18.5232 16.6185 18.8641 15.2851 18.937 13.7801C19.0123 12.4844 18.9982 11.1981 18.9982 9.9ZM16.9288 15.445C16.7571 15.873 16.5502 16.1929 16.2186 16.5221C15.8871 16.8536 15.5696 17.0606 15.1416 17.2323C13.9047 17.7237 10.9676 17.6132 9.59669 17.6132C8.22574 17.6132 5.28631 17.7237 4.0494 17.2346C3.62142 17.0629 3.30161 16.856 2.97239 16.5244C2.64082 16.1929 2.43389 15.8754 2.26222 15.4474C1.7731 14.2081 1.88362 11.271 1.88362 9.9C1.88362 8.52902 1.7731 5.58954 2.26222 4.3526C2.43389 3.92461 2.64082 3.6048 2.97239 3.27557C3.30396 2.94635 3.62142 2.73706 4.0494 2.56539C5.28631 2.07626 8.22574 2.18679 9.59669 2.18679C10.9676 2.18679 13.9071 2.07626 15.144 2.56539C15.572 2.73706 15.8918 2.944 16.221 3.27557C16.5526 3.60715 16.7595 3.92461 16.9312 4.3526C17.4203 5.58954 17.3098 8.52902 17.3098 9.9C17.3098 11.271 17.4203 14.2081 16.9288 15.445Z" fill="black"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_1636_2052">
+                <rect width="20" height="20" fill="white" transform="translate(0 0.5)"/>
+                </clipPath>
+                </defs>
+              </svg>
+              <span class="visually-hidden">Instagram</span>
+            </a>
+            <a href="https://www.pinterest.com/womolighting/" class="mt-link mt-list-social__link">
+              <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1636_2055)">
+                <path d="M8.72564 13.912C8.39689 15.5814 8.02376 16.947 7.60657 18.0092C7.18939 19.0714 6.56314 19.8936 5.72845 20.4751C5.6272 19.8936 5.58939 19.2548 5.6147 18.5592C5.63939 17.8636 5.6772 17.2632 5.72845 16.7573C5.77907 16.2514 5.87376 15.6823 6.01313 15.0501C6.15157 14.4179 6.28438 13.8739 6.41157 13.4186C6.53782 12.9636 6.68282 12.4261 6.84782 11.8064C7.0122 11.187 7.1322 10.6626 7.20814 10.232C6.95501 9.752 6.82876 9.19512 6.82876 8.56262C6.82876 7.93106 6.93626 7.34856 7.15126 6.81762C7.36563 6.28637 7.7072 5.88231 8.17532 5.60356C8.64345 5.32543 9.15532 5.28731 9.71189 5.48981C10.2431 5.71762 10.5338 6.10981 10.5844 6.66575C10.635 7.22231 10.5466 7.83606 10.3188 8.50575C10.0913 9.17606 9.87626 9.84012 9.67407 10.4976C9.47126 11.1557 9.44626 11.7367 9.59814 12.2426C9.7497 12.7482 10.1544 13.0645 10.8122 13.1907C11.6972 13.3679 12.4875 13.1151 13.1831 12.432C13.8788 11.7492 14.3594 10.9089 14.6247 9.90918C14.8903 8.91012 14.9597 7.867 14.8334 6.7795C14.7069 5.69262 14.3528 4.85793 13.7713 4.27575C13.1391 3.61825 12.3803 3.18887 11.4953 2.98606C10.61 2.78387 9.75001 2.81544 8.91532 3.08106C8.08095 3.34669 7.31564 3.75137 6.62032 4.29512C5.92407 4.8395 5.40001 5.54106 5.04595 6.40043C4.69126 7.26012 4.59064 8.15856 4.74251 9.09387C4.79313 9.34668 4.89439 9.60606 5.04595 9.87168C5.19782 10.1373 5.33064 10.3592 5.44439 10.5357C5.55814 10.7126 5.60876 10.9592 5.59595 11.2754C5.58282 11.592 5.46314 11.9392 5.23564 12.3186C3.33876 11.8889 2.42845 10.4092 2.50439 7.88012C2.58032 6.0845 3.26876 4.567 4.57189 3.32793C5.87439 2.08918 7.37282 1.36825 9.06751 1.16544C11.1919 0.937935 13.0634 1.3045 14.6819 2.26575C16.3006 3.22731 17.2366 4.64325 17.4891 6.51481C17.6913 7.95637 17.5775 9.35981 17.1475 10.7257C16.7178 12.0914 15.9841 13.1979 14.9472 14.0451C13.9106 14.8926 12.6966 15.2654 11.3056 15.1645C11.0272 15.1392 10.7681 15.082 10.5281 14.9936C10.2875 14.9051 10.0919 14.8167 9.94001 14.7279C9.78845 14.6395 9.58532 14.5067 9.33314 14.3298C9.0797 14.1526 8.87751 14.0132 8.72564 13.912Z" fill="black"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_1636_2055">
+                <rect width="20" height="20" fill="white" transform="translate(0 0.5)"/>
+                </clipPath>
+                </defs>
+              </svg>
+              <span class="visually-hidden">pinterest</span>
+            </a>
+            <a href="https://www.youtube.com/@Womolighting" class="mt-link mt-list-social__link">
+              <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.9995 3.83301C9.9995 3.83301 15.7332 3.83359 17.1665 4.18359C17.5587 4.29461 17.9149 4.50724 18.1987 4.7998C18.4823 5.09229 18.6837 5.45441 18.7827 5.84961C19.0471 7.31519 19.1758 8.80279 19.1665 10.292C19.1717 11.7588 19.043 13.2234 18.7827 14.667C18.6837 15.0622 18.4823 15.4243 18.1987 15.7168C17.9149 16.0094 17.5587 16.222 17.1665 16.333C15.7332 16.7163 9.9995 16.7168 9.9995 16.7168C9.97703 16.7168 4.26302 16.7156 2.8325 16.333C2.44836 16.2278 2.09801 16.0253 1.81493 15.7451C1.53176 15.4649 1.32543 15.1166 1.21629 14.7334C0.951953 13.2679 0.823175 11.7811 0.832504 10.292C0.825201 8.81407 0.954026 7.33828 1.21629 5.88379C1.31525 5.48843 1.51657 5.12559 1.80028 4.83301C2.08404 4.54047 2.44037 4.32782 2.8325 4.2168C4.26302 3.83422 9.97703 3.83301 9.9995 3.83301ZM8.1245 13.0166L12.9155 10.292L8.1245 7.56641V13.0166Z" fill="black"/>
+              </svg>
+              <span class="visually-hidden">YouTube</span>
+            </a>
+            <a href="https://www.tiktok.com/@womolighting" class="mt-link mt-list-social__link">
+              <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_1636_2061)">
+                <path d="M12.1508 7.33807V14.0845C12.1508 17.0827 10.1992 19.6576 7.42927 20.3309C3.65275 21.2342 0.457879 18.371 0.054562 14.9478C-0.368755 11.5279 1.71116 8.52969 4.9027 7.85638C5.52601 7.72305 6.43598 7.72305 6.94596 7.83805V11.4496C6.7993 11.4112 6.66097 11.3729 6.51264 11.3529C5.91043 11.2387 5.28724 11.3373 4.74974 11.6319C4.21223 11.9265 3.79381 12.3988 3.56609 12.9678C3.32124 13.5472 3.27124 14.1904 3.42364 14.8005C3.57604 15.4107 3.92258 15.9549 4.41106 16.351C5.25436 17.0427 6.19099 17.1377 7.14428 16.6777C8.09758 16.2344 8.60589 15.4278 8.71589 14.3328C8.73422 14.1795 8.72922 14.0061 8.72922 13.8328V0.861656C8.72922 0.495004 8.74089 0.500004 9.08921 0.500004H11.8224C12.0224 0.500004 12.0958 0.536669 12.1141 0.786659C12.2607 3.01657 13.8774 4.91816 15.9473 5.20649C16.1689 5.24482 16.4106 5.26315 16.6656 5.28148V8.79801C15.0273 8.81801 13.499 8.29803 12.1508 7.33807Z" fill="black"/>
+                </g>
+                <defs>
+                <clipPath id="clip0_1636_2061">
+                <rect width="20" height="20" fill="white" transform="translate(0 0.5)"/>
+                </clipPath>
+                </defs>
+              </svg>
+              <span class="visually-hidden">TikTok</span>
+            </a>
+          </div>
+        {% when 'classification_item' %}
+          {% assign classification_type = block.settings.classification_type | default: '1' %}
+            
+          <div class="mt-classification-section mt-classification-{{ block.id }}">
+            {% if block.settings.title != blank %}
+              <h3 class="mt-classification-title">{{ block.settings.title }}</h3>
+            {% endif %}
+            
+            <div class="mt-classification-images-wrapper">
+              {% for type_num in (1..3) %}
+                {% assign type_value = type_num | append: '' %}
+                <div class="mt-classification-images{% if classification_type == type_value %} active{% else %} hidden{% endif %}" 
+                     id="classification-images-{{ block.id }}-{{ type_num }}"
+                     data-type="{{ type_num }}">
+                  {% for i in (1..8) %}
+                    {% assign img_key = 'classification' | append: type_num | append: '_img' | append: i %}
+                    {% assign url_key = 'classification' | append: type_num | append: '_url' | append: i %}
+                    {% assign classification_img = section.settings[img_key] %}
+                    {% assign classification_url = section.settings[url_key] %}
+                    {% if classification_img %}
+                      <div class="mt-classification-image-item">
+                        <a href="{{classification_url }}">
+                        <img
+                          src="{{ classification_img | image_url: width: 200 }}"
+                          alt="Classification {{ type_num }} Image {{ i }}"
+                          width="200"
+                          height="200"
+                          loading="lazy"
+                        >
+                        </a>
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endfor %}
+            </div>
+            
+            <div class="mt-classification-more" data-block-id="{{ block.id }}">See More Configurations</div>
+          </div>
+
+          <!-- Classification Modal -->
+          <div class="mt-classification-modal" id="mt-classification-modal-{{ block.id }}">
+            <div class="mt-classification-modal-backdrop"></div>
+            <div class="mt-classification-modal-content">
+              <div class="mt-classification-modal-header">
+                <h3 class="mt-classification-modal-title">Configurations</h3>
+                <button class="mt-classification-modal-close" type="button" aria-label="Close">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1"/>
+                    <path d="M8 8L16 16M16 8L8 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="mt-classification-modal-body">
+                {% for type_num in (1..3) %}
+                  {% assign title_key = 'classification_title' | append: type_num %}
+                  {% assign classification_title = section.settings[title_key] %}
+                  {% assign has_images = false %}
+                  {% for i in (1..8) %}
+                    {% assign img_key = 'classification' | append: type_num | append: '_img' | append: i %}
+                    {% if section.settings[img_key] %}
+                      {% assign has_images = true %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                  
+                  {% if has_images %}
+                    <div class="mt-classification-modal-category">
+                      {% if classification_title != blank %}
+                        <h4 class="mt-classification-modal-category-title">{{ classification_title }}</h4>
+                      {% endif %}
+                      <div class="mt-classification-modal-images">
+                        {% for i in (1..8) %}
+                          {% assign img_key = 'classification' | append: type_num | append: '_img' | append: i %}
+                          {% assign url_key = 'classification' | append: type_num | append: '_url' | append: i %}
+                          {% assign classification_img = section.settings[img_key] %}
+                          {% assign classification_url = section.settings[url_key] %}
+                          {% if classification_img %}
+                            <div class="mt-classification-modal-image-item">
+                              {% if classification_url != blank %}
+                                {% assign product_url = product.url %}
+                                {% assign query_params = classification_url | split: '&' %}
+                                {% assign final_url = product_url %}
+                                {% if query_params.size > 0 %}
+                                  {% assign final_url = product_url | append: '?' | append: classification_url %}
+                                {% endif %}
+                                <a href="{{ classification_url }}" class="mt-classification-modal-image-link">
+                                  <img
+                                    src="{{ classification_img | image_url: width: 200 }}"
+                                    alt="{{ classification_title }} Image {{ i }}"
+                                    width="200"
+                                    height="200"
+                                    loading="lazy"
+                                  >
+                                </a>
+                              {% else %}
+                                <img
+                                  src="{{ classification_img | image_url: width: 200 }}"
+                                  alt="{{ classification_title }} Image {{ i }}"
+                                  width="200"
+                                  height="200"
+                                  loading="lazy"
+                                >
+                              {% endif %}
+                            </div>
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+          </div>
+        </div>
+      {% when 'stock'%}
+        <div class="stock-box">
+          {% if block.settings.icon!=blank %}
+          <img src="{{ block.settings.icon | image_url: width: 48 }}" width="100%" height="auto">
+          {% endif %}
+          {% if product.selected_or_first_available_variant.inventory_quantity>0 %}
+            {{ block.settings.has_stock }}
+            {%else %}
+              {{ block.settings.out_stock }}
+            {%endif %}
+        </div>
+        {% when 'product_upgrades' %}
+          {% assign metafield_name = block.settings.metafield_name | default: '' %}
+          {% assign upgrade_products = null %}
+          
+          {% if metafield_name != blank %}
+            {% comment %} 处理元字段名格式：namespace.key 例如：shopify--discovery--product_recommendation.related_products {% endcomment %}
+            {% assign metafield_parts = metafield_name | split: '.' %}
+            {% if metafield_parts.size >= 2 %}
+              {% comment %} 最后一个部分是key，前面的部分合并为namespace {% endcomment %}
+              {% assign metafield_key = '' %}
+              {% assign metafield_namespace = '' %}
+              {% for part in metafield_parts %}
+                {% if forloop.last %}
+                  {% assign metafield_key = part %}
+                {% else %}
+                  {% if metafield_namespace != '' %}
+                    {% assign metafield_namespace = metafield_namespace | append: '.' | append: part %}
+                  {% else %}
+                    {% assign metafield_namespace = part %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% comment %} 如果没有点分隔符，假设是custom命名空间 {% endcomment %}
+              {% assign metafield_namespace = 'custom' %}
+              {% assign metafield_key = metafield_name %}
+            {% endif %}
+            
+            {% comment %} 访问元字段，使用方括号语法支持特殊字符 {% endcomment %}
+            {% if metafield_namespace == 'custom' %}
+              {% assign upgrade_products = product.metafields.custom[metafield_key].value %}
+            {% else %}
+              {% assign upgrade_products = product.metafields[metafield_namespace][metafield_key].value %}
+            {% endif %}
+          {% endif %}
+          
+          <div class="mt-product-upgrades-section mt-section-part" 
+               data-block-id="{{ block.id }}"
+               data-metafield-name="{{ metafield_name }}">
+            <div class="mt-product-upgrades-button"  data-block-id="{{ block.id }}">
+              {% if block.settings.image %}
+                <span class="mt-product-upgrades-icon">
+                  <img src="{{ block.settings.image | image_url: width: 48 }}" alt="icon" width="28" height="28">
+                </span>
+              {% endif %}
+              <span class="mt-product-upgrades-title">{{ block.settings.text | default: 'Add Upgrades' }}</span>
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.3536 8.85355C10.5488 8.65829 10.5488 8.34171 10.3536 8.14645L7.17157 4.96447C6.97631 4.7692 6.65973 4.7692 6.46447 4.96447C6.2692 5.15973 6.2692 5.47631 6.46447 5.67157L9.29289 8.5L6.46447 11.3284C6.2692 11.5237 6.2692 11.8403 6.46447 12.0355C6.65973 12.2308 6.97631 12.2308 7.17157 12.0355L10.3536 8.85355ZM3 8.5L3 9L10 9L10 8.5L10 8L3 8L3 8.5Z" fill="#C0C2C3"/>
+              </svg>
+            </div>
+            
+            <!-- 已添加的升级产品列表 -->
+            <div class="mt-product-upgrades-added-list" id="mt-upgrades-added-{{ block.id }}" style="display: none;">
+              <div class="mt-product-upgrades-added-header">
+                <span class="mt-product-upgrades-added-icon">
+                  {% if block.settings.image %}
+                    <img src="{{ block.settings.image | image_url: width: 48 }}" alt="icon" width="28" height="28">
+                  {% endif %}
+                </span>
+                <span class="mt-product-upgrades-added-title">{{ block.settings.text | default: 'Add Upgrades' }}</span>
+                <a href="#" class="mt-product-upgrades-edit-link" data-block-id="{{ block.id }}">Edit</a>
+              </div>
+              <div class="mt-product-upgrades-added-items" id="mt-upgrades-added-items-{{ block.id }}">
+                <!-- 动态添加的已选产品 -->
+              </div>
+            </div>
+
+            <!-- 升级产品弹窗 -->
+            <div class="mt-product-upgrades-modal" id="mt-product-upgrades-modal-{{ block.id }}" style="display: none;">
+              <div class="mt-product-upgrades-modal-backdrop"></div>
+              <div class="mt-product-upgrades-modal-content">
+                <div class="mt-product-upgrades-modal-header">
+                  <h3 class="mt-product-upgrades-modal-title">{{ block.settings.text | default: 'Add Upgrades' }}</h3>
+                  <button class="mt-product-upgrades-modal-close" type="button" aria-label="Close" data-block-id="{{ block.id }}">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="mt-product-upgrades-modal-body">
+                  <div class="mt-product-upgrades-grid" id="mt-upgrades-grid-{{ block.id }}">
+                    {% if upgrade_products != blank and upgrade_products.size > 0 %}
+                      {% for upgrade_product in upgrade_products %}
+                        {% if upgrade_product != blank %}
+                          <div class="mt-product-upgrade-item" 
+                               data-product-id="{{ upgrade_product.id }}"
+                               data-variant-id="{{ upgrade_product.selected_or_first_available_variant.id }}">
+                            {% if upgrade_product.featured_image %}
+                              <div class="mt-product-upgrade-image">
+                                <img src="{{ upgrade_product.featured_image | image_url: width: 200 }}" alt="{{ upgrade_product.title }}" width="100" height="100">
+                                <div class="mt-product-upgrade-added-badge" style="display: none;">added!</div>
+                              </div>
+                            {% endif %}
+                            <div class="mt-product-upgrade-info">
+                              <div class="mt-product-upgrade-title">{{ upgrade_product.title }}</div>
+                              {% if upgrade_product.description != blank %}
+                                <div class="mt-product-upgrade-description">{{ upgrade_product.description | strip_html | truncate: 100 }}</div>
+                              {% endif %}
+                              <div class="mt-product-upgrade-price">+{{ upgrade_product.price | money }}</div>
+                            </div>
+                          </div>
+                        {% endif %}
+                      {% endfor %}
+                    {% else %}
+                      <!-- 如果没有产品，显示提示 -->
+                      <div class="mt-product-upgrades-empty">No upgrade products available</div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% when 'single_product_upgrade' %}
+          {% assign metafield_name = block.settings.metafield_name | default: '' %}
+          {% assign upgrade_products = null %}
+          
+          {% if metafield_name != blank %}
+            {% comment %} 处理元字段名格式：namespace.key 例如：shopify--discovery--product_recommendation.related_products {% endcomment %}
+            {% assign metafield_parts = metafield_name | split: '.' %}
+            {% if metafield_parts.size >= 2 %}
+              {% comment %} 最后一个部分是key，前面的部分合并为namespace {% endcomment %}
+              {% assign metafield_key = '' %}
+              {% assign metafield_namespace = '' %}
+              {% for part in metafield_parts %}
+                {% if forloop.last %}
+                  {% assign metafield_key = part %}
+                {% else %}
+                  {% if metafield_namespace != '' %}
+                    {% assign metafield_namespace = metafield_namespace | append: '.' | append: part %}
+                  {% else %}
+                    {% assign metafield_namespace = part %}
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% comment %} 如果没有点分隔符，假设是custom命名空间 {% endcomment %}
+              {% assign metafield_namespace = 'custom' %}
+              {% assign metafield_key = metafield_name %}
+            {% endif %}
+            
+            {% comment %} 访问元字段，使用方括号语法支持特殊字符 {% endcomment %}
+            {% if metafield_namespace == 'custom' %}
+              {% assign upgrade_products = product.metafields.custom[metafield_key].value %}
+            {% else %}
+              {% assign upgrade_products = product.metafields[metafield_namespace][metafield_key].value %}
+            {% endif %}
+          {% endif %}
+          
+          <div class="mt-single-product-upgrade-section mt-section-part" 
+               data-block-id="{{ block.id }}"
+               data-metafield-name="{{ metafield_name }}">
+            <div class="mt-single-product-upgrade-button" data-block-id="{{ block.id }}">
+              {% if block.settings.image %}
+                <span class="mt-single-product-upgrade-icon">
+                  <img src="{{ block.settings.image | image_url: width: 48 }}" alt="icon" width="28" height="28">
+                </span>
+              {% endif %}
+              <span class="mt-single-product-upgrade-title">{{ block.settings.text | default: 'Add Upgrade' }}</span>
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.3536 8.85355C10.5488 8.65829 10.5488 8.34171 10.3536 8.14645L7.17157 4.96447C6.97631 4.7692 6.65973 4.7692 6.46447 4.96447C6.2692 5.15973 6.2692 5.47631 6.46447 5.67157L9.29289 8.5L6.46447 11.3284C6.2692 11.5237 6.2692 11.8403 6.46447 12.0355C6.65973 12.2308 6.97631 12.2308 7.17157 12.0355L10.3536 8.85355ZM3 8.5L3 9L10 9L10 8.5L10 8L3 8L3 8.5Z" fill="#C0C2C3"/>
+              </svg>
+            </div>
+            
+            <!-- 已添加的升级产品 -->
+            <div class="mt-single-product-upgrade-added" id="mt-single-upgrade-added-{{ block.id }}" style="display: none;">
+              <div class="mt-single-product-upgrade-added-header">
+                <span class="mt-single-product-upgrade-added-icon">
+                  {% if block.settings.image %}
+                    <img src="{{ block.settings.image | image_url: width: 48 }}" alt="icon" width="28" height="28">
+                  {% endif %}
+                </span>
+                <span class="mt-single-product-upgrade-added-title">{{ block.settings.text | default: 'Add Upgrade' }}</span>
+                <a href="#" class="mt-single-product-upgrade-edit-link" data-block-id="{{ block.id }}">Edit</a>
+              </div>
+              <div class="mt-single-product-upgrade-added-item" id="mt-single-upgrade-added-item-{{ block.id }}">
+                <!-- 动态添加的已选产品 -->
+              </div>
+            </div>
+
+            <!-- 升级产品弹窗 -->
+            <div class="mt-single-product-upgrade-modal" id="mt-single-product-upgrade-modal-{{ block.id }}" style="display: none;">
+              <div class="mt-single-product-upgrade-modal-backdrop"></div>
+              <div class="mt-single-product-upgrade-modal-content">
+                <div class="mt-single-product-upgrade-modal-header">
+                  <h3 class="mt-single-product-upgrade-modal-title">{{ block.settings.text | default: 'Add Upgrade' }}</h3>
+                  <button class="mt-single-product-upgrade-modal-close" type="button" aria-label="Close" data-block-id="{{ block.id }}">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="mt-single-product-upgrade-modal-body">
+                  <div class="mt-single-product-upgrade-grid" id="mt-single-upgrade-grid-{{ block.id }}">
+                    {% if upgrade_products != blank and upgrade_products.size > 0 %}
+                      {% for upgrade_product in upgrade_products %}
+                        {% if upgrade_product != blank %}
+                          <div class="mt-single-product-upgrade-item" 
+                               data-product-id="{{ upgrade_product.id }}"
+                               data-variant-id="{{ upgrade_product.selected_or_first_available_variant.id }}">
+                            {% if upgrade_product.featured_image %}
+                              <div class="mt-single-product-upgrade-image">
+                                <img src="{{ upgrade_product.featured_image | image_url: width: 200 }}" alt="{{ upgrade_product.title }}" width="100" height="100">
+                                <div class="mt-single-product-upgrade-added-badge" style="display: none;">added!</div>
+                              </div>
+                            {% endif %}
+                            <div class="mt-single-product-upgrade-info">
+                              <div class="mt-single-product-upgrade-title">{{ upgrade_product.title }}</div>
+                              {% if upgrade_product.description != blank %}
+                                <div class="mt-single-product-upgrade-description">{{ upgrade_product.description }}</div>
+                              {% endif %}
+                              <div class="mt-single-product-upgrade-price">+{{ upgrade_product.price | money }}</div>
+                              {% comment %} <div class="mt-single-product-upgrade-price">+{{ upgrade_product.description }}</div> {% endcomment %}
+                            </div>
+                          </div>
+                        {% endif %}
+                      {% endfor %}
+                    {% else %}
+                      <!-- 如果没有产品，显示提示 -->
+                      <div class="mt-single-product-upgrade-empty">No upgrade products available</div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% when 'discount_code' %}
+          <div class="mt-discount-code-section">
+            <div
+              class="mt-discount-code-section-inner mt-discount-code-section-{{ block.id }}"
+              style="
+                 padding-top: {{ block.settings.padding_top }}px;
+                 padding-bottom: {{ block.settings.padding_bottom }}px;
+                margin-top: {{ block.settings.margin_top }}px;
+                 margin-bottom: {{ block.settings.margin_bottom }}px;
+                 {% if block.settings.show_border_top %}border-top: 0.5px solid rgba(34, 34, 34, 0.25);{% endif %}
+                 {% if block.settings.show_border_bottom %}border-bottom: 0.5px solid rgba(34, 34, 34, 0.25);{% endif %}
+              "
+            >
+              <ul class="mt-discount-code-list mt-section-part">
+                <li
+                  class="mt-discount-code-list-item"
+                  data-discount-id="{{ block.id }}"
+                  tabindex="0"
+                  onclick="openDiscountCodeModal('{{ block.id }}')"
+                >
+                  <span class="mt-discount-code-icon">
+                    {% if block.settings.icon %}
+                      <img
+                        src="{{ block.settings.icon | image_url: width: 48 }}"
+                        alt="icon"
+                        width="28"
+                        height="28"
+                        style="width:28px;height:28px;object-fit:contain;"
+                      >
+                    {% endif %}
+                  </span>
+                  <span class="mt-discount-code-title">{{ block.settings.title | default: 'Add Discount Code' }}</span>
+                  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10.3536 8.85355C10.5488 8.65829 10.5488 8.34171 10.3536 8.14645L7.17157 4.96447C6.97631 4.7692 6.65973 4.7692 6.46447 4.96447C6.2692 5.15973 6.2692 5.47631 6.46447 5.67157L9.29289 8.5L6.46447 11.3284C6.2692 11.5237 6.2692 11.8403 6.46447 12.0355C6.65973 12.2308 6.97631 12.2308 7.17157 12.0355L10.3536 8.85355ZM3 8.5L3 9L10 9L10 8.5L10 8L3 8L3 8.5Z" fill="#C0C2C3"/>
+                  </svg>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Discount Code Modal -->
+          <div class="mt-discount-code-modal" id="mt-discount-code-modal-{{ block.id }}" style="display: none;">
+            <div class="mt-discount-code-modal-backdrop"></div>
+            <div class="mt-discount-code-modal-content">
+              <div class="mt-discount-code-modal-header">
+                <h3 class="mt-discount-code-modal-title">{{ block.settings.title | default: 'Add Discount Code' }}</h3>
+                <button class="mt-discount-code-modal-close" type="button" aria-label="Close" data-discount-id="{{ block.id }}">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="mt-discount-code-modal-body">
+                <div class="mt-discount-code-input-wrapper-box">
+                  <div class="mt-discount-code-input-wrapper">
+                  <input
+                    type="text"
+                    id="discount-code-input-{{ block.id }}"
+                    class="mt-discount-code-input"
+                    placeholder="{{ block.settings.input_placeholder | default: 'Enter discount code' }}"
+                    data-discount-id="{{ block.id }}"
+                  >
+                </div>
+                <button
+                  type="button"
+                  class="mt-discount-code-submit-btn"
+                  data-discount-id="{{ block.id }}"
+                >
+                  {{ block.settings.button_text | default: 'CHECK AVAILABILITY' }}
+                </button>
+                </div>
+                {% if block.settings.powered_by_text != blank or block.settings.powered_by_logo %}
+                  <div class="mt-discount-code-powered-by">
+                    {% if block.settings.powered_by_text != blank %}
+                      <span class="mt-discount-code-powered-by-text">{{ block.settings.powered_by_text }}</span>
+                    {% endif %}
+                    {% if block.settings.powered_by_logo %}
+                      <img
+                        src="{{ block.settings.powered_by_logo | image_url: width: 100 }}"
+                        alt="Powered by"
+                        class="mt-discount-code-powered-by-logo"
+                      >
+                    {% endif %}
+                  </div>
+                {% endif %}
+                <div class="mt-discount-code-message" id="mt-discount-code-message-{{ block.id }}" style="display: none;"></div>
+              </div>
+            </div>
+          </div>
+      {% endcase %}
+    {% endfor %}
+  </product-info>
+</div>
+
+{% comment %} <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script> {% endcomment %}
+
+{% schema %}
+{
+  "name": "safa product",
+  "settings": [
+    { "type": "paragraph", "content": "自定义商品详情页布局，支持图片切换和变体联动。" },
+    {
+      "type":"color",
+      "id":"theme_color",
+      "label":"主题颜色",
+      "default":"#000"
+    },
+    {
+      "type":"color",
+      "id":"theme_color2",
+      "label":"主题颜色2",
+      "default":"#f5f3f1"
+    },
+    {
+      "type": "text",
+      "id": "classification_title1",
+      "label": "分类标题1",
+      "default": "Armchairs"
+    },
+    {
+      "type": "image_picker",
+      "id": "classification1_img1",
+      "label": "分类图片1",
+    },
+    {
+      "type": "url",
+      "id": "classification1_url1",
+      "label": "分类图片1 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification1_img2",
+      "label": "分类图片2"
+    },
+    {
+      "type": "url",
+      "id": "classification1_url2",
+      "label": "分类图片2 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification1_img3",
+      "label": "分类图片3"
+    },
+    {
+      "type": "url",
+      "id": "classification1_url3",
+      "label": "分类图片3 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification1_img4",
+      "label": "分类图片4"
+    },
+    {
+      "type": "url",
+      "id": "classification1_url4",
+      "label": "分类图片4 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification1_img5",
+      "label": "分类图片5"
+    },
+    {
+      "type": "url",
+      "id": "classification1_url5",
+      "label": "分类图片5 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification1_img6",
+      "label": "分类图片6"
+    },
+    {
+      "type": "url",
+      "id": "classification1_url6",
+      "label": "分类图片6 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification1_img7",
+      "label": "分类图片7"
+    },
+    {
+      "type": "url",
+      "id": "classification1_url7",
+      "label": "分类图片7 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification1_img8",
+      "label": "分类图片8"
+    },
+    {
+      "type": "url",
+      "id": "classification1_url8",
+      "label": "分类图片8 URL参数",
+    },
+    {
+      "type": "text",
+      "id": "classification_title2",
+      "label": "分类标题1",
+      "default": "Armchairs"
+    },
+    {
+      "type": "image_picker",
+      "id": "classification2_img1",
+      "label": "分类图片1"
+    },
+    {
+      "type": "url",
+      "id": "classification2_url1",
+      "label": "分类图片1 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification2_img2",
+      "label": "分类图片2"
+    },
+    {
+      "type": "url",
+      "id": "classification2_url2",
+      "label": "分类图片2 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification2_img3",
+      "label": "分类图片3"
+    },
+    {
+      "type": "url",
+      "id": "classification2_url3",
+      "label": "分类图片3 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification2_img4",
+      "label": "分类图片4"
+    },
+    {
+      "type": "url",
+      "id": "classification2_url4",
+      "label": "分类图片4 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification2_img5",
+      "label": "分类图片5"
+    },
+    {
+      "type": "url",
+      "id": "classification2_url5",
+      "label": "分类图片5 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification2_img6",
+      "label": "分类图片6"
+    },
+    {
+      "type": "url",
+      "id": "classification2_url6",
+      "label": "分类图片6 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification2_img7",
+      "label": "分类图片7"
+    },
+    {
+      "type": "url",
+      "id": "classification2_url7",
+      "label": "分类图片7 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification2_img8",
+      "label": "分类图片8"
+    },
+    {
+      "type": "url",
+      "id": "classification2_url8",
+      "label": "分类图片8 URL参数",
+    },
+    {
+      "type": "text",
+      "id": "classification_title3",
+      "label": "分类标题1",
+      "default": "Armchairs"
+    },
+    {
+      "type": "image_picker",
+      "id": "classification3_img1",
+      "label": "分类图片1"
+    },
+    {
+      "type": "url",
+      "id": "classification3_url1",
+      "label": "分类图片1 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification3_img2",
+      "label": "分类图片2"
+    },
+    {
+      "type": "url",
+      "id": "classification3_url2",
+      "label": "分类图片2 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification3_img3",
+      "label": "分类图片3"
+    },
+    {
+      "type": "url",
+      "id": "classification3_url3",
+      "label": "分类图片3 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification3_img4",
+      "label": "分类图片4"
+    },
+    {
+      "type": "url",
+      "id": "classification3_url4",
+      "label": "分类图片4 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification3_img5",
+      "label": "分类图片5"
+    },
+    {
+      "type": "url",
+      "id": "classification3_url5",
+      "label": "分类图片5 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification3_img6",
+      "label": "分类图片6"
+    },
+    {
+      "type": "url",
+      "id": "classification3_url6",
+      "label": "分类图片6 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification3_img7",
+      "label": "分类图片7"
+    },
+    {
+      "type": "url",
+      "id": "classification3_url7",
+      "label": "分类图片7 URL参数",
+    },
+    {
+      "type": "image_picker",
+      "id": "classification3_img8",
+      "label": "分类图片8"
+    },
+    {
+      "type": "url",
+      "id": "classification3_url8",
+      "label": "分类图片8 URL参数",
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "default": 80
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "default": 45
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "Mobile Padding Top",
+      "default": 45
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "default": 45
+    }
+  ],
+  "blocks": [
+    { 
+      "type": "title", "name": "title"},
+    {
+       "type": "price",
+        "name": "price",
+        "settings": [
+        {
+          "type":"text",
+          "id":"anchor",
+          "label":"锚点对准的section的id",
+        },
+        {
+          "type":"text",
+          "id":"name",
+          "label":"锚点名称",
+          "default":"Dimensions"
+        }
+       ]
+      },
+    {
+       "type": "variant_picker", 
+       "name": "variant_picker",
+       "settings":[
+        {
+          "type":"text",
+          "id":"need_classify_name",
+          "label":"需要分类的属性名称",
+          "default":"color"
+        },
+        {
+          "type":"text",
+          "id":"variant_picker_clssify",
+          "label":"大属性分类名称",
+          "default":"lvory"
+        },
+        {
+          "type":"text",
+          "id":"variant_picker_clssify2",
+          "label":"大属性分类名称2",
+          "default":"leather"
+        },
+        {
+          "type":"text",
+          "id":"metafield_name1",
+          "label":"元字段名称（用于获取元对象）",
+          "default":"color-safa_color",
+          "info":"输入需要显示颜色的属性名-对应获取的元字段名(color-safa_color)"
+        },
+        {
+          "type":"text",
+          "id":"metafield_name2",
+          "label":"元字段名称（用于获取元对象）",
+          "default":"leg-safa_leg_color",
+          "info":"输入需要显示颜色的属性名-对应获取的元字段名(leg-safa_leg_color)"
+        },
+        {
+          "type":"text",
+          "id":"metafield_name3",
+          "label":"元字段名称（用于获取元对象）",
+          "default":"safa_type-safa_type",
+          "info":"输入需要显示颜色的属性名-对应获取的元字段名(safa_type-safa_type)"
+        },
+        {
+          "type": "text",
+          "id": "more",
+          "label": "点击查看分类",
+          "default":"Order Swatches"
+        },
+        {
+          "type":"collection",
+          "id":"collection",
+          "label":"附加产品集合",
+        }
+       ]
+      },
+    { "type": "klarna", "name": "klarna" },
+    { "type": "dynamic_checkout", "name": "dynamic_checkout" },
+    { "type": "add_to_cart", "name": "add_to_cart" },
+    { "type": "share", "name": "share" },
+    { "type": "@app" },
+    {
+      "type": "service",
+      "name": "service-item",
+      "settings": [
+        {
+          "type": "header",
+          "content": "基础设置"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "图标 (正常状态)"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon_hover",
+          "label": "图标 (悬停状态)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题"
+        },
+        {
+          "type": "image_picker",
+          "id": "left_image",
+          "label": "左侧图片"
+        },
+        {
+          "type": "header",
+          "content": "样式设置"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "PC端上边距",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 45,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "PC端下边距",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 45,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_padding_top",
+          "label": "移动端上边距",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "default": 40,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_padding_bottom",
+          "label": "移动端下边距",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "default": 40,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "PC端上边外边距",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "PC端下边外边距",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_margin_top",
+          "label": "移动端上边外边距",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_margin_bottom",
+          "label": "移动端下边外边距",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_border_top",
+          "label": "显示上边框",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_border_bottom",
+          "label": "显示下边框",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "服务详情"
+        },
+        {
+          "type": "image_picker",
+          "id": "service1_icon",
+          "label": "服务1图标"
+        },
+        {
+          "type": "richtext",
+          "id": "service1_title",
+          "label": "服务1标题"
+        },
+        {
+          "type": "richtext",
+          "id": "service1_content",
+          "label": "服务1内容"
+        },
+        {
+          "type": "image_picker",
+          "id": "service2_icon",
+          "label": "服务2图标"
+        },
+        {
+          "type": "richtext",
+          "id": "service2_title",
+          "label": "服务2标题"
+        },
+        {
+          "type": "richtext",
+          "id": "service2_content",
+          "label": "服务2内容"
+        },
+        {
+          "type": "image_picker",
+          "id": "service3_icon",
+          "label": "服务3图标"
+        },
+        {
+          "type": "richtext",
+          "id": "service3_title",
+          "label": "服务3标题"
+        },
+        {
+          "type": "richtext",
+          "id": "service3_content",
+          "label": "服务3内容"
+        },
+        {
+          "type": "image_picker",
+          "id": "service4_icon",
+          "label": "服务4图标"
+        },
+        {
+          "type": "richtext",
+          "id": "service4_title",
+          "label": "服务4标题"
+        },
+        {
+          "type": "richtext",
+          "id": "service4_content",
+          "label": "服务4内容"
+        },
+        {
+          "type": "checkbox",
+          "id": "expand_by_default",
+          "label": "默认展开",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "accordion_item",
+      "name": "accordion_item",
+      "settings": [
+        {
+          "type": "header",
+          "content": "内容设置"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题"
+        },
+        {
+          "type": "checkbox",
+          "id": "expand_by_default",
+          "label": "默认展开",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "内容"
+        },
+        {
+          "type": "header",
+          "content": "样式设置"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "PC端上边距",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "PC端下边距",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_padding_top",
+          "label": "移动端上边距",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 22,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_padding_bottom",
+          "label": "移动端下边距",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 22,
+          "unit": "px"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_border_bottom",
+          "label": "显示下边框",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "classification_item",
+      "name": "classification_item",
+      "settings": [
+        {
+          "type": "text",
+          "id":"title",
+          "label":"标题",
+          "default":"Configuration"
+        },
+        {
+          "type": "select",
+          "id": "classification_type",
+          "label": "分类类型",
+          "options": [
+            {
+              "value": "1",
+              "label": "类型 1"
+            },
+            {
+              "value": "2",
+              "label": "类型 2"
+            },
+            {
+              "value": "3",
+              "label": "类型 3"
+            }
+          ],
+          "default": "1"
+        },
+      ]
+    },
+    {
+          "type":"stock",
+          "name":"stock",
+          "settings":[
+            {
+              "type": "image_picker",
+              "id":"icon",
+              "label":"icon"
+            },
+            {
+              "type":"text",
+              "id":"has_stock",
+              "label":"有库存",
+              "default":"in stock"
+            },
+            {
+              "type":"text",
+              "id":"out_stock",
+              "label":"无库存",
+              "default":"out in stock"
+            },
+          ]
+        },
+    {
+      "type": "product_upgrades",
+      "name": "Product Upgrades",
+      "settings": [
+        {
+          "type": "header",
+          "content": "基础设置"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图标/图片",
+          "info": "外层显示的图标或图片"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "文字",
+          "default": "Add Upgrades",
+          "info": "外层显示的文字"
+        },
+        {
+          "type": "text",
+          "id": "metafield_name",
+          "label": "元字段名称",
+          "info": "用于获取产品集合的元字段名，格式：shopify--discovery--product_recommendation.related_products 或 custom.upgrade_products",
+          "default": "shopify--discovery--product_recommendation.related_products"
+        }
+      ]
+    },
+    {
+      "type": "single_product_upgrade",
+      "name": "Single Product Upgrade",
+      "settings": [
+        {
+          "type": "header",
+          "content": "基础设置"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图标/图片",
+          "info": "外层显示的图标或图片"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "文字",
+          "default": "Add Upgrade",
+          "info": "外层显示的文字"
+        },
+        {
+          "type": "text",
+          "id": "metafield_name",
+          "label": "元字段名称",
+          "info": "用于获取产品集合的元字段名，格式：shopify--discovery--product_recommendation.related_products 或 custom.upgrade_products",
+          "default": "shopify--discovery--product_recommendation.related_products"
+        }
+      ]
+    },
+    {
+      "type": "discount_code",
+      "name": "Discount Code",
+      "settings": [
+        {
+          "type": "header",
+          "content": "基础设置"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "图标"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Add Discount Code"
+        },
+        {
+          "type": "header",
+          "content": "弹窗设置"
+        },
+
+        {
+          "type": "text",
+          "id": "input_placeholder",
+          "label": "输入框占位符",
+          "default": "Postal Code"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "按钮文字",
+          "default": "CHECK AVAILABILITY"
+        },
+        {
+          "type": "text",
+          "id": "powered_by_text",
+          "label": "Powered by 文字",
+          "default": "Powered by"
+        },
+        {
+          "type": "image_picker",
+          "id": "powered_by_logo",
+          "label": "Powered by Logo"
+        },
+        {
+          "type": "header",
+          "content": "样式设置"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "PC端上边距",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 45,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "PC端下边距",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 45,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_top",
+          "label": "PC端上边外边距",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "margin_bottom",
+          "label": "PC端下边外边距",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_padding_top",
+          "label": "移动端上边距",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "default": 40,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_padding_bottom",
+          "label": "移动端下边距",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "default": 40,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_margin_top",
+          "label": "移动端上边外边距",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "mobile_margin_bottom",
+          "label": "移动端下边外边距",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_border_top",
+          "label": "显示上边框",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_border_bottom",
+          "label": "显示下边框",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "safa product",
+      "category": "mandy"
+    }
+  ]
+}
+{% endschema %}

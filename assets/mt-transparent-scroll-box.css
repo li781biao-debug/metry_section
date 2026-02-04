@@ -1,0 +1,93 @@
+/* 整个 section 占据滚动高度 */
+.fixed-bg-section {
+  position: relative;
+}
+
+/* 背景图固定 */
+.fixed-bg-section__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+}
+
+/* 前景内容容器 */
+.fixed-bg-section__content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+}
+
+/* 透明框 - 使用伪元素显示可调背景色（通过 CSS 变量传入） */
+.fixed-bg-section__box {
+  position: relative;
+  max-width: 700px;
+  /* 背景由伪元素提供，以便仅控制背景透明度而不影响子元素 */
+  background: transparent;
+  text-align: center;
+  overflow: hidden;
+}
+
+.fixed-bg-section__box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* --box-bg-color 期待一个十六进制或任何 CSS 颜色值；
+     --box-bg-opacity 期待 0-1 之间的小数（我们在模板中用 /100 转换） */
+  background-color: var(--box-bg-color, #000000);
+  opacity: var(--box-bg-opacity, 0.45);
+}
+
+/* 内容样式 */
+.fixed-bg-section__icon {
+width: 200px;
+    height: auto;
+  margin-bottom: 24px;
+}
+
+.fixed-bg-section__title {
+  color: #fff;
+  font-size: 30px;
+  margin: 0px;
+}
+
+.fixed-bg-section__text {
+  color: #eaeaea;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 0px;
+}
+.fixed-bg-section__text p {
+   margin:0;
+}
+
+.fixed-bg-section__btn {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #c9a96e;
+  text-decoration: none;
+  position: relative;
+}
+
+.fixed-bg-section__btn::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: #c9a96e;
+  margin: 10px auto 0;
+}
+
+/* 移动端 */
+@media (max-width: 768px) {
+  .fixed-bg-section__box {
+    padding: 36px 24px;
+  }
+
+  .fixed-bg-section__title {
+    font-size: 22px;
+  }
+}

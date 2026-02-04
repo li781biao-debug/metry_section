@@ -1,0 +1,498 @@
+{{ 'mt-product-list.css' | asset_url | stylesheet_tag  }}
+<style>
+  .mt-swiper-container-box {
+    background: {{ section.settings.bg }};
+  }
+  .mt-swiper-button {
+    background:{{ section.settings.dot_bg }} ;
+  }
+    .mt-swiper-pagination-bullet  {
+      background: {{ section.settings.dot_color_default }};
+    }
+    /* 样式1: 圆点 - 简单圆形，active时只是颜色变化 */
+    .mt-swiper-pagination[data-dot-style="circle"] .mt-swiper-pagination-bullet.active  {
+      background: {{ section.settings.dot_color }};
+    }
+    /* 样式2: 变宽 - active时变宽，但没有倒计时 */
+    .mt-swiper-pagination[data-dot-style="wide"] .mt-swiper-pagination-bullet.active {
+      background: {{ section.settings.dot_color }};
+    }
+    /* 样式3: 倒计时 - 变宽+倒计时动画（默认样式） */
+    .mt-swiper-pagination[data-dot-style="countdown"] .mt-swiper-pagination-bullet.active,
+    .mt-swiper-pagination:not([data-dot-style]) .mt-swiper-pagination-bullet.active {
+      background: {{ section.settings.dot_color_default }};
+    }
+     .mt-swiper-pagination[data-dot-style="countdown"] .mt-swiper-pagination-bullet.active::before,
+    .mt-swiper-pagination:not([data-dot-style]) .mt-swiper-pagination-bullet.active::before {
+      background: {{ section.settings.progress_bar_color }};
+      animation: mtDotProgress var(--dot-animation-duration, 4.8s) linear forwards;
+    }
+     .mt-swiper-slide {
+      margin-right: {{ section.settings.spacing_pc }}px;
+      border-radius:{{section.settings.border_pc }}px;
+      min-height:440px
+    }
+    .mt-pc-progress-chunk.is-active {
+      background: {{ section.settings.progress_bar_color }};
+    }
+    .mt-badge--discount {
+        background:{{ section.settings.discount_bg }};
+    }
+    .mt-swiper-title {
+        flex:1;
+        text-align:{{ section.settings.title_position }};
+    }
+    /* 新增：产品标题和价格统一颜色与对齐 */
+    .section-{{ section.id }}-padding .mt-swiper-slide-text {
+      text-align: {{ section.settings.product_text_align }};
+      color: {{ section.settings.product_text_color }};
+    }
+    .section-{{ section.id }}-padding .mt-product-title,
+    .section-{{ section.id }}-padding .mt-product-prices {
+      color: {{ section.settings.product_text_color }};
+    }
+  @media screen and (min-width: 751px) {
+      .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    .section-{{ section.id }}-padding .mt-swiper-slide {
+      width: {{ section.settings.desktop_card_width  }}px;
+      flex: 0 0 {{ section.settings.desktop_card_width  }}px;
+    }
+    .mt-swiper-header {
+      margin-bottom:{{ section.settings.title_spacing_pc }}px;
+    }
+  }
+  @media screen and (max-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+    }
+    .section-{{ section.id }}-padding .mt-swiper-slide {
+      width: {{ section.settings.mobile_card_width }}vw;
+      flex: 0 0 {{ section.settings.mobile_card_width }}vw;
+    }
+    
+    .mt-swiper-slide {
+      margin-right: {{ section.settings.spacing_m }}px;
+      border-radius:{{section.settings.border_m }}px
+    }
+    .mt-swiper-header {
+      margin-bottom:{{ section.settings.title_spacing_m }}px;
+    }
+  }
+
+  /* 自定义 CSS：在后台填写的内容会直接被插入到这里（无需写 <style> 标签） */
+  {% if section.settings.custom_css != blank %}
+    {{ section.settings.custom_css }}
+  {% endif %}
+</style>
+
+
+<div class="mt-swiper-container-box">
+  <div
+    class="mt-swiper-container section-{{ section.id }}-padding {% if section.settings.container_width_mode == 'max_1280px' %}mt-swiper-container--max-width{% endif %}"
+    data-section-id="{{ section.id }}"
+    data-section-type="swiper"
+    data-container-width-mode="{{ section.settings.container_width_mode | default: 'fullscreen' }}"
+    data-interval="{{ section.settings.interval   }}"
+    data-pc-right-gap-mode="{{ section.settings.pc_right_gap_mode | default: 'equal_left_gap' }}"
+    data-enable-loop="{{ section.settings.enable_loop | default: false }}"
+    data-center-slide="{{ section.settings.center_slide | default: false }}"
+  >
+    <div class="mt-swiper-header">
+      <h2 class="mt-swiper-title">{{ section.settings.title | escape }}</h2>
+      {% if section.settings.control_position == 'top' or section.settings.control_position == blank %}
+        <div class="mt-swiper-controls mt-swiper-controls--top mt-controls-{{ section.settings.control_position_style }}">
+          <div class="mt-swiper-controls-box">
+          <button type="button" class="mt-swiper-button mt-swiper-button--prev" aria-label="上一张幻灯片" disabled>
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21.9731 14.0821L16.0828 19.8724L16 19.9544L16.0828 20.0365L21.9685 25.9168L22.0513 26L22.1352 25.9179L22.9161 25.1499L23 25.0678L22.9172 24.9858L17.8883 19.9624L22.9126 15.0222L22.9965 14.9402L22.9138 14.857L22.1398 14.0832L22.0559 14L21.9731 14.0821Z" fill="#3F4146"/>
+            </svg>
+          </button>
+          <button type="button" class="mt-swiper-button mt-swiper-button--next" aria-label="下一张幻灯片">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.0269 14.0821L23.9172 19.8724L24 19.9544L23.9172 20.0365L18.0315 25.9168L17.9487 26L17.8648 25.9179L17.0839 25.1499L17 25.0678L17.0828 24.9858L22.1117 19.9624L17.0874 15.0222L17.0035 14.9402L17.0862 14.857L17.8602 14.0832L17.9441 14L18.0269 14.0821Z" fill="#3F4146"/>
+            </svg>
+          </button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    {% if section.settings.control_position == 'middle' %}
+      <div class="mt-swiper-controls mt-swiper-controls--middle mt-controls-{{ section.settings.control_position_style }}">
+        <div class="mt-swiper-controls-box">
+        <button type="button" class="mt-swiper-button mt-swiper-button--prev" aria-label="上一张幻灯片" disabled>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21.9731 14.0821L16.0828 19.8724L16 19.9544L16.0828 20.0365L21.9685 25.9168L22.0513 26L22.1352 25.9179L22.9161 25.1499L23 25.0678L22.9172 24.9858L17.8883 19.9624L22.9126 15.0222L22.9965 14.9402L22.9138 14.857L22.1398 14.0832L22.0559 14L21.9731 14.0821Z" fill="#3F4146"/>
+          </svg>
+        </button>
+        <button type="button" class="mt-swiper-button mt-swiper-button--next" aria-label="下一张幻灯片">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.0269 14.0821L23.9172 19.8724L24 19.9544L23.9172 20.0365L18.0315 25.9168L17.9487 26L17.8648 25.9179L17.0839 25.1499L17 25.0678L17.0828 24.9858L22.1117 19.9624L17.0874 15.0222L17.0035 14.9402L17.0862 14.857L17.8602 14.0832L17.9441 14L18.0269 14.0821Z" fill="#3F4146"/>
+          </svg>
+        </button>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="mt-swiper-wrapper" data-swiper-wrapper>
+      {%- assign mt_products = section.settings.products -%}
+      {%- for product in mt_products -%}
+        <div class="mt-swiper-slide" data-swiper-slide="{{ forloop.index0 }}">
+          <div class="mt-swiper-slide-content mt-product-card">
+            <a href="{{ product.url }}" class="mt-product-image-link" aria-label="{{ product.title | escape }}">
+              {%- if product.featured_image -%}
+                {{
+                  product.featured_image
+                  | image_url: width: 600
+                  | image_tag: class: 'mt-product-image', loading: 'lazy', alt: product.title
+                }}
+              {%- endif -%}
+
+              {%- assign mt_compare_price = product.compare_at_price -%}
+              {%- assign mt_price = product.price -%}
+              {%- if mt_compare_price > mt_price and mt_compare_price > 0 -%}
+                {%- assign mt_savings = mt_compare_price | minus: mt_price -%}
+                {%- assign mt_discount = mt_savings | times: 100 | divided_by: mt_compare_price -%}
+                <div class="mt-badge mt-badge--discount" style="display:{{ section.settings.is_show_discount }}">SAVE {{ mt_discount | round: 0 }}%</div>
+              {%- endif -%}
+            </a>
+
+            <div class="mt-swiper-slide-information">
+              <div class="mt-swiper-slide-text">
+                <a class="mt-product-title" href="{{ product.url }}">{{ product.title }}</a>
+                <div class="mt-product-prices">
+                  <span class="mt-product-price">{{ mt_price | money }}</span>
+                  {%- if mt_compare_price > mt_price -%}
+                    <s class="mt-product-compare">{{ mt_compare_price | money }}</s>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {% if section.settings.mt_pc_progress_bar and section.settings.control_position != 'bottom' %}
+      <div class="mt-pc-progress" data-mt-pc-progress>
+        <div class="mt-pc-progress-bar" data-mt-pc-progress-bar>
+          {%- for product in section.settings.products -%}
+            <span class="mt-pc-progress-chunk" data-mt-pc-progress-chunk data-idx="{{ forloop.index0 }}"></span>
+          {%- endfor -%}
+        </div>
+      </div>
+    {% endif %}
+    <div class="mt-swiper-pagination-box">
+        {%- if section.settings.products.count > 1 and section.settings.show_dots -%}
+     <div class="mt-swiper-pagination" data-swiper-pagination data-dot-style="{{ section.settings.dot_style | default: 'countdown' }}"></div>
+  {%- endif -%}
+    {% if section.settings.control_position == 'bottom' %}
+      <div class="mt-bottom-bar">
+        {% if section.settings.mt_pc_progress_bar %}
+          <div class="mt-pc-progress" data-mt-pc-progress>
+            <div class="mt-pc-progress-bar" data-mt-pc-progress-bar>
+              {%- for product in section.settings.products -%}
+                <span class="mt-pc-progress-chunk" data-mt-pc-progress-chunk data-idx="{{ forloop.index0 }}"></span>
+              {%- endfor -%}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+        <div class="mt-swiper-controls mt-swiper-controls--bottom mt-controls-{{ section.settings.control_position_style }}">
+          <button type="button" class="mt-swiper-button  mt-swiper-button--prev" aria-label="上一张幻灯片" disabled>
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21.9731 14.0821L16.0828 19.8724L16 19.9544L16.0828 20.0365L21.9685 25.9168L22.0513 26L22.1352 25.9179L22.9161 25.1499L23 25.0678L22.9172 24.9858L17.8883 19.9624L22.9126 15.0222L22.9965 14.9402L22.9138 14.857L22.1398 14.0832L22.0559 14L21.9731 14.0821Z" fill="#3F4146"/>
+            </svg>
+          </button>
+          <button type="button" class="mt-swiper-button mt-swiper-button--next" aria-label="下一张幻灯片">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.0269 14.0821L23.9172 19.8724L24 19.9544L23.9172 20.0365L18.0315 25.9168L17.9487 26L17.8648 25.9179L17.0839 25.1499L17 25.0678L17.0828 24.9858L22.1117 19.9624L17.0874 15.0222L17.0035 14.9402L17.0862 14.857L17.8602 14.0832L17.9441 14L18.0269 14.0821Z" fill="#3F4146"/>
+            </svg>
+          </button>
+        </div>
+    {% endif %}
+    </div>
+  </div>
+</div>
+<script src="{{ 'mt-product-list.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "product list",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type":"header",
+      "content": "组合推荐",
+      "info": "1.1280px宽度+无限轮播+轮播项居中显示+有/无自动轮播+进度条/dot点（尽量不要选全屏模式,择了轮播项目居中显示，一定要选无限轮播，因为到后面最后一张的时候，右边无轮播item)2.全屏+桌面对齐方式+进度条/dot点(不能选无限轮播，因为要能看出桌面对齐效果)"
+      
+    },
+    {
+      "type": "color",
+      "id":"bg",
+      "label": "背景图片",
+      "default":"#f4f5f6"
+    },
+    {
+      "type": "color",
+      "id": "dot_bg",
+      "label": "控制点背景颜色",
+      "default":"#DBDDE1"
+    },
+    {
+      "type": "select",
+      "id": "is_show_discount",
+      "label": "是否展示折扣",
+      "default":"block",
+      "options": [
+        {"value": "block","label": "true"},
+        {"value": "none","label": "false"},
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "轮播图标题"
+    },
+    {
+      "type": "select",
+      "id": "title_position",
+      "label": "标题位置",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "left" },
+        { "value": "center", "label": "center" },
+        { "value": "right", "label": "right" }
+      ]
+    },
+    {
+        "type": "number",
+        "id": "title_spacing_pc",
+        "label": "pc端 标题与产品列表的距离(px)",
+        "default":50
+    },
+    {
+        "type": "number",
+        "id": "title_spacing_m",
+        "label": "m端 标题与产品列表的距离(px)",
+        "default":50
+    },
+    {
+      "type": "select",
+      "id": "container_width_mode",
+      "label": "容器宽度模式",
+      "default": "fullscreen",
+      "options": [
+        { "value": "fullscreen", "label": "全屏" },
+        { "value": "max_1280px", "label": "最大宽度1280px居中" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "无限轮播",
+      "info": "开启后，到达最后一张时会循环回到第一张",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "center_slide",
+      "label": "轮播项居中显示",
+      "info": "开启后，轮播到的 item 会在容器中间位置显示，下面的桌面对齐效果自动失效",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "自动轮播间隔（秒）",
+      "info": "设置为0时禁用自动轮播",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "产品列表",
+      "limit": 20
+    },
+    {
+      "type": "checkbox",
+      "id": "mt_pc_progress_bar",
+      "label": "PC端显示进度条",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "progress_bar_color",
+      "label": "进度条颜色",
+      "default":"#64CC44"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "显示 Dot 分页",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "dot_style",
+      "label": "Dot 点样式",
+      "default": "countdown",
+      "options": [
+        { "value": "circle", "label": "圆点" },
+        { "value": "wide", "label": "变宽" },
+        { "value": "countdown", "label": "倒计时" }
+      ],
+      "info": "圆点：简单圆形，active时只是颜色变化；变宽：active时变宽，但没有倒计时；倒计时：变宽+倒计时动画"
+    },
+    {
+      "type": "color",
+      "id":"dot_color_default",
+      "label":"dot点活动颜色",
+      "default":"#DBDDE1"
+    },
+    {
+      "type": "color",
+      "id":"dot_color",
+      "label":"dot点活动颜色",
+      "default":"#64CC44"
+    },
+    {
+      "type": "select",
+      "id": "pc_right_gap_mode",
+      "label": "桌面端最后一屏右侧对齐模式",
+      "default": "equal_left_gap",
+      "options": [
+        { "value": "equal_left_gap", "label": "右侧留白=左侧留白" },
+        { "value": "edge", "label": "右侧贴边（无留白）" }
+      ]
+    },
+     {
+      "type": "select",
+      "id": "control_position",
+      "label": "控制点位置",
+      "options": [
+        { "value": "top", "label": "上方（与标题同行）" },
+        { "value": "middle", "label": "中间（居轮播内容两侧）" },
+        { "value": "bottom", "label": "下方（居轮播下方中间）" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "control_position_style",
+      "label": "控制点样式",
+      "options": [
+        { "value": "circle", "label": "circle" },
+        { "value": "square", "label": "square" },
+      ],
+      "default": "circle"
+    },
+    {
+        "type": "color",
+        "id": "discount_bg",
+        "label": "折扣背景颜色",
+        "default":"#64CC44"
+    },
+    {
+      "type": "number",
+      "id": "desktop_card_width",
+      "label": "PC卡片宽度(px, >750px)",
+      "default": 320
+    },
+    {
+      "type": "number",
+      "id": "mobile_card_width",
+      "label": "移动端卡片宽度(百分比, ≤750px)",
+      "default": 80
+    },
+    {
+      "type":"number",
+      "id": "spacing_pc",
+      "label":"pc端，组件间的间距",
+      "default":20
+    },
+    {
+      "type":"number",
+      "id": "spacing_m",
+      "label":"m端，组件间的间距",
+      "default":20
+    },
+    {
+      "type":"number",
+      "id": "border_pc",
+      "label":"pc端圆角",
+      "default":20
+    },
+    {
+      "type":"number",
+      "id": "border_m",
+      "label":"m端圆角",
+      "default":20
+
+    },
+    {
+      "type": "color",
+      "id": "product_text_color",
+      "label": "产品标题和价格字体颜色",
+      "default": "#3F4146"
+    },
+    {
+      "type": "select",
+      "id": "product_text_align",
+      "label": "产品标题和价格对齐方式",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "左对齐" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右对齐" }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "Mobile Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "自定义 CSS",
+      "info": "直接填写 CSS 样式（无需 <style> 标签），将注入到组件样式内",
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "mt-product-list",
+      "category": "mandy"
+    }
+  ]
+}
+{% endschema %}

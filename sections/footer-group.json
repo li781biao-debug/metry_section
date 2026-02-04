@@ -1,0 +1,110 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "mt_footer_PwtbgD": {
+      "type": "mt-footer",
+      "blocks": {
+        "image_4iQdpU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/UBHOME-_1_2.png",
+            "link": ""
+          }
+        },
+        "newsletter_yETjBL": {
+          "type": "newsletter",
+          "settings": {
+            "title": "Be the First to Know!",
+            "description": "Unlock Exclusive Savings: Subscribe Today & Claim Your 50€ Off for Your First Order!",
+            "placeholder": "Your email address",
+            "button_label": "Email",
+            "success_message": "Thanks for subscribing!"
+          }
+        },
+        "media_links_HBxyTF": {
+          "type": "media_links",
+          "settings": {
+            "title": "",
+            "facebook_url": "shopify://blogs/test1/test1",
+            "instagram_url": "shopify://blogs/test1/test1",
+            "youtube_url": "shopify://policies/terms-of-service",
+            "tiktok_url": "shopify://collections/frontpage",
+            "twitter_url": "shopify://collections",
+            "linkedin_url": "shopify://collections/all"
+          }
+        },
+        "menu_N68Vq3": {
+          "type": "menu",
+          "settings": {
+            "title": "Quick links",
+            "menu": "footer"
+          }
+        },
+        "menu_bjRC3K": {
+          "type": "menu",
+          "settings": {
+            "title": "Quick links",
+            "menu": "customer-account-main-menu"
+          }
+        },
+        "menu_Dath4m": {
+          "type": "menu",
+          "settings": {
+            "title": "Quick links",
+            "menu": "mt-header"
+          }
+        }
+      },
+      "block_order": [
+        "image_4iQdpU",
+        "newsletter_yETjBL",
+        "media_links_HBxyTF",
+        "menu_N68Vq3",
+        "menu_bjRC3K",
+        "menu_Dath4m"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "name": "mt-footer",
+      "settings": {
+        "background_color": "#ffffff",
+        "text_color": "#121212",
+        "desktop_padding_y": 32,
+        "desktop_padding_x": 0,
+        "mobile_padding_y": 24,
+        "mobile_padding_x": 15,
+        "width_mode": "max",
+        "show_bottom_bar": true,
+        "show_policies": true,
+        "show_payment_icons": true
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "link": "",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "mb_padding_top": 0,
+        "mb_padding_bottom": 0,
+        "customer_css": ""
+      }
+    }
+  },
+  "order": [
+    "mt_footer_PwtbgD",
+    "footer"
+  ]
+}

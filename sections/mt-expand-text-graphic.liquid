@@ -1,0 +1,278 @@
+{{ 'mt-expand-text-graphic.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    --mt-padding-top-desktop: {{ section.settings.padding_top }}px;
+    --mt-padding-bottom-desktop: {{ section.settings.padding_bottom }}px;
+    --mt-padding-top-mobile: {{ section.settings.padding_top_mobile | default: section.settings.padding_top }}px;
+    --mt-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile | default: section.settings.padding_bottom }}px;
+    --mt-card-radius: {{ section.settings.card_border_radius | default: 16 }}px;
+    --mt-card-width-desktop: {{ section.settings.card_width_desktop | default: 320 }}px;
+    --mt-card-width-mobile: {{ section.settings.card_width_mobile | default: 280 }}px;
+    padding: var(--mt-padding-top-desktop) 0 var(--mt-padding-bottom-desktop) 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    #shopify-section-{{ section.id }} {
+      padding: var(--mt-padding-top-mobile) 0 var(--mt-padding-bottom-mobile) 0;
+    }
+  }
+{% endstyle %}
+
+<div class="mt-expand-text-graphic">
+  <div class="mt-expand-container">
+    {% if section.settings.title != blank %}
+      <h2 class="mt-expand-title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    <div class="mt-expand-cards">
+      {% for block in section.blocks %}
+        <div class="mt-expand-card" data-card-id="{{ block.id }}" {{ block.shopify_attributes }}>
+          <div class="mt-expand-card-image">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | img_url: '800x' }}" 
+                   alt="{{ block.settings.title }}"
+                   loading="lazy">
+            {% else %}
+              <div class="mt-expand-placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+            {% endif %}
+          </div>
+          
+          <div class="mt-expand-card-content">
+            <div class="mt-expand-card-header">
+              {% if block.settings.icon != blank %}
+                <span class="mt-expand-icon">
+                  <img src="{{ block.settings.icon | img_url: '60x' }}" alt="icon" loading="lazy">
+                </span>
+              {% endif %}
+              <h3 class="mt-expand-card-title">{{ block.settings.title }}</h3>
+              <button class="mt-expand-toggle" aria-expanded="false" aria-label="Toggle {{ block.settings.title }}">
+                <svg class="icon-plus" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg class="icon-minus" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="mt-expand-card-body">
+              <div class="mt-expand-card-text">
+                {{ block.settings.description }}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Mobile controls: dots + left link (visible on mobile) -->
+    <div class="mt-expand-mobile-controls">
+      <div class="mt-expand-mobile-dots" aria-hidden="true"></div>
+      <div class="mt-expand-controls-left-mobile">
+        {% if section.settings.link_text != blank %}
+          <a href="{{ section.settings.link_url | default: '#' }}" class="mt-expand-link">
+            {% if section.settings.link_icon != blank %}
+              <img src="{{ section.settings.link_icon | img_url: '40x' }}" alt="icon" class="link-icon" width="20" height="20">
+            {% endif %}
+            <span>{{ section.settings.link_text }}</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Desktop controls: dots + arrows + left link -->
+    <div class="mt-expand-controls-desktop" aria-hidden="false">
+      <div class="mt-expand-controls-left">
+        {% if section.settings.link_text != blank %}
+          <a href="{{ section.settings.link_url | default: '#' }}" class="mt-expand-link">
+            {% if section.settings.link_icon != blank %}
+              <img src="{{ section.settings.link_icon | img_url: '40x' }}" alt="icon" class="link-icon" width="28" height="28">
+            {% endif %}
+            <span>{{ section.settings.link_text }}</span>
+          </a>
+        {% endif %}
+      </div>
+
+      <div class="mt-expand-dots-desktop" aria-hidden="true"></div>
+
+      <div class="mt-expand-arrows-desktop">
+        <button type="button" class="mt-expand-arrow prev" aria-label="Previous">‹</button>
+        <button type="button" class="mt-expand-arrow next" aria-label="Next">›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'mt-expand-text-graphic.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "MT Expand Text Graphic",
+  "tag": "section",
+  "class": "section-mt-expand-text-graphic",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Scientifically designed attachments for every need"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#4a4a4a"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Footer Link Text",
+      "default": "Explore the science behind Theragun Mini Plus"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Footer Link URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "link_icon",
+      "label": "Footer Link Icon"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_width_desktop",
+      "label": "Card Width (Desktop)",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "label": "Card Width (Mobile)",
+      "min": 100,
+      "max": 300,
+      "step": 2,
+      "unit": "px",
+      "default": 280
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Therapy Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Heat Therapy"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Heat-enhanced percussive massage helps to boost circulation, loosen stiff muscles and improve warm-ups for faster recovery than percussive massage alone.1</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-expand-text-graphic",
+      "category": "swiper",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "title": "Heat Therapy"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Percussive Therapy"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Vibration Therapy*"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Cold Therapy*"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,314 @@
+.fixed-image-accordion {
+  position: relative;
+  width: 100%;
+  /* 根据内容项的数量设置高度，确保有足够的滚动空间 */
+  min-height: 400vh; /* 假设有4个项目，可以通过JavaScript动态设置 */
+}
+
+.fixed-image-accordion__container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  z-index: 10;
+  background: #fff; /* 确保背景不透明 */
+}
+
+/* 右侧图片区域 - 滚动切换显示 */
+.fixed-image-accordion__scroll-wrapper {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.fixed-image-accordion__image-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fixed-image-accordion__scroll-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.fixed-image-accordion__scroll-section.active {
+  opacity: 1;
+}
+
+/* 为图片添加更平滑的过渡效果 */
+/* 媒体容器 - 支持图片和视频 */
+.fixed-image-accordion__media-container {
+  width: 100%;
+  height: 100%;
+  max-height: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fixed-image-accordion__media-container img,
+.fixed-image-accordion__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 保持向后兼容 */
+.fixed-image-accordion__image-container {
+  width: 100%;
+  height: 100%;
+  max-height: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fixed-image-accordion__image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fixed-image-accordion__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e5e5e0;
+}
+
+.fixed-image-accordion__placeholder svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+}
+
+/* 左侧固定内容区域 */
+.fixed-image-accordion__content-wrapper {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background-color: #fff;
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.fixed-image-accordion__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.fixed-image-accordion__item {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.fixed-image-accordion__item:last-child {
+  margin-bottom: 0;
+}
+
+/* 标题样式 */
+.fixed-image-accordion__header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.fixed-image-accordion__title {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0;
+  color: #d0d0c8;
+  transition: color 0.3s ease;
+  letter-spacing: -0.02em;
+}
+
+.fixed-image-accordion__title.active {
+  color: #000;
+}
+
+/* 正文内容样式 */
+.fixed-image-accordion__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+.fixed-image-accordion__body.active {
+  max-height: 1000px;
+  opacity: 1;
+}
+
+.fixed-image-accordion__text {
+  font-size: 17px;
+  line-height: 25px;
+  color: #333;
+  padding-right: 40px;
+}
+
+.fixed-image-accordion__text p {
+  margin: 0 0 16px 0;
+}
+
+.fixed-image-accordion__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* 桌面端强制sticky定位 —— 调整为从 768px 起为桌面布局 */
+@media screen and (min-width: 768px) {
+  .fixed-image-accordion__container {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    z-index: 10 !important;
+  }
+}
+
+/* 移动端样式 */
+@media screen and (max-width: 767px) {
+  .fixed-image-accordion {
+    /* 移动端也需要足够的高度来支持sticky */
+    min-height: 400vh !important;
+  }
+
+  .fixed-image-accordion__container {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr; /* 文字自适应高度，图片填满剩余空间 */
+    background: #fff;
+    z-index: 10 !important;
+  }
+
+  .fixed-image-accordion__content-wrapper {
+    position: relative;
+    height: auto;
+    max-height: 40vh; /* 限制文字区域最大高度 */
+    padding: 20px;
+    order: 1;
+    overflow-y: auto; /* 如果内容太多可以滚动 */
+  }
+
+  .fixed-image-accordion__scroll-wrapper {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    order: 2;
+  }
+
+  .fixed-image-accordion__image-carousel {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .fixed-image-accordion__scroll-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .fixed-image-accordion__scroll-section.active {
+    opacity: 1;
+  }
+
+  .fixed-image-accordion__media-container,
+  .fixed-image-accordion__image-container {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fixed-image-accordion__item {
+    margin-bottom: 20px;
+  }
+
+  .fixed-image-accordion__item:last-child {
+    margin-bottom: 0;
+  }
+
+  .fixed-image-accordion__title {
+    font-size: 20px;
+    margin-bottom: 0;
+    line-height: 1.2;
+  }
+
+  .fixed-image-accordion__text {
+    font-size: 14px;
+    padding-right: 0;
+    line-height: 1.5;
+  }
+
+  .fixed-image-accordion__media-container img,
+  .fixed-image-accordion__media-container video,
+  .fixed-image-accordion__image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .fixed-image-accordion__scroll-section {
+    padding: 15px;
+  }
+
+  .fixed-image-accordion__content-wrapper {
+    padding: 30px 15px;
+  }
+
+  .fixed-image-accordion__title {
+    font-size: 20px;
+  }
+
+  .fixed-image-accordion__text {
+    font-size: 14px;
+  }
+}
+
+/* 确保sticky定位正常工作的额外样式 */
+body {
+  overflow-x: hidden; /* 防止水平滚动影响sticky */
+}

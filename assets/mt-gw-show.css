@@ -1,0 +1,407 @@
+/* mt-show 滚动动画模块样式 */
+
+:root {
+  --font-color:#201D1D;
+}
+
+.mt-show-section {
+position: relative;
+width: 100%;
+height: 100vh;
+overflow: hidden;
+background:#fff;
+}
+
+.mt-show-container {
+position: relative;
+width: 100%;
+height: 100%;
+display: flex;
+flex-direction: column;
+max-width:1440px;
+margin:auto;
+padding:0 80px;
+}
+
+/* 阶段1: 主标题固定区域 */
+.mt-show-stage-1 {
+position: relative;
+width: 100%;
+flex-shrink: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 2;
+}
+
+.mt-show-main-title {
+/* font-size: clamp(48px, 12vw, 180px); */
+white-space: nowrap;
+font-family: Inter;
+font-weight: 800;
+font-style: Extra Bold;
+font-size: 202px;
+leading-trim: CAP_HEIGHT;
+line-height: 100%;
+letter-spacing: 0%;
+text-align: center;
+color:#1A2E54;
+margin:80px 0 20px;
+
+}
+
+/* 阶段2-5: 滚动内容区域 */
+.mt-show-stages-wrapper {
+position: relative;
+width: 100%;
+flex: 1;
+overflow: hidden;
+}
+
+.mt-show-stage-content {
+position: relative;
+width: 100%;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+gap: 41px;
+}
+
+/* 全局副标题样式（绿色框） */
+.mt-show-global-subtitle-wrapper {
+width: 100%;
+overflow: hidden;
+display:flex;
+justify-content: space-between;
+}
+
+
+.mt-show-global-subtitle {
+/* font-size: clamp(20px, 3vw, 32px); */
+font-weight: 400;
+line-height: 1.5;
+color: var(--mt-show-text-color, #1a1a1a);
+margin: 0;
+will-change: transform;
+
+font-family: Inter;
+font-weight: 600;
+font-style: Semi Bold;
+font-size: 22px;
+leading-trim: NONE;
+line-height: 26px;
+letter-spacing: 0%;
+color:#201D1D;
+max-width:265px;
+}
+.mt-show-global-subtitle2 {
+  font-family: Inter;
+font-weight: 400;
+font-style: Regular;
+font-size: 12px;
+leading-trim: NONE;
+line-height: 15px;
+letter-spacing: 0%;
+text-align: center;
+color:#201D1D;    
+display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+}
+.mt-show-global-subtitle2-active {
+  display: block !important;
+  width: 2px;
+  height: 65px;
+  background: #23232333;
+  position: relative;
+  overflow: hidden;
+}
+.mt-show-global-subtitle2-active:before {
+  content: "";
+  position: absolute;
+  background: #000;
+  transition: all 1s ease;
+  width: 100%;
+  height: 0;
+  top: 0;
+  left: 0;
+  animation: coverDown 3s infinite linear;
+  
+}
+@keyframes coverDown {
+  /* 初始状态：高度0，未开始覆盖 */
+  0% {
+      height: 0;
+      opacity: 1; /* 可选：保持不透明 */
+  }
+  /* 后续时间段保持覆盖状态，直到周期结束 */
+  100% {
+      height: 100%;
+      opacity: 1; /* 可选：如果需要覆盖后消失，可在这里设为0 */
+  }
+}
+.mt-show-subtitle-wrapper-box {
+  display:flex;
+  gap:10px;
+      align-items: flex-start;
+
+}
+/* 副标题样式（红色框） */
+.mt-show-subtitle-wrapper {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0px;
+overflow: hidden;
+height:39px;
+      flex-wrap: nowrap;
+
+}
+
+.mt-show-subtitle-item {
+color: var(--mt-show-text-color, #1a1a1a);
+display: none; /* 默认隐藏，没轮到的用 display: none */
+margin-left: -100px; /* 初始位置在左侧，使用 marginLeft 让右边元素能挤过去 */
+will-change: margin-left;
+background:#fff;
+padding-left:34px;
+font-family: Inter;
+font-weight: 500;
+font-style: Medium;
+font-size: 20px;
+leading-trim: CAP_HEIGHT;
+line-height: 100%;
+letter-spacing: 0%;
+text-align: center;
+color:#848484;
+white-space: nowrap; /* 防止文字换行 */
+
+}
+.mt-show-subtitle-item:first-child {
+  padding-left:0;
+}
+
+.mt-show-image-wrapper-box {
+  display:flex;
+  align-items:center;
+  margin-left:10px;
+}
+
+.mt-show-image-wrapper-box>p {
+  margin:0;
+  font-family: Inter;
+font-weight: 800;
+font-style: Extra Bold;
+font-size: 32px;
+leading-trim: NONE;
+line-height: 39px;
+letter-spacing: 0%;
+text-align: center;
+color:var(--font-color);
+padding-left:10px;
+}
+/* 图片样式 */
+.mt-show-image-wrapper {
+flex:1;
+will-change: transform;
+position:relative;
+}
+
+.mt-show-image {
+width: 370px;
+height: auto;
+border-radius: 10px;
+display: block;
+object-fit: cover;
+margin-top:20px;
+/* transform: translateX(-60px); */
+transition:all 0.5s ease;
+left:-11%;
+right:auto;
+position:absolute;
+}
+.mt-box2 .mt-show-image{
+/* transform: translateX(35%); */
+left:11%;
+
+}
+.mt-box3 .mt-show-image{
+/* transform: translateX(60%); */
+left:34%
+
+}
+.mt-box4 {
+  /* align-items: end; */
+  /* display: flex !important; */
+  /* flex-direction: column; */
+}
+.mt-box4 .mt-show-image {
+/* transform: translateX(83%); */
+right:0;
+left:auto;
+}
+.mt-arrow-left {
+  display:block !important;
+  width:37px;
+  height:2px;
+  background:var(--font-color);
+  transition:all 0.5s ease;
+}
+.mt-box2 .mt-arrow-left {
+  width:211px;
+}
+.mt-box3 .mt-arrow-left {
+  width:311px;
+}
+.mt-box4 .mt-arrow-left {
+  width:100%;
+}
+
+/* 确保在固定时section有足够的高度 */
+.mt-show-section.mt-show-pinned {
+position: relative;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1280px) {
+  .mt-show-main-title {
+      font-size:11rem;
+  }
+  .mt-show-subtitle-wrapper {
+      flex-wrap: nowrap;
+  }
+  .mt-box2 .mt-arrow-left {
+  width: 20%;
+}
+.mt-box3 .mt-arrow-left {
+  width:25%;
+}
+
+.mt-show-image {
+  width:32vw;
+  left:-15%;
+}
+.mt-box2 .mt-show-image {
+  left: 8%;
+}
+.mt-box3 .mt-show-image {
+  left: 10%;
+}
+}
+
+
+@media screen and (max-width: 767px) {
+.mt-show-section {
+  height: 100vh;
+}
+
+.mt-show-container {
+  padding:0 15px;
+}
+
+.mt-show-main-title {
+          font-size: 55px;
+      margin: 50px 0 18px;
+      line-height: 40px;
+}
+.mt-show-global-subtitle {
+  font-size:16px;
+  line-height:19px;
+  max-width:200px;
+}
+
+.mt-show-stage-content {
+  gap: 22px;
+}
+.mt-show-subtitle-item {
+  font-size:12px;
+  line-height:15px;
+  padding-left:0;
+  letter-spacing:-0.1px
+}
+
+.mt-show-subtitle-wrapper-box {
+      flex-wrap: wrap;
+      gap:0;
+}
+.mt-show-subtitle-wrapper {
+  width:100%;
+  height:auto;
+}
+
+.mt-show-process-wrapper {
+  gap: 12px;
+}
+.mt-show-image-wrapper-box>p {
+  font-size:24px;
+  line-height:29px;
+}
+.mt-box2 .mt-arrow-left {
+  width:109px;
+}
+.mt-box3 .mt-arrow-left {
+  width:163px;
+}
+.mt-box4 .mt-arrow-left {
+  width:100%;
+}
+.mt-show-image {
+  width:100%;
+  
+}
+
+.mt-show-image,.mt-box2 .mt-show-image,.mt-box3 .mt-show-image,.mt-box4 .mt-show-image {
+  left:0;
+  right: auto;
+}
+.mt-show-global-subtitle2-active {
+  height:122px;
+}
+.mt-show-subtitle-wrapper{
+  flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-height: 84px;
+    margin-top: -104px;
+}
+
+/* 移动端底部标题样式 */
+.mt-show-m-bottom-title {
+  display: block;
+  position: fixed;
+  bottom: -85px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: #fff;
+  text-align: center;
+  z-index: 1000;
+  /* 调整为对 bottom / transform 做过渡，避免 position 过渡无效 */
+  transition: bottom 0.3s ease, transform 0.3s ease;
+  background:#F6F6F6;
+  padding:50px 1px 20px;
+}
+.mt-show-m-bottom-title img {
+  width:100%;
+  height:auto;
+  display:block;
+}
+/* 动效结束后，恢复正常的文档流定位 */
+.mt-show-m-bottom-title.mt-show-m-bottom-title-normal {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: auto;
+  box-shadow: none;
+  margin-top: 20px;
+}
+}
+
+/* 移动端底部标题 - PC端隐藏 */
+@media screen and (min-width: 768px) {
+  .mt-show-m-bottom-title {
+    display: none;
+  }
+}

@@ -1,0 +1,1021 @@
+/* MT Hotspot Section */
+.mt-hotspot-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.mt-hotspot-container {
+  /* max-width: 1440px; */
+  margin: 0 auto;
+}
+
+.mt-hotspot-image-wrapper {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+.mt-hotspot-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.mt-hotspot-placeholder {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+}
+
+.mt-hotspot-placeholder svg {
+  width: 80px;
+  height: 80px;
+  fill: #ddd;
+  margin-bottom: 10px;
+}
+
+/* Hotspot Point */
+.mt-hotspot-point {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  /* 桌面端默认使用桌面位置 */
+  left: var(--desktop-left) !important;
+  top: var(--desktop-top) !important;
+}
+
+.mt-hotspot-point.active .mt-hotspot-card {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Active state transforms for different card positions */
+.mt-hotspot-point.active .mt-hotspot-card[data-card-position="auto"],
+.mt-hotspot-point.active .mt-hotspot-card:not([data-card-position]) {
+  transform: translateY(-50%) scale(1);
+}
+
+.mt-hotspot-point.active .mt-hotspot-card[data-card-position="right"] {
+  transform: translateY(-50%) scale(1);
+}
+
+.mt-hotspot-point.active .mt-hotspot-card[data-card-position="left"] {
+  transform: translateY(-50%) scale(1);
+}
+
+.mt-hotspot-point.active .mt-hotspot-card[data-card-position="top"] {
+  transform: translateX(-50%) scale(1);
+}
+
+.mt-hotspot-point.active .mt-hotspot-card[data-card-position="bottom"] {
+  transform: translateX(-50%) scale(1);
+}
+
+.mt-hotspot-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(44, 62, 80, 0.9);
+  border: 2px solid #fff;
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+.mt-hotspot-btn:hover {
+  background: rgba(52, 73, 94, 1);
+  transform: scale(1.1);
+}
+
+.mt-hotspot-icon {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Pulse Animation */
+.mt-hotspot-pulse {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mt-hotspot-pulse::before,
+.mt-hotspot-pulse::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.8) 30%,
+    rgba(255, 255, 255, 0.5) 60%,
+    transparent 100%
+  );
+  animation: pulseGlow 3s ease-out infinite;
+}
+
+.mt-hotspot-pulse::after {
+  animation-delay: 3s;
+}
+
+@keyframes pulseGlow {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Product Card - Desktop */
+.mt-hotspot-card {
+  position: absolute;
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 100;
+  overflow: hidden;
+
+  /* Default positioning (auto/right) */
+  top: 50%;
+  left: calc(100% + 20px);
+  transform: translateY(-50%) scale(0.9);
+}
+
+/* Triangle pointer pointing to hotspot - Default (left side) */
+.mt-hotspot-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-right: 12px solid #fff;
+  z-index: 101;
+}
+
+/* Shadow for triangle pointer */
+.mt-hotspot-card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -14px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  border-right: 13px solid rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+/* Hover display only when desktop mode is set to 'hover' */
+[data-desktop-mode="hover"] .mt-hotspot-point:hover .mt-hotspot-card {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Hover transforms for auto/default positioning - only when desktop mode is 'hover' */
+[data-desktop-mode="hover"]
+  .mt-hotspot-point:hover
+  .mt-hotspot-card[data-card-position="auto"],
+[data-desktop-mode="hover"]
+  .mt-hotspot-point:hover
+  .mt-hotspot-card:not([data-card-position]) {
+  transform: translateY(-50%) scale(1);
+}
+
+/* Auto positioning for edge cases - Right side (only in auto mode) */
+.mt-hotspot-point[style*="left: 6"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"],
+.mt-hotspot-point[style*="left: 7"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"],
+.mt-hotspot-point[style*="left: 8"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"],
+.mt-hotspot-point[style*="left: 9"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"] {
+  left: auto;
+  right: calc(100% + 20px);
+}
+
+/* Triangle pointer for right-positioned cards (only in auto mode) */
+.mt-hotspot-point[style*="left: 6"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"]::before,
+.mt-hotspot-point[style*="left: 7"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"]::before,
+.mt-hotspot-point[style*="left: 8"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"]::before,
+.mt-hotspot-point[style*="left: 9"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"]::before {
+  left: auto;
+  right: -12px;
+  border-right: none;
+  border-left: 12px solid #fff;
+}
+
+/* Shadow for right-positioned triangle (only in auto mode) */
+.mt-hotspot-point[style*="left: 6"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"]::after,
+.mt-hotspot-point[style*="left: 7"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"]::after,
+.mt-hotspot-point[style*="left: 8"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"]::after,
+.mt-hotspot-point[style*="left: 9"][style*="%"]
+  .mt-hotspot-card[data-card-position="auto"]::after {
+  left: auto;
+  right: -14px;
+  border-right: none;
+  border-left: 13px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ========== CUSTOM CARD POSITIONING ========== */
+
+/* Right Position */
+.mt-hotspot-card[data-card-position="right"] {
+  top: 50%;
+  left: calc(100% + 20px);
+  right: auto;
+  bottom: auto;
+  transform: translateY(-50%) scale(0.9);
+}
+
+.mt-hotspot-card[data-card-position="right"]:hover,
+[data-desktop-mode="hover"]
+  .mt-hotspot-point:hover
+  .mt-hotspot-card[data-card-position="right"] {
+  transform: translateY(-50%) scale(1);
+}
+
+.mt-hotspot-card[data-card-position="right"]::before {
+  top: 50%;
+  left: -12px;
+  right: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: none;
+  border-right: 12px solid #fff;
+}
+
+.mt-hotspot-card[data-card-position="right"]::after {
+  top: 50%;
+  left: -14px;
+  right: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  border-left: none;
+  border-right: 13px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Left Position */
+.mt-hotspot-card[data-card-position="left"] {
+  top: 50%;
+  left: auto;
+  right: calc(100% + 20px);
+  bottom: auto;
+  transform: translateY(-50%) scale(0.9);
+}
+
+.mt-hotspot-card[data-card-position="left"]:hover,
+[data-desktop-mode="hover"]
+  .mt-hotspot-point:hover
+  .mt-hotspot-card[data-card-position="left"] {
+  transform: translateY(-50%) scale(1);
+}
+
+.mt-hotspot-card[data-card-position="left"]::before {
+  top: 50%;
+  left: auto;
+  right: -12px;
+  bottom: auto;
+  transform: translateY(-50%);
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 12px solid #fff;
+  border-right: none;
+}
+
+.mt-hotspot-card[data-card-position="left"]::after {
+  top: 50%;
+  left: auto;
+  right: -14px;
+  bottom: auto;
+  transform: translateY(-50%);
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  border-left: 13px solid rgba(0, 0, 0, 0.08);
+  border-right: none;
+}
+
+/* Top Position */
+.mt-hotspot-card[data-card-position="top"] {
+  top: auto;
+  left: 50%;
+  right: auto;
+  bottom: calc(100% + 20px);
+  transform: translateX(-50%) scale(0.9);
+}
+
+.mt-hotspot-card[data-card-position="top"]:hover,
+[data-desktop-mode="hover"]
+  .mt-hotspot-point:hover
+  .mt-hotspot-card[data-card-position="top"] {
+  transform: translateX(-50%) scale(1);
+}
+
+.mt-hotspot-card[data-card-position="top"]::before {
+  top: auto;
+  left: 50%;
+  right: auto;
+  bottom: -12px;
+  transform: translateX(-50%);
+  border-top: 12px solid #fff;
+  border-bottom: none;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+}
+
+.mt-hotspot-card[data-card-position="top"]::after {
+  top: auto;
+  left: 50%;
+  right: auto;
+  bottom: -14px;
+  transform: translateX(-50%);
+  border-top: 13px solid rgba(0, 0, 0, 0.08);
+  border-bottom: none;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+}
+
+/* Bottom Position */
+.mt-hotspot-card[data-card-position="bottom"] {
+  top: calc(100% + 20px);
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%) scale(0.9);
+}
+
+.mt-hotspot-card[data-card-position="bottom"]:hover,
+[data-desktop-mode="hover"]
+  .mt-hotspot-point:hover
+  .mt-hotspot-card[data-card-position="bottom"] {
+  transform: translateX(-50%) scale(1);
+}
+
+.mt-hotspot-card[data-card-position="bottom"]::before {
+  top: -12px;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
+  border-top: none;
+  border-bottom: 12px solid #fff;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+}
+
+.mt-hotspot-card[data-card-position="bottom"]::after {
+  top: -14px;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
+  border-top: none;
+  border-bottom: 13px solid rgba(0, 0, 0, 0.08);
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+}
+
+.mt-hotspot-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+  z-index: 10;
+}
+
+.mt-hotspot-close:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.mt-hotspot-card-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  align-items: center;
+}
+
+.mt-hotspot-product-image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f8f8f8;
+  position: relative;
+}
+@media screen and (max-width: 768px) {
+  .mt-hotspot-product-image {
+    width: 40%;
+  }
+}
+
+.mt-hotspot-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.mt-hotspot-product-image:hover img {
+  transform: scale(1.05);
+}
+
+/* Hover Buttons on Image */
+.mt-hotspot-product-actions-hover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: translate(50%, 50%);
+  bottom: 50%;
+  right: 50%;
+  gap: 10px;
+  padding: 15px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.mt-hotspot-product-actions-shadow {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  background: #00000020;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mt-hotspot-product-image:hover .mt-hotspot-product-actions-hover {
+  opacity: 1;
+}
+
+.mt-hotspot-product-actions-hover .mt-hotspot-view-btn,
+.mt-hotspot-product-actions-hover .mt-hotspot-cart-btn {
+  width: 70%;
+  max-height: 44px;
+  border-radius: 8px;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mt-hotspot-product-actions-hover .mt-hotspot-view-btn {
+  background: #fff;
+  color: #2c3e50;
+}
+
+.mt-hotspot-product-actions-hover .mt-hotspot-view-btn:hover {
+  background: #2c3e50;
+  color: #ffffff;
+}
+
+.mt-hotspot-product-actions-hover .mt-hotspot-cart-btn {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.mt-hotspot-product-actions-hover .mt-hotspot-cart-btn:hover {
+  background: #ffffff;
+  color: #2c3e50;
+}
+
+.mt-hotspot-btn-text {
+  display: inline-block;
+}
+
+.mt-hotspot-product-info {
+  padding: 20px;
+  width: 100%;
+  text-align: left; /* 默认左对齐 */
+}
+
+/* 产品信息对齐方式控制 */
+.mt-hotspot-card[data-content-alignment="left"] .mt-hotspot-product-info {
+  text-align: left;
+}
+
+.mt-hotspot-card[data-content-alignment="center"] .mt-hotspot-product-info {
+  text-align: center;
+}
+
+.mt-hotspot-card[data-content-alignment="right"] .mt-hotspot-product-info {
+  text-align: right;
+}
+
+/* 价格对齐调整 */
+.mt-hotspot-card[data-content-alignment="left"] .mt-hotspot-product-price {
+  justify-content: flex-start;
+}
+
+.mt-hotspot-card[data-content-alignment="center"] .mt-hotspot-product-price {
+  justify-content: center;
+}
+
+.mt-hotspot-card[data-content-alignment="right"] .mt-hotspot-product-price {
+  justify-content: flex-end;
+}
+
+.mt-hotspot-product-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #2c3e50;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.mt-hotspot-product-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mt-hotspot-price-compare {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999;
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.mt-hotspot-price-current {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* When no compare price, show in default color */
+.mt-hotspot-product-price:not(:has(.mt-hotspot-price-compare))
+  .mt-hotspot-price-current {
+  color: #2c3e50;
+}
+
+.mt-hotspot-product-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mt-hotspot-view-btn,
+.mt-hotspot-cart-btn {
+  flex: 1;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.mt-hotspot-view-btn {
+  background: #fff;
+  border: 2px solid #2c3e50;
+  color: #2c3e50;
+}
+
+.mt-hotspot-view-btn:hover {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.mt-hotspot-cart-btn {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.mt-hotspot-cart-btn:hover {
+  background: #34495e;
+}
+
+.mt-hotspot-eye-icon,
+.mt-hotspot-cart-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+/* Mobile Overlay */
+.mt-hotspot-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mt-hotspot-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+.mt-hotspot-mobile-card {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  z-index: 4;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.mt-hotspot-mobile-card.active {
+  display: block;
+  transform: translateY(0);
+}
+
+/* Mobile Overlay Buttons */
+.mt-hotspot-mobile-overlay-actions {
+  position: absolute;
+  bottom: 12px;
+  right: 2px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+  flex-direction: column;
+}
+
+.mt-hotspot-mobile-overlay-actions .mt-hotspot-view-btn,
+.mt-hotspot-mobile-overlay-actions .mt-hotspot-cart-btn {
+  width: 30px;
+  min-height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(44, 62, 80, 0.9);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+}
+
+.mt-hotspot-mobile-overlay-actions .mt-hotspot-view-btn:hover,
+.mt-hotspot-mobile-overlay-actions .mt-hotspot-cart-btn:hover {
+  background: rgba(52, 73, 94, 1);
+  transform: scale(1.05);
+}
+
+.mt-hotspot-mobile-overlay-actions .mt-hotspot-eye-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+}
+
+.mt-hotspot-mobile-overlay-actions .mt-hotspot-cart-btn .mt-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mt-hotspot-mobile-overlay-actions .mt-hotspot-cart-btn .mt-icon-wrapper svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+  stroke: #fff;
+}
+.mt-hotspot-cart-btn .mt-icon-wrapper svg {
+  fill: red;
+  width: 24px;
+  height: 24px;
+}
+.mt-hotspot-cart-btn:hover .mt-icon-wrapper svg path {
+  fill: #000000;
+}
+
+/* 移动端价格下方按钮样式 */
+.mt-hotspot-mobile-below-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mt-hotspot-mobile-below-actions .mt-hotspot-view-btn,
+.mt-hotspot-mobile-below-actions .mt-hotspot-cart-btn {
+  flex: 1;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.mt-hotspot-mobile-below-actions .mt-hotspot-view-btn {
+  background: #fff;
+  border: 2px solid #2c3e50;
+  color: #2c3e50;
+  min-width: 32px;
+}
+
+.mt-hotspot-mobile-below-actions .mt-hotspot-view-btn:hover {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.mt-hotspot-mobile-below-actions .mt-hotspot-cart-btn {
+  background: #2c3e50;
+  color: #fff;
+}
+
+.mt-hotspot-mobile-below-actions .mt-hotspot-cart-btn:hover {
+  background: #34495e;
+}
+
+.mt-hotspot-mobile-below-actions .mt-hotspot-eye-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.mt-hotspot-mobile-below-actions .mt-hotspot-cart-btn .mt-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mt-hotspot-mobile-below-actions .mt-hotspot-cart-btn .mt-icon-wrapper svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+/* 默认状态：所有移动端按钮隐藏 */
+
+/* 桌面端按钮默认显示 */
+.mt-hotspot-desktop-actions {
+  display: flex;
+}
+
+/* 桌面端 - 隐藏所有移动端按钮，只显示桌面端按钮 */
+@media screen and (min-width: 1025px) {
+  .mt-hotspot-mobile-overlay-actions,
+  .mt-hotspot-mobile-below-actions {
+    display: none !important;
+  }
+
+  .mt-hotspot-desktop-actions {
+    display: flex !important;
+  }
+}
+
+/* Mobile Position Override */
+@media screen and (max-width: 1024px) {
+  .mt-hotspot-point {
+    /* 移动端使用移动端位置，如果没有设置则使用桌面端位置 */
+    left: var(--mobile-left) !important;
+    top: var(--mobile-top) !important;
+  }
+}
+
+/* Tablet and Mobile Styles */
+@media screen and (max-width: 1024px) {
+  .mt-hotspot-card {
+    display: none !important;
+  }
+
+  /* Hide triangle pointers on mobile for all positions */
+  .mt-hotspot-card::before,
+  .mt-hotspot-card::after,
+  .mt-hotspot-card[data-card-position="left"]::before,
+  .mt-hotspot-card[data-card-position="left"]::after,
+  .mt-hotspot-card[data-card-position="right"]::before,
+  .mt-hotspot-card[data-card-position="right"]::after,
+  .mt-hotspot-card[data-card-position="top"]::before,
+  .mt-hotspot-card[data-card-position="top"]::after,
+  .mt-hotspot-card[data-card-position="bottom"]::before,
+  .mt-hotspot-card[data-card-position="bottom"]::after {
+    display: none !important;
+  }
+
+  .mt-hotspot-close {
+    display: flex;
+  }
+
+  .mt-hotspot-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mt-hotspot-icon {
+    font-size: 20px;
+  }
+
+  /* 移动端 - 隐藏桌面端按钮 */
+  .mt-hotspot-desktop-actions {
+    display: none !important;
+  }
+
+  /* 移动端按钮显示控制 - Below Price */
+  .mt-hotspot-card[data-mobile-button-position="below"]
+    .mt-hotspot-mobile-below-actions {
+    display: flex !important;
+  }
+
+  .mt-hotspot-card[data-mobile-button-position="below"]
+    .mt-hotspot-mobile-overlay-actions {
+    display: none !important;
+  }
+
+  /* 移动端按钮显示控制 - Image Overlay */
+  .mt-hotspot-card[data-mobile-button-position="overlay"]
+    .mt-hotspot-mobile-overlay-actions {
+    display: flex !important;
+  }
+
+  .mt-hotspot-card[data-mobile-button-position="overlay"]
+    .mt-hotspot-mobile-below-actions {
+    display: none !important;
+  }
+
+  /* Mobile: Always show buttons below price */
+  .mt-hotspot-product-actions-hover {
+    position: static;
+    opacity: 1;
+    transform: none;
+    background: none;
+    flex-direction: row;
+    padding: 0;
+    margin-top: 15px;
+  }
+
+  .mt-hotspot-product-actions-hover .mt-hotspot-view-btn,
+  .mt-hotspot-product-actions-hover .mt-hotspot-cart-btn {
+    flex: 1;
+    height: 44px;
+  }
+
+  .mt-hotspot-btn-text {
+    display: none;
+  }
+
+  .mt-hotspot-product-actions-hover .mt-hotspot-view-btn {
+    background: #fff;
+    border: 2px solid #2c3e50;
+    color: #2c3e50;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .mt-hotspot-product-image {
+    width: 40%;
+    height: 40%;
+  }
+  .mt-hotspot-view-btn,
+  .mt-hotspot-cart-btn {
+    height: 30px;
+  }
+
+  .mt-hotspot-btn {
+    width: 26px;
+    height: 26px;
+  }
+
+  .mt-hotspot-icon {
+    font-size: 18px;
+  }
+
+  .mt-hotspot-product-info {
+    padding: 15px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mt-hotspot-product-title {
+    font-size: 15px;
+  }
+
+  .mt-hotspot-product-price {
+    font-size: 16px;
+  }
+}
+
+/* Loading State */
+.mt-hotspot-cart-btn.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.mt-hotspot-cart-btn.loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Accessibility */
+.mt-hotspot-btn:focus,
+.mt-hotspot-close:focus,
+.mt-hotspot-view-btn:focus,
+.mt-hotspot-cart-btn:focus {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+  .mt-hotspot-point {
+    display: none;
+  }
+}

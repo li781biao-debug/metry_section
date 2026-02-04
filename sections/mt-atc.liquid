@@ -1,0 +1,183 @@
+{{ 'mt-atc.css' | asset_url | stylesheet_tag }}
+<style>
+    .mt-product-stick {
+        border-radius:{{ section.settings.radius_pc }}px;
+        display:{% if section.settings.isShow=='true' %}block{%else%}none{% endif %}
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .mt-product-stick.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    .mt-product-stick-box {
+        margin:auto;
+        align-items:center;
+    }
+    .mt-product-form__submit2 {
+        color:{{ section.settings.font_color }};
+        border-color:{{ section.settings.font_color }};
+    }
+    .mt-now-buy2 {
+        background:{{ section.settings.button_bg_color }}
+    }
+    @media screen and (max-width:768px) {
+        .mt-product-stick {
+        border-radius:{{ section.settings.radius_m }}px
+    }
+    }
+</style>
+<div class="mt-product-stick">
+  <div class="mt-product-stick-box">
+    <img class="mt-product-stick-img" src="{{ product.featured_image | image_url:width:'100x' }}" width="100%" height="auto">
+    <div class="mt-product-price">
+     <div class="mt-product-name">{{ product.title }}</div>
+       <div class="mt-product-current-price">{{ product.price | money }}</div>
+      <div class="mt-product-compare-price">{{ product.compare_at_price | money }}</div> 
+    </div> 
+    <div class="mt-product-button">
+      {%- capture product_form_id -%}product-form-{{ product.id }}-{{ section.id }}{%- endcapture -%}
+      
+      <div class="mt-custom-product-atc-row">
+        {% render 'loading-spinner' %}
+
+        <div class="mt-btn2">
+          <button
+            class="mt-product-form__submit2"
+            id="ProductSubmitButton-{{ section.id }}"
+            type="button"
+            name="add"
+          >
+            ADD TO CART
+          </button>
+          {% assign variant_id = product.selected_or_first_available_variant.id %}
+          <a
+            href="{{ routes.cart_url }}/{{ variant_id }}:1?checkout"
+            class="mt-now-buy2"
+            id="mt-now-buy-{{ product.id }}"
+          >
+            Buy Now
+          </a>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+</div>
+
+{% schema %}
+{
+    "name": "custom atc",
+    "settings": [
+        {
+            "type": "text",
+            "id": "disappear_class",
+            "label": "对标消失的class名，该组件出现，例如价格消失，该atc出现"
+        },
+        {
+            "type": "select",
+            "id": "isShow",
+            "label": "是否展示",
+            "default": "true",
+            "options": [
+                { "value": "true", "label": "true" },
+                { "value": "false", "label": "false" }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "表单选择器配置"
+        },
+        {
+            "type": "text",
+            "id": "main_form_selector",
+            "label": "主表单选择器（class或ID）",
+            "info": "例如：.product-form 或 #product-form-123（必填）",
+            "default": ".product-form"
+        },
+        {
+            "type": "text",
+            "id": "submit_button_selector",
+            "label": "加入购物车按钮选择器（class或ID）",
+            "info": "例如：.button--add-to-cart 或 button[type='submit']（必填）",
+            "default": ".product-form"
+        },
+        {
+            "type": "text",
+            "id": "quantity_input_selector",
+            "label": "数量输入框选择器（class或ID）",
+            "info": "例如：.quantity-input 或 input[name='quantity']（可选，留空则数量默认为1）",
+            "default": ".product-form"
+        },
+        {
+            "type": "text",
+            "id": "image_selector",
+            "label": "源图片选择器（需要监听的图片元素class或ID）",
+            "info": "例如：.image-magnify-lightbox（监听此元素的src变化，同步更新sticky bar图片）",
+            "default": ".image-magnify-lightbox"
+        },
+        {
+            "type": "header",
+            "content": "样式设置"
+        },
+        {
+            "type": "number",
+            "id": "radius_pc",
+            "label": "整体板块的圆角 pc端",
+            "default": 0
+        },
+        {
+            "type": "number",
+            "id": "radius_m",
+            "label": "整体板块的圆角 m端",
+            "default": 0
+        },
+        {
+            "type": "color_background",
+            "id": "button_bg_color",
+            "label": "按钮背景颜色"
+        },
+        {
+            "type": "color",
+            "id": "font_color",
+            "label": "字体/边界颜色"
+        }
+    ],
+    "presets": [
+        {
+            "name": "mt atc",
+            "category": "mandy"
+        }
+    ]
+}
+{% endschema %}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'mt-atc.js' | asset_url }}" defer="defer"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.MTProductStick) {
+      // 初始化产品粘性栏功能
+      window.MTProductStick.init({
+        mainFormSelector: '{{ section.settings.main_form_selector }}',
+        submitButtonSelector: '{{ section.settings.submit_button_selector }}',
+        quantityInputSelector: '{{ section.settings.quantity_input_selector }}',
+        sourceImageSelector: '{{ section.settings.image_selector | default: ".image-magnify-lightbox" }}',
+        stickyButtonId: '#ProductSubmitButton-{{ section.id }}',
+        buyNowLinkId: '#mt-now-buy-{{ product.id }}',
+        productFormId: '{{ product_form_id }}',
+        productFormIdForPicker: '{{ product_form_id }}',
+        defaultVariantId: {{ product.selected_or_first_available_variant.id | json }},
+        defaultImageUrl: '{{ product.featured_image | image_url:width:"100x" }}',
+        cartUrl: '{{ routes.cart_url }}',
+        currencyCode: '{{ cart.currency.iso_code | default: "USD" }}'
+      });
+
+      // 初始化显示/隐藏逻辑
+      window.MTProductStick.initVisibility({
+        disappearClass: '{{ section.settings.disappear_class }}'
+      });
+    }
+  });
+</script>

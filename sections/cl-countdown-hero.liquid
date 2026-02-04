@@ -1,0 +1,473 @@
+{{ 'cl-countdown-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cl-countdown-hero.js' | asset_url }}" defer></script>
+<style>
+  .community-title strong {
+    color:{{ section.settings.important_color }};
+  }
+  .community-countdown--large .num {
+    background: #b60000;
+    padding: 4px 0;
+  }
+  @media screen and (min-width: 751px) {
+    .community-countdown--large .num{
+          min-width: 103px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+  }
+  @media screen and (max-width: 750px) {
+    .community-countdown--large .num {
+    }
+  }
+</style>
+<section
+  class="community-countdown-hero"
+  style="
+    --text: {{ section.settings.text_color }};
+    --muted: {{ section.settings.muted_color }};
+    --btn-bg: {{ section.settings.btn_bg }};
+    --btn-text: {{ section.settings.btn_text }};
+    --container: {{ section.settings.container_width }}px;
+    --content-max: {{ section.settings.content_max }}px;
+    --pt: {{ section.settings.pad_top }}px;
+    --pb: {{ section.settings.pad_bottom }}px;
+    --pt-m: {{ section.settings.pad_top_m }}px;
+    --pb-m: {{ section.settings.pad_bottom_m }}px;
+  "
+>
+  <div
+    class="
+      community-countdown-hero__inner align-{{ section.settings.content_align }}
+      container-{{ section.settings.container_mode }}
+    "
+    style="background:{{ section.settings.bg_color }}"
+  >
+    {%- comment -%} 绝对定位的装饰图片（来自 image blocks） {%- endcomment -%}
+    <div class="community-countdown-hero__images">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'image' and block.settings.image != blank -%}
+          {% assign pos = block.settings.position %}
+          <div
+            class="community-img{% if block.settings.hide_on_m %} m-hidden{% endif %}"
+            style="
+              --w: {{ block.settings.img_width }}px;
+              --br: {{ block.settings.img_radius }}px;
+              --x: {{ block.settings.pos_x }}%;
+              --y: {{ block.settings.pos_y }}%;
+            "
+            {{ block.shopify_attributes }}
+          >
+            <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.alt | escape }}">
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="community-countdown-hero__inner-box" style="{% if section.settings.bg !=blank %}background-image:url({{ section.settings.bg | img_url: '1280x' }});{% else %}--bg: {{ section.settings.bg_color }};{% endif %}">
+    {%- comment -%} 中心内容 {%- endcomment -%}
+    <div class="community-countdown-hero__content items-{{ section.settings.items_align }}">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'subtitle' -%}
+            <p
+              class="community-subtitle"
+              style="--fz: {{ block.settings.fz_pc }}px; --fz-m: {{ block.settings.fz_m }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.text | escape }}
+            </p>
+
+          {%- when 'title' -%}
+            <h2
+              class="community-title"
+              style="--fz: {{ block.settings.fz_pc }}px; --fz-m: {{ block.settings.fz_m }}px; --fw: {{ block.settings.fw }};"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.text }}
+            </h2>
+
+          {%- when 'desc' -%}
+            <p
+              class="community-desc"
+              style="--fz: {{ block.settings.fz_pc }}px; --fz-m: {{ block.settings.fz_m }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.text }}
+            </p>
+
+          {%- when 'countdown' -%}
+            <div class="community-countdown-box">
+              {%- if block.settings.title != blank -%}
+                <h2 style="color:#fff">{{ block.settings.title }}</h2>
+              {%- endif -%}
+              <div
+                class="community-countdown community-countdown--{{ block.settings.size }}{% if block.settings.show_labels %} community-countdown--labels{% endif %}"
+                data-mode="{{ block.settings.mode }}"
+                data-period-hours="{{ block.settings.period_hours }}"
+                data-end="{{ block.settings.end_datetime | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="cd-item"><span class="num" data-cd="days">00</span><span class="lab">days</span></div>
+                <span class="cd-sep">:</span>
+                <div class="cd-item"><span class="num" data-cd="hours">00</span><span class="lab">hours</span></div>
+                <span class="cd-sep">:</span>
+                <div class="cd-item"><span class="num" data-cd="minutes">00</span><span class="lab">minutes</span></div>
+                <span class="cd-sep">:</span>
+                <div class="cd-item"><span class="num" data-cd="seconds">00</span><span class="lab">seconds</span></div>
+              </div>
+            </div>
+
+          {%- when 'button' -%}
+            {%- if block.settings.label != blank -%}
+              <a
+                class="community-btn"
+                href="{{ block.settings.link | default: '#' }}"
+                {% if block.settings.newtab %}target="_blank"{% else %}target="_self"{% endif %}
+                rel="noopener"
+                {{ block.shopify_attributes }}
+              >
+                {{ block.settings.label | escape }}
+              </a>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+          </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Community • 倒计时横幅",
+  "tag": "section",
+  "class": "community-countdown-hero-sec",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container_mode",
+      "label": "容器",
+      "default": "fixed",
+      "options": [
+        { "value": "fixed", "label": "固定宽度" },
+        { "value": "full", "label": "全屏宽度" }
+      ]
+    },
+    { "type": "image_picker", "id": "bg", "label": "背景图片" },
+    { "type": "color", "id": "bg_color", "label": "背景色", "default": "#113b1e" },
+    { "type": "color", "id": "text_color", "label": "主文字颜色", "default": "#ffffff" },
+    {"type":"color","id": "important_color","label": "突出颜色","default":"#900001"},
+    { "type": "color", "id": "muted_color", "label": "辅助文字颜色", "default": "#c7d1c9" },
+    {
+      "type": "range",
+      "id": "content_max",
+      "min": 480,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "label": "内容最大宽度",
+      "default": 920
+    },
+
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "内容对齐（整体位置）",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "左边" },
+        { "value": "center", "label": "中心" },
+        { "value": "right", "label": "右边" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "items_align",
+      "label": "文本对齐（段落/按钮）",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "左边" },
+        { "value": "center", "label": "中心" },
+        { "value": "right", "label": "右边" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "PC 上边距",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "PC 下边距",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_top_m",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "移动端上边距",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_m",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "移动端下边距",
+      "default": 40
+    },
+
+    { "type": "color", "id": "btn_bg", "label": "按钮背景色", "default": "#ffffff" },
+    { "type": "color", "id": "btn_text", "label": "按钮文字色", "default": "#122a1b" }
+  ],
+  "blocks": [
+    {
+      "type": "subtitle",
+      "name": "副标题（文本）",
+      "settings": [
+        { "type": "text", "id": "text", "label": "内容", "default": "Don't miss it" },
+        {
+          "type": "range",
+          "id": "fz_pc",
+          "min": 12,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "label": "PC 字号",
+          "default": 18
+        },
+        {
+          "type": "range",
+          "id": "fz_m",
+          "min": 12,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "label": "移动端字号",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "主标题（富文本）",
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "内容", "default": "<p>Buy any 3 items &amp; save</p><p>15%</p>" },
+        {
+          "type": "range",
+          "id": "fz_pc",
+          "min": 24,
+          "max": 96,
+          "step": 1,
+          "unit": "px",
+          "label": "PC 字号",
+          "default": 72
+        },
+        {
+          "type": "range",
+          "id": "fz_m",
+          "min": 20,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "移动端字号",
+          "default": 36
+        },
+        {
+          "type": "select",
+          "id": "fw",
+          "label": "字重",
+          "default": "800",
+          "options": [
+            { "value": "400", "label": "400" },
+            { "value": "600", "label": "600" },
+            { "value": "700", "label": "700" },
+            { "value": "800", "label": "800" },
+            { "value": "900", "label": "900" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "desc",
+      "name": "描述（文本）",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "内容",
+          "default": "Save extra on our sale collection<br>*Runs until 14:00pm PST"
+        },
+        {
+          "type": "range",
+          "id": "fz_pc",
+          "min": 12,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "label": "PC 字号",
+          "default": 18
+        },
+        {
+          "type": "range",
+          "id": "fz_m",
+          "min": 12,
+          "max": 30,
+          "step": 1,
+          "unit": "px",
+          "label": "移动端字号",
+          "default": 16
+        }
+      ]
+    },
+    {
+      "type": "countdown",
+      "name": "倒计时",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "title"
+        },
+        {
+          "type": "select",
+          "id": "mode",
+          "label": "倒计时类型",
+          "default": "evergreen",
+          "options": [
+            { "value": "evergreen", "label": "常绿（循环）" },
+            { "value": "fixed", "label": "固定时间" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "字号大小",
+          "default": "large",
+          "options": [
+            { "value": "small", "label": "小" },
+            { "value": "medium", "label": "中" },
+            { "value": "large", "label": "大" }
+          ]
+        },
+        { "type": "checkbox", "id": "show_labels", "label": "显示单位标签（days/hours/...）", "default": true },
+        {
+          "type": "range",
+          "id": "period_hours",
+          "min": 1,
+          "max": 24,
+          "step": 1,
+          "unit": "h",
+          "label": "常绿周期（小时）",
+          "default": 2
+        },
+        {
+          "type": "text",
+          "id": "end_datetime",
+          "label": "固定结束时间（YYYY/MM/DD HH:MM）",
+          "default": "2024/12/20 00:00",
+          "info": "仅在“固定时间”模式生效；建议使用 24 小时制。"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "按钮",
+      "settings": [
+        { "type": "text", "id": "label", "label": "按钮文字", "default": "Shop And Save" },
+        { "type": "url", "id": "link", "label": "链接" },
+        { "type": "checkbox", "id": "newtab", "label": "新窗口打开", "default": false }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "图片（装饰）",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "上传图片" },
+        {
+          "type": "range",
+          "id": "img_width",
+          "min": 80,
+          "max": 200,
+          "step": 2,
+          "unit": "px",
+          "label": "宽度",
+          "default": 200
+        },
+        {
+          "type": "range",
+          "id": "img_radius",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "label": "圆角",
+          "default": 12
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "位置",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "左侧" },
+            { "value": "rightTop", "label": "右上" },
+            { "value": "rightBottom", "label": "右下" }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "pos_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "水平位置（相对盒子 %）",
+          "default": 10
+        },
+        {
+          "type": "range",
+          "id": "pos_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "垂直位置（相对盒子 %）",
+          "default": 60
+        },
+        { "type": "checkbox", "id": "hide_on_m", "label": "移动端隐藏", "default": false }
+      ]
+    },
+  ],
+  "presets": [
+    {
+      "name": "Community • 倒计时横幅",
+      "category": "Chiling",
+      "blocks": [
+        { "type": "subtitle" },
+        { "type": "title" },
+        { "type": "desc" },
+        { "type": "countdown" },
+        { "type": "button" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,367 @@
+.mt-christmas-footer {
+  position: relative;
+  color: #ffffff;
+  padding: 60px 15px;
+  max-width:1440px;
+  overflow: hidden;
+  margin:0 auto;
+}
+
+.mt-christmas-footer__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.mt-christmas-footer__content {
+  display: grid;
+  gap: 40px;
+}
+
+.mt-christmas-footer__column {
+  position: relative;
+}
+
+.mt-christmas-footer__newsletter {
+  position: relative;
+  max-width:330px;
+}
+
+.mt-christmas-footer__title {
+  font-family: 'Londrina Solid', cursive, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0 0 20px 0;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mt-christmas-footer__toggle {
+  display: none;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.mt-christmas-footer__toggle::before,
+.mt-christmas-footer__toggle::after {
+  content: '';
+  position: absolute;
+  background-color: #ffffff;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 横线（减号的横线，始终显示）*/
+.mt-christmas-footer__toggle::before {
+  width: 12px;
+  height: 2px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 竖线（形成加号，展开时消失）*/
+.mt-christmas-footer__toggle::after {
+  width: 2px;
+  height: 12px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+/* 当展开时（active状态），竖线旋转90度并淡出 */
+.mt-christmas-footer__column.active .mt-christmas-footer__toggle::after,
+.mt-christmas-footer__newsletter.active .mt-christmas-footer__toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.mt-christmas-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mt-christmas-footer__list li {
+  margin-bottom: 10px;
+  line-height:27px;
+}
+
+.mt-christmas-footer__list li:last-child {
+  margin-bottom: 0;
+}
+
+.mt-christmas-footer__list a {
+  color: #d1d1d1;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s ease;
+  font-family:Poppins;
+  letter-spacing:0;
+}
+
+.mt-christmas-footer__list a:hover {
+  color: rgb(116 207 225);
+}
+
+.mt-christmas-footer__newsletter-content {
+  max-width: 100%;
+}
+
+.mt-christmas-footer__newsletter-text {
+  font-size: 15px;
+  color: #d1d1d1;
+  margin: 0 0 18px 0;
+  line-height: 1.5;
+  font-family:Poppins;
+  letter-spacing:0;
+}
+
+.mt-christmas-footer__newsletter-form {
+  margin-bottom: 20px;
+}
+
+.mt-christmas-footer__input-wrapper {
+position: relative;
+    display: flex;
+    align-items: center;
+    background: #ffffff00;
+    border: 1px solid #fff;
+    padding: 6px 16px;
+    transition: all .3s ease;
+    gap:10px;
+}
+
+.mt-christmas-footer__input-wrapper:focus-within {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.mt-christmas-footer__email-icon {
+  color: rgba(255, 255, 255, 0.6);
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.mt-christmas-footer__email-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 14px;
+  padding: 12px 0;
+  outline: none;
+  font-family:Poppins;
+}
+
+.mt-christmas-footer__email-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.mt-christmas-footer__submit-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+.mt-christmas-footer__submit-btn path {
+      stroke-width: 1px;
+}
+
+.mt-christmas-footer__submit-btn:hover {
+  transform: translateX(4px);
+}
+
+.mt-christmas-footer__payment-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mt-christmas-footer__payment-icons img {
+  height: 21px;
+  width: auto;
+  transition: opacity 0.3s ease;
+}
+
+.mt-christmas-footer__payment-icons img:hover {
+  opacity: 1;
+}
+
+/* Bats decoration */
+.mt-christmas-footer__bats {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.mt-christmas-footer__bats::before,
+.mt-christmas-footer__bats::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 15c-2 0-3 1-3 2s1 2 3 2 3-1 3-2-1-2-3-2zm-8 2c0-1-1-2-2-2s-2 1-2 2c0 .5.2 1 .5 1.3l-3 2c-.5.3-.5.7-.5 1 0 .8.7 1.5 1.5 1.5.3 0 .6-.1.8-.3l2.7-2c.6.3 1.3.5 2 .5 1.7 0 3-1.3 3-3zm18 0c0-1 1-2 2-2s2 1 2 2c0 .5-.2 1-.5 1.3l3 2c.5.3.5.7.5 1 0 .8-.7 1.5-1.5 1.5-.3 0-.6-.1-.8-.3l-2.7-2c-.6.3-1.3.5-2 .5-1.7 0-3-1.3-3-3z' fill='%23000' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+}
+
+.mt-christmas-footer__bats::before {
+  top: 10%;
+  left: 5%;
+  animation: float-bat 8s ease-in-out infinite;
+}
+
+.mt-christmas-footer__bats::after {
+  top: 30%;
+  right: 8%;
+  animation: float-bat 10s ease-in-out infinite 2s;
+}
+
+@keyframes float-bat {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(10px, -10px) rotate(5deg);
+  }
+  50% {
+    transform: translate(-5px, 10px) rotate(-5deg);
+  }
+  75% {
+    transform: translate(15px, 5px) rotate(3deg);
+  }
+}
+
+/* Mobile Styles - Only for screens 767px and below */
+@media screen and (max-width: 767px) {
+  .mt-christmas-footer {
+    padding: 40px 15px;
+  }
+  .mt-christmas-footer__newsletter-text {
+    font-size:14px;
+  }
+
+  .mt-christmas-footer__content {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .mt-christmas-footer__column,
+  .mt-christmas-footer__newsletter {
+    padding: 20px 0;
+  }
+
+
+
+  .mt-christmas-footer__newsletter {
+    border-bottom: none;
+  }
+
+  .mt-christmas-footer__title {
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 20px;
+  }
+
+  .mt-christmas-footer__toggle {
+    display: block;
+  }
+
+  .mt-christmas-footer__list,
+  .mt-christmas-footer__newsletter-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .mt-christmas-footer__column.active .mt-christmas-footer__list,
+  .mt-christmas-footer__newsletter.active .mt-christmas-footer__newsletter-content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet Styles - 768px to 989px */
+@media screen and (min-width: 768px) and (max-width: 989px) {
+  .mt-christmas-footer__content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .mt-christmas-footer__column,
+  .mt-christmas-footer__newsletter {
+    border-bottom: none;
+    padding: 0;
+  }
+
+  .mt-christmas-footer__title {
+    cursor: default;
+  }
+
+  .mt-christmas-footer__toggle {
+    display: none;
+  }
+
+  .mt-christmas-footer__list,
+  .mt-christmas-footer__newsletter-content {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mt-christmas-footer__newsletter {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop adjustments */
+@media screen and (min-width: 990px) {
+  .mt-christmas-footer__content {
+    gap: 0px;
+  }
+  
+  .mt-christmas-footer__newsletter {
+    grid-column: 5;
+  }
+}
+
+@media screen and (max-width: 767px) {
+    .mt-christmas-footer__column, .mt-christmas-footer__newsletter {
+    padding:0;
+  }
+  .mt-christmas-footer__newsletter{
+    max-width:none;
+  }
+  .mt-christmas-footer__content {
+    gap:15px;
+  }
+  .mt-christmas-footer__title {
+   margin:0;
+  }
+  .mt-christmas-footer__list *:first-child,
+  .mt-christmas-footer__newsletter-content *:first-child {
+    margin-top:20px;
+  }
+}

@@ -1,0 +1,425 @@
+.mt-animated-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.mt-animated-banner__viewport {
+  /* 作为图片层与内容层的容器，脚本会设置高度以匹配图片 */
+  position: relative;
+  overflow: hidden;
+  min-height: 360px; /* fallback 高度，防止图片加载前容器高度为 0 */
+}
+
+.mt-animated-banner__track {
+  /* 不使用横向滑动布局，改为堆叠定位 */
+  position: relative;
+  min-height: inherit; 
+  height: 100%;
+}
+
+.mt-animated-banner__slide {
+  /* 堆叠在一起，靠 opacity/图片来控制显隐，文本仍通过 is-active 动画进入 */
+  position: absolute;
+  inset: 0; /* 确保填满父容器，避免需要使用 inset:1 才能看到图片 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+
+  /* 保证非激活 slide 不会拦截鼠标事件，只有激活的 slide 接受交互 */
+  pointer-events: none;
+}
+
+.mt-animated-banner__slide.is-active {
+  /* 把激活的 slide 置于可交互并提高层级，使按钮能被悬浮触发 */
+  z-index: 2; /* nav/dots 为 3，保持在导航之下 */
+  pointer-events: auto;
+}
+
+.mt-animated-banner__image {
+  /* 图片层占满 slide 区域，位于最底层 */
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none; /* 仅图片不可交互，不会阻挡按钮或导航 */
+}
+
+.mt-animated-banner__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity .8s cubic-bezier(.22,.61,.36,1);
+}
+.mt-animated-banner__content-box {
+    height: 100%;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    position: relative;
+}
+.mt-animated-banner__content {
+  position: absolute;
+  left: 0%;
+  top: 50%;
+  max-width: 520px;
+  z-index: 2; 
+  transform:translateY(-50%);
+}
+
+/* 初始状态：从底部 + 缩小 */
+.mt-animated-banner__title,
+.mt-animated-banner__subtitle,
+.mt-animated-banner__btn {
+  opacity: 0;
+  transform: translateY(400px) scale(0.5);
+  transform-origin: bottom center;
+}
+
+/* 激活状态：通用 riseIn 由 direction-rise 控制（用于三段循环中的第一种） */
+/* 新的弹跳动画：从底部快速上升到右边，然后撞击回到左边 */
+.mt-animated-banner__slide.is-active.direction-rise .mt-animated-banner__title {
+  animation: bounceRiseIn 0.5s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.mt-animated-banner__slide.is-active.direction-rise .mt-animated-banner__subtitle {
+  animation: bounceRiseIn 0.5s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay: .4s;
+}
+.mt-animated-banner__slide.is-active.direction-rise .mt-animated-banner__btn {
+  animation: bounceRiseIn 0.8s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay: 0.9s;
+}
+
+/* 激活状态：图片淡入 */
+.mt-animated-banner__slide.is-active .mt-animated-banner__image img {
+  opacity: 1;
+}
+
+/* 新增：交替方向的文本入场动画 */
+.mt-animated-banner__slide.is-active.direction-top .mt-animated-banner__title,
+.mt-animated-banner__slide.is-active.direction-top .mt-animated-banner__subtitle,
+.mt-animated-banner__slide.is-active.direction-top .mt-animated-banner__btn {
+  /* 使用从上方进入的动画 */
+  opacity: 0; /* 确保初始态 */
+}
+
+/* 从上方弹跳进入 */
+.mt-animated-banner__slide.is-active.direction-top .mt-animated-banner__title {
+  animation: bounceFromTop .5s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.mt-animated-banner__slide.is-active.direction-top .mt-animated-banner__subtitle {
+  animation: bounceFromTop .5s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay: .4s;
+}
+.mt-animated-banner__slide.is-active.direction-top .mt-animated-banner__btn {
+  animation: bounceFromTop .5s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay: .9s;
+}
+
+.mt-animated-banner__slide.is-active.direction-leftbottom .mt-animated-banner__title,
+.mt-animated-banner__slide.is-active.direction-leftbottom .mt-animated-banner__subtitle,
+.mt-animated-banner__slide.is-active.direction-leftbottom .mt-animated-banner__btn {
+  /* 使用从左边弹跳进入的动画 */
+  opacity: 0;
+}
+
+/* 从左边弹跳进入 */
+.mt-animated-banner__slide.is-active.direction-leftbottom .mt-animated-banner__title {
+  animation: bounceFromLeft 0.5s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.mt-animated-banner__slide.is-active.direction-leftbottom .mt-animated-banner__subtitle {
+  animation: bounceFromLeft .5s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay: .4s;
+}
+.mt-animated-banner__slide.is-active.direction-leftbottom .mt-animated-banner__btn {
+  animation: bounceFromLeft .5s cubic-bezier(.34,1.56,.64,1) forwards;
+  animation-delay: .9s;
+}
+
+@keyframes riseIn {
+  0% {
+    opacity: 0;transform: translateY(400px) scale(0.3);
+  }
+  100% {
+    opacity: 1;transform: translateY(0) scale(1);
+  }
+}
+
+/* 新的弹跳动画:从底部上升到右边,然后撞击回左边对齐 */
+@keyframes bounceRiseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(400px) translateX(100px) scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    /* 快速上升并冲到右边 */
+    transform: translateY(0px) translateX(100px) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    /* 最终稳定在原位 */
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes riseInTop {
+  0% { opacity: 0; transform: translateY(-400px) scale(0.3); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 从上方弹跳动画：从上方快速下降到右边，然后撞击回到原位 */
+@keyframes bounceFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-400px) translateX(100px) scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    /* 快速下降并冲到右边 */
+    transform: translateY(0px) translateX(100px) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    /* 最终稳定在原位 */
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes riseInLeftBottom {
+  0% { opacity: 0; transform: translate(-300px, 0px) scale(0.3); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+/* 从左边弹跳动画：从左边快速移到右边，然后撞击回到左边对齐 */
+@keyframes bounceFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-400px) translateY(0) scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    /* 快速向右移动并略微下降 */
+    transform: translateX(100px) translateY(0px) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    /* 最终稳定在原位 */
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+.mt-animated-banner__title h2 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 600;
+    font-family: Poppins;
+    color: #323232;
+    line-height: 40px;
+}
+.mt-animated-banner__subtitle {
+    font-size: 14px;
+    font-family: Poppins;
+    color: #323232;
+}
+
+/* 按钮 */
+.mt-animated-banner__btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 40px;
+    border: 2px solid #323232;
+    color: #323232;
+    font-size: 14px;
+    text-decoration: none;
+    font-family: Poppins;
+    transition:all 0.3s ease;
+    font-weight:600;
+    max-height:55px;
+}
+.mt-animated-banner__btn:hover{
+  background:#bd8448;
+    border: 2px solid #bd8448;
+    color: #fff;
+}
+
+
+/* 左右按钮 */
+.mt-animated-banner__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.24);
+  color: #fff;
+  border: none;
+  font-size: 30px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  z-index: 3; /* 在内容之上，方便点击 */
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  padding:0;
+}
+.mt-animated-banner__nav:hover {
+  background: #201f1f;
+}
+
+.mt-animated-banner__nav.prev { left: 0px; }
+.mt-animated-banner__nav.next { right: 0px; }
+.mt-animated-banner__nav.prev svg {
+    transform:rotate(-180deg);
+}
+
+/* Dots 导航点 */
+.mt-animated-banner__dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+    align-items: center;
+  gap: 12px;
+  z-index: 3;
+  opacity: 1;
+  transition: opacity .3s ease;
+}
+
+.mt-animated-banner__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  transition: all .3s ease;
+  background: #66666640;
+  border: 2px solid transparent;
+}
+
+.mt-animated-banner__dot.is-active {
+  background: #fff;
+  width: 15px;
+  height: 15px;
+  background: transparent;
+  border: 2px solid #BC8246;
+}
+
+.mt-animated-banner__dot:hover {
+  transform: scale(1.15);
+}
+
+/* 鼠标悬浮时显示导航按钮和 dots */
+.mt-animated-banner:hover .mt-animated-banner__nav,
+.mt-animated-banner:hover .mt-animated-banner__dots {
+  opacity: 1;
+}
+
+    /* 大屏幕适配 */
+    @media (min-width: 1340px) {
+    .mt-animated-banner__dots {
+      position: absolute;
+      bottom: 140px;
+     }
+    }
+@media (max-width: 767px) {
+    /* 移动端始终显示导航按钮和 dots */
+    .mt-animated-banner__nav,
+    .mt-animated-banner__dots {
+        opacity: 1;
+    }
+   .mt-animated-banner__nav,
+   .mt-animated-banner__nav svg
+    {
+        width:30px;
+        height:30px;
+    }
+    
+    .mt-animated-banner__title h2 {
+        font-size:22px;
+        line-height:25px;
+    }
+    .mt-animated-banner__subtitle {
+        font-size:13px;
+        line-height:16px;
+    }
+    .mt-animated-banner__btn {
+        padding: 8px 20px;
+        font-size:12px;
+    }
+    .mt-animated-banner__content {
+      left:10%;
+      max-width:300px;
+    }
+}
+
+/* ========== 页面加载动效 ========== */
+.mt-animated-banner__page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.1s ease, visibility 0.1s ease;
+}
+
+.mt-animated-banner__page-loader.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* 波浪容器 */
+.mt-animated-banner__loader-waves {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: 40px;
+}
+
+/* 波浪长条 */
+.mt-animated-banner__loader-wave {
+  width: 4px;
+  background-color: #bd8448;
+  border-radius: 2px;
+  animation: wave-motion 1s ease-in-out infinite;
+}
+
+.mt-animated-banner__loader-wave:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.mt-animated-banner__loader-wave:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.mt-animated-banner__loader-wave:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.mt-animated-banner__loader-wave:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.mt-animated-banner__loader-wave:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+/* 波浪上下参差不齐的变化动画 */
+@keyframes wave-motion {
+  0%, 100% {
+    height: 10px;
+    transform: translateY(0);
+  }
+  50% {
+    height: 35px;
+    transform: translateY(-8px);
+  }
+}
+

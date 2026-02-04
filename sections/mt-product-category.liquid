@@ -1,0 +1,386 @@
+<section id="community-collection-series-{{ section.id }}" class="community-collection-series{% if section.settings.meta_alignment == 'center' %} meta-center{% endif %}" style="--cc-radius: {{ section.settings.corner_radius | default: 6 }}px;">
+  <div class="community-container">
+    <!-- SECTION TOP: Title -->
+    <h2 class="community-collection-series__heading">{{ section.settings.section_title }}</h2>
+    {% assign chosen_collection = collections[section.settings.collection] %}
+
+    <!-- HERO + RIGHT CARD (PC) -->
+    <div class="community-collection-series__top">
+      <div
+        class="community-collection-series__hero"
+        style="background-image: url({{ section.settings.hero_image | img_url: '2048x' }});"
+      >
+        <div class="community-collection-series__hero-overlay">
+          <h3 class="community-collection-series__hero-title">{{ section.settings.hero_heading }}</h3>
+          <p class="community-collection-series__hero-desc">{{ section.settings.hero_text }}</p>
+        </div>
+      </div>
+
+      <div class="community-collection-series__side-card">
+        {% if chosen_collection and chosen_collection.products_count > 0 %}
+          {% assign first_product = chosen_collection.products.first %}
+        {% else %}
+          {% assign first_product = null %}
+        {% endif %}
+
+        {% if first_product %}
+          <div class="community-product-card community-featured-card">
+            {% assign max_compare = 0 %}
+            {% for v in first_product.variants %}
+              {% if v.compare_at_price > max_compare %}{% assign max_compare = v.compare_at_price %}{% endif %}
+            {% endfor %}
+            {% assign current_price = first_product.price %}
+            {% if max_compare > current_price %}
+              {% assign save_amount = max_compare | minus: current_price %}
+              <div class="community-save-pill">SAVE {{ save_amount | money_without_trailing_zeros }}</div>
+            {% endif %}
+
+            <a href="{{ first_product.url }}" class="community-product-card__media">
+              {% if first_product.featured_image %}
+                <img src="{{ first_product.featured_image | img_url: '1024x' }}" alt="{{ first_product.title }}">
+              {% else %}
+                <div class="community-placeholder"></div>
+              {% endif %}
+            </a>
+
+            <div class="community-product-card__meta">
+              <!-- swatches: render color options from metafields or product options -->
+              <div class="community-swatches" data-product-id="{{ first_product.id }}">
+                {% comment %}首先尝试从元字段获取颜色信息{% endcomment %}
+                {% assign product_colors = first_product.metafields.custom.colors | default: first_product.metafields.product_info.colors | default: first_product.metafields.product.colors %}
+                
+                {% if product_colors %}
+                  {% comment %}如果元字段存在颜色信息，使用元字段数据{% endcomment %}
+                  {% assign color_list = product_colors | split: ',' %}
+                  {% for color_item in color_list limit: 5 %}
+                    {% assign color_parts = color_item | split: ':' %}
+                    {% if color_parts.size == 2 %}
+                      {% assign color_name = color_parts[0] | strip %}
+                      {% assign color_code = color_parts[1] | strip %}
+                    {% else %}
+                      {% assign color_name = color_item | strip %}
+                      {% assign color_code = color_name | downcase | replace: ' ', '' %}
+                    {% endif %}
+                    
+                    {% comment %}查找该颜色对应的变体图片{% endcomment %}
+                    {% assign variant_image = '' %}
+                    {% for variant in first_product.variants %}
+                      {% assign variant_title_lower = variant.title | downcase %}
+                      {% assign color_name_lower = color_name | downcase %}
+                      {% if variant_title_lower contains color_name_lower and variant.featured_image %}
+                        {% assign variant_image = variant.featured_image | img_url: '1024x' %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                    {% if variant_image == '' %}
+                      {% assign variant_image = first_product.featured_image | img_url: '1024x' %}
+                    {% endif %}
+                    
+                    <span class="community-swatch" 
+                          data-color="{{ color_name }}" 
+                          data-image="{{ variant_image }}"
+                          title="{{ color_name }}"
+                          style="background-color: {{ color_code }};">
+                    </span>
+                  {% endfor %}
+                  {% if color_list.size > 5 %}
+                    <span class="community-more-options">+ {{ color_list.size | minus: 5 }} more</span>
+                  {% endif %}
+                {% else %}
+                  {% comment %}如果元字段不存在，回退到使用产品选项{% endcomment %}
+                  {% assign color_option_index = -1 %}
+                  {% for option in first_product.options_with_values %}
+                    {% assign option_name_lower = option.name | downcase %}
+                    {% if option_name_lower contains 'color' or option_name_lower contains '颜色' or option_name_lower contains 'colour' %}
+                      {% assign color_option_index = forloop.index0 %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+
+                  {% if color_option_index >= 0 %}
+                    {% assign color_option = first_product.options_with_values[color_option_index] %}
+                    {% for value in color_option.values limit: 5 %}
+                      {% assign variant_image = '' %}
+                      {% for variant in first_product.variants %}
+                        {% if variant.options[color_option_index] == value and variant.featured_image %}
+                          {% assign variant_image = variant.featured_image | img_url: '1024x' %}
+                          {% break %}
+                        {% endif %}
+                      {% endfor %}
+                      {% if variant_image == '' %}
+                        {% assign variant_image = first_product.featured_image | img_url: '1024x' %}
+                      {% endif %}
+                      <span class="community-swatch" 
+                            data-color="{{ value }}" 
+                            data-image="{{ variant_image }}"
+                            title="{{ value }}"
+                            style="background-color: {{ value | downcase | replace: ' ', '' }};">
+                      </span>
+                    {% endfor %}
+                    {% if color_option.values.size > 5 %}
+                      <span class="community-more-options">+ {{ color_option.values.size | minus: 5 }} more</span>
+                    {% endif %}
+                  {% endif %}
+                {% endif %}
+              </div>
+
+              <h4 class="community-product-title">
+                <a href="{{ first_product.url }}">{{ first_product.title }}</a>
+              </h4>
+
+              <div class="community-price-row">
+                {% assign prices = first_product.variants | map: 'price' | uniq | sort %}
+                {% assign compares = first_product.variants | map: 'compare_at_price' | uniq | sort %}
+                {% if prices.size > 1 %}
+                  <span class="community-price">{{ prices.first | money }} - {{ prices.last | money }}</span>
+                {% else %}
+                  <span class="community-price">{{ prices.first | money }}</span>
+                {% endif %}
+                {% if compares.size > 0 and compares.last > prices.last and section.settings.show_compare_price %}
+                  <span class="community-price--compare">{{ compares.last | money }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <!-- 如果没有选择 collection 或 collection 为空，可以展示占位 / 提示 -->
+          <div class="community-featured-card community-placeholder-card" style="padding:18px;">
+            <p style="margin:0;color:#666">No featured product - please select a collection in section settings.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="community-collection-series__grid {% if section.settings.mobile_grid_columns == '2' %}two-columns{% endif %}">
+      {% if chosen_collection %}
+        {% assign products_to_show = section.settings.products_to_show | default: 6 %}
+        {% comment %}
+          我们不使用 paginate，使用 offset 以避免重复 featured 产品
+        {% endcomment %}
+        {% assign offset_count = 0 %}
+        {% if first_product %}
+          {% assign offset_count = 1 %}
+        {% endif %}
+        {% for product in chosen_collection.products offset: offset_count limit: products_to_show %}
+          <div class="community-product-card">
+            {% assign max_compare = 0 %}
+            {% for v in product.variants %}
+              {% if v.compare_at_price > max_compare %}{% assign max_compare = v.compare_at_price %}{% endif %}
+            {% endfor %}
+            {% assign current_price = product.price %}
+            {% if max_compare > current_price %}
+              {% assign save_amount = max_compare | minus: current_price %}
+              <div class="community-save-pill small">SAVE {{ save_amount | money_without_trailing_zeros }}</div>
+            {% endif %}
+
+            <a href="{{ product.url }}" class="community-product-card__media">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | img_url: '1024x' }}" alt="{{ product.title }}">
+              {% else %}
+                <div class="community-placeholder"></div>
+              {% endif %}
+            </a>
+
+            <div class="community-product-card__meta">
+              <div class="community-swatches" data-product-id="{{ product.id }}">
+                {% comment %}首先尝试从元字段获取颜色信息{% endcomment %}
+                {% assign product_colors = product.metafields.custom.colors | default: product.metafields.product_info.colors | default: product.metafields.product.colors %}
+                
+                {% if product_colors %}
+                  {% comment %}如果元字段存在颜色信息，使用元字段数据{% endcomment %}
+                  {% assign color_list = product_colors | split: ',' %}
+                  {% for color_item in color_list limit: 5 %}
+                    {% assign color_parts = color_item | split: ':' %}
+                    {% if color_parts.size == 2 %}
+                      {% assign color_name = color_parts[0] | strip %}
+                      {% assign color_code = color_parts[1] | strip %}
+                    {% else %}
+                      {% assign color_name = color_item | strip %}
+                      {% assign color_code = color_name | downcase | replace: ' ', '' %}
+                    {% endif %}
+                    
+                    {% comment %}查找该颜色对应的变体图片{% endcomment %}
+                    {% assign variant_image = '' %}
+                    {% for variant in product.variants %}
+                      {% assign variant_title_lower = variant.title | downcase %}
+                      {% assign color_name_lower = color_name | downcase %}
+                      {% if variant_title_lower contains color_name_lower and variant.featured_image %}
+                        {% assign variant_image = variant.featured_image | img_url: '1024x' %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                    {% if variant_image == '' %}
+                      {% assign variant_image = product.featured_image | img_url: '1024x' %}
+                    {% endif %}
+                    
+                    <span class="community-swatch" 
+                          data-color="{{ color_name }}" 
+                          data-image="{{ variant_image }}"
+                          title="{{ color_name }}"
+                          style="background-color: {{ color_code }};">
+                    </span>
+                  {% endfor %}
+                  {% if color_list.size > 5 %}
+                    <span class="community-more-options">+ {{ color_list.size | minus: 5 }} more</span>
+                  {% endif %}
+                {% else %}
+                  {% comment %}如果元字段不存在，回退到使用产品选项{% endcomment %}
+                  {% assign color_option_index = -1 %}
+                  {% for option in product.options_with_values %}
+                    {% assign option_name_lower = option.name | downcase %}
+                    {% if option_name_lower contains 'color' or option_name_lower contains '颜色' or option_name_lower contains 'colour' %}
+                      {% assign color_option_index = forloop.index0 %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+
+                  {% if color_option_index >= 0 %}
+                    {% assign color_option = product.options_with_values[color_option_index] %}
+                    {% for value in color_option.values limit: 5 %}
+                      {% assign variant_image = '' %}
+                      {% for variant in product.variants %}
+                        {% if variant.options[color_option_index] == value and variant.featured_image %}
+                          {% assign variant_image = variant.featured_image | img_url: '1024x' %}
+                          {% break %}
+                        {% endif %}
+                      {% endfor %}
+                      {% if variant_image == '' %}
+                        {% assign variant_image = product.featured_image | img_url: '1024x' %}
+                      {% endif %}
+                      <span class="community-swatch" 
+                            data-color="{{ value }}" 
+                            data-image="{{ variant_image }}"
+                            title="{{ value }}"
+                            style="background-color: {{ value | downcase | replace: ' ', '' }};">
+                      </span>
+                    {% endfor %}
+                  {% endif %}
+                {% endif %}
+              </div>
+
+              <h4 class="community-product-title">
+                <a href="{{ product.url }}">{{ product.title }}</a>
+              </h4>
+
+              <div class="community-price-row">
+                {% assign prices = product.variants | map: 'price' | uniq | sort %}
+                {% assign compares = product.variants | map: 'compare_at_price' | uniq | sort %}
+                {% if prices.size > 1 %}
+                  <span class="community-price">{{ prices.first | money }} - {{ prices.last | money }}</span>
+                {% else %}
+                  <span class="community-price">{{ prices.first | money }}</span>
+                {% endif %}
+                {% if compares.size > 0 and compares.last > prices.last and section.settings.show_compare_price %}
+                  <span class="community-price--compare">{{ compares.last | money }}</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p style="color:#666">Please select a collection in the section settings to display products.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{{ 'mt-product-category.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mt-product-category.js' | asset_url }}" defer></script>
+
+<script>
+  // 初始化当前section的颜色切换功能
+  document.addEventListener('DOMContentLoaded', function() {
+    if (window.initProductCategorySwatches) {
+      window.initProductCategorySwatches('{{ section.id }}');
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Collection Series",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Field"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "default": "Field Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text",
+      "label": "Hero description",
+      "default": "A loose, laid back design that adapts to you, with soft, detached cushions that can be arranged however you'd like."
+    },
+    {
+      "type": "number",
+      "id": "products_to_show",
+      "label": "Number of products to show (grid)",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner radius (px)",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare_price",
+      "label": "Show compare (original) price",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "meta_alignment",
+      "label": "Product meta alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_grid_columns",
+      "label": "Mobile grid columns (<560px)",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ]
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "mt-collection-series",
+      "settings": {
+        "section_title": "Field",
+        "hero_heading": "Field Collection"
+      }
+    }
+  ]
+}
+{% endschema %}

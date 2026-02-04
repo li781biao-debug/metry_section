@@ -1,0 +1,140 @@
+{{ 'mt-banner.css' | asset_url | stylesheet_tag }}
+<style>
+    .mt-banner-zz {
+        background: rgba(0, 0, 0, 0.{{ section.settings.zz }});
+    }
+    .mt-banner-zz>a {
+        background:{{ section.settings.color }}
+    }
+    .mt-banner-zz>a:hover {
+        background:#e4967f;
+    }
+</style>
+  <style>
+    @media screen and (min-width: 751px) {
+         .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+     }
+    @media screen and (max-width:750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.mb-padding_top }}px;
+        padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+      }
+    }
+  </style>
+  <div class="section-{{ section.id }}-padding mt-banner-box">
+    {%- if section.settings.img_pc -%}
+      {% if section.settings.url!=blank %}
+      <a href="{{ section.settings.url }}" class="mt-banner-img-desktop">
+        {% else %}
+      <div  class="mt-banner-img-desktop">
+        {% endif %}
+        {{- section.settings.img_pc | image_url: width: section.settings.img_pc.width | image_tag: loading: 'eager', sizes: '100vw', widths: '800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200,3600,3840', alt: section.settings.title, class: 'mt-banner-img', fetchpriority: 'high' -}}
+        {% if section.settings.url!=blank %}
+        </a>
+        {% else %}
+        </div>
+          {% endif %}
+    {%- endif -%}
+    {%- if section.settings.img_m -%}
+      <a href="{{ section.settings.url }}" class="mt-banner-img-mobile">
+        {{- section.settings.img_m | image_url: width: section.settings.img_m.width | image_tag: loading: 'eager', sizes: '100vw', widths: '400,500,600,700,800,900,1000,1200,1536', alt: section.settings.title, class: 'mt-banner-img', fetchpriority: 'high' -}}
+      </a>
+    {%- endif -%}
+<div class="mt-banner-zz">
+    <div class="mt-banner-zz-box">
+        <h2>{{ section.settings.title }}</h2>
+    <p>{{ section.settings.sub_title }}</p>
+    {% if section.settings.url!=blank and section.settings.btn_text!=blank %}
+        <a href="{{ section.settings.url }}">{{ section.settings.btn_text }}</a>
+    {% endif %}
+    </div>
+</div>
+  </div>
+{% schema %}
+  {
+    "name": "mt-banner",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "img_pc",
+            "label": "pc端图片"
+        },
+        {
+            "type": "image_picker",
+            "id": "img_m",
+            "label": "m端图片"
+        },
+        {
+            "type": "text",
+            "label": "title",
+            "id": "title",
+            "default":"The Story of Artzuzu"
+        },
+        {
+            "type": "text",
+            "label": "sub_title",
+            "id": "sub_title",
+            "default":"Premium CBD delivered directly to your doorstep.x"
+        },
+        {
+            "type": "url",
+            "label": "url",
+            "id": "url",
+        },
+        {
+            "type": "text",
+            "label": "按钮文案",
+            "id": "btn_text",
+            "default":"Start Your Portrait"
+        },
+        {
+            "type": "color",
+            "id": "color",
+            "label": "按钮背景颜色",
+            "default":"#C84835"
+        },
+        {
+            "type": "range",
+            "id": "zz",
+            "min": 0,
+            "max": 9,
+            "default":2,
+            "step": 1,
+            "label": "图片透明度"
+        },
+      {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "Mobile Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "default": 0
+    }
+    ],
+    "presets": [
+      {
+        "name": "mt-banner2",
+        "category": "Mandy"
+      }
+    ]
+  }
+{% endschema %}

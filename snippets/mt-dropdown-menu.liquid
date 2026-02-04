@@ -1,0 +1,58 @@
+{% if tabName=="dropdown-menu"  %}
+<div class="mt-dropdown-menu-wrapper">
+    {% for link in tab.links %}
+        <div class="mt-dropdown-menu-item" data-forloop-index="{{ forloop.index }}">
+            <div class="mt-dropdown-menu-name">
+             <a {% if link.links ==blank %}href="{{ link.url }}"{% endif %}  class="menu-name">{{ link.title  }}</a>
+
+                {% if link.links!=blank %}
+                  <span class="svg-wrapper">
+                    <svg width="11" height="6" viewBox="0 0 11 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10.2129 0.872071L5.25098 5.87402L5.18066 5.94434L5.11035 5.87402L0.0712891 0.875977L0 0.805664L0.0703125 0.734375L0.728516 0.0712891L0.798828 0L0.869141 0.0703125L5.17383 4.34082L9.40723 0.0742191L9.47754 0.00293007L9.54883 0.0732426L10.2119 0.730469L10.2832 0.801758L10.2129 0.872071Z" fill="currentColor"/>
+                    </svg>
+                  </span>
+                {% endif %}
+            </div>
+
+                {% if link.links!=blank %}
+                    <div class="mt-dropdown-menu-dropdown">
+                        {% if link.links[0].object.object_type == 'product' %}
+                        <div class="mt-dropdown-menu-content">
+                        {% for childrenLink in link.links %}
+                             {% if childrenLink.object.object_type == 'product' %} 
+                                {% assign product = childrenLink.object %}
+                                <div class="mt-childrenLink-product-card">
+                                    <div class="product-card-img">
+                                        {{ product.featured_image | image_url: width: product.featured_image.width  | image_tag: loading: 'lazy'}}
+                                    </div>
+                                    <div class="product-card-title">{{ product.title }}</div>
+                                    <a class="product-card-Learn-More" href="{{ product.url }}">Learn More</a>
+                                </div>
+                              {% endif %}
+                        {% endfor %}     
+                        </div>
+                        {% endif %}
+
+                         {% if link.links[0].object.object_type == 'page' %}
+                        <div class='mt-dropdown-menu-page'>
+                         {% for childrenLink in link.links %}
+
+
+                              {% if childrenLink.object.object_type == 'page' %}
+                                     <a href="{{ childrenLink.url }}" class="mt-dropdown-menu-Tab">{{ childrenLink.title }}</a>
+                             {% endif %}
+                           {% endfor %}
+                         </div>
+                         {% endif %}
+
+                    </div>
+                {% endif %} 
+        
+        </div>
+
+
+        
+   
+    {% endfor %}
+</div>
+{% endif %}

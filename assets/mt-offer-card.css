@@ -1,0 +1,152 @@
+
+    .mt-custom-offer-section {
+      padding-top: var(--mt-padding-top);
+      padding-bottom: var(--mt-padding-bottom);
+    }
+
+    .mt-custom-offer-section .mt-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mt-custom-offer-section .mt-main-title {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color:#000000;
+    }
+
+    .mt-custom-offer-section .mt-main-subtitle {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 40px;
+    }
+
+    .mt-custom-offer-section .mt-main-subtitle p {
+      margin: 0;
+      font-size: inherit;
+      color: inherit;
+      line-height: inherit;
+    }
+
+    .mt-center-subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .mt-card-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(var(--mt-pc-cols), 1fr);
+      margin: 0 auto;
+    }
+
+    .mt-offer-card {
+      padding: 24px 15px;
+      transition: all 0.3s ease;
+    }
+
+    .mt-offer-card:hover {
+      transform: translateY(-10px);
+    }
+
+    /* 链接样式 */
+    .mt-card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .mt-card-link:hover {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 可点击卡片的鼠标样式 */
+    .mt-clickable {
+      cursor: pointer;
+    }
+
+
+    .mt-icon img {
+      width:60px;
+    }
+
+    .mt-icon-left {
+      text-align: left;
+    }
+
+    .mt-icon-center {
+      text-align: center;
+    }
+
+    .mt-icon-right {
+      text-align: right;
+    }
+
+   .mt-title {
+    font-weight: 600;
+    margin: 0px;
+  }
+
+  .mt-description {
+    margin: 0;
+    opacity: 0.95;
+  }
+
+  .mt-subtitle {
+    margin: 5px 0 10px 0;
+    opacity: 0.8;
+    font-weight: 400;
+  }
+
+  /* 基础字号 */
+  .mt-text-small .mt-title {
+    font-size: 14px;
+  }
+  .mt-text-small .mt-subtitle {
+    font-size: 12px;
+  }
+  .mt-text-small .mt-description {
+    font-size: 10px;
+  }
+
+  .mt-text-medium .mt-title {
+    font-size: 16px;
+  }
+  .mt-text-medium .mt-subtitle {
+    font-size: 14px;
+  }
+  .mt-text-medium .mt-description {
+    font-size: 12px;
+  }
+
+  .mt-text-large .mt-title {
+    font-size: 18px;
+  }
+  .mt-text-large .mt-subtitle {
+    font-size: 16px;
+  }
+  .mt-text-large .mt-description {
+    font-size: 14px;
+  }
+
+
+    @media (max-width: 768px) {
+      .mt-custom-offer-section {
+        padding-top: var(--mt-mobile-padding-top);
+        padding-bottom: var(--mt-mobile-padding-bottom);
+      }
+
+      .mt-card-grid {
+        grid-template-columns: repeat(var(--mt-mobile-cols), 1fr);
+      }
+      .mt-custom-offer-section .mt-main-title {
+      font-size: 26px;
+      }
+     .mt-custom-offer-section .mt-main-subtitle {
+      margin: 10px;
+     }
+    }

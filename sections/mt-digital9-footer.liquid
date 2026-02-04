@@ -1,0 +1,319 @@
+{{ 'mt-digital9-footer.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #MtDigital9Footer-{{ section.id }} {
+    --mt-d9-footer-bg: {{ section.settings.background_color | default: '#111111' }};
+    --mt-d9-footer-text: {{ section.settings.text_color | default: '#ffffff' }};
+    --mt-d9-footer-middle-bg: {{ section.settings.middle_background_color | default: '#1a1a1a' }};
+    --mt-d9-footer-border: color-mix(in srgb, var(--mt-d9-footer-text) 18%, transparent);
+  }
+{%- endstyle -%}
+
+<footer id="MtDigital9Footer-{{ section.id }}" class="mt-digital9-footer" data-section-id="{{ section.id }}">
+  <div class="mt-digital9-footer__inner">
+    {%- comment -%} Top {%- endcomment -%}
+    <div class="mt-digital9-footer__top">
+      <div class="mt-digital9-footer__about">
+        {%- if section.settings.about_title != blank -%}
+          <h3 class="mt-digital9-footer__about-title">{{ section.settings.about_title | escape }}</h3>
+        {%- endif -%}
+        {%- if section.settings.about_richtext != blank -%}
+          <div class="mt-digital9-footer__about-richtext rte">
+            {{ section.settings.about_richtext }}
+          </div>
+        {%- endif -%}
+
+        {%- assign has_social = false -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'social_link' -%}
+            {%- assign has_social = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if has_social -%}
+          <div class="mt-digital9-footer__social" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'social_link' -%}
+                <a
+                  class="mt-digital9-footer__social-link"
+                  href="{{ block.settings.url | default: '#' }}"
+                  {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                  role="listitem"
+                  {{ block.shopify_attributes }}
+                >
+                  <span class="mt-digital9-footer__social-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2" />
+                      <path d="M6.2 8L7.9 9.7L10.4 6.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="visually-hidden">{{ block.settings.label | escape }}</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="mt-digital9-footer__menus">
+        {%- assign menu = section.settings.menu_1 -%}
+        {%- if menu != blank and menu.links != blank and menu.links.size > 0 -%}
+          <div class="mt-digital9-footer__menu">
+            {%- assign menu_title = section.settings.menu_1_title | default: menu.title -%}
+            {%- if menu_title != blank -%}
+              <h3 class="mt-digital9-footer__menu-title">{{ menu_title | escape }}</h3>
+            {%- endif -%}
+            <ul class="mt-digital9-footer__menu-list" role="list">
+              {%- for link in menu.links -%}
+                <li class="mt-digital9-footer__menu-item">
+                  <a class="mt-digital9-footer__menu-link" href="{{ link.url }}">{{ link.title | escape }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- assign menu = section.settings.menu_2 -%}
+        {%- if menu != blank and menu.links != blank and menu.links.size > 0 -%}
+          <div class="mt-digital9-footer__menu">
+            {%- assign menu_title = section.settings.menu_2_title | default: menu.title -%}
+            {%- if menu_title != blank -%}
+              <h3 class="mt-digital9-footer__menu-title">{{ menu_title | escape }}</h3>
+            {%- endif -%}
+            <ul class="mt-digital9-footer__menu-list" role="list">
+              {%- for link in menu.links -%}
+                <li class="mt-digital9-footer__menu-item">
+                  <a class="mt-digital9-footer__menu-link" href="{{ link.url }}">{{ link.title | escape }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- assign menu = section.settings.menu_3 -%}
+        {%- if menu != blank and menu.links != blank and menu.links.size > 0 -%}
+          <div class="mt-digital9-footer__menu">
+            {%- assign menu_title = section.settings.menu_3_title | default: menu.title -%}
+            {%- if menu_title != blank -%}
+              <h3 class="mt-digital9-footer__menu-title">{{ menu_title | escape }}</h3>
+            {%- endif -%}
+            <ul class="mt-digital9-footer__menu-list" role="list">
+              {%- for link in menu.links -%}
+                <li class="mt-digital9-footer__menu-item">
+                  <a class="mt-digital9-footer__menu-link" href="{{ link.url }}">{{ link.title | escape }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} Middle: Newsletter {%- endcomment -%}
+    <div class="mt-digital9-footer__middle">
+      <div class="mt-digital9-footer__newsletter">
+        {%- if section.settings.newsletter_title != blank -%}
+          <h3 class="mt-digital9-footer__newsletter-title">{{ section.settings.newsletter_title | escape }}</h3>
+        {%- endif -%}
+
+        {%- form 'customer', class: 'mt-digital9-footer__newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          <div class="mt-digital9-footer__newsletter-fields">
+            <label class="visually-hidden" for="MtD9FooterEmail-{{ section.id }}">
+              {{ 'newsletter.label' | t | default: 'Email' }}
+            </label>
+            <input
+              id="MtD9FooterEmail-{{ section.id }}"
+              class="mt-digital9-footer__newsletter-input"
+              type="email"
+              name="contact[email]"
+              value="{% if customer %}{{ customer.email }}{% endif %}"
+              placeholder="{{ section.settings.newsletter_placeholder | escape }}"
+              autocomplete="email"
+              required
+            >
+            <button class="mt-digital9-footer__newsletter-btn" type="submit" name="commit">
+              {{ section.settings.newsletter_button_text | escape }}
+            </button>
+          </div>
+
+          {%- if form.errors -%}
+            <p class="mt-digital9-footer__newsletter-msg mt-digital9-footer__newsletter-msg--error">
+              {{ form.errors | default_errors }}
+            </p>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="mt-digital9-footer__newsletter-msg mt-digital9-footer__newsletter-msg--success">
+              {{ 'newsletter.success' | t | default: 'Thanks for subscribing.' }}
+            </p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+
+    {%- comment -%} Bottom: Copyright {%- endcomment -%}
+    <div class="mt-digital9-footer__bottom">
+      <div class="mt-digital9-footer__copyright">
+        {%- if section.settings.copyright_richtext != blank -%}
+          <div class="rte">{{ section.settings.copyright_richtext }}</div>
+        {%- else -%}
+          <div class="rte">
+            <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "MT Digital9 Footer",
+  "tag": "section",
+  "class": "mt-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "整体样式"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "整体背景色",
+      "default": "#111111"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "整体文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "middle_background_color",
+      "label": "Middle 区域背景色（邮箱订阅区）",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Top - About Us（左侧 33%）"
+    },
+    {
+      "type": "text",
+      "id": "about_title",
+      "label": "About Us 标题",
+      "default": "About Us"
+    },
+    {
+      "type": "richtext",
+      "id": "about_richtext",
+      "label": "About Us 富文本"
+    },
+    {
+      "type": "header",
+      "content": "Top - Menus（右侧 66%）"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "菜单 1"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_title",
+      "label": "菜单 1 自定义标题",
+      "info": "如果留空，将使用菜单的默认标题"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "菜单 2"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_title",
+      "label": "菜单 2 自定义标题",
+      "info": "如果留空，将使用菜单的默认标题"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "菜单 3"
+    },
+    {
+      "type": "text",
+      "id": "menu_3_title",
+      "label": "菜单 3 自定义标题",
+      "info": "如果留空，将使用菜单的默认标题"
+    },
+    {
+      "type": "header",
+      "content": "Middle - 邮箱订阅"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "标题",
+      "default": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "输入框占位符",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_text",
+      "label": "按钮文案",
+      "default": "Submit"
+    },
+    {
+      "type": "header",
+      "content": "Bottom - Copyright"
+    },
+    {
+      "type": "richtext",
+      "id": "copyright_richtext",
+      "label": "Copyright 富文本"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "social_link",
+      "name": "Social Link（Top 左侧一行链接）",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "文案",
+          "default": "Instagram"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "链接"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_new_tab",
+          "label": "新窗口打开",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MT Digital9 Footer",
+      "blocks": [
+        { "type": "social_link" },
+        { "type": "social_link" },
+        { "type": "social_link" }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

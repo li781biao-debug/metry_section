@@ -1,0 +1,88 @@
+{{ 'mt-show3.css' | asset_url | stylesheet_tag }}
+<style>
+  @media screen and (min-width: 769px) {
+       .mt-show3-box {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+   }
+  @media screen and (max-width:768px) {
+    .mt-show3-box {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+    }
+  }
+</style>
+<div class="section-{{ section.id }}-padding">
+    <div class="mt-show3-box">
+        {% if section.settings.img!=blank %}
+          <img src="{{ section.settings.img | image_url }}">
+        {% endif %}
+        {% if section.settings.text1!=blank %}
+          <p class="mt-show3-text1">{{ section.settings.text1 }}</p>
+        {% endif %}
+        {% if section.settings.text2!=blank %}
+          <p class="mt-show3-text2">{{ section.settings.text2 }}</p>
+        {% endif %}
+        {% if section.settings.text3!=blank %}
+          <p class="mt-show3-text3">{{ section.settings.text3 }}</p>
+        {% endif %}
+    </div>
+</div>
+{% schema %}
+{
+  "name": "mt-show3",
+  "settings": [
+    {
+        "type": "image_picker",
+        "id": "img",
+        "label": "图标"
+    },
+    {
+        "type": "text",
+        "id": "text1",
+        "label": "text1"
+    },
+    {
+        "type": "text",
+        "id": "text2",
+        "label": "text2"
+    },
+    {
+        "type": "richtext",
+        "id": "text3",
+        "label": "text3"
+    },
+    {
+        "type":"number",
+        "id":"padding_top",
+        "label":"PC端内边距",
+        "default":0
+    },
+    {
+        "type":"number",
+        "id":"padding_bottom",
+        "label":"PC端内边距",   
+    },
+    {
+        "type":"number",
+        "id":"mb-padding_top",
+        "label":"移动端内边距",
+        "default":0
+    },
+    {
+        "type":"number",
+        "id":"mb-padding_bottom",
+        "label":"移动端内边距",
+        "default":0
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-show3",
+      "category": "Mandy"
+    }
+  ]
+}
+{% endschema %}

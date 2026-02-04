@@ -1,0 +1,270 @@
+{{ 'mt-offer-card.css' | asset_url | stylesheet_tag }}
+{% if section.settings.customer_css != blank %}
+  {{  section.settings.customer_css  | asset_url | stylesheet_tag }}
+{% endif %}
+<style>
+  .mt-description p {
+  color: {{ block.settings.description_color }};
+  }
+</style>
+
+<section
+  class="mt-custom-offer-section"
+  style="
+  background-color: {{ section.settings.section_bg_color }};
+    --mt-padding-top: {{ section.settings.section_padding_top }}px;
+    --mt-padding-bottom: {{ section.settings.section_padding_bottom }}px;
+    --mt-mobile-padding-top: {{ section.settings.mobile_padding_top }}px;
+    --mt-mobile-padding-bottom: {{ section.settings.mobile_padding_bottom }}px;
+    --mt-pc-cols: {{ section.settings.card_per_row }};
+    --mt-mobile-cols: {{ section.settings.mobile_card_per_row }};
+  "
+>
+  <div class="mt-container">
+    <h2 class="mt-main-title" style="text-align: {{ section.settings.title_alignment }};">{{ section.settings.main_title }}</h2>
+    {% if section.settings.subtitle != blank %}
+      <div class="mt-main-subtitle{% if section.settings.title_alignment == 'center' %} mt-center-subtitle{% endif %}" style="color: {{ section.settings.subtitle_color }}; text-align: {{ section.settings.title_alignment }};">{{ section.settings.subtitle }}</div>
+    {% endif %}
+    <div class="mt-card-grid">
+      {% for block in section.blocks %}
+        {% assign icon = block.settings.icon %}
+        {% assign card_link = block.settings.card_link %}
+        
+        {% if card_link != blank %}
+          <a href="{{ card_link }}" class="mt-card-link">
+        {% endif %}
+        
+        <div
+          class="mt-offer-card mt-text-{{ block.settings.text_size }}{% if card_link != blank %} mt-clickable{% endif %}"
+          style="
+            background-color: {{ block.settings.card_bg_color }};
+            border-radius: {{ block.settings.card_radius }}px;
+            text-align: {{ block.settings.text_alignment }};
+            box-shadow: {{ block.settings.card_box_shadow }};
+          "
+        >
+          {% if icon %}
+            <div class="mt-icon mt-icon-{{ block.settings.icon_alignment }}">
+              <img src="{{ icon | image_url: width: 60 }}" alt="icon">
+            </div>
+          {% endif %}
+          <h3 class="mt-title" style="color: {{ block.settings.title_color }};">
+            {{ block.settings.title }}
+          </h3>
+          <div class="mt-description" style="color: {{ block.settings.description_color }};">
+            {{ block.settings.text }}
+          </div>
+        </div>
+        
+        {% if card_link != blank %}
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Offer Cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "大标题",
+      "default": "We are pleased to offer you"
+    },
+    {
+      "type": "richtext",
+      "id": "subtitle",
+      "label": "副标题",
+      "default": "<p>Our system automatically optimises your solar and battery usage to maximise savings and profits from wholesale electricity markets.</p>"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "副标题颜色",
+      "default": "#666666"
+    },
+    {
+      "type": "select",
+      "id": "title_alignment",
+      "label": "主标题对齐方式",
+      "options": [
+        { "value": "left", "label": "左对齐" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右对齐" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "card_per_row",
+      "label": "PC端每行卡片数量",
+      "min": 2,
+      "max": 4,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "mobile_card_per_row",
+      "label": "移动端每行卡片数量",
+      "options": [
+        { "value": "1", "label": "一行一个" },
+        { "value": "2", "label": "一行两个" }
+      ],
+      "default": "2"
+    },
+    {
+  "type": "color",
+  "id": "section_bg_color",
+  "label": "组件背景颜色",
+  "default": "#ffffff"
+},
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "PC端上边距(px)",
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "PC端下边距(px)",
+      "min": 0,
+      "max": 100,
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "移动端上边距(px)",
+      "min": 0,
+      "max": 100,
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "移动端下边距(px)",
+      "min": 0,
+      "max": 100,
+      "default": 30
+    },
+    {
+      "type": "text",
+      "id": "customer_css",
+      "label": "自定义 CSS 链接"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "卡片",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "小图标"
+        },
+        {
+          "type": "select",
+          "id": "icon_alignment",
+          "label": "图标对齐方式",
+          "options": [
+            { "value": "left", "label": "靠左" },
+            { "value": "center", "label": "居中" },
+            { "value": "right", "label": "靠右" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题",
+          "default": "Automated Battery Control"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "描述",
+          "default": "<p>Charges during cheap daytime rates, if required, holds power for evening use and sells during price spikes automatically.</p>"
+        },
+        {
+          "type": "url",
+          "id": "card_link",
+          "label": "卡片跳转链接"
+        },
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "文字对齐方式",
+          "options": [
+            { "value": "left", "label": "左对齐" },
+            { "value": "center", "label": "居中" },
+            { "value": "right", "label": "右对齐" }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "label": "文字大小",
+          "options": [
+            { "value": "small", "label": "小" },
+            { "value": "medium", "label": "中" },
+            { "value": "large", "label": "大" }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "标题颜色",
+          "default": "#121212"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "副标题颜色",
+          "default": "#888888"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "描述颜色",
+          "default": "#666666"
+        },
+        {
+          "type": "color",
+          "id": "card_bg_color",
+          "label": "卡片背景色",
+          "default": "#f7f7f5"
+        },
+        {
+          "type": "range",
+          "id": "card_radius",
+          "label": "卡片圆角角度(px)",
+          "min": 0,
+          "max": 50,
+          "default": 12
+        },
+        {
+          "type": "text",
+          "id": "card_box_shadow",
+          "label": "卡片阴影（如：0 2px 10px rgba(0,0,0,0.1)）",
+          "default": "0 2px 10px rgba(0,0,0,0.05)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "mt-offer-card"
+    }
+  ]
+}
+{% endschema %}

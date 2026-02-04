@@ -1,0 +1,417 @@
+{{ 'mt-banner-block.js' | asset_url | script_tag }}
+
+{% style -%}
+h1,h2,h3,h4,h5,h5,p{
+  padding:0;
+  margin:0;
+}
+  .mt-banner-block-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__bg {
+    font-family:JosefinSans;
+    position: relative;
+    width: 100%;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__bg-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__bg-image--desktop {
+    display: block;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__bg-image--mobile {
+    display: none;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__bg-image[style*="background"] {
+    padding-top: {{ section.settings.height_ratio | default: 40 }}%;
+    height: 0;
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 1024px) {
+    .mt-banner-block-{{ section.id }} .mt-banner-block__bg {
+      position: relative;
+      overflow: hidden;
+      padding-top: 83.333%;
+      height: 0;
+    }
+    
+    .mt-banner-block-{{ section.id }} .mt-banner-block__bg-image--desktop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      object-fit: cover;
+      object-position: center;
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .mt-banner-block-{{ section.id }} .mt-banner-block__bg-image--desktop {
+      display: none;
+    }
+
+    .mt-banner-block-{{ section.id }} .mt-banner-block__bg-image--mobile {
+      display: block;
+    }
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    transform: translateY(110%);
+    opacity: 0;
+    transition:
+      transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1.2),
+      opacity 900ms ease;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__content {
+    max-width: 490px;
+    width: 100%;
+    padding: 70px 0;
+    /* border-radius: {{ section.settings.block_radius | default: 12 }}px; */
+    background-color: {{ section.settings.block_bg | default: 'rgba(255,255,255,0.9)' }};
+    text-align: {{ section.settings.text_align | default: 'center' }};
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__subtitle,
+  .mt-banner-block-{{ section.id }} .mt-banner-block__title,
+  .mt-banner-block-{{ section.id }} .mt-banner-block__description,
+  .mt-banner-block-{{ section.id }} .mt-banner-block__button {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 800ms ease,
+      transform 800ms ease;
+  }
+  .mt-banner-block__button:hover{
+    cursor:pointer;
+  }
+
+  .mt-banner-block-{{ section.id }}.mt-banner-block--visible .mt-banner-block__overlay {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .mt-banner-block-{{ section.id }}.mt-banner-block--visible .mt-banner-block__subtitle {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 220ms;
+  }
+
+  .mt-banner-block-{{ section.id }}.mt-banner-block--visible .mt-banner-block__title {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 460ms;
+  }
+
+  .mt-banner-block-{{ section.id }}.mt-banner-block--visible .mt-banner-block__description {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 720ms;
+  }
+
+  .mt-banner-block-{{ section.id }}.mt-banner-block--visible .mt-banner-block__button {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 980ms;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__icon {
+    display: inline-block;
+    margin-bottom: 1rem;
+    max-width: 175px;
+    max-height: 175px;
+    width: auto;
+    height: auto;
+  }
+  .mt-banner-block__icon{
+    transition: transform .5s ease;
+    backface-visibility: hidden; 
+  }
+  .mt-banner-block__content:hover .mt-banner-block__icon{
+    /* transform:rotate(180deg); */
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__subtitle {
+    font-size: 14px;
+    line-height:1.2;
+    letter-spacing: normal;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: {{ section.settings.subtitle_color | default: '#201f1f' }};
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: {{ section.settings.title_color | default: '#201f1f' }};
+    text-transform: uppercase;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__description {
+    font-size: 16px;
+    line-height: 20px;
+    margin-bottom: 10px;
+    color: {{ section.settings.description_color | default: '#201f1f' }};
+  }
+  @media(max-width:749px){
+   .mt-banner-block-{{ section.id }} .mt-banner-block__description {
+  
+    margin-bottom: 0px;
+  }
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__button {
+    display: inline-block;
+    padding: 16px 35px 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    margin-top:30px;
+    font-size:14px;
+    background-color: {{ section.settings.button_bg_color | default: '#201f1f' }};
+    color: {{ section.settings.button_text_color | default: '#ffffff' }};
+    /* transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease; */
+    border:1px solid #222 !Important;
+    text-transform:uppercase;
+  }
+
+  .mt-banner-block-{{ section.id }} .mt-banner-block__button:hover{
+    border:1px solid transparent !important;
+    background-color: #b97a4f !important;
+    color:#fff !important;
+    cursor:pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  @media screen and (max-width: 749px) {
+    .mt-banner-block-{{ section.id }} .mt-banner-block__overlay {
+      padding: 1.5rem 1rem;
+    }
+
+    .mt-banner-block-{{ section.id }} .mt-banner-block__content {
+      padding: 30px 15px;
+    }
+
+    .mt-banner-block-{{ section.id }} .mt-banner-block__title {
+      font-size: 1.6rem;
+    }
+  }
+
+  {{ section.settings.custom_css }}
+{%- endstyle %}
+
+<section class="mt-banner-block-{{ section.id }}">
+  <div class="mt-banner-block__bg">
+    {%- liquid
+      assign desktop_image = section.settings.bg_image
+      assign mobile_image = section.settings.mobile_bg_image
+      assign final_mobile_image = mobile_image
+      if final_mobile_image == blank
+        assign final_mobile_image = desktop_image
+      endif
+    -%}
+    
+    {%- if desktop_image != blank -%}
+      {{
+        desktop_image
+        | image_url: width: 2400
+        | image_tag:
+          loading: 'lazy',
+          sizes: '100vw',
+          widths: '800,1200,1600,2000,2400',
+          class: 'mt-banner-block__bg-image mt-banner-block__bg-image--desktop',
+          alt: section.settings.title | default: section.settings.subtitle | escape
+      }}
+    {%- else -%}
+      <div class="mt-banner-block__bg-image mt-banner-block__bg-image--desktop" style="background: #f5f5f5;"></div>
+    {%- endif -%}
+
+    {%- if final_mobile_image != blank -%}
+      {{
+        final_mobile_image
+        | image_url: width: 1200
+        | image_tag:
+          loading: 'lazy',
+          sizes: '100vw',
+          widths: '400,600,800,1000,1200',
+          class: 'mt-banner-block__bg-image mt-banner-block__bg-image--mobile',
+          alt: section.settings.title | default: section.settings.subtitle | escape
+      }}
+    {%- elsif desktop_image == blank -%}
+      <div class="mt-banner-block__bg-image mt-banner-block__bg-image--mobile" style="background: #f5f5f5;"></div>
+    {%- endif -%}
+
+    <div class="mt-banner-block__overlay">
+      <div class="mt-banner-block__content">
+        {%- if section.settings.icon != blank -%}
+          {{
+            section.settings.icon
+            | image_url: width: 160
+            | image_tag:
+              loading: 'lazy',
+              class: 'mt-banner-block__icon',
+              alt: ''
+          }}
+        {%- endif -%}
+
+        {%- if section.settings.subtitle != blank -%}
+          <div class="mt-banner-block__subtitle">
+            {{ section.settings.subtitle }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="mt-banner-block__title">
+            {{ section.settings.title }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="mt-banner-block__description">
+            {{ section.settings.description }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          {%- if section.settings.button_link != blank -%}
+            <a href="{{ section.settings.button_link }}" class="mt-banner-block__button">
+              {{ section.settings.button_label }}
+            </a>
+          {%- else -%}
+            <span class="mt-banner-block__button">
+              {{ section.settings.button_label }}
+            </span>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "mt-banner-block",
+  "tag": "section",
+  "class": "mt-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "背景图片（桌面端）"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_bg_image",
+      "label": "背景图片（移动端）",
+      "info": "如果不上传，将使用桌面端的背景图片"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "中间区块图标"
+    },
+    {
+      "type": "color",
+      "id": "block_bg",
+      "label": "中间区块背景色",
+      "default": "rgba(255,255,255,0.9)"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "文本对齐方式",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "左对齐" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右对齐" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "副标题"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "副标题颜色",
+      "default": "#666666"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "标题颜色",
+      "default": "#111111"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "描述"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "描述颜色",
+      "default": "#333333"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "按钮文案"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "按钮链接"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "按钮文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "按钮背景颜色",
+      "default": "#111111"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "自定义 CSS"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "mt-banner-block"
+    }
+  ]
+}
+{% endschema %}
+
+

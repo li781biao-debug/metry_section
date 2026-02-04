@@ -1,0 +1,453 @@
+<style>
+    .section-{{ section.id }}-padding {
+      margin: 0;
+      padding: 0;
+      min-height: 5000px; /* 足够长的滚动区域 */
+      position: relative;
+    }
+  
+    .section-{{ section.id }}-padding .animation-container {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100vw; /* 占满整个视口宽度 */
+      margin-left: calc(-50vw + 50%); /* 突破父容器的 padding，居中显示 */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden; /* 防止内容溢出 */
+    }
+  
+    .section-{{ section.id }}-padding #animationVideo {
+      width: 100vw; /* 占满视口宽度 */
+      height: 100vh; /* 占满视口高度 */
+      display: block;
+      object-fit: cover; /* 确保视频覆盖整个区域 */
+    }
+  
+    .section-{{ section.id }}-padding .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 18px;
+      font-family: Arial, sans-serif;
+      z-index: 10;
+    }
+  
+    .section-{{ section.id }}-padding .text-animation {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      z-index: 20;
+      text-align: center;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+    }
+  
+    .section-{{ section.id }}-padding .text-animation.visible {
+      opacity: 1;
+    }
+  
+    .section-{{ section.id }}-padding .text-animation {
+      color: {{section.settings.text_color}}; 
+    }
+    .section-{{ section.id }}-padding .animation-text-secondary {
+        font-size:24px;
+        text-align:left
+    }
+  
+    /* 支持多段文字，每段文字可以有不同的位置 */
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'text' -%}
+        {%- if block.settings.text_position_top != blank -%}
+          {%- assign top_pos = block.settings.text_position_top -%}
+          {%- assign has_custom_top = true -%}
+        {%- else -%}
+          {%- assign top_pos = 50 -%}
+          {%- assign has_custom_top = false -%}
+        {%- endif -%}
+        {%- if block.settings.text_position_left != blank -%}
+          {%- assign left_pos = block.settings.text_position_left -%}
+          {%- assign has_custom_left = true -%}
+        {%- else -%}
+          {%- assign left_pos = 50 -%}
+          {%- assign has_custom_left = false -%}
+        {%- endif -%}
+        .section-{{ section.id }}-padding #textAnimation-{{ section.id }}-{{ block.id }} {
+          position: absolute;
+          top: {{ top_pos }}%;
+          left: {{ left_pos }}%;
+          {%- if has_custom_top == false and has_custom_left == false -%}
+            transform: translate(-50%, -50%);
+          {%- elsif has_custom_left == false -%}
+            transform: translate(-50%, 0);
+          {%- elsif has_custom_top == false -%}
+            transform: translate(0, -50%);
+          {%- else -%}
+            transform: translate(0, 0);
+          {%- endif -%}
+          font-size: 48px;
+          font-weight: bold;
+          font-family: Arial, sans-serif;
+          z-index: 20;
+          text-align: center;
+          white-space: normal;
+          word-wrap: break-word;
+          overflow-wrap: break-word;
+          max-width: 90vw;
+          opacity: 0;
+          pointer-events: none;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          color: {{ block.settings.text_color | default: '#ffffff' }};
+        }
+        
+        .section-{{ section.id }}-padding #textAnimation-{{ section.id }}-{{ block.id }} .animation-text-primary,
+        .section-{{ section.id }}-padding #textAnimation-{{ section.id }}-{{ block.id }} .animation-text-secondary {
+          display: block;
+        }
+        
+        @media screen and (min-width: 751px) {
+          .section-{{ section.id }}-padding #textAnimation-{{ section.id }}-{{ block.id }} {
+            max-width: calc(100vw - 240px);
+          }
+        }
+  
+        .section-{{ section.id }}-padding #textAnimation-{{ section.id }}-{{ block.id }}.visible {
+          opacity: 1;
+        }
+  
+      {%- endif -%}
+    {%- endfor -%}
+  
+    @media screen and (max-width: 750px) {
+      .section-{{ section.id }}-padding .text-animation {
+        left: 0;
+        right: 0;
+        width: calc(100% - 30px); /* 左右各留15px */
+        padding: 0 15px; /* 左右各15px边距 */
+        transform: translateY(-50%); /* 只垂直居中 */
+        white-space: normal; /* 允许换行 */
+        word-wrap: break-word; /* 允许单词内换行 */
+        overflow-wrap: break-word; /* 确保长单词可以换行 */
+      }
+      
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'text' -%}
+        
+          .section-{{ section.id }}-padding #textAnimation-{{ section.id }}-{{ block.id }} {
+            font-size: 24px;
+            white-space: normal; /* 允许换行 */
+            word-wrap: break-word; /* 允许单词内换行 */
+            overflow-wrap: break-word; /* 确保长单词可以换行 */
+          }
+        {%- endif -%}
+      {%- endfor -%}
+      
+      .section-{{ section.id }}-padding .animation-container {
+        width: 100vw; /* 占满整个视口宽度 */
+        margin-left: calc(-50vw + 50%); /* 突破父容器的 padding，居中显示 */
+        min-height: 100vh;
+        padding: 0;
+        overflow: hidden; /* 防止内容溢出 */
+        align-items: center;
+        justify-content: center;
+      }
+      
+      /* 确保视频在移动端完整显示 */
+      .section-{{ section.id }}-padding #animationVideo {
+        width: 100vw; /* 占满视口宽度 */
+        height: 100vh; /* 占满视口高度 */
+        display: block;
+        object-fit: cover; /* 确保视频覆盖整个区域 */
+      }
+    }
+  
+    @media screen and (min-width: 751px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-left: 80px;
+        padding-right: 80px;
+      }
+    }
+    
+    @media screen and (max-width:750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.mb-padding_top }}px;
+        padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+      }
+    }
+
+    /* 移动端：当有图片时，隐藏视频，显示图片和文字 */
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'text' and block.settings.mobile_image -%}
+        @media screen and (max-width: 750px) {
+            .section-{{ section.id }}-padding {
+                min-height:0;
+            }
+            .section-{{ section.id }}-padding .animation-container{
+                padding:0 15px;
+            }
+            .animation-text-primary .animation-text-primary  {
+                font-size:24px
+            }
+            .section-{{ section.id }}-padding .animation-text-secondary {
+                font-size:18px
+
+            }
+          .section-{{ section.id }}-padding #animationVideo {
+            display: none !important;
+          }
+          
+          .section-{{ section.id }}-padding .loading {
+            display: none !important;
+          }
+          
+          .section-{{ section.id }}-padding #mobileImage-{{ section.id }}-{{ block.id }} {
+            display: block !important;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+          }
+          
+          .section-{{ section.id }}-padding #textAnimation-{{ section.id }}-{{ block.id }} {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            transform: none !important;
+            opacity: 1 !important;
+            display: flex !important;
+            flex-direction: column;
+            padding: 20px 0px;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            text-align: left;
+            pointer-events: auto;
+                color:{{ block.settings.text_color_m }} !important
+
+          }
+          
+          .section-{{ section.id }}-padding .animation-container {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            min-height: auto !important;
+            position: relative !important;
+            overflow: visible !important;
+          }
+        }
+      {%- endif -%}
+    {%- endfor -%}
+  </style>
+  
+  <div class="section-{{ section.id }}-padding">
+    <div class="animation-container">
+      <div class="loading">loading...</div>
+      {%- if section.settings.video -%}
+        {{ section.settings.video | video_tag: 
+            id: 'animationVideo',
+            class: '',
+            preload: 'auto',
+            muted: true,
+            playsinline: true,
+            autoplay: false,
+            loop: false,
+            controls: false
+        }}
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+            {%- if block.type == 'text' -%}
+              {%- if block.settings.mobile_image -%}
+                <img id="mobileImage-{{ section.id }}-{{ block.id }}"
+                     src="{{ block.settings.mobile_image | img_url: '800x' }}"
+                     alt="{{ block.settings.mobile_image.alt | default: '' }}"
+                     style="display: none;"
+                     loading="lazy">
+              {%- endif -%}
+              {%- if block.settings.animation_text != blank -%}
+              <div class="text-animation-block" 
+                  id="textAnimation-{{ section.id }}-{{ block.id }}"
+                  data-start-time="{{ block.settings.start_time | default: 0 }}"
+                  data-end-time="{{ block.settings.end_time | default: 0 }}">
+                  <div class="animation-text-primary">{{ block.settings.animation_text }}</div>
+                  {%- if block.settings.animation_text_2 != blank -%}
+                  <div class="animation-text-secondary">{{ block.settings.animation_text_2 }}</div>
+                  {%- endif -%}
+              </div>
+              {%- endif -%}
+            {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  
+  <script src="{{ 'mt-banner3.js' | asset_url }}" defer></script>
+  
+  <script>
+    // 初始化视频动画配置
+    (function() {
+      // 配置对象
+      const animationConfig = {
+        sectionId: '{{ section.id }}'
+      };
+  
+      // 等待 DOM 加载完成和脚本加载完成
+      function initAnimation() {
+        if (typeof window.initMtBanner3Animation === 'function') {
+          window.initMtBanner3Animation(animationConfig);
+        } else {
+          // 如果脚本还未加载，延迟重试
+          setTimeout(initAnimation, 50);
+        }
+      }
+  
+      // 当 DOM 加载完成时初始化
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAnimation);
+      } else {
+        initAnimation();
+      }
+    })();
+  </script>
+  {% schema %}
+  {
+    "name": "mt-banner",
+    "settings": [
+      {
+        "type": "video",
+        "id": "video",
+        "label": "视频",
+        "info": "上传视频文件，滚动会控制视频播放进度"
+      },
+      {
+        "type": "number",
+        "id": "padding_top",
+        "label": "Desktop Padding Top",
+        "default": 0
+      },
+      {
+        "type": "number",
+        "id": "padding_bottom",
+        "label": "Desktop Padding Bottom",
+        "default": 0
+      },
+      {
+        "type": "number",
+        "id": "mb-padding_top",
+        "label": "Mobile Padding Top",
+        "default": 0
+      },
+      {
+        "type": "number",
+        "id": "mb-padding_bottom",
+        "label": "Mobile Padding Bottom",
+        "default": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "动画文字",
+        "settings": [
+          {
+            "type": "text",
+            "id": "animation_text",
+            "label": "文字内容",
+            "default": "输入要显示的文字",
+            "info": "输入要显示的文字，会在指定时间显示，几秒后消失"
+          },
+          {
+            "type": "text",
+            "id": "animation_text_2",
+            "label": "第二段文字内容",
+            "default": "第二段文字内容2",
+            "info": "第二段文字，会与第一段文字一起出现和消失"
+          },
+          {
+            "type": "number",
+            "id": "start_time",
+            "label": "开始时间（秒）",
+            "default": 2,
+            "info": "文字从视频的第几秒开始显示"
+          },
+          {
+            "type": "number",
+            "id": "end_time",
+            "label": "结束时间（秒）",
+            "default": 5,
+            "info": "文字到视频的第几秒结束显示"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "文字颜色",
+            "default": "#ffffff",
+            "info": "文字的颜色（默认白色）"
+          },
+          {
+            "type": "color",
+            "id": "text_color_m",
+            "label": "文字颜色",
+            "default": "#000",
+            "info": "m端文字的颜色（默认黑色）"
+          },
+          {
+            "type": "header",
+            "content": "桌面端位置设置"
+          },
+          {
+            "type": "number",
+            "id": "text_position_top",
+            "label": "垂直位置（%）",
+            "info": "文字距离顶部的百分比位置（留空则默认50%居中）"
+          },
+          {
+            "type": "number",
+            "id": "text_position_left",
+            "label": "水平位置（%）",
+            "info": "文字距离左侧的百分比位置（留空则默认50%居中）"
+          },
+          {
+            "type": "header",
+            "content": "移动端位置设置"
+          },
+          {
+            "type": "header",
+            "content": "移动端图片设置"
+          },
+          {
+            "type": "image_picker",
+            "id": "mobile_image",
+            "label": "移动端图片",
+            "info": "上传图片，在屏幕≤768px时会替换视频显示，图片在上，文字在下"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "mt-banner3",
+        "category": "Mandy",
+        "blocks": [
+          {
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}
+  

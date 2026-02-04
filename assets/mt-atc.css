@@ -1,0 +1,301 @@
+@media screen and (min-width: 1279px) {
+      .mt-product-stick {
+      position: fixed;
+      width: max-content;
+      bottom:20px;
+      right:20px;
+      box-shadow: 0px -6px 15.4px 0px #00000024;
+      background: #fff;
+      opacity: 1;
+      padding:20px 40px;
+      border-radius: 8px;
+      z-index:99;
+
+      }
+      .mt-product-stick-img {
+        width:100px;
+        display:block;
+        margin-right:20px;
+      }
+      .mt-product-stick-box {
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+      }
+      .mt-product-stick.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(100%);
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+      }
+      .mt-product-stick {
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+      }
+      .mt-product-name {
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 12px;
+      leading-trim: NONE;
+      line-height: 19px;
+      letter-spacing: 0%;
+      color: #222222;
+      width: 100%;
+      margin-right:20px;
+      }
+      .mt-product-price {
+      margin-right: 28px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap:wrap;
+      }
+      .mt-product-current-price {
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 16px;
+      leading-trim: NONE;
+      line-height: 22px;
+      letter-spacing: 0%;
+      color: #222222;
+      }
+      .mt-product-compare-price {
+      font-weight: 500;
+      font-style: Medium;
+      font-size: 12px;
+      leading-trim: NONE;
+      line-height: 19px;
+      letter-spacing: 0%;
+      text-decoration: line-through;
+      color: #999999;
+      }
+      .mt-btn2 {
+      display: flex;
+      gap: 15px;
+      }
+      .mt-product-form__submit2,
+      .mt-now-buy2 {
+      width: 104px;
+      border: 1px solid;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 12px;
+      leading-trim: NONE;
+      line-height: 22px;
+      letter-spacing: 0%;
+      text-align: center;
+      height: 35px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      border-radius: 20000px;
+        cursor: pointer;
+      text-decoration: none;
+
+      }
+      .mt-now-buy2 {
+      color: #ffffff;
+      }
+      }
+      @media screen and (min-width: 769px) and (max-width: 1280px) {
+      .mt-product-stick {
+      position: fixed;
+      width: max-content;
+      bottom:20px;
+      right:20px;
+      box-shadow: 0px -6px 15.4px 0px #00000024;
+      background: #fff;
+      opacity: 1;
+      padding:20px 40px;
+      border-radius:8px;
+      z-index:99;
+      }
+      .mt-product-stick-img {
+        width:100px;
+        display:block;
+        margin-right:20px;
+      }
+      .mt-product-stick-box {
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+      }
+      .mt-product-stick.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(100%);
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+      }
+      .mt-product-stick {
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+      }
+      .mt-product-name {
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 12px;
+      leading-trim: NONE;
+      line-height: 19px;
+      letter-spacing: 0%;
+      color: #222222;
+      width:100%;
+      margin-right:20px;
+      }
+      .mt-product-price {
+      margin-right: 28px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+      }
+      .mt-product-current-price {
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 16px;
+      leading-trim: NONE;
+      line-height: 22px;
+      letter-spacing: 0%;
+      color: #222222;
+      }
+      .mt-product-compare-price {
+      font-weight: 500;
+      font-style: Medium;
+      font-size: 12px;
+      leading-trim: NONE;
+      line-height: 19px;
+      letter-spacing: 0%;
+      text-decoration: line-through;
+      color: #999999;
+      }
+      .mt-btn2 {
+      display: flex;
+      gap: 15px;
+      }
+      .mt-product-form__submit2,
+      .mt-now-buy2 {
+      width: 104px;
+      border: 1px solid;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 12px;
+      leading-trim: NONE;
+      line-height: 22px;
+      letter-spacing: 0%;
+      text-align: center;
+      height: 35px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      border-radius: 20000px;
+        cursor: pointer;
+      text-decoration: none;
+
+      }
+      .mt-now-buy2 {
+      color: #ffffff;
+      }
+      }
+      @media screen and (max-width: 768px) {
+        .mt-custom-product-gallery-thumbs-wrapper {
+          margin-left:15px;
+        }
+      .mt-product-stick {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      box-shadow: 0px -6px 15.4px 0px #00000024;
+      background: #fff;
+      opacity: 1;
+      z-index:99;
+      }
+      .mt-product-stick-img {
+        display:none;
+      }
+      .mt-product-name,.mt-product-price{
+        display:none !important;
+      }
+      .mt-product-stick.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(100%);
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+      }
+      .mt-product-stick-box {
+      max-width: 1280px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px 15px 12px 15px;
+      flex-direction: column;
+      }
+      .mt-product-name {
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 20px;
+      leading-trim: NONE;
+      line-height: 30px;
+      letter-spacing: 0%;
+      color: #222222;
+      width: 100%;
+      margin-bottom: 15px;
+      }
+      .mt-product-price {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: left;
+      width: 100%;
+      flex-wrap: wrap;
+      }
+      .mt-product-current-price {
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 20px;
+      leading-trim: NONE;
+      line-height: 30px;
+      letter-spacing: 0%;
+      color: #222222;
+      }
+      .mt-product-compare-price {
+      font-weight: 500;
+      font-style: Medium;
+      font-size: 12px;
+      leading-trim: NONE;
+      line-height: 19px;
+      letter-spacing: 0%;
+      text-decoration: line-through;
+      color: #999999;
+      }
+      .mt-btn2 {
+      display: flex;
+      gap: 15px;
+      }
+      .mt-product-form__submit2,
+      .mt-now-buy2 {
+      width: 165px;
+      border: 1px solid;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 14px;
+      leading-trim: NONE;
+      line-height: 22px;
+      letter-spacing: 0%;
+      text-align: center;
+      height: 48px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      border-radius: 20000px;
+      cursor: pointer;
+      text-decoration: none;
+      
+      }
+      .mt-now-buy2 {
+      color: #ffffff;
+      }
+      }

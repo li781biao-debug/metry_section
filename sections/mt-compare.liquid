@@ -1,0 +1,419 @@
+{{ 'mt-compare.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .mt-correct path {
+    stroke:{{ section.settings.correct_color }};
+    fill:{{ section.settings.correct_color }};
+  }
+  .mt-error path {
+    fill:{{ section.settings.error_color }}
+  }
+  .mt-vs-text,.mt-feature-name{
+    border-left: 1px solid {{ section.settings.border_color }};
+    border-right: 1px solid {{ section.settings.border_color }};
+
+  }
+  .mt-feature-row  {
+    border-bottom: 1px solid {{ section.settings.border_color }};
+
+  }
+  .vs_alignment_left .mt-product1 {
+    border-right: 1px solid {{ section.settings.border_color }};
+
+  }
+  .vs_alignment_right .mt-product1 {
+    border-right: 1px solid {{ section.settings.border_color }};
+
+  }
+@media screen and (min-width:769px) {
+  .mt-comparison-container {
+    background-color:{{ section.settings.bg_color }};
+    border-radius:{{ section.settings.table_radius_pc }}px;
+    border: 1px solid {{ section.settings.border_color }};
+  }
+  .mt-feature-indicator {
+    padding:{{ section.settings.spacing_pc }}px auto;
+  }
+  .mt-product-image {
+    border-radius:{{ section.settings.picture_radius_pc }}px;
+  }
+  .mt-comparison-header,.mt-feature-row {
+    {% if section.settings.vs_width!=blank %}
+            grid-template-columns: 1fr {{ section.settings.vs_width }}px 1fr;
+            {% else %}
+            grid-template-columns: 1fr auto 1fr;
+
+    {% endif %}
+  }
+
+}
+@media screen and (max-width:768px) {
+   .mt-comparison-container {
+    background-color:{{ section.settings.bg_color }};
+    border-radius:{{ section.settings.table_radius_m }}px;
+    border: 1px solid {{ section.settings.border_color }};
+  }
+  .mt-feature-indicator {
+    padding:{{ section.settings.spacing_m }}px auto;
+  }
+  .mt-product-image {
+    border-radius:{{ section.settings.picture_radius_m }}px;
+  }
+
+}
+</style>
+<style>
+  @media screen and (min-width: 1279px) {
+         .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+     }
+    @media screen and (min-width: 769px) and (max-width: 1280px) {
+       .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+      }
+    }
+    @media screen and (max-width:768px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.mb-padding_top }}px;
+        padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+      }
+    }
+</style>
+
+<div class="mt-product-comparison-section section-{{ section.id }}-padding">
+  {%- comment -%} 获取当前产品的对比产品 {%- endcomment -%}
+   {% if product == blank %}
+  {% assign product = section.settings.product1 %}
+  {% assign compare_product = section.settings.product2 %}
+{% else %}
+  {% assign compare_product = product.metafields.custom.compareproduct.value %}
+{% endif %}
+  <div class="mt-comparison-container-box">
+  {%- if compare_product and compare_product != blank -%}
+    <div class="mt-comparison-container">
+      <!-- 产品头部对比 -->
+      <div class="mt-comparison-header vs_alignment_{{ section.settings.vs_alignment }}">
+        <div class="mt-product-header mt-product1 pic_alignment_{{ section.settings.pic_alignment }}">
+          <h3>{{ product.title }}</h3>
+          {%- if product.featured_image -%}
+            <img src="{{ product.featured_image | img_url: '200x200' }}" 
+                 alt="{{ product.title }}" 
+                 class="mt-product-image" width="100%" height="auto">
+          {%- endif -%}
+        </div>
+        
+        <div class="mt-vs-text">
+          {%- if section.settings.vs_text != blank -%}
+            {{ section.settings.vs_text }}
+          {%- endif -%}
+        </div>
+        
+        <div class="mt-product-header mt-product2 pic_alignment_{{ section.settings.pic_alignment }} ">
+          <h3>{{ compare_product.title }}</h3>
+          {%- if compare_product.featured_image -%}
+            <img src="{{ compare_product.featured_image | img_url: '200x200' }}" 
+                 alt="{{ compare_product.title }}" 
+                 class="mt-product-image" width="100%" height="auto">
+          {%- endif -%}
+        </div>
+      </div>
+      
+      <!-- 功能对比 -->
+      <div class="mt-comparison-features">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'comparison_feature' -%}
+              {%- assign feature_name = block.settings.feature_name -%}
+              {%- assign metafield_key = block.settings.metafield_key -%}
+              
+              {%- if feature_name != blank and metafield_key != blank -%}
+                {%- comment -%} 获取当前产品的元字段值 {%- endcomment -%}
+                {%- assign current_product_value = product.metafields.custom[metafield_key] -%}
+                {%- assign compare_product_value = compare_product.metafields.custom[metafield_key] -%}
+                
+                <div class="mt-feature-row vs_alignment_{{ section.settings.vs_alignment }}" {{ block.shopify_attributes }}>
+                  <div class="mt-feature-indicator mt-product1 {% if current_product_value %} mt-correct {% else %} mt-error {% endif %}">
+                    {% if current_product_value %}
+                        
+<svg class="mt-correct" style="display:{% if section.settings.icon_alignment == 'type1' %}block;{% else%}none;{% endif %}" t="1761820008204" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2724" width="200" height="200"><path d="M331.30454521 511.34545479a32.72727305 32.72727305 0 0 0-47.7 44.7954539l104.64545479 111.55909131a40.90909131 40.90909131 0 0 0 56.78181826 2.78181826l293.07272695-256.58181826a32.72727305 32.72727305 0 0 0-43.11818174-49.25454521l-275.23636347 240.95454521-88.44545479-94.25454521z" p-id="2725"></path><path d="M512 953.81818174c244.02272695 0 441.81818174-197.79545479 441.81818174-441.81818174C953.81818174 267.97727305 756.02272695 70.18181826 512 70.18181826 267.97727305 70.18181826 70.18181826 267.97727305 70.18181826 512c0 244.02272695 197.79545479 441.81818174 441.81818174 441.81818174z m0-65.45454522a376.36363653 376.36363653 0 1 1 0-752.72727305 376.36363653 376.36363653 0 0 1 0 752.72727305z" p-id="2726"></path></svg>
+<svg class="mt-correct" style="display:{% if section.settings.icon_alignment == 'type2' %}block;{% else%}none;{% endif %}" t="1761875119000" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1569" width="200" height="200"><path d="M967.936 329.685333l-541.866667 512a42.666667 42.666667 0 0 1-59.306666-0.682666l-311.466667-307.925334 60.032-60.714666 282.112 278.954666L909.397333 267.648l58.538667 62.037333z" fill="#1B1B1B" p-id="1570"></path></svg>
+{% if section.settings.correct_text!=blank %}
+<span class="mt-correct" style="display:{% if section.settings.icon_alignment == 'none' %}block;{% else%}none;{% endif %}">{{ section.settings.correct_text }}</span>
+  
+{% endif %}
+{% else %}
+
+<svg class="mt-error" style="display:{% if section.settings.icon_alignment == 'type1' %}block;{% else%}none;{% endif %}" width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 0.259766C17.0751 0.259766 22 5.18463 22 11.2598C22 17.3349 17.0751 22.2598 11 22.2598C4.92487 22.2598 0 17.3349 0 11.2598C0 5.18463 4.92487 0.259766 11 0.259766ZM11 2.25977C6.02943 2.25977 2 6.2892 2 11.2598C2 16.2303 6.02943 20.2598 11 20.2598C15.9706 20.2598 20 16.2303 20 11.2598C20 6.2892 15.9706 2.25977 11 2.25977ZM13.1221 7.72461C13.5126 7.33432 14.1457 7.33416 14.5361 7.72461C14.9261 8.1151 14.9262 8.7483 14.5361 9.13867L12.4141 11.2598L14.5361 13.3818C14.926 13.7724 14.9264 14.4056 14.5361 14.7959C14.1458 15.1862 13.5126 15.1858 13.1221 14.7959L11 12.6738L8.87891 14.7959C8.48854 15.1861 7.85535 15.1858 7.46484 14.7959C7.07438 14.4054 7.07451 13.7724 7.46484 13.3818L9.58594 11.2598L7.46484 9.13867C7.07433 8.74816 7.07434 8.11514 7.46484 7.72461C7.85537 7.33408 8.48838 7.33408 8.87891 7.72461L11 9.8457L13.1221 7.72461Z" fill="#333333"/>
+</svg>
+<svg class="mt-error" style="display:{% if section.settings.icon_alignment == 'type2' %}block;{% else%}none;{% endif %}" t="1761875302550" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1722" width="200" height="200"><path d="M451.541333 512L119.04 179.498667l60.330667-60.330667 332.501333 332.501333 332.501333-332.501333 60.330667 60.330667L572.202667 512l332.501333 332.501333-60.330667 60.330667-332.501333-332.501333-332.501333 332.501333-60.330667-60.330667L451.541333 512z" fill="#1B1B1B" p-id="1723"></path></svg>
+{% if section.settings.error_text!=blank %}
+<span class="mt-error" style="display:{% if section.settings.icon_alignment == 'none' %}block;{% else%}none;{% endif %}">{{ section.settings.error_text }}</span>
+  
+{% endif %}
+{% endif %}
+
+                  </div>
+                  
+                  <div class="mt-feature-name">
+                    {{ feature_name }}
+                  </div>
+                  
+                  <div class="mt-feature-indicator mt-product2">
+                    {% if compare_product_value %}
+<svg class="mt-correct" style="display:{% if section.settings.icon_alignment == 'type1' %}block;{% else%}none;{% endif %}" t="1761820008204" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2724" width="200" height="200"><path d="M331.30454521 511.34545479a32.72727305 32.72727305 0 0 0-47.7 44.7954539l104.64545479 111.55909131a40.90909131 40.90909131 0 0 0 56.78181826 2.78181826l293.07272695-256.58181826a32.72727305 32.72727305 0 0 0-43.11818174-49.25454521l-275.23636347 240.95454521-88.44545479-94.25454521z" p-id="2725"></path><path d="M512 953.81818174c244.02272695 0 441.81818174-197.79545479 441.81818174-441.81818174C953.81818174 267.97727305 756.02272695 70.18181826 512 70.18181826 267.97727305 70.18181826 70.18181826 267.97727305 70.18181826 512c0 244.02272695 197.79545479 441.81818174 441.81818174 441.81818174z m0-65.45454522a376.36363653 376.36363653 0 1 1 0-752.72727305 376.36363653 376.36363653 0 0 1 0 752.72727305z" p-id="2726"></path></svg>
+<svg class="mt-correct" style="display:{% if section.settings.icon_alignment == 'type2' %}block;{% else%}none;{% endif %}" t="1761875119000" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1569" width="200" height="200"><path d="M967.936 329.685333l-541.866667 512a42.666667 42.666667 0 0 1-59.306666-0.682666l-311.466667-307.925334 60.032-60.714666 282.112 278.954666L909.397333 267.648l58.538667 62.037333z" fill="#1B1B1B" p-id="1570"></path></svg>
+{% if section.settings.correct_text!=blank %}
+<span class="mt-correct" style="display:{% if section.settings.icon_alignment == 'none' %}block;{% else%}none;{% endif %}">{{ section.settings.correct_text }}</span>
+  
+{% endif %}
+{% else %}
+<svg class="mt-error" style="display:{% if section.settings.icon_alignment == 'type1' %}block;{% else%}none;{% endif %}" width="22" height="23" viewBox="0 0 22 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 0.259766C17.0751 0.259766 22 5.18463 22 11.2598C22 17.3349 17.0751 22.2598 11 22.2598C4.92487 22.2598 0 17.3349 0 11.2598C0 5.18463 4.92487 0.259766 11 0.259766ZM11 2.25977C6.02943 2.25977 2 6.2892 2 11.2598C2 16.2303 6.02943 20.2598 11 20.2598C15.9706 20.2598 20 16.2303 20 11.2598C20 6.2892 15.9706 2.25977 11 2.25977ZM13.1221 7.72461C13.5126 7.33432 14.1457 7.33416 14.5361 7.72461C14.9261 8.1151 14.9262 8.7483 14.5361 9.13867L12.4141 11.2598L14.5361 13.3818C14.926 13.7724 14.9264 14.4056 14.5361 14.7959C14.1458 15.1862 13.5126 15.1858 13.1221 14.7959L11 12.6738L8.87891 14.7959C8.48854 15.1861 7.85535 15.1858 7.46484 14.7959C7.07438 14.4054 7.07451 13.7724 7.46484 13.3818L9.58594 11.2598L7.46484 9.13867C7.07433 8.74816 7.07434 8.11514 7.46484 7.72461C7.85537 7.33408 8.48838 7.33408 8.87891 7.72461L11 9.8457L13.1221 7.72461Z" fill="#333333"/>
+</svg>
+<svg class="mt-error" style="display:{% if section.settings.icon_alignment == 'type2' %}block;{% else%}none;{% endif %}" t="1761875302550" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1722" width="200" height="200"><path d="M451.541333 512L119.04 179.498667l60.330667-60.330667 332.501333 332.501333 332.501333-332.501333 60.330667 60.330667L572.202667 512l332.501333 332.501333-60.330667 60.330667-332.501333-332.501333-332.501333 332.501333-60.330667-60.330667L451.541333 512z" fill="#1B1B1B" p-id="1723"></path></svg>
+{% if section.settings.error_text!=blank %}
+<span class="mt-error" style="display:{% if section.settings.icon_alignment == 'none' %}block;{% else%}none;{% endif %}">{{ section.settings.error_text }}</span>
+  
+{% endif %}
+{% endif %}
+
+                  </div>
+                </div>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- else -%}
+    {%- comment -%} 如果没有对比产品，显示提示信息 {%- endcomment -%}
+    
+  {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "产品对比",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content":"详情页面，对比的商品请到后台商品元字段compareproduct上传商品"
+    },
+    {
+      "type": "header",
+      "content":"其他页面,上传对应商品"
+    },
+    {
+          "type": "product",
+          "id": "product1",
+          "label": "产品1"
+    },
+    {
+          "type": "product",
+          "id": "product2",
+          "label": "产品2"
+    },
+    {
+      "type": "text",
+      "id": "vs_text",
+      "label": "VS 文字",
+      "default": "VS",
+      "info": "对比表格中间的VS文字"
+    },
+    {
+      "type": "number",
+      "id": "vs_width",
+      "label": "vs宽度",
+    },
+    {
+      "type": "select",
+      "id": "vs_alignment",
+      "label": "vs对应的位置",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "icon_alignment",
+      "label": "图标",
+      "options": [
+        {
+          "value": "type1",
+          "label": "type1"
+        },
+        {
+          "value": "type2",
+          "label": "type2"
+        },
+        {
+          "value": "none",
+          "label": "none"
+        }
+      ],
+      "default": "type1"
+    },
+    {
+      "type": "text",
+      "id": "correct_text",
+      "label": "自定义语句(具有属性)"
+    },
+    {
+      "type": "text",
+      "id": "error_text",
+      "label": "自定义语句(不具有属性)"
+    },
+    {
+      "type": "select",
+      "id": "pic_alignment",
+      "label": "产品图片位置",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "up",
+          "label": "up"
+        },
+        {
+          "value": "bottom",
+          "label": "bottom"
+        },
+      ],
+      "default": "right"
+    },
+    {
+        "type": "header",
+        "content": "表格样式自定义"
+    },
+    {
+        "type": "color",
+        "id": "bg_color",
+        "label": "背景颜色"
+    },
+    {
+        "type": "color",
+        "id": "border_color",
+        "label": "边框颜色"
+    },
+    {
+        "type": "number",
+        "id": "table_radius_pc",
+        "label": "表格整体圆角 pc端"
+    },
+    {
+        "type": "number",
+        "id": "table_radius_m",
+        "label": "表格整体圆角 m端"
+    },
+    {
+        "type": "number",
+        "id": "picture_radius_pc",
+        "label": "产品图片圆角 pc端"
+    },
+    {
+        "type": "number",
+        "id": "picture_radius_m",
+        "label": "产品图片圆角 m端"
+    },
+    {
+        "type": "number",
+        "id": "spacing_pc",
+        "label": "上下间距 pc端"
+    },
+    {
+        "type": "number",
+        "id": "spacing_m",
+        "label": "上下间距 m端"
+    },
+    {
+      "type": "color",
+      "id": "correct_color",
+      "label": "含有功能图标颜色"
+    },
+    {
+      "type": "color",
+      "id": "error_color",
+      "label": "不含有功能图标颜色"
+    },
+    {
+      "type": "header",
+      "content": "间距设置"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "pc端上边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "pc端下边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "m端上边距",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "m端下边距",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "comparison_feature",
+      "name": "comparison_feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature_name",
+          "label": "功能名称",
+          "info": "显示在对比表格中的功能名称"
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "元字段键名",
+          "info": "产品元字段的键名，用于获取该功能的值。例如：auto_mode、anti_theft 等"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt compare",
+      "category": "mandy", 
+    }
+  ]
+}
+{% endschema %}
+

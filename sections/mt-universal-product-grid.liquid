@@ -1,0 +1,792 @@
+{{ 'mt-universal-product-grid.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.custom_css != blank %}
+  <style>
+    {{ section.settings.custom_css }}
+  </style>
+{% endif %}
+
+<section class="mt-upg" id="mt-upg-{{ section.id }}">
+  <style>
+    /* 每个区块的上下间距（可在后台设置，移动端/PC 不同） */
+    {% assign pt_desktop = section.settings.spacing_pt_desktop | default: 40 %}
+    {% assign pb_desktop = section.settings.spacing_pb_desktop | default: 40 %}
+    {% assign pt_mobile = section.settings.spacing_pt_mobile | default: 20 %}
+    {% assign pb_mobile = section.settings.spacing_pb_mobile | default: 20 %}
+
+    #mt-upg-{{ section.id }} {
+      padding-top: {{ pt_desktop }}px;
+      padding-bottom: {{ pb_desktop }}px;
+    }
+
+    @media (max-width: 749px) {
+      #mt-upg-{{ section.id }} {
+        padding-top: {{ pt_mobile }}px;
+        padding-bottom: {{ pb_mobile }}px;
+      }
+    }
+
+    /* 新增：控制 +Add to cart 表单从右侧滑入并精确对齐到价格左侧 */
+    {% if section.settings.show_addtext_form %}
+    .mt-upg-card__price-wrapper {
+      position: relative; /* 使内部绝对定位元素以此为参考 */
+      overflow: visible;
+    }
+
+    .mt-upg-card__addtext-form {
+      position: absolute;
+      top: 0;
+      left: 100%; /* 默认在右侧不可见 */
+      display: inline-block;
+      white-space: nowrap;
+      z-index: 3;
+      transition: left 280ms cubic-bezier(.2,.9,.2,1), opacity 220ms ease, transform 280ms cubic-bezier(.2,.9,.2,1);
+      opacity: 0;
+      transform: translateX(8px);
+    }
+
+    /* 当 JS 计算出目标位置并添加类时，使用 CSS 变量作为 left 值 */
+    .mt-upg-card__addtext-form.mt-upg-add-visible {
+      left: var(--upg-left, auto);
+      opacity: 1;
+      transform: translateX(0);
+    }
+    {% else %}
+    /* 当关闭 addtocart 功能时，禁用价格移动动画，保持价格固定 */
+    #mt-upg-{{ section.id }} .mt-upg-card:hover .mt-upg-card__price {
+      transform: translateX(0) !important;
+    }
+    #mt-upg-{{ section.id }} .mt-upg-card__price {
+      transition: none !important;
+    }
+    {% endif %}
+
+    /* 可选：为按钮视觉微调，避免遮挡价格文本 */
+    .mt-upg-card__price {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Actions 动画配置 */
+    {% assign actions_animation = section.settings.actions_animation | default: 'rotate' %}
+    {% if actions_animation == 'fade' %}
+    /* 淡入淡出垂直居中动画 */
+    #mt-upg-{{ section.id }} .mt-upg-card__actions {
+      right: auto;
+      bottom: auto;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      flex-direction: row;
+      gap: 16px;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__actions {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+      transition-delay: 0s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__actions .mt-upg-icon-btn {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(.4,0,.2,1);
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__actions .mt-upg-icon-btn:nth-child(1) {
+      transition-delay: .25s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__actions .mt-upg-icon-btn:nth-child(2) {
+      transition-delay: .15s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__actions .mt-upg-icon-btn {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 0s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__actions .mt-upg-icon-btn:nth-child(1) {
+      transition-delay: .1s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__actions .mt-upg-icon-btn:nth-child(2) {
+      transition-delay: .2s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:not(:hover) .mt-upg-card__actions {
+      transition-delay: .3s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:not(:hover) .mt-upg-card__actions .mt-upg-icon-btn:nth-child(1) {
+      transition-delay: .2s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:not(:hover) .mt-upg-card__actions .mt-upg-icon-btn:nth-child(2) {
+      transition-delay: .1s;
+    }
+    {% elsif actions_animation == 'slide-down' %}
+    /* 从上到下滑入垂直居中动画 */
+    #mt-upg-{{ section.id }} .mt-upg-card__actions {
+      right: auto;
+      bottom: auto;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      flex-direction: row;
+      gap: 16px;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__actions {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+      transition-delay: 0s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__actions .mt-upg-icon-btn {
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(.25,.46,.45,.94);
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__actions .mt-upg-icon-btn:nth-child(1) {
+      transition-delay: .25s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__actions .mt-upg-icon-btn:nth-child(2) {
+      transition-delay: .15s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__actions .mt-upg-icon-btn {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__actions .mt-upg-icon-btn:nth-child(1) {
+      transition-delay: .1s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__actions .mt-upg-icon-btn:nth-child(2) {
+      transition-delay: .2s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:not(:hover) .mt-upg-card__actions {
+      transition-delay: .3s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:not(:hover) .mt-upg-card__actions .mt-upg-icon-btn:nth-child(1) {
+      transform: translateY(-20px);
+      transition-delay: .2s;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:not(:hover) .mt-upg-card__actions .mt-upg-icon-btn:nth-child(2) {
+      transform: translateY(-20px);
+      transition-delay: .1s;
+    }
+    {% else %}
+    /* 旋转弹出动画（默认，保留原有样式） */
+    {% endif %}
+  </style>
+
+  {% assign upg_title_price_alignment = section.settings.title_price_alignment | default: 'left' %}
+  <style>
+    #mt-upg-{{ section.id }} .mt-upg__container {
+      {%- if section.settings.grid_width == 'fullscreen' -%}
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      {%- elsif section.settings.grid_width == '1480px' -%}
+        max-width: 1480px !important;
+        margin: auto !important;
+        padding: 0 40px !important;
+      {%- elsif section.settings.grid_width == '1320px' -%}
+        max-width: 1320px !important;
+        margin: auto !important;
+        padding: 0 20px !important;
+      {%- elsif section.settings.grid_width == 'fullscreen-custom-padding' -%}
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 {{ section.settings.custom_padding | default: 20 }}px !important;
+      {%- else -%}
+        max-width: 1280px !important;
+        margin: auto !important;
+        padding: 0 40px !important;
+      {%- endif -%}
+    }
+
+    @media (max-width: 749px) {
+      #mt-upg-{{ section.id }} .mt-upg__container {
+        {%- if section.settings.grid_width == 'fullscreen' -%}
+          padding: 0 !important;
+        {%- elsif section.settings.grid_width == 'fullscreen-custom-padding' -%}
+          padding: 0 {{ section.settings.mobile_custom_padding | default: section.settings.custom_padding | default: 20 }}px !important;
+        {%- else -%}
+          padding: 0 10px !important;
+        {%- endif -%}
+      }
+    }
+
+    /* 新增：轮播导航仅在鼠标悬浮或 keyboard focus-within 时显示，默认隐藏 */
+    #mt-upg-{{ section.id }} .mt-upg__slider-nav {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .22s ease, visibility .22s;
+      pointer-events: none; /* 防止不可见时接收点击 */
+    }
+
+    /* 在鼠标悬浮整个 grid wrapper 或子元素获得焦点时显示 */
+    #mt-upg-{{ section.id }} .mt-upg__grid-wrapper:hover .mt-upg__slider-nav,
+    #mt-upg-{{ section.id }} .mt-upg__grid-wrapper:focus-within .mt-upg__slider-nav {
+      opacity: 1;
+      visibility: visible;
+      /* 注意：容器保持 pointer-events: none，不遮挡卡片，只让按钮接收事件 */
+    }
+
+    /* 导航按钮本身接收事件，避免遮挡卡片 */
+    #mt-upg-{{ section.id }} .mt-upg__slider-nav .mt-upg__slider-btn {
+      pointer-events: auto; /* 只有按钮可点击，容器穿透 */
+    }
+
+    /* 在移动端始终显示导航按钮（触摸设备无法触发 hover） */
+    @media (max-width: 749px) {
+      #mt-upg-{{ section.id }} .mt-upg__slider-nav {
+        opacity: 1;
+        visibility: visible;
+        /* 移动端也保持容器 pointer-events: none，只让按钮接收 */
+      }
+    }
+
+    /* 修复：悬浮图片不应在卡片下方形成长方形框 */
+    #mt-upg-{{ section.id }} .mt-upg-card__image-wrapper {
+      position: relative;
+      overflow: hidden; /* 确保悬浮图被裁剪，不影响布局 */
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__image--hover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* 保持裁切并铺满容器 */
+      opacity: 0;
+      transition: opacity .4s ease, transform .4s ease;
+    }
+
+    #mt-upg-{{ section.id }} .mt-upg-card__media:hover .mt-upg-card__image--hover {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+  <div class="mt-upg__container">
+    {% if section.settings.title != blank %}
+      <h2 class="mt-upg__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    {% if section.settings.subtitle != blank %}
+      <p class="mt-upg__subtitle">{{ section.settings.subtitle }}</p>
+    {% endif %}
+
+    {% assign products_source = collections[section.settings.collection].products %}
+
+    {% comment %} 计算每次加载的步长：以 4 列为基础，后台选择每次加载的行数或全部 {% endcomment %}
+    {% assign upg_columns = 4 %}
+    {% assign upg_rows_setting = section.settings.load_more_rows | default: '1' %}
+    {% if upg_rows_setting == 'all' %}
+      {% assign upg_step = products_source.size %}
+    {% else %}
+      {% assign upg_step = upg_rows_setting | times: upg_columns %}
+    {% endif %}
+    {% assign upg_initial = section.settings.limit %}
+    {% assign mt_upg_load_more_text = section.settings.load_more_text | default: 'LOAD MORE' %}
+
+    <div class="mt-upg__grid-wrapper{% if section.settings.display_mode == 'slider' %} mt-upg__grid-wrapper--slider{% endif %}">
+      <!-- 轮播导航按钮 -->
+      {% if section.settings.display_mode == 'slider' %}
+      <div class="mt-upg__slider-nav">
+        <button type="button" class="mt-upg__slider-btn mt-upg__slider-btn--prev" aria-label="Previous">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="mt-upg__slider-btn mt-upg__slider-btn--next" aria-label="Next">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+      {% endif %}
+
+      <div
+      class="mt-upg__grid{% if section.settings.display_mode == 'slider' %} mt-upg__grid--slider{% endif %}"
+      data-upg-initial="{{ upg_initial }}"
+      data-upg-step="{{ upg_step }}"
+      data-upg-total="{{ products_source.size }}"
+      data-collection-color="{{ collections[section.settings.collection].metafields.custom.color | default: '' | escape }}"
+      data-tooltip-enabled="{% if section.settings.enable_tooltips %}true{% else %}false{% endif %}"
+      data-display-mode="{{ section.settings.display_mode | default: 'grid' }}"
+      data-slider-step="{{ section.settings.slider_step | default: '1' }}"
+    >
+      {% for product in products_source %}
+        <div
+          class="mt-upg-card{% if forloop.index0 >= upg_initial %} mt-upg-card--hidden{% endif %}"
+          data-upg-index="{{ forloop.index0 }}"
+          data-product-handle="{{ product.handle }}"
+          data-product-meta-desc="{{ product.metafields.custom.product.description | default: product.description | default: product.body_html | strip_html | strip_newlines | truncate: 200 | escape }}"
+          data-collection-color="{{ collections[section.settings.collection].metafields.custom.color | default: product.metafields.custom.product.collection_color | default: product.metafields.custom.product.color | default: product.metafields.custom.collection_color | default: product.metafields.custom.color | default: '' | escape }}"
+        >
+          <div class="mt-upg-card__media">
+            {% if product.compare_at_price > product.price %}
+              <span class="mt-upg-badge">-
+                {{- product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -}}%
+              </span>
+            {% endif %}
+            <a href="{{ product.url }}" class="mt-upg-card__image-wrapper{% if product.images.size > 1 %} mt-upg-card__image-wrapper--has-hover{% endif %}">
+              <img
+                class="mt-upg-card__image mt-upg-card__image--main"
+                src="{{ product.featured_image | img_url: '1000x' }}"
+                alt="{{ product.title }}"
+              >
+
+              {% if product.images.size > 1 %}
+                <img
+                  class="mt-upg-card__image mt-upg-card__image--hover"
+                  src="{{ product.images[1] | img_url: '1000x' }}"
+                  alt="{{ product.title }}"
+                >
+              {% endif %}
+            </a>
+
+            <div class="mt-upg-card__actions">
+              <div class="mt-upg-card__actions">
+                <form method="post">
+                  <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                  <button type="button" class="mt-upg-icon-btn" aria-label="Add to cart">
+                    {% if section.settings.icon_cart != blank %}
+                      <img src="{{ section.settings.icon_cart | img_url: '80x' }}" alt="Add to cart">
+                    {% elsif section.settings.icon_set == 'alternative' %}
+                      <svg width="18" height="18" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M19 5h-14l1.5-2h11zM21.794 5.392l-2.994-3.992c-0.196-0.261-0.494-0.399-0.8-0.4h-12c-0.326 0-0.616 0.156-0.8 0.4l-2.994 3.992c-0.043 0.056-0.081 0.117-0.111 0.182-0.065 0.137-0.096 0.283-0.095 0.426v14c0 0.828 0.337 1.58 0.879 2.121s1.293 0.879 2.121 0.879h14c0.828 0 1.58-0.337 2.121-0.879s0.879-1.293 0.879-2.121v-14c0-0.219-0.071-0.422-0.189-0.585-0.004-0.005-0.007-0.010-0.011-0.015zM4 7h16v13c0 0.276-0.111 0.525-0.293 0.707s-0.431 0.293-0.707 0.293h-14c-0.276 0-0.525-0.111-0.707-0.293s-0.293-0.431-0.293-0.707zM15 10c0 0.829-0.335 1.577-0.879 2.121s-1.292 0.879-2.121 0.879-1.577-0.335-2.121-0.879-0.879-1.292-0.879-2.121c0-0.552-0.448-1-1-1s-1 0.448-1 1c0 1.38 0.561 2.632 1.464 3.536s2.156 1.464 3.536 1.464 2.632-0.561 3.536-1.464 1.464-2.156 1.464-3.536c0-0.552-0.448-1-1-1s-1 0.448-1 1z"></path>
+                      </svg>
+                    {% else %}
+                      <span><span class="cart-title">
+                        <svg class="icon icon-cart me-1" width="19" height="20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+              <path fill="currentColor" d="M448,160h-64v-4.5C384,87,329,32,260.5,32h-8C184,32,128,87,128,155.5v4.5H64L32,480h448L448,160z M160,155.5c0-50.7,41.8-91.5,92.5-91.5h7.5h0.5c50.7,0,91.5,40.8,91.5,91.5v4.5H160V155.5z M67.8,448l24.9-256H128v36.3c-9.6,5.5-16,15.9-16,27.7c0,17.7,14.3,32,32,32s32-14.3,32-32c0-11.8-6.4-22.2-16-27.7V192h192v36.3c-9.6,5.5-16,15.9-16,27.7c0,17.7,14.3,32,32,32s32-14.3,32-32c0-11.8-6.4-22.2-16-27.7V192h35.4l24.9,256H67.8z"></path>
+            </svg></span></span>
+                    {% endif %}
+                  </button>
+                </form>
+
+                <a href="{{ product.url }}" class="mt-upg-icon-btn" aria-label="View product">
+                  {% if section.settings.icon_view != blank %}
+                    <img src="{{ section.settings.icon_view | img_url: '80x' }}" alt="View product">
+                  {% elsif section.settings.icon_set == 'alternative' %}
+                    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
+                      <path fill="currentColor" d="M288 144a110.94 110.94 0 0 0-31.24 5 55.4 55.4 0 0 1 7.24 27 56 56 0 0 1-56 56 55.4 55.4 0 0 1-27-7.24A111.71 111.71 0 1 0 288 144zm284.52 97.4C518.29 135.59 410.93 64 288 64S57.68 135.64 3.48 241.41a32.35 32.35 0 0 0 0 29.19C57.71 376.41 165.07 448 288 448s230.32-71.64 284.52-177.41a32.35 32.35 0 0 0 0-29.19zM288 400c-98.65 0-189.09-55-237.93-144C98.91 167 189.34 112 288 112s189.09 55 237.93 144C477.1 345 386.66 400 288 400z"></path>
+                    </svg>
+                  {% else %}
+                    <svg width="22" height="22" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 512 512" xml:space="preserve"><path fill="currentColor" d="M344.5,298c15-23.6,23.8-51.6,23.8-81.7c0-84.1-68.1-152.3-152.1-152.3C132.1,64,64,132.2,64,216.3c0,84.1,68.1,152.3,152.1,152.3c30.5,0,58.9-9,82.7-24.4l6.9-4.8L414.3,448l33.7-34.3L339.5,305.1L344.5,298z M301.4,131.2c22.7,22.7,35.2,52.9,35.2,85c0,32.1-12.5,62.3-35.2,85c-22.7,22.7-52.9,35.2-85,35.2c-32.1,0-62.3-12.5-85-35.2c-22.7-22.7-35.2-52.9-35.2-85c0-32.1,12.5-62.3,35.2-85c22.7-22.7,52.9-35.2,85-35.2C248.5,96,278.7,108.5,301.4,131.2z"></path></svg>
+                  {% endif %}
+                </a>
+              </div>
+            </div>
+
+            {% comment %} 颜色 swatch（放在 media 内，便于相对定位） {% endcomment %}
+            {% assign color_option = null %}
+            {% for option in product.options_with_values %}
+              {% if option.name == 'Color' or option.name == 'Colour' %}
+                {% assign color_option = option %}
+              {% endif %}
+            {% endfor %}
+
+            {% if color_option and section.settings.show_swatches %}
+              <div class="mt-upg-swatches">
+                {% for value in color_option.values %}
+                  {% assign found_image = '' %}
+                  {% for v in product.variants %}
+                    {% if v.option1 == value or v.option2 == value or v.option3 == value %}
+                      {% if v.featured_image != blank %}
+                        {% assign found_image = v.featured_image %}
+                      {% endif %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+
+                  {% if found_image == '' and product.featured_image != blank %}
+                    {% assign found_image = product.featured_image %}
+                  {% endif %}
+
+                  <span class="mt-upg-swatch"
+                        data-value="{{ value | escape }}"
+                        data-image="{{ found_image | img_url: '1000x' }}"
+                        title="{{ value }}"
+                        style="background: {{ value | downcase }}"></span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- 新增：使用一个容器统一控制标题与价格的对齐（通过类名） -->
+          <div class="mt-upg-card__content mt-upg-align-{{ upg_title_price_alignment }}">
+            <h3 class="mt-upg-card__title">
+              <a href="{{ product.url }}">{{ product.title }}</a>
+            </h3>
+            <div class="mt-upg-card__price-wrapper">
+              <div class="mt-upg-card__price">
+                <span class="price">{{ product.price | money }}</span>
+                {% if product.compare_at_price > product.price %}
+                  <span class="compare">{{ product.compare_at_price | money }}</span>
+                {% endif %}
+              </div>
+
+              {% if section.settings.show_addtext_form %}
+              <form class="mt-upg-card__addtext-form">
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                <button type="button" class="mt-upg-card__addtext">+ Add to cart</button>
+              </form>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    </div><!-- 关闭 mt-upg__grid-wrapper -->
+
+    {% if section.settings.custom_button_text != blank %}
+      <div class="mt-upg__custom-btn-wrapper">
+        {% if section.settings.custom_button_link != blank %}
+          <a href="{{ section.settings.custom_button_link }}" class="mt-upg__custom-btn">
+            {{ section.settings.custom_button_text }}
+          </a>
+        {% else %}
+          <span class="mt-upg__custom-btn">
+            {{ section.settings.custom_button_text }}
+          </span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_load_more and section.settings.display_mode != 'slider' %}
+      <!-- 与 .mt-upg__grid 同级的 Load more 按钮 -->
+      <div class="mt-upg__load-more-wrapper">
+        <button type="button" class="mt-upg-load-more" aria-label="Load more products">{{ mt_upg_load_more_text }}</button>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- 新增：快速查看模态弹窗 -->
+  <div class="mt-upg-quickview" aria-hidden="true" id="mt-upg-quickview-{{ section.id }}">
+    <div class="mt-upg-quickview__overlay" data-upg-quickview-close></div>
+    <div class="mt-upg-quickview__dialog" role="dialog" aria-modal="true">
+      <button class="mt-upg-quickview__close" aria-label="Close" data-upg-quickview-close><svg width="35" aria-hidden="true" focusable="false" role="presentation" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.48627 9.32917L2.82849 3.67098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M2.88539 9.38504L8.42932 3.61524" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg></button>
+      <div class="mt-upg-quickview__inner">
+        <div class="mt-upg-quickview__media" aria-hidden="false">
+          <div class="mt-upg-quickview__main-image"></div>
+          <div class="mt-upg-quickview__thumbs"></div>
+        </div>
+        <div class="mt-upg-quickview__info">
+          <!-- 信息由 JS 填充 -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'mt-universal-product-grid.js' | asset_url }}" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // 为每个卡片添加 hover/focus 行为，计算 form 应当停留的位置（相对于 price-wrapper 的 left）
+    {% if section.settings.show_addtext_form %}
+    var cards = document.querySelectorAll('#mt-upg-{{ section.id }} .mt-upg-card');
+
+    function attach(card) {
+      var wrapper = card.querySelector('.mt-upg-card__price-wrapper');
+      var price = card.querySelector('.mt-upg-card__price');
+      var form = card.querySelector('.mt-upg-card__addtext-form');
+      if (!wrapper || !price || !form) return;
+
+      // 确保 wrapper 为定位容器
+      wrapper.style.position = wrapper.style.position || 'relative';
+
+      var show = function () {
+        // 读取布局信息
+        var wrRect = wrapper.getBoundingClientRect();
+        var priceRect = price.getBoundingClientRect();
+        var formRect = form.getBoundingClientRect();
+
+        // price 左侧相对于 wrapper 的坐标
+        var priceLeftWithinWrapper = priceRect.left - wrRect.left;
+
+        // 希望 form 的右边与 price 的左边贴合：formLeft + formWidth = priceLeftWithinWrapper
+        // 因此 formLeft = priceLeftWithinWrapper - formWidth
+        var targetLeft = Math.round(priceLeftWithinWrapper - formRect.width);
+
+        // 不要超出 wrapper 左边界
+        if (targetLeft < 0) targetLeft = 0;
+
+        // 如果计算结果过大（例如 price 在非常右侧），也限制到 wrapper 宽度的范围内
+        var maxLeft = Math.max(0, wrapper.clientWidth - formRect.width);
+        if (targetLeft > maxLeft) targetLeft = maxLeft;
+
+        form.style.setProperty('--upg-left', targetLeft + 'px');
+        form.classList.add('mt-upg-add-visible');
+      };
+
+      var hide = function () {
+        form.classList.remove('mt-upg-add-visible');
+        // 可选：等待过渡结束再移除 inline 变量
+        setTimeout(function () { form.style.removeProperty('--upg-left'); }, 300);
+      };
+
+      card.addEventListener('mouseenter', show);
+      card.addEventListener('mouseleave', hide);
+      // 支持键盘焦点
+      card.addEventListener('focusin', show);
+      card.addEventListener('focusout', hide);
+      // 在窗口大小变化时，如果当前处于悬浮状态，重新计算位置
+      window.addEventListener('resize', function () {
+        if (form.classList.contains('mt-upg-add-visible')) show();
+      });
+    }
+
+    for (var i = 0; i < cards.length; i++) attach(cards[i]);
+    {% endif %}
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Universal Product Grid",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Trending Products" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "header",
+      "content": "布局设置"
+    },
+    {
+      "type": "select",
+      "id": "grid_width",
+      "label": "网格宽度",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "默认（1280px，左右40px padding）"
+        },
+        {
+          "value": "fullscreen",
+          "label": "全屏宽度"
+        },
+        {
+          "value": "1480px",
+          "label": "1480px宽度"
+        },
+        {
+          "value": "1320px",
+          "label": "1320px宽度"
+        },
+        {
+          "value": "fullscreen-custom-padding",
+          "label": "全屏减去自定义两边padding"
+        }
+      ],
+      "info": "选择网格容器的宽度布局方式"
+    },
+    {
+      "type": "range",
+      "id": "custom_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "自定义左右padding（桌面端）",
+      "default": 20,
+      "info": "仅在选择「全屏减去自定义两边padding」时生效"
+    },
+    {
+      "type": "range",
+      "id": "mobile_custom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "自定义左右padding（移动端）",
+      "default": 20,
+      "info": "仅在选择「全屏减去自定义两边padding」时生效，留空则使用桌面端设置"
+    },
+    { "type": "range", "id": "limit", "label": "Products limit", "min": 4, "max": 20, "step": 1, "default": 8 },
+    {
+      "type": "select",
+      "id": "icon_set",
+      "label": "图标组",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "默认图标组"
+        },
+        {
+          "value": "alternative",
+          "label": "新图标组"
+        }
+      ],
+      "info": "选择要使用的图标组"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_cart",
+      "label": "Add to cart icon",
+      "info": "如果设置了自定义图标，将优先使用自定义图标，而不是默认图标组"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon_view",
+      "label": "View icon",
+      "info": "如果设置了自定义图标，将优先使用自定义图标，而不是默认图标组"
+    },
+    {
+      "type": "select",
+      "id": "title_price_alignment",
+      "label": "Align title & price",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Custom bottom button"
+    },
+    {
+      "type": "text",
+      "id": "custom_button_text",
+      "label": "Bottom button text",
+      "default": "View all products"
+    },
+    {
+      "type": "url",
+      "id": "custom_button_link",
+      "label": "Bottom button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_load_more",
+      "label": "Show Load more button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "load_more_text",
+      "label": "Load more button text",
+      "default": "LOAD MORE"
+    },
+    {
+      "type": "select",
+      "id": "load_more_rows",
+      "label": "Load more: rows per click",
+      "options": [
+        { "value": "1", "label": "1 row" },
+        { "value": "2", "label": "2 rows" },
+        { "value": "3", "label": "3 rows" },
+        { "value": "all", "label": "All" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "display_mode",
+      "label": "Display mode",
+      "options": [
+        { "value": "grid", "label": "Grid (Default)" },
+        { "value": "slider", "label": "Slider" }
+      ],
+      "default": "grid",
+      "info": "Choose between grid layout or slider with navigation arrows"
+    },
+    {
+      "type": "select",
+      "id": "slider_step",
+      "label": "Slider step (items per click)",
+      "options": [
+        { "value": "1", "label": "1 item (Smooth)" },
+        { "value": "2", "label": "2 items" },
+        { "value": "3", "label": "3 items" },
+        { "value": "4", "label": "4 items (Full page)" }
+      ],
+      "default": "1",
+      "info": "How many items to slide per click in slider mode"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatches",
+      "label": "Show color swatches",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_tooltips",
+      "label": "Enable hover tooltips",
+      "info": "Show black label tooltips when hovering over color swatches and action buttons",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_addtext_form",
+      "label": "Show +Add to cart text form",
+      "info": "Enable the hover text form that appears next to the price",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "actions_animation",
+      "label": "Actions button animation",
+      "info": "Choose the animation style for action buttons on hover",
+      "options": [
+        { "value": "rotate", "label": "Rotate Popup (Default)" },
+        { "value": "fade", "label": "Fade In/Out Center" },
+        { "value": "slide-down", "label": "Slide Down Center" }
+      ],
+      "default": "rotate"
+    },
+    {
+      "type": "number",
+      "id": "spacing_pt_desktop",
+      "label": "Spacing - padding top (desktop, px)",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "spacing_pb_desktop",
+      "label": "Spacing - padding bottom (desktop, px)",
+      "default": 40
+    },
+    {
+      "type": "number",
+      "id": "spacing_pt_mobile",
+      "label": "Spacing - padding top (mobile, px)",
+      "default": 20
+    },
+    {
+      "type": "number",
+      "id": "spacing_pb_mobile",
+      "label": "Spacing - padding bottom (mobile, px)",
+      "default": 20
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS",
+      "info": "Add your custom CSS styles here"
+    }
+  ],
+  "presets": [{ "name": "mt-universal-product-grid" }]
+}
+{% endschema %}

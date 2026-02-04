@@ -1,0 +1,419 @@
+{{ 'mt-pic.css' | asset_url | stylesheet_tag}}
+<style>
+  .mt-pic2-item,.mt-pic-box-zz {
+      border-radius:{{ section.settings.radius }}px;
+  }
+  .mt-pic-box-zz p,.mt-pic-box-zz h1,.mt-pic-box-zz h2,.mt-pic-box-zz h3,.mt-pic-box-zz h4,.mt-pic-box-zz h5, .mt-pic-box-zz h6 {
+    color: var(--zz-p-color, var(--zz-color));
+    margin:0;
+  }
+  .mt-pic-box-zz a {
+    color: {{section.settings.zz_color_a}};
+  }
+
+  .mt-pic2-box {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns }}, 1fr);
+    gap: 20px;
+  }
+  
+  {% if section.settings.select_position=='zdy' %}
+    .mt-pic-box-zz>a {
+      position:absolute;
+    {% if section.settings.btn_x2!='center' %}
+{{ section.settings.btn_x2 }}:20px;
+
+    {% endif %}
+    {% if section.settings.btn_y2!='center' %}
+{{ section.settings.btn_y2 }}:20px;
+
+    {% endif %}
+}
+.mt-pic-box-zz>p  {
+{% if section.settings.text_x2!='center' %}
+  {{ section.settings.text_x2 }}:20px;
+
+{% endif %}
+{% if section.settings.text_y2!='center' %}
+  {{ section.settings.text_y2 }}:20px;
+
+  {% endif %}
+}
+
+{% else %}
+    .mt-pic-box-zz>a {
+position:absolute;
+
+    left:{{ section.settings.btn_x }}%;
+    top:{{ section.settings.btn_y }}%
+}
+.mt-pic-box-zz>p  {
+    left:{{ section.settings.text_x }}%;
+    top:{{ section.settings.text_y }}%
+}
+{% endif %}
+  @media screen and (max-width: 750px) {
+    .mt-pic2-box:not(.mt-pic2-carousel) {
+      display: flex !important;
+      flex-direction: column;
+      gap: 20px;
+      grid-template-columns: none !important;
+    }
+    
+    .mt-pic2-box.mt-pic2-carousel {
+      display: flex !important;
+      grid-template-columns: none !important;
+    }
+    
+    .mt-pic2-box.mt-pic2-carousel .mt-pic2-item {
+      grid-column: unset !important;
+    }
+    .mt-pic-title{
+      padding:0 15px;
+   }
+  }
+
+  .mt-pic-title{
+      max-width:1280px;
+      padding:0 40px;
+      text-align:{{ section.settings.position }};
+      margin: 0 auto 20px;
+  }
+  @media screen and (min-width: 751px) {
+       .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+   }
+  @media screen and (max-width:750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+    }
+    .mt-pic h2 {
+      margin:0 0 20px;
+      padding:0 15px;
+  }
+  .mt-pic2-carousel-indicator.active {
+    background:{{ section.settings.color }}
+  }
+  }
+</style>
+<div class="section-{{ section.id }}-padding mt-pic" style="  background: {{ section.settings.bg_color }};">
+  {% if section.settings.title!=blank %}
+  <div class="mt-pic-title">{{ section.settings.title }}</div>
+    
+  {% endif %}
+  <div class="mt-pic2-box {% if section.settings.mobile_layout == 'carousel' %}mt-pic2-carousel{% endif %}">
+      {% for block in section.blocks %}
+        <div class="mt-pic2-item {% if section.settings.mobile_layout == 'carousel' %}mt-pic2-carousel-item{% endif %}" style="grid-column: span {{ block.settings.zb }};">
+          <picture>
+<source media="(min-width: 751px)" srcset="{{ block.settings.img | image_url: width: 1920 }}">
+<source media="(max-width: 750px)" srcset="{{ block.settings.img_m | image_url: width:768 }}">
+<img src="{{ block.settings.img | image_url:width:1920 }}" width="100%" height="100%">
+</picture>
+          <div class="mt-pic-box-zz" style="--zz-color: {{ section.settings.zz_color }}; --zz-a-color: {{ block.settings.btn_text_color }}; --zz-p-color: {{ block.settings.zz_p_color }}; background:rgba(0,0,0,0.{{ block.settings.zz }})">
+              {% if block.settings.url!=blank and block.settings.btn_text!=blank %}
+                <a href="{{ block.settings.url }}">
+                  <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.2778 18.5997C18.4693 18.5997 18.653 18.6735 18.7885 18.8048C18.9239 18.9361 19 19.1142 19 19.2999C19 19.4855 18.9239 19.6636 18.7885 19.7949C18.653 19.9262 18.4693 20 18.2778 20H6.72222C6.53068 20 6.34698 19.9262 6.21153 19.7949C6.07609 19.6636 6 19.4855 6 19.2999C6 19.1142 6.07609 18.9361 6.21153 18.8048C6.34698 18.6735 6.53068 18.5997 6.72222 18.5997H18.2778ZM12.5 6C12.6915 6 12.8752 6.07376 13.0107 6.20507C13.1461 6.33637 13.2222 6.51445 13.2222 6.70014V15.1571L16.6817 11.8035C16.8115 11.6777 16.9859 11.6045 17.1694 11.5989C17.3529 11.5933 17.5317 11.6556 17.6695 11.7732C17.8073 11.8908 17.8937 12.0549 17.9111 12.232C17.9286 12.4092 17.8758 12.5862 17.7636 12.7269L17.7029 12.7928L13.0077 17.3472C12.8835 17.4678 12.718 17.5404 12.5425 17.5512C12.367 17.562 12.1934 17.5104 12.0544 17.406L11.9865 17.3479L7.29567 12.8082C7.16565 12.6824 7.08994 12.5133 7.08394 12.3354C7.07795 12.1574 7.14212 11.9839 7.2634 11.8502C7.38468 11.7165 7.55395 11.6326 7.73678 11.6156C7.91961 11.5986 8.10226 11.6497 8.24756 11.7587L8.31544 11.8168L11.7778 15.1662V6.70014C11.7778 6.51445 11.8539 6.33637 11.9893 6.20507C12.1248 6.07376 12.3085 6 12.5 6Z" fill="#1D1D1D"/>
+</svg>
+                   <span>{{ block.settings.btn_text }}</span>
+                   </a>
+               {% endif %}
+               <div>{{  block.settings.title2 }}</div>
+               {{ block.settings.title }}
+           </div>
+        </div>
+      {% endfor %}
+  </div>
+  {% if section.settings.mobile_layout == 'carousel' %}
+  <div class="mt-pic2-carousel-indicators">
+      {% for block in section.blocks %}
+        <div class="mt-pic2-carousel-indicator {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index0 }}"></div>
+      {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% schema %}
+{
+  "name": "pic2",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "title"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "position",
+      "options": [
+        {"value": "left", "label": "left"},
+        {"value": "center", "label": "center"},
+        {"value": "right", "label": "right"}
+      ]
+    },
+    {
+      "type": "number",
+      "id": "radius",
+      "label": "圆角"
+    },
+    {
+          "type": "select",
+          "id": "select_position",
+          "label": "文字按钮选择",
+          "default": "zdy",
+          "options": [
+              {"value": "percentage","label": "百分比"},
+              {"value": "zdy","label": "自定义"}
+          ],
+      },
+      {
+        "type": "header",
+        "visible_if": "{{ section.settings.select_position=='percentage' }}",
+        "content": "按钮坐标(百分比)"
+        },
+        {
+        "visible_if": "{{ section.settings.select_position=='percentage' }}",
+            "type": "number",
+            "id": "btn_x",
+            "label": "按钮x坐标(距离left的距离)",
+            "default":0
+        },
+        {
+        "visible_if": "{{ section.settings.select_position=='percentage' }}",
+            "type": "number",
+            "id": "btn_y",
+            "label": "按钮y坐标(距离top的距离)",
+            "default":0
+        },
+         {
+        "visible_if": "{{ section.settings.select_position=='percentage' }}",
+        "type": "header",
+        "content": "文字坐标(百分比)"
+        },
+        {
+        "visible_if": "{{ section.settings.select_position=='percentage' }}",
+            "type": "number",
+            "id": "text_x",
+            "label": "文字x坐标(距离top的距离)",
+            "default":0
+        },
+        {
+        "visible_if": "{{ section.settings.select_position=='percentage' }}",
+            "type": "number",
+            "id": "text_y",
+            "label": "文字y坐标",
+            "default":0
+        },
+
+        {
+        "type": "header",
+        "visible_if": "{{ section.settings.select_position=='zdy' }}",
+        "content": "按钮坐标"
+        },
+        {
+        "visible_if": "{{ section.settings.select_position=='zdy' }}",
+            "type": "select",
+            "id": "btn_x2",
+            "label": "按钮x坐标",
+            "options": [
+              {"value": "left","label": "left"},
+              {"value": "center","label": "center"},
+              {"value": "right","label": "right"}
+            ],
+            "default":"right"
+        },
+        {
+        "visible_if": "{{ section.settings.select_position=='zdy' }}",
+            "type": "select",
+            "id": "btn_y2",
+            "label": "按钮y坐标",
+            "options": [
+              {"value": "top","label": "top"},
+              {"value": "center","label": "center"},
+              {"value": "bottom","label": "bottom"}
+            ],
+            "default":"top"
+        },
+         {
+        "visible_if": "{{ section.settings.select_position=='zdy' }}",
+        "type": "header",
+        "content": "文字坐标"
+        },
+        {
+        "visible_if": "{{ section.settings.select_position=='zdy' }}",
+            "type": "select",
+            "id": "text_x2",
+            "label": "文字x坐标",
+            "options": [
+              {"value": "left","label": "left"},
+              {"value": "center","label": "center"},
+              {"value": "right","label": "right"}
+            ],
+            "default":"center"
+        },
+        {
+        "visible_if": "{{ section.settings.select_position=='zdy' }}",
+            "type": "select",
+            "id": "text_y2",
+            "label": "文字y坐标",
+            "options": [
+              {"value": "top","label": "top"},
+              {"value": "center","label": "center"},
+              {"value": "bottom","label": "bottom"}
+            ],
+            "default":"center"
+        },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "移动端展示方式",
+      "default": "stack",
+      "options": [
+        {"value": "stack", "label": "堆叠"},
+        {"value": "carousel", "label": "轮播图"}
+      ]
+    },
+    {
+      "type": "color",
+      "id": "color",
+      "label": "dot颜色",
+      "default": "#000"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "PC 列数 (grid-template-columns)",
+      "default": 8,
+      "min": 1,
+      "max": 12
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "组件背景颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "zz_color",
+      "label": "覆盖文字颜色 (mt-pic-box-zz)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "zz_color_a",
+      "label": "a链接颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Desktop Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Desktop Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_top",
+      "label": "Mobile Padding Top",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "mb-padding_bottom",
+      "label": "Mobile Padding Bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "block",
+      "limit": 7,
+      "settings": [
+        {
+          "type": "header",
+          "content": "pc端总宽度划分为若干部分，自定义输入每个卡片占比（以 PC 列数 为准）"
+        },
+        {
+          "type": "range",
+          "id": "zb",
+          "label": "占比",
+          "default": 2,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        },
+        {
+          "type": "image_picker",
+          "id": "img",
+          "label": "图片 pc端"
+        },
+        {
+          "type": "image_picker",
+          "id": "img_m",
+          "label": "图片 m端"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "url"
+        },
+        {
+          "type": "text",
+          "id": "btn_text",
+          "label": "按钮文案",
+          "default": "Click To Download"
+        },
+        {
+          "type": "color",
+          "id": "btn_text_color",
+          "label": "按钮文案颜色",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "zz_p_color",
+          "label": "覆盖文字（p 标签）颜色",
+          "default": "#ffffff"
+        },
+        {
+          "type": "richtext",
+          "id": "title2",
+          "label": "title",
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "title",
+          "default": "<p>Software & App Package - sep 2024</p>"
+        },
+        {
+          "type": "range",
+          "id": "zz",
+          "label": "明度",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "step": 1
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-pic"
+    }
+  ]
+}
+{% endschema %}
+<script src="{{ 'mt-pic.js' | asset_url }}" defer></script>

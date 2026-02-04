@@ -1,0 +1,60 @@
+/* mt-product-list2 避免冲突，新添加的css需要加上.mt-product-list2 */
+ .mt-product-list2 .mt-product-image:hover {
+    transform: scale(1);
+  }
+  .mt-product-list2 .mt-product-image-link {
+    background-repeat: no-repeat;
+    background-size: cover;
+    position:relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 12;
+  }
+  .mt-product-list2 .mt-product-image {
+    width:80%;
+    height:auto;
+    position:absolute;
+    top:-24%;
+    left:0;
+    right:0;
+    margin:0 auto;
+
+  }
+  .mt-product-list2 .mt-swiper-slide-text {
+    z-index: 4;
+    position: relative;
+  }
+  .mt-product-list2  .mt-swiper-slide-content ,.mt-product-list2  .mt-product-image-link,.mt-product-list2 .mt-swiper-slide{
+    overflow:visible;
+  }
+  .mt-product-list2 .mt-swiper-button {
+    z-index:3;
+  }
+  .mt-product-list2  .mt-product-title {
+    color:#fff;
+  }
+  .mt-product-list2 .mt-product-prices {
+    display:flex;
+    flex-direction: column;
+    color:#fff;
+  }
+  .mt-product-list2 .mt-product-compare {
+    margin-left:0;
+  }
+.mt-information-box {
+    display:flex;
+    justify-content:space-between;
+    align-items: center;
+}
+.mt-information-box a {
+    display: block;
+    padding: 5px 10px;
+    background: #fff;
+    border-radius: 2000px;
+    text-decoration: none;
+    color: #222;
+    height: max-content;
+}
+.mt-product-list2 .mt-swiper-slide-content{
+    background:transparent
+}

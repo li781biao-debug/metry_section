@@ -1,0 +1,642 @@
+{% style -%}
+  .mt-image-text-block-{{ section.id }} {
+    width: 100%;
+    padding: 2rem 0;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__container {
+    {%- if section.settings.grid_width == 'fullscreen' -%}
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    {%- elsif section.settings.grid_width == '1480px' -%}
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 40px;
+    {%- elsif section.settings.grid_width == 'fullscreen-custom-padding' -%}
+      max-width: 100%;
+      margin: 0;
+      padding: 0 {{ section.settings.custom_padding | default: 20 }}px;
+    {%- else -%}
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    {%- endif -%}
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__grid {
+    font-family:JosefinSans;
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns | default: 3 }}, 1fr);
+    gap: {{ section.settings.gap | default: 20 }}px;
+    width: 100%;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__item--align-left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__item--align-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__item--align-right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mt-image-text-block__image-wrapper:hover .mt-image-text-block__image {
+    transform: scale(1.2);
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__content {
+    width: 100%;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 60px;
+    z-index: 3;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--below {
+    margin-top: 0;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--align-left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--align-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--align-right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: {{ section.settings.image_border_radius | default: 0 }}px;
+    transition: transform 0.3s ease;
+    will-change: transform;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 80px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    z-index: 2;
+  }
+
+  /* 覆盖在图片上时，图标和文案一起覆盖在图片上，并垂直排列 */
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--overlay .mt-image-text-block__icon {
+    position: static;
+    transform: none;
+    margin-bottom: 1rem;
+     
+  }
+  .mt-image-text-block__icon{
+    transition: transform 0.5s ease; 
+            /* 防止旋转后图片模糊 */
+            backface-visibility: hidden; 
+  }
+  .mt-image-text-block__image-wrapper:hover .mt-image-text-block__icon{
+     /* transform: rotate(90deg); */
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    line-height: 30px;
+    text-transform: uppercase !important;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__description {
+    font-size: 18px;
+    line-height:22px;
+    margin-bottom: 30px;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__button {
+    display: inline-block;
+    padding: 19px 40px 16px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid #222222;
+    font-size:15px;
+    border-color:#222222 !important;
+    line-height:15px;
+    min-width:200px;
+    text-align:center;
+    min-height:59.5px;
+    align-items:center;
+    justify-content: center;
+    display: flex;
+  }
+
+  .mt-image-text-block-{{ section.id }} .mt-image-text-block__button:hover {
+    background:#b97a4f !important;
+    border:1px solid #b97a4f !important;
+    color:#fff !Important;
+    cursor:pointer;
+  }
+
+  /* 小于749px适配 - 一行一个堆叠显示 */
+  @media screen and (max-width: 749px) {
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__container {
+      {%- if section.settings.grid_width == 'fullscreen' -%}
+        padding: 0;
+      {%- elsif section.settings.grid_width == 'fullscreen-custom-padding' -%}
+        padding: 0 {{ section.settings.mobile_custom_padding | default: section.settings.custom_padding | default: 20 }}px;
+      {%- else -%}
+        padding: 0 1rem;
+      {%- endif -%}
+    }
+
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__grid {
+      grid-template-columns: 1fr;
+      gap: {{ section.settings.mobile_gap | default: 15 }}px;
+    }
+
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__title {
+      /* font-size: 1.25rem; */
+    }
+
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__description {
+      /* font-size: 0.9rem; */
+    }
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__icon{
+      display:none;
+    }
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--overlay{
+      padding:30px !important;
+    }
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__button{
+      padding:13px 30px 10px;
+      min-width:140px;
+      font-size:14px;
+      line-height:16px;
+      min-height:30px;
+    }
+  }
+
+  /* 750-1024px适配 - 一行两个，支持滑动 */
+  @media screen and (min-width: 750px) and (max-width: 1023px) {
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__container {
+      overflow: hidden;
+      {%- if section.settings.grid_width == 'fullscreen' -%}
+        padding: 0;
+      {%- elsif section.settings.grid_width == 'fullscreen-custom-padding' -%}
+        padding: 0 {{ section.settings.custom_padding | default: 20 }}px;
+      {%- else -%}
+        padding: 0 1rem;
+      {%- endif -%}
+    }
+    
+
+    /* 注释掉原有的一行2个布局
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__grid {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      gap: {{ section.settings.gap | default: 20 }}px;
+      width: 100%;
+    }
+
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__item {
+      flex: 0 0 auto;
+      width: calc((100% - {{ section.settings.gap | default: 20 }}px) / 2);
+      min-width: calc((100% - {{ section.settings.gap | default: 20 }}px) / 2);
+    }
+    */
+
+    /* 改为一行1个，堆叠排列 */
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: {{ section.settings.gap | default: 20 }}px;
+      width: 100%;
+    }
+    
+
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__item {
+      width: 100%;
+    }
+  }
+  @media screen and (min-width:750px) and (max-width:1025px) 
+  {
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--overlay{
+      padding:0 !important;
+    }
+    .mt-image-text-block-{{ section.id }} .mt-image-text-block__content--align-left{
+      padding-left:30px !important;
+    }
+  }
+
+  {{ section.settings.custom_css }}
+{%- endstyle %}
+
+<div class="mt-image-text-block-{{ section.id }}">
+  <div class="mt-image-text-block__container">
+    <div class="mt-image-text-block__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign subtitle_color = block.settings.subtitle_color | default: '#666666'
+          assign title_color = block.settings.title_color | default: '#000000'
+          assign description_color = block.settings.description_color | default: '#333333'
+          assign button_text_color = block.settings.button_text_color | default: '#ffffff'
+          assign button_bg_color = block.settings.button_bg_color | default: '#000000'
+          assign cols = section.settings.columns | default: '3'
+          assign sizes_value = '(min-width: 750px) calc(100vw / ' | append: cols | append: '), 100vw'
+          assign text_position = block.settings.text_position | default: 'below'
+          assign text_align = block.settings.text_align | default: 'center'
+        -%}
+
+        <div class="mt-image-text-block__item mt-image-text-block__item--align-{{ text_align }}" {{ block.shopify_attributes }}>
+          <div class="mt-image-text-block__image-wrapper">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 800
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: sizes_value,
+                  widths: '300,400,500,600,700,800',
+                  class: 'mt-image-text-block__image',
+                  alt: block.settings.image.alt | default: block.settings.title | escape
+              }}
+            {%- else -%}
+              <div class="mt-image-text-block__image" style="background-color: #f5f5f5; width: 100%; aspect-ratio: 4/3; border-radius: {{ section.settings.image_border_radius | default: 0 }}px;"></div>
+            {%- endif -%}
+
+            {%- capture text_content -%}
+              {%- if block.settings.subtitle != blank -%}
+                <p class="mt-image-text-block__subtitle" style="color: {{ subtitle_color }};">
+                  {{ block.settings.subtitle }}
+                </p>
+              {%- endif -%}
+
+              {%- if block.settings.title != blank -%}
+                <h3 class="mt-image-text-block__title" style="color: {{ title_color }};">
+                  {{ block.settings.title }}
+                </h3>
+              {%- endif -%}
+
+              {%- if block.settings.description != blank -%}
+                <div class="mt-image-text-block__description" style="color: {{ description_color }};">
+                  {{ block.settings.description }}
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.button_text != blank -%}
+                {%- if block.settings.button_link != blank -%}
+                  <a
+                    href="{{ block.settings.button_link }}"
+                    class="mt-image-text-block__button"
+                    style="color: {{ button_text_color }}; background-color: {{ button_bg_color }}; border-color: {{ button_bg_color }};"
+                  >
+                    {{ block.settings.button_text }}
+                  </a>
+                {%- else -%}
+                  <span
+                    class="mt-image-text-block__button"
+                    style="color: {{ button_text_color }}; background-color: {{ button_bg_color }}; border-color: {{ button_bg_color }};"
+                  >
+                    {{ block.settings.button_text }}
+                  </span>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endcapture -%}
+
+            {%- if text_position == 'overlay' -%}
+              <div class="mt-image-text-block__content mt-image-text-block__content--overlay mt-image-text-block__content--align-{{ text_align }}">
+                {%- if block.settings.icon != blank -%}
+                  {{
+                    block.settings.icon
+                    | image_url: width: 200
+                    | image_tag:
+                      loading: 'lazy',
+                      class: 'mt-image-text-block__icon',
+                      alt: ''
+                  }}
+                {%- endif -%}
+                {{ text_content }}
+              </div>
+            {%- else -%}
+              {%- if block.settings.icon != blank -%}
+                {{
+                  block.settings.icon
+                  | image_url: width: 200
+                  | image_tag:
+                    loading: 'lazy',
+                    class: 'mt-image-text-block__icon',
+                    alt: ''
+                }}
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+
+          {%- if text_position != 'overlay' -%}
+            <div class="mt-image-text-block__content mt-image-text-block__content--below mt-image-text-block__content--align-{{ text_align }}">
+              {{ text_content }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "mt-image-text-block",
+  "tag": "section",
+  "class": "mt-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "布局设置"
+    },
+    {
+      "type": "select",
+      "id": "grid_width",
+      "label": "网格宽度",
+      "default": "default",
+      "options": [
+        {
+          "value": "default",
+          "label": "默认（1200px）"
+        },
+        {
+          "value": "fullscreen",
+          "label": "全屏宽度"
+        },
+        {
+          "value": "1480px",
+          "label": "1480px宽度"
+        },
+        {
+          "value": "fullscreen-custom-padding",
+          "label": "全屏减去自定义两边padding"
+        }
+      ],
+      "info": "选择网格容器的宽度布局方式"
+    },
+    {
+      "type": "range",
+      "id": "custom_padding",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "自定义左右padding（桌面端）",
+      "default": 20,
+      "info": "仅在选择「全屏减去自定义两边padding」时生效"
+    },
+    {
+      "type": "range",
+      "id": "mobile_custom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "自定义左右padding（移动端）",
+      "default": 20,
+      "info": "仅在选择「全屏减去自定义两边padding」时生效，留空则使用桌面端设置"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "每行显示数量",
+      "default": "3",
+      "options": [
+        {
+          "value": "2",
+          "label": "2列"
+        },
+        {
+          "value": "3",
+          "label": "3列"
+        },
+        {
+          "value": "4",
+          "label": "4列"
+        }
+      ],
+      "info": "桌面端每行显示的区块数量"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "区块间距（桌面端）",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "区块间距（移动端）",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "图片圆角",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "自定义样式"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "自定义 CSS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_text_item",
+      "name": "图文区块",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "图标（图片上方显示）",
+          "info": "图标将显示在图片的中心位置"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "文案位置",
+          "default": "below",
+          "options": [
+            {
+              "value": "below",
+              "label": "在图片下方"
+            },
+            {
+              "value": "overlay",
+              "label": "覆盖在图片上"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_align",
+          "label": "文案对齐方式",
+          "default": "center",
+          "options": [
+            {
+              "value": "left",
+              "label": "左对齐"
+            },
+            {
+              "value": "center",
+              "label": "居中"
+            },
+            {
+              "value": "right",
+              "label": "右对齐"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "副标题"
+        },
+        {
+          "type": "color",
+          "id": "subtitle_color",
+          "label": "副标题颜色",
+          "default": "#666666"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "标题"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "标题颜色",
+          "default": "#000000"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "描述"
+        },
+        {
+          "type": "color",
+          "id": "description_color",
+          "label": "描述颜色",
+          "default": "#333333"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "按钮文案"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "按钮链接"
+        },
+        {
+          "type": "color",
+          "id": "button_text_color",
+          "label": "按钮文字颜色",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "button_bg_color",
+          "label": "按钮背景颜色",
+          "default": "#000000"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-image-text-block",
+      "blocks": [
+        {
+          "type": "image_text_item"
+        },
+        {
+          "type": "image_text_item"
+        },
+        {
+          "type": "image_text_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

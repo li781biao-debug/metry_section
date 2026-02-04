@@ -1,0 +1,111 @@
+<section class="mt-footer-copyright" id="mt-footer-copyright-{{ section.id }}">
+  <div class="mt-footer-copyright__inner">
+    <p class="mt-footer-copyright__text">
+      {{ section.settings.prefix_text }}
+      © {{ section.settings.year }}
+      <a href="{{ section.settings.brand_link }}" target="_blank">
+        {{ section.settings.brand_name }}
+      </a>
+      <span class="mt-footer-copyright__dash">–</span>
+      {{ section.settings.developed_text }}
+      <a href="{{ section.settings.developer_link }}" target="_blank">
+        {{ section.settings.developer_name }}
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .mt-footer-copyright {
+    background: #1d1135;
+    padding: 30px 20px;
+  }
+
+  .mt-footer-copyright__inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .mt-footer-copyright__text {
+    margin: 0;
+    font-size: 16px;
+    color: #878787;
+    line-height: 1.6;
+    font-family:Poppins;
+    letter-spacing:0;
+  }
+
+  .mt-footer-copyright__text a {
+    color: #ff9a10;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .mt-footer-copyright__text a:hover {
+    opacity: 0.8;
+  }
+
+  @media (max-width: 767px) {
+    .mt-footer-copyright {
+      padding: 14px 16px;
+    }
+
+    .mt-footer-copyright__text {
+      font-size: 16px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer Copyright",
+  "settings": [
+    {
+      "type": "text",
+      "id": "prefix_text",
+      "label": "前缀文字",
+      "default": "All Rights Reserved"
+    },
+    {
+      "type": "text",
+      "id": "year",
+      "label": "年份",
+      "default": "2025"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "品牌名称",
+      "default": "Kalles"
+    },
+    {
+      "type": "url",
+      "id": "brand_link",
+      "label": "品牌链接"
+    },
+    {
+      "type": "text",
+      "id": "developed_text",
+      "label": "开发说明文字",
+      "default": "Developed by"
+    },
+    {
+      "type": "text",
+      "id": "developer_name",
+      "label": "开发者名称",
+      "default": "The4"
+    },
+    {
+      "type": "url",
+      "id": "developer_link",
+      "label": "开发者链接"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Copyright"
+    }
+  ]
+}
+{% endschema %}

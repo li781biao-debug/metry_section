@@ -1,0 +1,132 @@
+{{ 'mt-show.css' | asset_url | stylesheet_tag }}
+<style>
+  .mt-show-item>h4,.mt-show-text1  {
+    color:{{ section.settings.theme_color }} !important
+  }
+   .section-{{ section.id }}-padding {
+    background:{{ section.settings.bg }}
+  }
+  @media screen and (min-width: 769px) {
+       .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+   }
+  @media screen and (max-width:768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.mb-padding_top }}px;
+      padding-bottom: {{ section.settings.mb-padding_bottom }}px;
+    }
+  }
+</style>
+<div class="section-{{ section.id }}-padding">
+    <div class="mt-show mt-anim-box">
+      {% if section.settings.text1!=blank %}
+        <p class="mt-show-text1">{{ section.settings.text1 }}</p>
+      {% endif %}
+       {% if section.settings.text2!=blank %}
+        <h2 class="mt-show-title">{{ section.settings.text2 }}</h2>
+      {% endif %}
+       {% if section.settings.text3!=blank %}
+        <p class="mt-show-text2">{{ section.settings.text3 }}</p>
+      {% endif %}
+      <div class="mt-show-content">
+        {% for block in section.blocks %}
+          <div class="mt-show-item">
+            {% if block.settings.img!=blank %}
+              <img src="{{ block.settings.img | image_url:width:'500x' }}">
+            {% endif %}
+            <h4>{{ block.settings.text1 }}</h4>
+            <p>{{ block.settings.text2 }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+</div>
+{% schema %}
+{
+  "name": "mt-show",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text1",
+      "label": "text1"
+    },
+    {
+      "type": "text",
+      "id": "text2",
+      "label": "text2"
+    },
+    {
+      "type": "richtext",
+      "id": "text3",
+      "label": "text3"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "背景颜色",
+      "default":"#fff7ec"
+    },
+    {
+      "type": "color",
+      "id": "theme_color",
+      "label": "主题色",
+      "default":"#e69e6c"
+    },
+    {
+        "type":"number",
+        "id":"padding_top",
+        "label":"PC端内边距",
+        "default":0
+    },
+    {
+        "type":"number",
+        "id":"padding_bottom",
+        "label":"PC端内边距",   
+    },
+    {
+        "type":"number",
+        "id":"mb-padding_top",
+        "label":"移动端内边距",
+        "default":0
+    },
+    {
+        "type":"number",
+        "id":"mb-padding_bottom",
+        "label":"移动端内边距",
+        "default":0
+    }
+  ],
+  "blocks": [
+    {
+        "type": "block",
+        "name":"block",
+        "settings": [
+            {
+                "type": "image_picker",
+                "id": "img",
+                "label": "img"
+            },
+            {
+              "type": "text",
+              "id": "text1",
+              "label": "text1"
+            },
+            {
+              "type": "text",
+              "id": "text2",
+              "label": "text2"
+            },
+        ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-show",
+      "category": "Mandy"
+    }
+  ]
+}
+{% endschema %}

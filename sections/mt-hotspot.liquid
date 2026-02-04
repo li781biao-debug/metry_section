@@ -1,0 +1,533 @@
+{{ 'mt-hotspot.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #mt-hotspot-section-{{ section.id }} {
+    --padding-top-desktop: {{ section.settings.padding_top_desktop | default: 36 }}px;
+    --padding-bottom-desktop: {{ section.settings.padding_bottom_desktop | default: 36 }}px;
+    --padding-left-desktop: {{ section.settings.padding_left_desktop | default: 20 }}px;
+    --padding-right-desktop: {{ section.settings.padding_right_desktop | default: 20 }}px;
+    --padding-top-mobile: {{ section.settings.padding_top_mobile | default: 20 }}px;
+    --padding-bottom-mobile: {{ section.settings.padding_bottom_mobile | default: 20 }}px;
+    --padding-left-mobile: {{ section.settings.padding_left_mobile | default: 16 }}px;
+    --padding-right-mobile: {{ section.settings.padding_right_mobile | default: 16 }}px;
+    
+    /* 桌面端样式 */
+    padding: var(--padding-top-desktop) var(--padding-right-desktop) var(--padding-bottom-desktop) var(--padding-left-desktop);
+  }
+
+  /* 移动端样式 */
+  @media (max-width: 768px) {
+    #mt-hotspot-section-{{ section.id }} {
+      padding: var(--padding-top-mobile) var(--padding-right-mobile) var(--padding-bottom-mobile) var(--padding-left-mobile);
+    }
+  }
+{%- endstyle -%}
+
+<div class="mt-hotspot-section" id="mt-hotspot-section-{{ section.id }}" data-section-id="{{ section.id }}" data-desktop-mode="{{ section.settings.desktop_display_mode | default: 'click' }}">
+  <div class="mt-hotspot-container">
+    <div class="mt-hotspot-image-wrapper">
+      {% comment %}
+        使用 <picture>：当屏幕宽度 <= 768px 且上传了 mobile_image 时使用移动端图片，
+        否则使用 desktop image（section.settings.image）。两者都不存在时显示占位。
+      {% endcomment %}
+
+      {% if section.settings.image or section.settings.mobile_image %}
+        <picture>
+          {% if section.settings.mobile_image %}
+            <source media="(max-width: 768px)" srcset="{{ section.settings.mobile_image | img_url: 'master' }}">
+          {% endif %}
+          {% if section.settings.image %}
+            <img
+              src="{{ section.settings.image | img_url: 'master' }}"
+              alt="{{ section.settings.image.alt | default: 'Hotspot Image' }}"
+              class="mt-hotspot-image"
+              loading="lazy"
+            >
+          {% else %}
+            {%- comment -%}
+              如果没有桌面图但有移动图，上面的 <source> 会在窄屏生效，但需要一个 <img> 作为 fallback，
+              这里把移动图或占位图作为 fallback 的 src。
+            {%- endcomment -%}
+            <img
+              src="{{ section.settings.mobile_image | img_url: 'master' }}"
+              alt="{{ section.settings.mobile_image.alt | default: 'Hotspot Image' }}"
+              class="mt-hotspot-image"
+              loading="lazy"
+            >
+          {% endif %}
+        </picture>
+      {% else %}
+        <div class="mt-hotspot-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525.5 525.5">
+            <path d="M375 175v175H150V175h225m25-25H125v225h275V150z"/>
+            <path d="M325 262.5l-75-75-100 133.3h250z"/>
+          </svg>
+          <p>Add an image</p>
+        </div>
+      {% endif %}
+
+      {% for block in section.blocks %}
+        {% if block.type == 'hotspot' %}
+          <div
+            class="mt-hotspot-point"
+            data-block-id="{{ block.id }}"
+            style="--desktop-left: {{ block.settings.horizontal_position }}%; --desktop-top: {{ block.settings.vertical_position }}%; --mobile-left: {{ block.settings.mobile_horizontal_position | default: block.settings.horizontal_position }}%; --mobile-top: {{ block.settings.mobile_vertical_position | default: block.settings.vertical_position }}%;"
+            {{ block.shopify_attributes }}
+          >
+            <button class="mt-hotspot-btn" aria-label="View product details">
+              <span class="mt-hotspot-icon">+</span>
+            </button>
+            <span class="mt-hotspot-pulse"></span>
+
+            {% if block.settings.product != blank %}
+              <div
+                class="mt-hotspot-card"
+                data-button-position="{{ section.settings.button_position }}"
+                data-mobile-button-position="{{ section.settings.mobile_button_position }}"
+                data-content-alignment="{{ section.settings.content_alignment }}"
+                data-card-position="{{ block.settings.card_position }}"
+              >
+                <button class="mt-hotspot-close" aria-label="Close">×</button>
+                <div class="mt-hotspot-card-content">
+                  <div class="mt-hotspot-product-image">
+                    {% if block.settings.product.featured_image %}
+                      <img
+                        src="{{ block.settings.product.featured_image | img_url: '800x800' }}"
+                        alt="{{ block.settings.product.featured_image.alt | default: block.settings.product.title }}"
+                        loading="lazy"
+                      >
+                    {% endif %}
+
+                    {% if section.settings.button_position == 'hover' %}
+                      <div class="mt-hotspot-product-actions mt-hotspot-product-actions-hover">
+                        <div class="mt-hotspot-product-actions-shadow">
+                          <a href="{{ block.settings.product.url }}" class="mt-hotspot-view-btn" title="Quick view">
+                            <svg class="mt-hotspot-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                              <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <span class="mt-hotspot-btn-text">Quick view</span>
+                          </a>
+                          <button
+                            class="mt-hotspot-cart-btn"
+                            data-product-id="{{ block.settings.product.variants.first.id }}"
+                            title="Add to cart"
+                          >
+                            <div class="mt-icon-wrapper">
+                              {{ 'cart.svg' | inline_asset_content }}
+                            </div>
+                            <span class="mt-hotspot-btn-text">Add to cart</span>
+                          </button>
+                        </div>
+                      </div>
+                    {% endif %}
+
+                    <!-- Mobile overlay buttons for image overlay position -->
+                    {% if section.settings.mobile_button_position == 'overlay' %}
+                      <div class="mt-hotspot-product-actions mt-hotspot-mobile-overlay-actions">
+                        <a href="{{ block.settings.product.url }}" class="mt-hotspot-view-btn" title="Quick view">
+                          <svg class="mt-hotspot-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        </a>
+                        <button
+                          class="mt-hotspot-cart-btn"
+                          data-product-id="{{ block.settings.product.variants.first.id }}"
+                          title="Add to cart"
+                        >
+                          <div class="mt-icon-wrapper">
+                            {{ 'cart.svg' | inline_asset_content }}
+                          </div>
+                        </button>
+                      </div>
+                    {% endif %}
+                  </div>
+
+                  <div class="mt-hotspot-product-info">
+                    <h3 class="mt-hotspot-product-title">{{ block.settings.product.title }}</h3>
+                    <div class="mt-hotspot-product-price">
+                      <span class="mt-hotspot-price-current">{{ block.settings.product.price | money }}</span>
+                      {% if section.settings.show_compare_price
+                        and block.settings.product.compare_at_price > block.settings.product.price
+                      %}
+                        <span class="mt-hotspot-price-compare">
+                          {{- block.settings.product.compare_at_price | money -}}
+                        </span>
+                      {% endif %}
+                    </div>
+
+                    {% if section.settings.button_position == 'below' %}
+                      <div class="mt-hotspot-product-actions mt-hotspot-desktop-actions">
+                        <a href="{{ block.settings.product.url }}" class="mt-hotspot-view-btn">
+                          <svg class="mt-hotspot-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        </a>
+                        <button
+                          class="mt-hotspot-cart-btn"
+                          data-product-id="{{ block.settings.product.variants.first.id }}"
+                        >
+                          <div class="mt-icon-wrapper">
+                            {{ 'cart.svg' | inline_asset_content }}
+                          </div>
+                        </button>
+                      </div>
+                    {% endif %}
+
+                    {% if section.settings.mobile_button_position == 'below' %}
+                      <div class="mt-hotspot-product-actions mt-hotspot-mobile-below-actions">
+                        <a href="{{ block.settings.product.url }}" class="mt-hotspot-view-btn">
+                          <svg class="mt-hotspot-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                          </svg>
+                        </a>
+                        <button
+                          class="mt-hotspot-cart-btn"
+                          data-product-id="{{ block.settings.product.variants.first.id }}"
+                        >
+                          <div class="mt-icon-wrapper">
+                            {{ 'cart.svg' | inline_asset_content }}
+                          </div>
+                        </button>
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div class="mt-hotspot-overlay"></div>
+  <div class="mt-hotspot-mobile-card"></div>
+</div>
+
+<!-- Include cart drawer -->
+{% render 'mt-cart-drawer' %}
+
+<script src="{{ 'mt-cart-drawer.js' | asset_url }}" defer></script>
+<script src="{{ 'mt-hotspot.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "MT Hotspot",
+  "class": "mt-hotspot-section-wrapper",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "背景图片",
+      "info": "建议尺寸：1920x1080px"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "移动端背景图片",
+      "info": "建议尺寸：800x1200px — 在移动设备（≤768px）显示时优先使用，未上传时回退到桌面图片"
+    },
+    {
+      "type": "header",
+      "content": "桌面端间距设置"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "桌面端顶部内边距",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "桌面端底部内边距",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "桌面端左侧内边距",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "桌面端右侧内边距",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "移动端间距设置"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "移动端顶部内边距",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "移动端底部内边距",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "移动端左侧内边距",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "移动端右侧内边距",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "按钮设置"
+    },
+    {
+      "type": "select",
+      "id": "button_position",
+      "label": "按钮位置",
+      "options": [
+        {
+          "value": "below",
+          "label": "价格下方"
+        },
+        {
+          "value": "hover",
+          "label": "图片悬停时显示"
+        }
+      ],
+      "default": "below",
+      "info": "选择在哪显示快速预览和“加入购物车”按钮"
+    },
+    {
+      "type": "header",
+      "content": "PC 桌面设置"
+    },
+    {
+      "type": "select",
+      "id": "desktop_display_mode",
+      "label": "PC 桌面卡片显示模式",
+      "options": [
+        {
+          "value": "click",
+          "label": "点击显示"
+        },
+        {
+          "value": "hover",
+          "label": "悬停显示"
+        }
+      ],
+      "default": "click",
+      "info": "选择桌面端产品卡片的显示方式（点击显示/隐藏 或 悬停显示/隐藏）"
+    },
+    {
+      "type": "header",
+      "content": "价格设置"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare_price",
+      "label": "显示原价（对比价）",
+      "default": true,
+      "info": "当商品有折扣时显示原价（带删除线）"
+    },
+    {
+      "type": "header",
+      "content": "移动端设置"
+    },
+    {
+      "type": "select",
+      "id": "mobile_button_position",
+      "label": "移动端按钮位置",
+      "options": [
+        {
+          "value": "below",
+          "label": "价格下方"
+        },
+        {
+          "value": "overlay",
+          "label": "图片覆盖（右下）"
+        }
+      ],
+      "default": "below",
+      "info": "选择在移动设备上按钮的位置"
+    },
+    {
+      "type": "header",
+      "content": "内容对齐"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "产品信息对齐",
+      "options": [
+        {
+          "value": "left",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中对齐"
+        },
+        {
+          "value": "right",
+          "label": "右对齐"
+        }
+      ],
+      "default": "left",
+      "info": "选择产品信息的文本对齐方式"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "header",
+          "content": "位置设置"
+        },
+        {
+          "type": "range",
+          "id": "horizontal_position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "水平位置",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "vertical_position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "垂直位置",
+          "default": 50
+        },
+        {
+          "type": "header",
+          "content": "移动端位置设置"
+        },
+        {
+          "type": "range",
+          "id": "mobile_horizontal_position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "移动端水平位置",
+          "default": 50,
+          "info": "移动设备（≤1024px）的位置。未设置时使用桌面位置。"
+        },
+        {
+          "type": "range",
+          "id": "mobile_vertical_position",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "移动端垂直位置",
+          "default": 50,
+          "info": "移动设备（≤1024px）的位置。未设置时使用桌面位置。"
+        },
+        {
+          "type": "header",
+          "content": "卡片位置"
+        },
+        {
+          "type": "select",
+          "id": "card_position",
+          "label": "产品卡片位置",
+          "options": [
+            {
+              "value": "auto",
+              "label": "自动（智能定位）"
+            },
+            {
+              "value": "right",
+              "label": "热点右侧"
+            },
+            {
+              "value": "left",
+              "label": "热点左侧"
+            },
+            {
+              "value": "top",
+              "label": "热点上方"
+            },
+            {
+              "value": "bottom",
+              "label": "热点下方"
+            }
+          ],
+          "default": "auto",
+          "info": "选择相对于热点显示产品卡片的位置"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "mt-hotspot",
+      "blocks": [
+        {
+          "type": "hotspot"
+        },
+        {
+          "type": "hotspot"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
